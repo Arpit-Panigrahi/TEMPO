@@ -19,6 +19,17 @@ from tempo.analytics.pitch_control import PitchControlEngine
 from tempo.causal.scm_domino import SCMDominoDetector
 
 
+@pytest.mark.skipif(
+    not all(
+        (Path("data/metrica") / name).is_file()
+        for name in (
+            "Sample_Game_1_RawEventsData.csv",
+            "Sample_Game_1_RawTrackingData_Home_Team.csv",
+            "Sample_Game_1_RawTrackingData_Away_Team.csv",
+        )
+    ),
+    reason="Real Metrica Game 1 files not present",
+)
 def test_metrica_ingestion():
     print("[*] Testing Metrica Data Ingestion & Normalization...")
     loader = MetricaLoader("data/metrica")
@@ -59,6 +70,17 @@ def test_pitch_control_engine():
     print("  [✓] Spearman Pitch Control Mathematical Bounds Verified.")
 
 
+@pytest.mark.skipif(
+    not all(
+        (Path("data/metrica") / name).is_file()
+        for name in (
+            "Sample_Game_1_RawEventsData.csv",
+            "Sample_Game_1_RawTrackingData_Home_Team.csv",
+            "Sample_Game_1_RawTrackingData_Away_Team.csv",
+        )
+    ),
+    reason="Real Metrica Game 1 files not present",
+)
 def test_scm_domino_real_goal():
     print("[*] Testing SCM Domino Detector on Real Goal Sequence...")
     loader = MetricaLoader("data/metrica")
