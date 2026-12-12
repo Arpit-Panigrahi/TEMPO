@@ -37,7 +37,7 @@ from v2.data.sources import (  # noqa: E402
 
 USER_AGENT = 'tempo-get-data/1.0'
 CHUNK = 1 << 20
-RETRIES = 3
+RETRIES = 5
 TIMEOUT_S = 60
 
 
@@ -137,7 +137,7 @@ def download(url: str, target: Path) -> str:
         except (urllib.error.URLError, TimeoutError, IOError, OSError) as exc:
             last = exc
         if attempt <= RETRIES:
-            time.sleep(2 * attempt)
+            time.sleep(5 * attempt)  # rides out short network or DNS outages
     raise RuntimeError(f'download failed: {last} (partial data kept in {part.name} for resume)')
 
 
