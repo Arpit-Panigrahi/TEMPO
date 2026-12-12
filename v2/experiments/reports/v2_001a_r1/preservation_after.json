@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "head_before": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_now": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_unchanged": true,
+  "coverage_available": false,
+  "hashes_checked": 284,
+  "changed_hashes": {
+    "v2/contracts/events.py": {
+      "before": "1e0fd9a3fc2fe2dab59666a7fe6abb40c1ba903a52d7350eba0617ff07e556f9",
+      "after": "743a398b4a461c79225a29e219c6506b8874b7a93598d5cba63544a9381ec49d"
+    },
+    "v2/contracts/tracking.py": {
+      "before": "67b8c846aaf24ee754bf712d73c805532277e7446d745761c4da40051723e395",
+      "after": "30df3cf633f59b3342192555e3e0edd52b1b2ac5a032fb4cc7636f1dcb71c075"
+    },
+    "v2/data/raw_oracle.py": {
+      "before": "3d841ce63da34bf7d8065be62cb76042a57a547fb30f7e5762cec05e5d704d65",
+      "after": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30"
+    },
+    "v2/data/validate.py": {
+      "before": "70911d6d5aeac831458639496c80cf72bdc5d03502ed0e745578ffd1fba552b7",
+      "after": "b957f387128ab86a7575d593cca1639e5f4c839511f7756a0b5623098dc4fc83"
+    },
+    "v2/tests/test_metrica.py": {
+      "before": "6562dfccfbeed71208db58bad8aa2cc3f511b23f8a2494ab3a00fd78d7ab3e48",
+      "after": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3"
+    },
+    "v2/data/providers/metrica.py": {
+      "before": "36f179e586d97a56e5d40ee4759d9116793c4afa5802ff4db4239e60e71f7208",
+      "after": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3"
+    },
+    "docs/v2/V2_001A.md": {
+      "before": "012ec2bd8c1558e0a6b4599e81ec5a12693b09842be9df1e38a113b0d03f1bfd",
+      "after": "1cd7580f3e62c3714283aee7ef7b78659e7167668facdb8e7df5384450defd92"
+    }
+  },
+  "missing_hashes": [],
+  "removed_original_status_entries": [],
+  "added_status_count": 95,
+  "added_status_prefixes": [
+    "?? v2"
+  ]
+}

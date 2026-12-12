@@ -1,0 +1,586 @@
+{
+  "status": "EVALUATED_SYNTHETIC_SCENARIO_ONLY",
+  "reason_codes": [
+    "EVALUATED_SYNTHETIC_SCENARIO_ONLY"
+  ],
+  "observed_resources": {
+    "anchor_walltime_s": 47.52688819996547,
+    "logical_bytes_read": 15672,
+    "storage_io_stats": {
+      "archive_size_bytes": 33556,
+      "crc_verified": false,
+      "header_bytes_read": 1280,
+      "index_bytes_read": 8091,
+      "metadata_bytes_read": 1421,
+      "os_mapped_ranges": [],
+      "os_paging_note": "Logical byte counts track exact user-space seek/read requests issued by TrackedArchiveReader (separated into index, ZIP metadata, NPY header, and row payload bytes). OS kernel page cache, disk read-ahead, filesystem metadata, and mmap page-fault granularity (e.g., 4 KiB pages / 64 KiB Windows allocation granularity) are outside user-space logical byte accounting.",
+      "read_calls": 52,
+      "read_ranges": [
+        [
+          33534,
+          33556
+        ],
+        [
+          32760,
+          33534
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          666,
+          696
+        ],
+        [
+          696,
+          730
+        ],
+        [
+          730,
+          740
+        ],
+        [
+          740,
+          858
+        ],
+        [
+          1537,
+          1567
+        ],
+        [
+          1567,
+          1593
+        ],
+        [
+          1593,
+          1603
+        ],
+        [
+          1603,
+          1721
+        ],
+        [
+          12761,
+          12791
+        ],
+        [
+          12791,
+          12820
+        ],
+        [
+          12820,
+          12830
+        ],
+        [
+          12830,
+          12948
+        ],
+        [
+          13638,
+          13668
+        ],
+        [
+          13668,
+          13703
+        ],
+        [
+          13703,
+          13713
+        ],
+        [
+          13713,
+          13831
+        ],
+        [
+          13861,
+          13891
+        ],
+        [
+          13891,
+          13928
+        ],
+        [
+          13928,
+          13938
+        ],
+        [
+          13938,
+          14056
+        ],
+        [
+          14086,
+          14116
+        ],
+        [
+          14116,
+          14148
+        ],
+        [
+          14148,
+          14158
+        ],
+        [
+          14158,
+          14276
+        ],
+        [
+          31672,
+          31702
+        ],
+        [
+          31702,
+          31734
+        ],
+        [
+          31734,
+          31744
+        ],
+        [
+          31744,
+          31862
+        ],
+        [
+          32102,
+          32132
+        ],
+        [
+          32132,
+          32168
+        ],
+        [
+          32168,
+          32178
+        ],
+        [
+          32178,
+          32296
+        ],
+        [
+          32326,
+          32356
+        ],
+        [
+          32356,
+          32392
+        ],
+        [
+          32392,
+          32402
+        ],
+        [
+          32402,
+          32520
+        ],
+        [
+          314,
+          442
+        ],
+        [
+          922,
+          986
+        ],
+        [
+          4665,
+          7609
+        ],
+        [
+          13132,
+          13316
+        ],
+        [
+          13839,
+          13847
+        ],
+        [
+          14064,
+          14072
+        ],
+        [
+          15684,
+          17092
+        ],
+        [
+          31926,
+          31990
+        ],
+        [
+          32304,
+          32312
+        ],
+        [
+          32584,
+          32648
+        ]
+      ],
+      "requested_ranges": [
+        [
+          33534,
+          33556
+        ],
+        [
+          32760,
+          33534
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          666,
+          696
+        ],
+        [
+          696,
+          730
+        ],
+        [
+          730,
+          740
+        ],
+        [
+          740,
+          858
+        ],
+        [
+          1537,
+          1567
+        ],
+        [
+          1567,
+          1593
+        ],
+        [
+          1593,
+          1603
+        ],
+        [
+          1603,
+          1721
+        ],
+        [
+          12761,
+          12791
+        ],
+        [
+          12791,
+          12820
+        ],
+        [
+          12820,
+          12830
+        ],
+        [
+          12830,
+          12948
+        ],
+        [
+          13638,
+          13668
+        ],
+        [
+          13668,
+          13703
+        ],
+        [
+          13703,
+          13713
+        ],
+        [
+          13713,
+          13831
+        ],
+        [
+          13861,
+          13891
+        ],
+        [
+          13891,
+          13928
+        ],
+        [
+          13928,
+          13938
+        ],
+        [
+          13938,
+          14056
+        ],
+        [
+          14086,
+          14116
+        ],
+        [
+          14116,
+          14148
+        ],
+        [
+          14148,
+          14158
+        ],
+        [
+          14158,
+          14276
+        ],
+        [
+          31672,
+          31702
+        ],
+        [
+          31702,
+          31734
+        ],
+        [
+          31734,
+          31744
+        ],
+        [
+          31744,
+          31862
+        ],
+        [
+          32102,
+          32132
+        ],
+        [
+          32132,
+          32168
+        ],
+        [
+          32168,
+          32178
+        ],
+        [
+          32178,
+          32296
+        ],
+        [
+          32326,
+          32356
+        ],
+        [
+          32356,
+          32392
+        ],
+        [
+          32392,
+          32402
+        ],
+        [
+          32402,
+          32520
+        ],
+        [
+          314,
+          442
+        ],
+        [
+          922,
+          986
+        ],
+        [
+          4665,
+          7609
+        ],
+        [
+          13132,
+          13316
+        ],
+        [
+          13839,
+          13847
+        ],
+        [
+          14064,
+          14072
+        ],
+        [
+          15684,
+          17092
+        ],
+        [
+          31926,
+          31990
+        ],
+        [
+          32304,
+          32312
+        ],
+        [
+          32584,
+          32648
+        ]
+      ],
+      "row_bytes_read": 4880,
+      "seek_calls": 52,
+      "total_logical_bytes_read": 15672,
+      "whole_archive_hashed": false
+    },
+    "worker_spawned": true,
+    "worker_pid": 45812,
+    "worker_exit_code": 0,
+    "terminated_by_watchdog": false,
+    "cap_reason": null,
+    "cap_detail": null,
+    "job_peak_memory_bytes": 171020288,
+    "job_peak_process_memory_bytes": 169779200,
+    "job_active_processes_at_exit": 0,
+    "worker_peak_working_set_bytes": 146382848,
+    "worker_peak_private_bytes": 169779200
+  },
+  "outer_walltime_s": 47.532718600006774,
+  "checkpoint": {
+    "entry_count": 4208,
+    "total_bytes": 25018400,
+    "head_sha256": "888909dfc8cd95a5692d86529d170e6c0be41feaaea70ccf67db3cbb0ca15a80",
+    "max_events": 100000,
+    "max_total_bytes": 67108864,
+    "max_line_bytes": 1048576,
+    "tamper_detected": false,
+    "tamper_error": null,
+    "frame_count": 292,
+    "durable_journal_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\_evidence_bench_043_sealed\\dense_far\\artifacts\\checkpoint_frames.log",
+    "durable_journal_sha256": "d8762da99910da49c69acfa27080d640889f585bb53406b67b3d378ae05fc300",
+    "durable_evaluation_events": {
+      "2/5": 722,
+      "1/1": 1730,
+      "2/1": 1730
+    },
+    "in_flight_events_at_termination": "only complete validated durable frames count"
+  },
+  "horizons": {
+    "2/5": {
+      "status": "EVALUATED_SYNTHETIC_SCENARIO_ONLY",
+      "stage_timings_s": {
+        "stage2_worlds_and_translation": 0.03474780009128153,
+        "stage3_candidates": 0.03597780002746731,
+        "stage4_admission": 0.040666499990038574,
+        "stage5_evaluation": 4.6666071999352425
+      },
+      "retained": 40,
+      "pairs": 360,
+      "baseline_pairs": 360,
+      "blocks": 360,
+      "tracemalloc_peak_bytes": null,
+      "digest_comparisons": {
+        "plans_digest_sha256": {
+          "actual": "26a78d81964fc8a167315066dcb5c748fa170de941100b02ad9e8ce724b9cee9",
+          "expected": "26a78d81964fc8a167315066dcb5c748fa170de941100b02ad9e8ce724b9cee9",
+          "match": true
+        },
+        "exclusion_stream_digest_sha256": {
+          "actual": "fd63142e4dd5342fe6af457d9653a387d3fde537f8b09b15ef13d6690a1cc541",
+          "expected": "fd63142e4dd5342fe6af457d9653a387d3fde537f8b09b15ef13d6690a1cc541",
+          "match": true
+        },
+        "joint_digest_sha256": {
+          "actual": "25adc127c2958f5eff9b423ed547b2de23ad4bc5acd4bdb22310ba68cd175ab6",
+          "expected": "25adc127c2958f5eff9b423ed547b2de23ad4bc5acd4bdb22310ba68cd175ab6",
+          "match": true
+        },
+        "baseline_digest_sha256": {
+          "actual": "be0dbdefe881a24511f8d982f287eac59c17f684d3161fe71ed2c5a814db23e9",
+          "expected": "be0dbdefe881a24511f8d982f287eac59c17f684d3161fe71ed2c5a814db23e9",
+          "match": true
+        }
+      }
+    },
+    "1/1": {
+      "status": "EVALUATED_SYNTHETIC_SCENARIO_ONLY",
+      "stage_timings_s": {
+        "stage2_worlds_and_translation": 0.0565249000210315,
+        "stage3_candidates": 0.45037129998672754,
+        "stage4_admission": 0.10870780004188418,
+        "stage5_evaluation": 14.87136610003654
+      },
+      "retained": 64,
+      "pairs": 576,
+      "baseline_pairs": 576,
+      "blocks": 1152,
+      "tracemalloc_peak_bytes": null,
+      "digest_comparisons": {
+        "plans_digest_sha256": {
+          "actual": "6c4809a31950774604e3e632e8704d9ff6e394b95928c6b949eef87bafb598d6",
+          "expected": "6c4809a31950774604e3e632e8704d9ff6e394b95928c6b949eef87bafb598d6",
+          "match": true
+        },
+        "exclusion_stream_digest_sha256": {
+          "actual": "15b87e52480f4d713e89f842a45dcc011012a7c43c0b9b8ef8a3fd37ade5790d",
+          "expected": "15b87e52480f4d713e89f842a45dcc011012a7c43c0b9b8ef8a3fd37ade5790d",
+          "match": true
+        },
+        "joint_digest_sha256": {
+          "actual": "0fe247599903a7957b3e02a2336875088239f0572f8f6d8080739d39800b8c44",
+          "expected": "0fe247599903a7957b3e02a2336875088239f0572f8f6d8080739d39800b8c44",
+          "match": true
+        },
+        "baseline_digest_sha256": {
+          "actual": "1546ab949b3105e7109d6b1593ef40baf9b36f38309d2c09fc50e06769f4c5a0",
+          "expected": "1546ab949b3105e7109d6b1593ef40baf9b36f38309d2c09fc50e06769f4c5a0",
+          "match": true
+        }
+      }
+    },
+    "2/1": {
+      "status": "EVALUATED_SYNTHETIC_SCENARIO_ONLY",
+      "stage_timings_s": {
+        "stage2_worlds_and_translation": 0.0658821000251919,
+        "stage3_candidates": 5.756516000023112,
+        "stage4_admission": 0.10168020008131862,
+        "stage5_evaluation": 16.467468500020914
+      },
+      "retained": 64,
+      "pairs": 576,
+      "baseline_pairs": 576,
+      "blocks": 1152,
+      "tracemalloc_peak_bytes": null,
+      "digest_comparisons": {
+        "plans_digest_sha256": {
+          "actual": "3c760b66307fbfb3850505f8cb9ea4420c19f4214e04d9938aa8b51f21a3313c",
+          "expected": "3c760b66307fbfb3850505f8cb9ea4420c19f4214e04d9938aa8b51f21a3313c",
+          "match": true
+        },
+        "exclusion_stream_digest_sha256": {
+          "actual": "69da6e8767cbf59c59e96225d4fe4f72b8714b0c64a6f427735be5ff2328a754",
+          "expected": "69da6e8767cbf59c59e96225d4fe4f72b8714b0c64a6f427735be5ff2328a754",
+          "match": true
+        },
+        "joint_digest_sha256": {
+          "actual": "c91f96d51b2dd6e6cf6e0f45a6e85bb8a5d2ea0f7e8c6e3b9c6cae39ea5f3099",
+          "expected": "c91f96d51b2dd6e6cf6e0f45a6e85bb8a5d2ea0f7e8c6e3b9c6cae39ea5f3099",
+          "match": true
+        },
+        "baseline_digest_sha256": {
+          "actual": "ee1692eb19854202ebb42962ea158bac1b91a2b65a44e4eebe525014191d1759",
+          "expected": "ee1692eb19854202ebb42962ea158bac1b91a2b65a44e4eebe525014191d1759",
+          "match": true
+        }
+      }
+    }
+  },
+  "reference": "baseline_no_tm"
+}

@@ -1,0 +1,314 @@
+{
+  "contract": "RTON-toy.1.1",
+  "final_acceptance": false,
+  "historical_raw_engine": "36/37, exit 1; not rewritten",
+  "source_stable": true,
+  "passed": true,
+  "gates_summary": {
+    "preservation_pre": {
+      "type": "list",
+      "total": 280,
+      "passed": 280,
+      "failed": 0,
+      "fail_rows": []
+    },
+    "policy": {
+      "type": "list",
+      "total": 47,
+      "passed": 47,
+      "failed": 0,
+      "fail_rows": [],
+      "expected_differences": [
+        {
+          "case": "broken_chain",
+          "candidate": "INVALID",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "broken_chain_corrupt_world",
+          "candidate": "UNKNOWN",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "zero_duration",
+          "candidate": "INVALID",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "zero_duration_corrupt_world",
+          "candidate": "UNKNOWN",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "reversed_duration",
+          "candidate": "INVALID",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "reversed_duration_corrupt_world",
+          "candidate": "UNKNOWN",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "beyond_horizon",
+          "candidate": "INVALID",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "beyond_horizon_corrupt_world",
+          "candidate": "UNKNOWN",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "overlap",
+          "candidate": "INVALID",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "overlap_corrupt_world",
+          "candidate": "UNKNOWN",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "empty_plans",
+          "candidate": "EMPTY",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "strict_reject_'\u0661'",
+          "candidate": "ValueError",
+          "oracle": "VALID",
+          "passed": true
+        },
+        {
+          "case": "corrupt_world_unicode_path",
+          "candidate": "UNKNOWN",
+          "oracle": "VALID",
+          "passed": true
+        },
+        {
+          "case": "broken_chain_float_world",
+          "candidate": "UNKNOWN",
+          "oracle": "ValueError",
+          "passed": true
+        },
+        {
+          "case": "callback_unknown_legacy_bug",
+          "candidate": "UNKNOWN",
+          "oracle": "INVALID",
+          "passed": true
+        }
+      ],
+      "all_cases": [
+        "broken_chain",
+        "broken_chain_corrupt_world",
+        "zero_duration",
+        "zero_duration_corrupt_world",
+        "reversed_duration",
+        "reversed_duration_corrupt_world",
+        "beyond_horizon",
+        "beyond_horizon_corrupt_world",
+        "overlap",
+        "overlap_corrupt_world",
+        "empty_plans",
+        "negative",
+        "negative_corrupt_world",
+        "self_pass",
+        "self_pass_corrupt_world",
+        "unknown_actor",
+        "unknown_actor_corrupt_world",
+        "duplicate_plans",
+        "duplicate_worlds",
+        "empty_worlds",
+        "strict_reject_'1_0'",
+        "strict_reject_'1 / 1'",
+        "strict_reject_'1\\t0'",
+        "strict_reject_'nan'",
+        "strict_reject_'Infinity'",
+        "strict_reject_'-Infinity'",
+        "strict_reject_''",
+        "strict_reject_'\u0661'",
+        "strict_reject_'1/0'",
+        "strict_reject_True",
+        "strict_reject_False",
+        "strict_reject_1.0",
+        "strict_reject_Decimal('1')",
+        "strict_accept_' 1 '",
+        "strict_accept_'+1'",
+        "strict_accept_'1.0'",
+        "strict_accept_'1/1'",
+        "strict_accept_'1e0'",
+        "strict_accept_'10e-1'",
+        "bad_config",
+        "bad_schema",
+        "corrupt_world",
+        "unsupported_world",
+        "corrupt_world_float_path",
+        "corrupt_world_unicode_path",
+        "broken_chain_float_world",
+        "callback_unknown_legacy_bug"
+      ]
+    },
+    "raw": {
+      "type": "dict",
+      "total_rows": 86,
+      "frozen_count": 52,
+      "additional_count": 34,
+      "raw_exit": 1,
+      "by_kind": {
+        "primitive": {
+          "total": 15,
+          "errors": 0,
+          "error_cases": []
+        },
+        "execution": {
+          "total": 32,
+          "errors": 1,
+          "error_cases": [
+            {
+              "case": "malformed_plan_5",
+              "kind": "execution",
+              "error": "AssertionError: ",
+              "policy_case": true,
+              "expected": {
+                "exception": "ValueError"
+              },
+              "actual": {
+                "status": "INVALID",
+                "reason": "chain, team, timing or dwell violation",
+                "evidence": {}
+              }
+            }
+          ]
+        },
+        "network": {
+          "total": 39,
+          "errors": 0,
+          "error_cases": []
+        }
+      }
+    },
+    "provenance_networks": {
+      "type": "list",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "fail_rows": [],
+      "cases": [
+        "canonical_one_pass_cap_1",
+        "canonical_one_pass_cap_2",
+        "canonical_one_pass_cap_4",
+        "canonical_one_pass_cap_9",
+        "multi_group_dedup_cap_1",
+        "multi_group_dedup_cap_4",
+        "multi_group_dedup_cap_8",
+        "multi_group_dedup_cap_16"
+      ]
+    },
+    "callbacks": {
+      "type": "list",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "fail_rows": [],
+      "cases": [
+        "exception",
+        "missing_evidence",
+        "float_evidence",
+        "non_string_key_evidence",
+        "malformed_rational_evidence",
+        "wrong_status",
+        "unknown",
+        "invalid_overrides_unknown",
+        "unknown_after_invalid"
+      ]
+    },
+    "quality": {
+      "type": "list",
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "fail_rows": [],
+      "cases": [
+        "clean",
+        "decimal_future",
+        "tiny_decimal_future",
+        "tiny_fraction_future",
+        "gross_spike",
+        "missing_defender",
+        "invalid_path_1.0",
+        "invalid_path_True",
+        "invalid_path_'1_0'",
+        "invalid_path_'1 / 2'",
+        "invalid_path_'nan'",
+        "invalid_path_'\u0661'",
+        "invalid_path_Decimal('1')",
+        "false_complete",
+        "false_quality_ok",
+        "predictor_path",
+        "stale_flags",
+        "batch_duplicates_and_future_isolation"
+      ]
+    },
+    "baseline": {
+      "type": "list",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "fail_rows": [],
+      "cases": [
+        "partition:{}",
+        "partition:{'max_pair_checks': 1}",
+        "partition:{'max_pair_checks': 0}",
+        "partition:{'max_block_checks': 1}",
+        "partition:{'max_block_checks': 0}",
+        "latent:{}",
+        "latent:{'max_pair_checks': 1}",
+        "latent:{'max_pair_checks': 0}",
+        "latent:{'max_block_checks': 1}",
+        "latent:{'max_block_checks': 0}",
+        "one_pass:{}",
+        "one_pass:{'max_pair_checks': 1}",
+        "one_pass:{'max_pair_checks': 0}",
+        "one_pass:{'max_block_checks': 1}",
+        "one_pass:{'max_block_checks': 0}",
+        "boundary:{}",
+        "boundary:{'max_pair_checks': 1}",
+        "boundary:{'max_pair_checks': 0}",
+        "boundary:{'max_block_checks': 1}",
+        "boundary:{'max_block_checks': 0}",
+        "hidden:{}",
+        "hidden:{'max_pair_checks': 1}",
+        "hidden:{'max_pair_checks': 0}",
+        "hidden:{'max_block_checks': 1}",
+        "hidden:{'max_block_checks': 0}"
+      ]
+    },
+    "preservation_post": {
+      "type": "list",
+      "total": 280,
+      "passed": 280,
+      "failed": 0,
+      "fail_rows": []
+    },
+    "raw_policy_classification": {
+      "passed": true,
+      "expected_differences": [
+        "malformed_plan_5"
+      ],
+      "unexpected": [],
+      "raw_exit": 1
+    }
+  }
+}

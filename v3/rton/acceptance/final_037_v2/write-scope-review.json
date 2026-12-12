@@ -1,0 +1,12 @@
+{
+  "new_files": 264,
+  "outside_owned_additions": [
+    "v3/rton/empirical/acceptance/CROSS_MODULE_ACCEPTANCE_PLAN.md",
+    "v3/rton/empirical/eligibility/rationals.py",
+    "v3/rton/empirical/eligibility/schemas.py"
+  ],
+  "concurrent_R08_paths_only": true,
+  "existing_modified": [],
+  "existing_removed": [],
+  "limitation": "Metadata snapshots exclude .git, node_modules, secret-named files and link directories; no filesystem event tracing or transient-write detection."
+}

@@ -1,0 +1,40 @@
+﻿{
+    "owned_deliverable_sha256":  {
+                                     "v3/rton/empirical/acceptance/evidence_039/selftest_039.json":  "E0959A559C3609AD2E6D91A81C71E7E266006F9E4D45BF1AC695D5703AD0AFBA",
+                                     "v3/rton/empirical/acceptance/test_provenance_039.py":  "4A7A299903A409D6738AAC8CB2F0A1624B89F50B040BA3FD7D225078B4974E56",
+                                     "v3/rton/empirical/acceptance/integration_plan_039.md":  "B80388046D1A45E478090559DEE2C3DCCAD9373C8C48AB72ABAD239AA4F2A2CA",
+                                     "v3/rton/empirical/acceptance/evidence_039/pytest_harness.exit":  "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+                                     "v3/rton/empirical/acceptance/evidence_039/pytest_039.exit":  "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+                                     "v3/rton/empirical/acceptance/PROVENANCE_ADMISSION_039.md":  "5CD0A53C658B60BADC1649C02788D234045530C37A980303FEC722C62A31C4C1",
+                                     "v3/rton/empirical/acceptance/evidence_039/pytest_039.txt":  "9A2B8DDADFDDEF566B10A45F21396BBA367334E344C330906E68F89C299B2179",
+                                     "v3/rton/empirical/acceptance/provenance_039.py":  "4B8B4CF5F4FF7314D53CA0DFF8D9F108B2DCFB0E3DD300CF284E27760C9F12EB",
+                                     "v3/rton/empirical/acceptance/evidence_039/pytest_harness.txt":  "CF75165DDD14D008728DEFB9692A201510BCF7BDBACBFD2890C7F42E1FA0047F"
+                                 },
+    "head":  "45337adf42b6a40a453b9628059c8e3caf78fc55",
+    "dependency_sha256_post":  {
+                                   "v3/rton/empirical/eligibility/__init__.py":  "5D1313B8A3C3D1A5AF00DCBA3BF1C42D3CEC441D71C8C9F48EC27A15EA8A04B4",
+                                   "v3/rton/empirical/eligibility/ledger.py":  "C52E6486F7C830BD5F157F10455890A0DD288357C0862B916BA8BC042E7244C2",
+                                   "v3/rton/empirical/acceptance/fixtures.py":  "3E4792E07F18921BE99A715F1DDD2ECFA18B100AB6DD1C68522BA2B8B6547C37",
+                                   "v3/rton/empirical/acceptance/__init__.py":  "013EAE0AA65568B49362E9D6C3FEB6718FFACA16612BC536A3167B99B66ECA21",
+                                   "v3/rton/empirical/eligibility/schemas.py":  "6D455D2C62D5CDF537D11291A211C595FF181CD1DDEAF53FF90D9E14EB8CB74F",
+                                   "v3/rton/empirical/scenarios/DELIVERY_R08_PARTIAL.md":  "3E43FE20E8C38C76402915AA39D8D88A147FBC24F5D5C6904DDB90DF4383ED6D",
+                                   "v3/rton/baselines/production_adapter.py":  "8E04F1E165769EB8C655ADDCD24C7BA991ED9DFF1FB3174AD89CD7C11E48F6A3",
+                                   "v3/rton/empirical/eligibility/DELIVERY.md":  "3B770F7D159D2F5DFFCA5604DD39E4203A24C5EFFC7D6339134C9961D50BBBEC",
+                                   "v3/rton/kinematics/quality.py":  "707AFF44DC007266902417BFC786A521430A99B6AE6066891E2483ACFCCB0DBF",
+                                   "v3/rton/quality_gate/adapter.py":  "A602F1F9C710DAFDF8F725C2D7FC75DBC1EA94E831A1D6C1CD2547D9A1C0A47C",
+                                   "v3/rton/empirical/acceptance/reconciliation.md":  "D79CB97DDB5B9987FDE76ED408DBB2EE382DFE49D7EF9179221FFAC25C8256F3",
+                                   "v3/rton/empirical/eligibility/example_prefix_handoff.json":  "566DDF3F1082553D68ACC741837FDC31B8236EE9C6A5C06C5C5CCCD46B3443E1",
+                                   "v3/rton/empirical/acceptance/run_selftest.py":  "9A3FFC325DCF72D1BC44C956FAC20B2A834B8FA6C761741CBF1BF3E32489632B",
+                                   "v3/rton/acceptance/final_035_math/candidate_report.json":  "426218FC6A6FA8648B10BC07BEA85B573706CA8D8F591314EFB35FEEF38875AB",
+                                   "v3/rton/physics/certified_v1_1.py":  "E9399126CF4F1F21DB2D43EF234F66C9F3248C5E4C1C6829F20C8B2491D0CC46",
+                                   "v3/rton/empirical/acceptance/harness.py":  "201FAAC2F314BCC4D76721D4F935082CCF03B392148E76A0411E15412A9A9830",
+                                   "v3/rton/integration/certified_v1_1.py":  "1C510622787E0EF0B46933013052F4D082E3FD2D1054E8D8C0592036FEB238EA",
+                                   "v3/rton/physics/exact_v1_1.py":  "38CDA5CC40B9312CB18DE1866A44F1738338A24B2FED607B5AE8063D034D8EDC",
+                                   "v3/rton/engine/contract_v1_1.py":  "D8E6BF89639D09F43C2AC1FB4AA35289597A42BE1A5EA13A58A28EC8B0E1FDEC",
+                                   "v3/rton/empirical_prep/scenarios/SPECIFICATION.md":  "525A219F0C5AFC6043A0A331E26A3A199417CD880DB05F3BE1854B1846CE2EF7",
+                                   "v3/rton/empirical/acceptance/CROSS_MODULE_ACCEPTANCE_PLAN.md":  "1ECAC6A443D02D9643990FAA104B0EE1F95B37B970D2E69D52A49A0C3EBCD407",
+                                   "AGENTS.md":  "8D39C1FC1468598954BFF7B0CAD5C0E985D9FA1B2B5B66D94D363F59DB99634B",
+                                   "v3/rton/empirical/acceptance/validators.py":  "D8BE8C096931E87CCA92050E688721AD9BF847360DF90A7B2685C2C665D6DA98",
+                                   "v3/rton/empirical/acceptance/test_acceptance_harness.py":  "247B2E01C12B139D5D0FF34B3E789DA71B486C1EEFA28BBF2656AA9E6F1F9CEB"
+                               }
+}

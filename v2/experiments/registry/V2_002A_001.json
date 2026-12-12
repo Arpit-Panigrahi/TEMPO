@@ -1,0 +1,847 @@
+{
+  "experiment_id": "V2_002A_001",
+  "ticket": "V2-002A",
+  "recorded_at_utc": "2026-12-02T19:23:44.971109+00:00",
+  "claim_status": "exploratory",
+  "annotation_gate_status": "BLOCKED",
+  "v2_001_status": "REJECTED/OPEN (OWNER_DIRECTION_OVERRIDE)",
+  "git_revision": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "dirty": true,
+  "dataset_manifest": {
+    "metrica_home_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+      "size_bytes": 32782961,
+      "sha256": "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364"
+    },
+    "metrica_away_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+      "size_bytes": 32782073,
+      "sha256": "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618"
+    },
+    "metrica_events_csv": {
+      "path": "data/metrica/Sample_Game_1_RawEventsData.csv",
+      "size_bytes": 139446,
+      "sha256": "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05"
+    },
+    "idsse_matchinfo_xml": {
+      "path": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 11930,
+      "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9"
+    },
+    "idsse_events_xml": {
+      "path": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 776578,
+      "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00"
+    },
+    "idsse_positions_xml": {
+      "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 418524833,
+      "sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49"
+    }
+  },
+  "source_code_sha256": {
+    "v2/api/__init__.py": "4b779dbfa9195425b37e78072adebf23958dc0a3392fc214e7773c4ab96fffeb",
+    "v2/api/__main__.py": "1d4b9c1fd4367fbaa9b1902d0e8940d8170e3a02fc0f1baec0e7facc52421ea4",
+    "v2/api/app.py": "b4b1e6d53d515fd7535800c12aa554ec21191cef5b229344606f2f32fabe4b81",
+    "v2/contracts/events.py": "94f488f224de27bd2a6c34ab2679a1d442c8ab7f2e4f836ab5706344d38b52f8",
+    "v2/contracts/features.py": "2917408b2fd2717b3963b9134d2300f6b40adf7c9fd07f0b736ee3362ef1cfa9",
+    "v2/contracts/invariants.py": "a9abf95f69dfaa2bbfce52a6c4084c0aeb2f59f99ff792f81736e4b89f83ecae",
+    "v2/contracts/labels.py": "e01e440e64490d11e8698d4b4d3689836217e4402425dd3be6b48c0a8aeded57",
+    "v2/contracts/tracking.py": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4",
+    "v2/data/catalog.py": "a340bc4923e7766504d1c5565b0eeef9a70a58329c3423046b70c0c6dad067b4",
+    "v2/data/idsse_oracle.py": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612",
+    "v2/data/integrity.py": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "v2/data/providers/idsse.py": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "v2/data/providers/metrica.py": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3",
+    "v2/data/raw_oracle.py": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "v2/data/validate.py": "63a8ff02e2df44ded05eac892f7227b33ed3bb5cd90834322d222a0be5c7c843",
+    "v2/features/geometry.py": "b9101a9c0a93e300927148bb41efbe4858f2d4f2b38c999871eb9768966e6754",
+    "v2/features/kinematics.py": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "v2/features/structure.py": "e7a47a03b25b2f885bc0cb1790124db3e289c2ed006e08373eead62b9c6a7c7a",
+    "v2/research/annotation.py": "19182cabe238af2d3faaf4f3a2b3a2069880116636e278620d8a2e89e94ea6fd",
+    "v2/research/experiments.py": "332d279d49409d0c8778c778598c03bcb79608c5b2d14129dd17d9dc3e045bcd",
+    "v2/research/sampling.py": "1c91c794ec36fc1dc3d4e43f65080599198e58eae78b569557ba8dc2d0171e30",
+    "v2/tests/test_api_v2.py": "3232fb186ebcf9db930a23fe3014ab4f435b21ebc07b938b47aa270f6607277e",
+    "v2/tests/test_idsse.py": "8a228feafff08d40dee0fc41c8f5a02a5215f99eaefda0cf59971f0cad0c3233",
+    "v2/tests/test_metrica.py": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "v2/tests/test_r1.py": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e",
+    "v2/tests/test_research_002a.py": "f1af35469677bdc19c945480d2e82147f64fa49ca11c9b4490ef1435eb8bdbf1",
+    "v2/tests/test_web_v2.py": "1cd54c6b1183ba939d426cdaa378a97bc8ee3ca0a6b675d3552cd7522a14bb21"
+  },
+  "match_grouping": {
+    "primary_optical": [
+      "DFL-MAT-J03WMX"
+    ],
+    "external_provider_shift": [
+      "metrica_game_1"
+    ],
+    "split_policy": "by_match_only_no_random_overlapping_windows"
+  },
+  "sampling_policy": {
+    "sampling_version": "v2-002a.sampling.1",
+    "anchor_stride_s": 5.0,
+    "prior_context_s": 5.0,
+    "future_continuation_s": 2.0,
+    "anchor_tolerance_s": 0.04,
+    "lookback_s": 1.0,
+    "lookback_tolerance_s": 0.08,
+    "max_frame_gap_s": 0.25,
+    "min_observed_players_per_team": 10,
+    "require_ball_valid_at_anchor": true,
+    "min_prefix_frame_coverage": 0.9,
+    "pilot_seed": 20261202,
+    "pilot_per_period": 6,
+    "parameter_status": "predeclared_pilot_design_parameters_not_outcome_tuned"
+  },
+  "random_seeds": {
+    "pilot_selection_seed": 20261202
+  },
+  "tracking_contract_version": "v2-001b.1",
+  "feature_version": "v2-002a.features.1",
+  "label_version": "v2-002a.annotation.1:UNLABELLED",
+  "config_path": "v2/experiments/reports/v2_002a/run_config.json",
+  "artifact_paths": {
+    "preflight": "v2/experiments/reports/v2_002a/preflight.json",
+    "summary": "v2/experiments/reports/v2_002a/descriptive_summary.json",
+    "pilot_tasks": "v2/experiments/reports/v2_002a/pilot_tasks_v0_1.jsonl",
+    "metrica_ledger": "v2/experiments/reports/v2_002a/metrica_exposure_ledger.jsonl",
+    "metrica_features": "v2/experiments/reports/v2_002a/metrica_features.jsonl",
+    "idsse_ledger": "v2/experiments/reports/v2_002a/idsse_exposure_ledger.jsonl",
+    "idsse_features": "v2/experiments/reports/v2_002a/idsse_features.jsonl"
+  },
+  "per_match_outputs": {
+    "metrica_game_1": {
+      "exposure_summary": {
+        "match_id": "metrica_game_1",
+        "provider": "metrica",
+        "match_fingerprint_sha256": "916b367a1ff9f2e55379c1576947958c6e125161cf5b2dd97df60ca548ac164c",
+        "sampling_policy": {
+          "sampling_version": "v2-002a.sampling.1",
+          "anchor_stride_s": 5.0,
+          "prior_context_s": 5.0,
+          "future_continuation_s": 2.0,
+          "anchor_tolerance_s": 0.04,
+          "lookback_s": 1.0,
+          "lookback_tolerance_s": 0.08,
+          "max_frame_gap_s": 0.25,
+          "min_observed_players_per_team": 10,
+          "require_ball_valid_at_anchor": true,
+          "min_prefix_frame_coverage": 0.9,
+          "pilot_seed": 20261202,
+          "pilot_per_period": 6,
+          "parameter_status": "predeclared_pilot_design_parameters_not_outcome_tuned"
+        },
+        "nominal_anchors_total": 1161,
+        "tracking_eligible_total": 617,
+        "excluded_quality_total": 544,
+        "eligible_tracking_only_total": 0,
+        "eligible_tracking_only_context_unknown_total": 617,
+        "excluded_inactive_ball_total": 0,
+        "continuation_available_among_eligible_total": 617,
+        "exclusion_reason_counts": {
+          "truncated_prefix_period_start": 2,
+          "insufficient_prefix_frames": 2,
+          "ball_invalid_at_anchor": 455,
+          "low_prefix_coverage": 537
+        },
+        "feature_records_computed": 617,
+        "by_period": [
+          {
+            "period": 1,
+            "period_start_s": 0.04,
+            "period_end_s": 2850.72,
+            "nominal_anchors_total": 571,
+            "missing_anchor_within_tolerance": 0,
+            "tracking_eligible_total": 275,
+            "excluded_quality_total": 296,
+            "eligible_tracking_only": 0,
+            "eligible_tracking_only_context_unknown": 275,
+            "excluded_inactive_ball": 0,
+            "continuation_available_among_eligible": 275,
+            "ball_in_play_active_among_tracking_eligible": 0,
+            "ball_in_play_inactive_among_tracking_eligible": 0,
+            "ball_in_play_unknown_among_tracking_eligible": 275
+          },
+          {
+            "period": 2,
+            "period_start_s": 2850.76,
+            "period_end_s": 5800.24,
+            "nominal_anchors_total": 590,
+            "missing_anchor_within_tolerance": 0,
+            "tracking_eligible_total": 342,
+            "excluded_quality_total": 248,
+            "eligible_tracking_only": 0,
+            "eligible_tracking_only_context_unknown": 342,
+            "excluded_inactive_ball": 0,
+            "continuation_available_among_eligible": 342,
+            "ball_in_play_active_among_tracking_eligible": 0,
+            "ball_in_play_inactive_among_tracking_eligible": 0,
+            "ball_in_play_unknown_among_tracking_eligible": 342
+          }
+        ]
+      },
+      "descriptive_feature_summary": {
+        "feature_frame_count": 617,
+        "ball_observed_count": 617,
+        "ball_in_play_counts": {
+          "active": 0,
+          "inactive": 0,
+          "unknown": 617
+        },
+        "between_team_centroid_distance_m": {
+          "count": 617,
+          "median": 13.4803,
+          "q25": 12.3284,
+          "q75": 14.6027,
+          "iqr": 2.2743,
+          "min": 8.3866,
+          "max": 19.8322
+        },
+        "teams": {
+          "home": {
+            "row_count": 617,
+            "shape_valid_count": 617,
+            "hull_valid_count": 617,
+            "hull_degenerate_count": 0,
+            "delta_status_counts": {
+              "ok": 617
+            },
+            "metrics": {
+              "observed_count": {
+                "count": 617,
+                "median": 11.0,
+                "q25": 11.0,
+                "q75": 11.0,
+                "iqr": 0.0,
+                "min": 11.0,
+                "max": 11.0
+              },
+              "lateral_width_m": {
+                "count": 617,
+                "median": 40.5695,
+                "q25": 34.9085,
+                "q75": 50.5213,
+                "iqr": 15.6128,
+                "min": 16.0487,
+                "max": 68.4665
+              },
+              "longitudinal_span_m": {
+                "count": 617,
+                "median": 53.2066,
+                "q25": 45.7338,
+                "q75": 62.6189,
+                "iqr": 16.885,
+                "min": 24.0104,
+                "max": 92.2435
+              },
+              "convex_hull_area_m2": {
+                "count": 617,
+                "median": 1416.0984,
+                "q25": 1026.0435,
+                "q75": 1725.6728,
+                "iqr": 699.6293,
+                "min": 442.8007,
+                "max": 2471.8915
+              },
+              "centroid_dispersion_rms_m": {
+                "count": 617,
+                "median": 20.4277,
+                "q25": 17.2391,
+                "q75": 23.0753,
+                "iqr": 5.8362,
+                "min": 11.7979,
+                "max": 28.6571
+              },
+              "nn_median_m": {
+                "count": 617,
+                "median": 10.3667,
+                "q25": 8.7258,
+                "q75": 12.3016,
+                "iqr": 3.5758,
+                "min": 0.995,
+                "max": 16.9732
+              },
+              "nn_max_m": {
+                "count": 617,
+                "median": 23.7328,
+                "q25": 19.8826,
+                "q75": 30.682,
+                "iqr": 10.7994,
+                "min": 11.3256,
+                "max": 50.0829
+              },
+              "ball_nearest_player_distance_m": {
+                "count": 617,
+                "median": 2.9989,
+                "q25": 0.2253,
+                "q75": 6.1416,
+                "iqr": 5.9163,
+                "min": 0.0,
+                "max": 23.4965
+              },
+              "delta_lateral_width_m": {
+                "count": 617,
+                "median": -0.0156,
+                "q25": -1.1145,
+                "q75": 1.1485,
+                "iqr": 2.263,
+                "min": -6.4246,
+                "max": 7.5507
+              },
+              "delta_longitudinal_span_m": {
+                "count": 617,
+                "median": -0.231,
+                "q25": -0.965,
+                "q75": 0.7476,
+                "iqr": 1.7126,
+                "min": -4.0236,
+                "max": 7.1442
+              },
+              "delta_convex_hull_area_m2": {
+                "count": 617,
+                "median": -1.7065,
+                "q25": -39.9577,
+                "q75": 44.8349,
+                "iqr": 84.7926,
+                "min": -275.3822,
+                "max": 272.1049
+              },
+              "delta_centroid_dispersion_rms_m": {
+                "count": 617,
+                "median": 0.0282,
+                "q25": -0.2978,
+                "q75": 0.3501,
+                "iqr": 0.6479,
+                "min": -1.5686,
+                "max": 1.6962
+              },
+              "delta_nn_max_m": {
+                "count": 617,
+                "median": 0.0577,
+                "q25": -0.733,
+                "q75": 1.0014,
+                "iqr": 1.7344,
+                "min": -5.8906,
+                "max": 5.7855
+              }
+            }
+          },
+          "away": {
+            "row_count": 617,
+            "shape_valid_count": 617,
+            "hull_valid_count": 617,
+            "hull_degenerate_count": 0,
+            "delta_status_counts": {
+              "ok": 617
+            },
+            "metrics": {
+              "observed_count": {
+                "count": 617,
+                "median": 11.0,
+                "q25": 11.0,
+                "q75": 11.0,
+                "iqr": 0.0,
+                "min": 11.0,
+                "max": 11.0
+              },
+              "lateral_width_m": {
+                "count": 617,
+                "median": 41.9077,
+                "q25": 36.1427,
+                "q75": 48.7696,
+                "iqr": 12.6269,
+                "min": 17.1537,
+                "max": 65.7893
+              },
+              "longitudinal_span_m": {
+                "count": 617,
+                "median": 56.6328,
+                "q25": 50.1154,
+                "q75": 63.7298,
+                "iqr": 13.6143,
+                "min": 17.8973,
+                "max": 88.3796
+              },
+              "convex_hull_area_m2": {
+                "count": 617,
+                "median": 1403.6944,
+                "q25": 1079.1347,
+                "q75": 1721.618,
+                "iqr": 642.4833,
+                "min": 329.7478,
+                "max": 2279.3045
+              },
+              "centroid_dispersion_rms_m": {
+                "count": 617,
+                "median": 20.7142,
+                "q25": 17.986,
+                "q75": 22.7683,
+                "iqr": 4.7824,
+                "min": 10.1904,
+                "max": 26.8379
+              },
+              "nn_median_m": {
+                "count": 617,
+                "median": 10.2098,
+                "q25": 8.5396,
+                "q75": 11.8132,
+                "iqr": 3.2736,
+                "min": 1.2868,
+                "max": 16.692
+              },
+              "nn_max_m": {
+                "count": 617,
+                "median": 27.1309,
+                "q25": 21.9118,
+                "q75": 31.3154,
+                "iqr": 9.4036,
+                "min": 10.6322,
+                "max": 50.7791
+              },
+              "ball_nearest_player_distance_m": {
+                "count": 617,
+                "median": 3.6117,
+                "q25": 0.6767,
+                "q75": 6.5886,
+                "iqr": 5.9119,
+                "min": 0.0,
+                "max": 48.1625
+              },
+              "delta_lateral_width_m": {
+                "count": 617,
+                "median": -0.0422,
+                "q25": -1.2254,
+                "q75": 0.9207,
+                "iqr": 2.1461,
+                "min": -6.358,
+                "max": 7.7772
+              },
+              "delta_longitudinal_span_m": {
+                "count": 617,
+                "median": -0.0063,
+                "q25": -1.0605,
+                "q75": 1.0164,
+                "iqr": 2.0769,
+                "min": -4.3669,
+                "max": 7.9034
+              },
+              "delta_convex_hull_area_m2": {
+                "count": 617,
+                "median": 0.1899,
+                "q25": -39.5932,
+                "q75": 35.7303,
+                "iqr": 75.3235,
+                "min": -232.9653,
+                "max": 241.5075
+              },
+              "delta_centroid_dispersion_rms_m": {
+                "count": 617,
+                "median": 0.0345,
+                "q25": -0.2487,
+                "q75": 0.2991,
+                "iqr": 0.5478,
+                "min": -1.5295,
+                "max": 1.488
+              },
+              "delta_nn_max_m": {
+                "count": 617,
+                "median": 0.0894,
+                "q25": -0.6503,
+                "q75": 0.8753,
+                "iqr": 1.5256,
+                "min": -4.6534,
+                "max": 5.2732
+              }
+            }
+          }
+        }
+      },
+      "pilot_task_count": 12,
+      "artifacts": {
+        "exposure_ledger": "v2/experiments/reports/v2_002a/metrica_exposure_ledger.jsonl",
+        "features": "v2/experiments/reports/v2_002a/metrica_features.jsonl"
+      }
+    },
+    "DFL-MAT-J03WMX": {
+      "exposure_summary": {
+        "match_id": "DFL-MAT-J03WMX",
+        "provider": "idsse",
+        "match_fingerprint_sha256": "e938663b89cce928295e69bd28e092268d9bed11041680a3fa00a2e3de4411c9",
+        "sampling_policy": {
+          "sampling_version": "v2-002a.sampling.1",
+          "anchor_stride_s": 5.0,
+          "prior_context_s": 5.0,
+          "future_continuation_s": 2.0,
+          "anchor_tolerance_s": 0.04,
+          "lookback_s": 1.0,
+          "lookback_tolerance_s": 0.08,
+          "max_frame_gap_s": 0.25,
+          "min_observed_players_per_team": 10,
+          "require_ball_valid_at_anchor": true,
+          "min_prefix_frame_coverage": 0.9,
+          "pilot_seed": 20261202,
+          "pilot_per_period": 6,
+          "parameter_status": "predeclared_pilot_design_parameters_not_outcome_tuned"
+        },
+        "nominal_anchors_total": 1169,
+        "tracking_eligible_total": 1167,
+        "excluded_quality_total": 2,
+        "eligible_tracking_only_total": 690,
+        "eligible_tracking_only_context_unknown_total": 0,
+        "excluded_inactive_ball_total": 477,
+        "continuation_available_among_eligible_total": 690,
+        "exclusion_reason_counts": {
+          "truncated_prefix_period_start": 2,
+          "insufficient_prefix_frames": 2
+        },
+        "feature_records_computed": 1167,
+        "by_period": [
+          {
+            "period": 1,
+            "period_start_s": 0.0,
+            "period_end_s": 2828.28,
+            "nominal_anchors_total": 566,
+            "missing_anchor_within_tolerance": 0,
+            "tracking_eligible_total": 565,
+            "excluded_quality_total": 1,
+            "eligible_tracking_only": 381,
+            "eligible_tracking_only_context_unknown": 0,
+            "excluded_inactive_ball": 184,
+            "continuation_available_among_eligible": 381,
+            "ball_in_play_active_among_tracking_eligible": 381,
+            "ball_in_play_inactive_among_tracking_eligible": 184,
+            "ball_in_play_unknown_among_tracking_eligible": 0
+          },
+          {
+            "period": 2,
+            "period_start_s": 3930.76,
+            "period_end_s": 6941.08,
+            "nominal_anchors_total": 603,
+            "missing_anchor_within_tolerance": 0,
+            "tracking_eligible_total": 602,
+            "excluded_quality_total": 1,
+            "eligible_tracking_only": 309,
+            "eligible_tracking_only_context_unknown": 0,
+            "excluded_inactive_ball": 293,
+            "continuation_available_among_eligible": 309,
+            "ball_in_play_active_among_tracking_eligible": 309,
+            "ball_in_play_inactive_among_tracking_eligible": 293,
+            "ball_in_play_unknown_among_tracking_eligible": 0
+          }
+        ]
+      },
+      "descriptive_feature_summary": {
+        "feature_frame_count": 1167,
+        "ball_observed_count": 1167,
+        "ball_in_play_counts": {
+          "active": 690,
+          "inactive": 477,
+          "unknown": 0
+        },
+        "between_team_centroid_distance_m": {
+          "count": 1167,
+          "median": 12.6344,
+          "q25": 11.2711,
+          "q75": 14.1331,
+          "iqr": 2.862,
+          "min": 4.5224,
+          "max": 32.043
+        },
+        "teams": {
+          "home": {
+            "row_count": 1167,
+            "shape_valid_count": 1167,
+            "hull_valid_count": 1167,
+            "hull_degenerate_count": 0,
+            "delta_status_counts": {
+              "ok": 1167
+            },
+            "metrics": {
+              "observed_count": {
+                "count": 1167,
+                "median": 11.0,
+                "q25": 11.0,
+                "q75": 11.0,
+                "iqr": 0.0,
+                "min": 11.0,
+                "max": 11.0
+              },
+              "lateral_width_m": {
+                "count": 1167,
+                "median": 39.19,
+                "q25": 33.705,
+                "q75": 44.93,
+                "iqr": 11.225,
+                "min": 9.5,
+                "max": 68.05
+              },
+              "longitudinal_span_m": {
+                "count": 1167,
+                "median": 53.91,
+                "q25": 47.585,
+                "q75": 60.69,
+                "iqr": 13.105,
+                "min": 12.18,
+                "max": 96.94
+              },
+              "convex_hull_area_m2": {
+                "count": 1167,
+                "median": 1249.0949,
+                "q25": 945.6663,
+                "q75": 1551.7416,
+                "iqr": 606.0753,
+                "min": 102.4245,
+                "max": 2706.9253
+              },
+              "centroid_dispersion_rms_m": {
+                "count": 1167,
+                "median": 19.5454,
+                "q25": 17.2599,
+                "q75": 21.7176,
+                "iqr": 4.4577,
+                "min": 5.6126,
+                "max": 35.7808
+              },
+              "nn_median_m": {
+                "count": 1167,
+                "median": 9.7631,
+                "q25": 7.7452,
+                "q75": 11.6008,
+                "iqr": 3.8556,
+                "min": 0.1676,
+                "max": 17.2964
+              },
+              "nn_max_m": {
+                "count": 1167,
+                "median": 23.6281,
+                "q25": 19.3668,
+                "q75": 27.5396,
+                "iqr": 8.1729,
+                "min": 4.2662,
+                "max": 58.4521
+              },
+              "ball_nearest_player_distance_m": {
+                "count": 1167,
+                "median": 4.8669,
+                "q25": 2.0957,
+                "q75": 8.2711,
+                "iqr": 6.1754,
+                "min": 0.0224,
+                "max": 63.2694
+              },
+              "delta_lateral_width_m": {
+                "count": 1167,
+                "median": -0.03,
+                "q25": -0.87,
+                "q75": 0.81,
+                "iqr": 1.68,
+                "min": -6.93,
+                "max": 6.64
+              },
+              "delta_longitudinal_span_m": {
+                "count": 1167,
+                "median": -0.12,
+                "q25": -0.95,
+                "q75": 0.705,
+                "iqr": 1.655,
+                "min": -5.7,
+                "max": 7.82
+              },
+              "delta_convex_hull_area_m2": {
+                "count": 1167,
+                "median": -0.8411,
+                "q25": -32.6732,
+                "q75": 32.0382,
+                "iqr": 64.7114,
+                "min": -292.7847,
+                "max": 272.9599
+              },
+              "delta_centroid_dispersion_rms_m": {
+                "count": 1167,
+                "median": -0.0169,
+                "q25": -0.2476,
+                "q75": 0.2507,
+                "iqr": 0.4983,
+                "min": -1.7784,
+                "max": 1.6302
+              },
+              "delta_nn_max_m": {
+                "count": 1167,
+                "median": 0.0227,
+                "q25": -0.5853,
+                "q75": 0.5922,
+                "iqr": 1.1776,
+                "min": -4.3821,
+                "max": 5.2159
+              }
+            }
+          },
+          "away": {
+            "row_count": 1167,
+            "shape_valid_count": 1167,
+            "hull_valid_count": 1167,
+            "hull_degenerate_count": 0,
+            "delta_status_counts": {
+              "ok": 1167
+            },
+            "metrics": {
+              "observed_count": {
+                "count": 1167,
+                "median": 11.0,
+                "q25": 11.0,
+                "q75": 11.0,
+                "iqr": 0.0,
+                "min": 11.0,
+                "max": 11.0
+              },
+              "lateral_width_m": {
+                "count": 1167,
+                "median": 39.61,
+                "q25": 33.09,
+                "q75": 48.06,
+                "iqr": 14.97,
+                "min": 5.99,
+                "max": 64.34
+              },
+              "longitudinal_span_m": {
+                "count": 1167,
+                "median": 53.2,
+                "q25": 47.195,
+                "q75": 61.52,
+                "iqr": 14.325,
+                "min": 9.93,
+                "max": 105.14
+              },
+              "convex_hull_area_m2": {
+                "count": 1167,
+                "median": 1340.3515,
+                "q25": 970.0335,
+                "q75": 1642.8685,
+                "iqr": 672.835,
+                "min": 74.6055,
+                "max": 2515.7407
+              },
+              "centroid_dispersion_rms_m": {
+                "count": 1167,
+                "median": 20.4039,
+                "q25": 17.3246,
+                "q75": 22.6802,
+                "iqr": 5.3555,
+                "min": 4.5176,
+                "max": 32.401
+              },
+              "nn_median_m": {
+                "count": 1167,
+                "median": 9.8369,
+                "q25": 7.3826,
+                "q75": 12.0393,
+                "iqr": 4.6567,
+                "min": 0.3471,
+                "max": 17.5648
+              },
+              "nn_max_m": {
+                "count": 1167,
+                "median": 24.0452,
+                "q25": 19.0398,
+                "q75": 29.375,
+                "iqr": 10.3352,
+                "min": 4.2676,
+                "max": 70.9465
+              },
+              "ball_nearest_player_distance_m": {
+                "count": 1167,
+                "median": 4.6532,
+                "q25": 1.8959,
+                "q75": 8.976,
+                "iqr": 7.0801,
+                "min": 0.0,
+                "max": 56.6355
+              },
+              "delta_lateral_width_m": {
+                "count": 1167,
+                "median": 0.0,
+                "q25": -0.86,
+                "q75": 0.84,
+                "iqr": 1.7,
+                "min": -8.15,
+                "max": 6.52
+              },
+              "delta_longitudinal_span_m": {
+                "count": 1167,
+                "median": -0.05,
+                "q25": -0.9,
+                "q75": 0.75,
+                "iqr": 1.65,
+                "min": -5.7,
+                "max": 6.06
+              },
+              "delta_convex_hull_area_m2": {
+                "count": 1167,
+                "median": 0.4206,
+                "q25": -29.5035,
+                "q75": 36.0082,
+                "iqr": 65.5117,
+                "min": -291.3232,
+                "max": 227.0284
+              },
+              "delta_centroid_dispersion_rms_m": {
+                "count": 1167,
+                "median": -0.0012,
+                "q25": -0.2512,
+                "q75": 0.2422,
+                "iqr": 0.4934,
+                "min": -1.8059,
+                "max": 2.2785
+              },
+              "delta_nn_max_m": {
+                "count": 1167,
+                "median": 0.0278,
+                "q25": -0.6066,
+                "q75": 0.6796,
+                "iqr": 1.2862,
+                "min": -11.0689,
+                "max": 4.5273
+              }
+            }
+          }
+        }
+      },
+      "pilot_task_count": 12,
+      "artifacts": {
+        "exposure_ledger": "v2/experiments/reports/v2_002a/idsse_exposure_ledger.jsonl",
+        "features": "v2/experiments/reports/v2_002a/idsse_features.jsonl"
+      }
+    }
+  },
+  "determinism_checks": {
+    "metrica_game_1": {
+      "deterministic_exact_repeat": true,
+      "ledger_sha256": "56f69154892af895f2b832effed4ee4227cbb230e850871fcb8c5afcd5c224fa",
+      "features_sha256": "eca193e6410296c5ac76caf65aa619d9f8b1a3a5fe1a232e738a3ebf47ad9a6b",
+      "runtime_s": 4.521
+    },
+    "DFL-MAT-J03WMX": {
+      "deterministic_exact_repeat": true,
+      "ledger_sha256": "abc1c5620a599ac28f0cd18f2076e3898196b69d9b6e230d414ca4acce8d73fb",
+      "features_sha256": "e56613591e097d91f89ca00433582504422c70c496d31d790a5c70a04ee3dc5b",
+      "runtime_s": 9.104
+    }
+  },
+  "runtime": {
+    "total_s": 268.119,
+    "peak_memory_bytes": 701108224
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.0",
+    "numpy": "2.3.5",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel"
+  },
+  "limitations": [
+    "Only 1 of 7 IDSSE matches and 1 Metrica sample locally available.",
+    "No human blinded breakdown annotations yet (annotation gate BLOCKED).",
+    "Attacking direction and authoritative per-frame roster membership remain unknown; features describe observed-team shape including goalkeeper.",
+    "Metrica ball_in_play is unavailable (context_unknown); official Figshare checksums for owner-supplied IDSSE XMLs remain unverified.",
+    "No predictive scores, B0-B3 comparisons, outcome correlations, or causal claims exist in this ticket."
+  ]
+}

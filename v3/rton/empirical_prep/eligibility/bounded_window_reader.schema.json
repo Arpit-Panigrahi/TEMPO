@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fcie.local/schemas/rton/empirical_prep/bounded_window_reader.v1.schema.json",
+  "title": "RTON Bounded Window Read Interface (rton.bounded_window.v1)",
+  "description": "Machine-readable schema for causal bounded window reads over V2 tracking sources/caches without whole-match loading into eligibility or future-frame leakage.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "request",
+    "response"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "rton.bounded_window.v1"
+    },
+    "request": {
+      "$ref": "#/$defs/BoundedWindowRequest"
+    },
+    "response": {
+      "$ref": "#/$defs/BoundedWindowSlice"
+    }
+  },
+  "$defs": {
+    "CallerRole": {
+      "type": "string",
+      "enum": [
+        "online_eligibility",
+        "offline_posthoc_eval"
+      ]
+    },
+    "FileDigestPair": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "string", "minLength": 1 },
+        { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "PrefixCutoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "max_source_frame_id",
+        "max_timestamp_s",
+        "inclusive"
+      ],
+      "properties": {
+        "period": { "type": "integer", "minimum": 1 },
+        "max_source_frame_id": { "type": "integer", "minimum": 0 },
+        "max_timestamp_s": { "type": "number", "minimum": 0.0 },
+        "inclusive": { "const": true }
+      }
+    },
+    "BoundedWindowRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "request_id",
+        "caller_role",
+        "match_id",
+        "provider",
+        "period",
+        "anchor_source_frame_id",
+        "anchor_timestamp_s",
+        "prefix_cutoff",
+        "prior_window_s",
+        "horizon_window_s",
+        "include_events",
+        "expected_match_fingerprint_sha256"
+      ],
+      "properties": {
+        "schema_version": { "const": "rton.bounded_window.v1" },
+        "request_id": { "type": "string", "minLength": 1 },
+        "caller_role": { "$ref": "#/$defs/CallerRole" },
+        "match_id": {
+          "type": "string",
+          "enum": ["metrica_game_1", "DFL-MAT-J03WMX"]
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["metrica", "idsse"]
+        },
+        "period": { "type": "integer", "minimum": 1 },
+        "anchor_source_frame_id": { "type": "integer", "minimum": 0 },
+        "anchor_timestamp_s": { "type": "number", "minimum": 0.0 },
+        "prefix_cutoff": { "$ref": "#/$defs/PrefixCutoff" },
+        "prior_window_s": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 30.0 },
+        "horizon_window_s": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0.0,
+          "maximum": 10.0
+        },
+        "include_events": { "const": false },
+        "expected_match_fingerprint_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "caller_role": { "const": "online_eligibility" } }
+          },
+          "then": {
+            "properties": {
+              "horizon_window_s": { "const": null },
+              "include_events": { "const": false }
+            }
+          }
+        }
+      ]
+    },
+    "WindowProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "provider",
+        "match_id",
+        "raw_sha256",
+        "match_fingerprint_sha256",
+        "official_checksum_verified",
+        "license_status",
+        "pitch_status",
+        "pitch_dimensions_m",
+        "source_convention",
+        "cache_key",
+        "impl_digest",
+        "config_digest",
+        "read_backend"
+      ],
+      "properties": {
+        "contract_version": { "const": "v2-001b.1" },
+        "provider": { "type": "string", "enum": ["metrica", "idsse"] },
+        "match_id": { "type": "string", "minLength": 1 },
+        "raw_sha256": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/FileDigestPair" }
+        },
+        "match_fingerprint_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "official_checksum_verified": { "type": "boolean" },
+        "license_status": { "type": "string", "minLength": 1 },
+        "pitch_status": {
+          "type": "string",
+          "enum": ["assumed", "manual", "provider_documented"]
+        },
+        "pitch_dimensions_m": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "exclusiveMinimum": 0.0 },
+            { "type": "number", "exclusiveMinimum": 0.0 }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "source_convention": { "type": "string", "minLength": 1 },
+        "cache_key": { "type": ["string", "null"] },
+        "impl_digest": { "type": ["string", "null"] },
+        "config_digest": { "type": ["string", "null"] },
+        "read_backend": {
+          "type": "string",
+          "enum": [
+            "bounded_indexed_sidecar_slice",
+            "bounded_streaming_csv_xml_seek",
+            "guarded_match_handle_cutoff_view"
+          ]
+        }
+      }
+    },
+    "IOBounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "whole_match_loaded",
+        "future_frames_exposed",
+        "events_exposed",
+        "max_exposed_period",
+        "max_exposed_source_frame_id",
+        "max_exposed_timestamp_s",
+        "frames_returned",
+        "bytes_read_window",
+        "peak_rss_bytes",
+        "read_elapsed_ms"
+      ],
+      "properties": {
+        "whole_match_loaded": { "const": false },
+        "future_frames_exposed": { "const": false },
+        "events_exposed": { "const": false },
+        "max_exposed_period": { "type": "integer", "minimum": 1 },
+        "max_exposed_source_frame_id": { "type": "integer", "minimum": 0 },
+        "max_exposed_timestamp_s": { "type": "number", "minimum": 0.0 },
+        "frames_returned": { "type": "integer", "minimum": 0 },
+        "bytes_read_window": { "type": "integer", "minimum": 0 },
+        "peak_rss_bytes": { "type": "integer", "minimum": 0 },
+        "read_elapsed_ms": { "type": "number", "minimum": 0.0 }
+      }
+    },
+    "PlayerDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "player_id",
+        "team_id",
+        "source_label",
+        "jersey_number"
+      ],
+      "properties": {
+        "player_id": { "type": "string", "minLength": 1 },
+        "team_id": { "type": "string", "enum": ["home", "away"] },
+        "source_label": { "type": "string", "minLength": 1 },
+        "jersey_number": { "type": "string" }
+      }
+    },
+    "PlayerFrameObs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observed", "xy_m", "on_pitch"],
+      "properties": {
+        "observed": { "type": "boolean" },
+        "xy_m": {
+          "type": ["array", "null"],
+          "prefixItems": [
+            { "type": "number" },
+            { "type": "number" }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "on_pitch": {
+          "type": ["boolean", "null"]
+        }
+      }
+    },
+    "BallFrameObs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observed",
+        "xy_m",
+        "z_m",
+        "z_valid",
+        "in_play",
+        "conflict"
+      ],
+      "properties": {
+        "observed": { "type": "boolean" },
+        "xy_m": {
+          "type": ["array", "null"],
+          "prefixItems": [
+            { "type": "number" },
+            { "type": "number" }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "z_m": { "type": ["number", "null"] },
+        "z_valid": { "type": "boolean" },
+        "in_play": { "type": ["boolean", "null"] },
+        "conflict": { "type": "boolean" }
+      }
+    },
+    "WindowFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "source_frame_id",
+        "timestamp_s",
+        "row_present",
+        "ball",
+        "players"
+      ],
+      "properties": {
+        "period": { "type": "integer", "minimum": 1 },
+        "source_frame_id": { "type": "integer", "minimum": 0 },
+        "timestamp_s": { "type": "number", "minimum": 0.0 },
+        "row_present": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["home", "away"],
+          "properties": {
+            "home": { "type": "boolean" },
+            "away": { "type": "boolean" }
+          }
+        },
+        "ball": { "$ref": "#/$defs/BallFrameObs" },
+        "players": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/PlayerFrameObs" }
+        }
+      }
+    },
+    "BoundedWindowSlice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "request_id",
+        "caller_role",
+        "status",
+        "provenance",
+        "cutoff",
+        "io_bounds",
+        "roster",
+        "frames"
+      ],
+      "properties": {
+        "schema_version": { "const": "rton.bounded_window.v1" },
+        "request_id": { "type": "string", "minLength": 1 },
+        "caller_role": { "$ref": "#/$defs/CallerRole" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "OK",
+            "ANCHOR_NOT_FOUND",
+            "FUTURE_INPUT_DETECTED",
+            "PROVENANCE_MISMATCH",
+            "IO_BUDGET_EXCEEDED",
+            "CORRUPT_SOURCE"
+          ]
+        },
+        "provenance": { "$ref": "#/$defs/WindowProvenance" },
+        "cutoff": { "$ref": "#/$defs/PrefixCutoff" },
+        "io_bounds": { "$ref": "#/$defs/IOBounds" },
+        "roster": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PlayerDescriptor" }
+        },
+        "frames": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WindowFrame" }
+        }
+      }
+    }
+  }
+}

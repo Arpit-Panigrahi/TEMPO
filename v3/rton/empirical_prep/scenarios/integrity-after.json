@@ -1,0 +1,72 @@
+[
+    {
+        "path":  "AGENTS.md",
+        "sha256":  "8D39C1FC1468598954BFF7B0CAD5C0E985D9FA1B2B5B66D94D363F59DB99634B",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/integration/certified_v1_1.py",
+        "sha256":  "1C510622787E0EF0B46933013052F4D082E3FD2D1054E8D8C0592036FEB238EA",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/physics/certified_v1_1.py",
+        "sha256":  "E9399126CF4F1F21DB2D43EF234F66C9F3248C5E4C1C6829F20C8B2491D0CC46",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/physics/exact_v1_1.py",
+        "sha256":  "38CDA5CC40B9312CB18DE1866A44F1738338A24B2FED607B5AE8063D034D8EDC",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/physics/primitives.py",
+        "sha256":  "1A6996D9046CA82A9D0E99C1F8E6BA6D6A9DB04C6D1B9C3CD53E88E7FB147715",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/engine/contract_v1_1.py",
+        "sha256":  "D8E6BF89639D09F43C2AC1FB4AA35289597A42BE1A5EA13A58A28EC8B0E1FDEC",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/engine/sequence.py",
+        "sha256":  "C079B450301D6F73B84F39084707B6D06008BB73639E40ADD1C6A0F7A09D4852",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/quality_gate/adapter.py",
+        "sha256":  "A602F1F9C710DAFDF8F725C2D7FC75DBC1EA94E831A1D6C1CD2547D9A1C0A47C",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/baselines/production_adapter.py",
+        "sha256":  "8E04F1E165769EB8C655ADDCD24C7BA991ED9DFF1FB3174AD89CD7C11E48F6A3",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/baselines/comparator.py",
+        "sha256":  "6C693127CDE1060CD1F094CE92DEA1B49BAFE7E410128A256BF992741210938F",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/acceptance/final_035_math/candidate_report.json",
+        "sha256":  "426218FC6A6FA8648B10BC07BEA85B573706CA8D8F591314EFB35FEEF38875AB",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/acceptance/final_035_math/independent_crosscheck.json",
+        "sha256":  "3E713918C81DE78F044607981125DFB8C7346C1D87A6D782FC16D7C3B6B61CF4",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/acceptance/final_035_engineering/DELIVERY.md",
+        "sha256":  "7F2654694BD84B8AEEEB426B8BD753892FDAB5591F7B77047ECC1BE31F25BEF4",
+        "unchanged":  true
+    },
+    {
+        "path":  "v3/rton/acceptance/final_035_engineering/v2-regression.json",
+        "sha256":  "5466E170B423921AE20081CD9DA6181799846EF1DD1FD3E3241D0404D34DF6A0",
+        "unchanged":  true
+    }
+]

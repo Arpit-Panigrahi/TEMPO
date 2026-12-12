@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "head_before": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_now": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_unchanged": true,
+  "coverage_available": false,
+  "v1_fingerprints_checked": 84,
+  "v1_fingerprints_changed": [],
+  "preflight_hashes_checked": 118,
+  "preflight_missing": [],
+  "preflight_changed": {
+    "v2/contracts/invariants.py": {
+      "before": "f0ca345e513c51cf5bf26468dc779987465b0d29c1ecc268aa4d2309b298ddd6",
+      "after": "a9abf95f69dfaa2bbfce52a6c4084c0aeb2f59f99ff792f81736e4b89f83ecae"
+    },
+    "v2/data/idsse_oracle.py": {
+      "before": "4a487664cdf97ea8c568b601d8bbee53e21c9cb010b101bd327f52a8233a9a43",
+      "after": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612"
+    },
+    "v2/data/providers/idsse.py": {
+      "before": "b91231bb570ebd3c7b9de44854e375836c6a79c89efeef4b0fa4eda073cdf704",
+      "after": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569"
+    },
+    "v2/data/validate.py": {
+      "before": "03bc919257f5c3a212ccf6a6e84c09af9844b472155d95d924210a4c724b23bf",
+      "after": "4c979f604cc6b9e0ecf1e81623d88f04d697892853fe0bc03dfbc2d5e60c5974"
+    },
+    "v2/tests/test_idsse.py": {
+      "before": "c17cdf9fe56145ec1daa047df4b5733b0828e2b4fe8dc2cfc807a6c95989d846",
+      "after": "8a228feafff08d40dee0fc41c8f5a02a5215f99eaefda0cf59971f0cad0c3233"
+    }
+  },
+  "removed_original_status_entries": [
+    "?? \"Unconfirmed 333328.crdownload\""
+  ],
+  "download_completion_transition": {
+    "from": "?? \"Unconfirmed 333328.crdownload\"",
+    "to": "?? DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "note": "Browser download finished at 16:50:00 and renamed the .crdownload partial file to the final XML."
+  }
+}

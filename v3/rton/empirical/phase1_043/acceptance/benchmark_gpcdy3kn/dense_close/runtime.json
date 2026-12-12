@@ -1,0 +1,587 @@
+{
+  "archived_reference": "optimized_components_no_tm",
+  "bounded_pass": true,
+  "checkpoint": {
+    "durable_evaluation_events": {
+      "1/1": 1721,
+      "2/1": 1730,
+      "2/5": 722
+    },
+    "durable_journal_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\_worker_scratch\\r13c_benchmark_ei5z7ona\\dense_close\\artifacts\\checkpoint_frames.log",
+    "durable_journal_sha256": "6ed0247a59765ada7775883043b2bc28ebc07e4ef3c5e3e7f8a9b8a4e6a246ce",
+    "entry_count": 4199,
+    "frame_count": 195,
+    "head_sha256": "a07b958ac237e5e2b5ca8f15a64436705ee81ae11b646115cc2cfe1f06e9dd65",
+    "in_flight_events_at_termination": "only complete validated durable frames count",
+    "max_events": 100000,
+    "max_line_bytes": 1048576,
+    "max_total_bytes": 67108864,
+    "tamper_detected": false,
+    "tamper_error": null,
+    "total_bytes": 24933161
+  },
+  "horizons": {
+    "1/1": {
+      "baseline_pairs": 576,
+      "blocks": 1143,
+      "digest_comparisons": {
+        "baseline_digest_sha256": {
+          "actual": "dc27baec3d359e8f4f588608a3afda03e5a07f961eec0b20e5d14377cd946c70",
+          "expected": "dc27baec3d359e8f4f588608a3afda03e5a07f961eec0b20e5d14377cd946c70",
+          "match": true
+        },
+        "exclusion_stream_digest_sha256": {
+          "actual": "15b87e52480f4d713e89f842a45dcc011012a7c43c0b9b8ef8a3fd37ade5790d",
+          "expected": "15b87e52480f4d713e89f842a45dcc011012a7c43c0b9b8ef8a3fd37ade5790d",
+          "match": true
+        },
+        "joint_digest_sha256": {
+          "actual": "04be932343c3f297d15a9ed84ab0899c38e4a119701fe76e983fac77f987dabd",
+          "expected": "04be932343c3f297d15a9ed84ab0899c38e4a119701fe76e983fac77f987dabd",
+          "match": true
+        },
+        "plans_digest_sha256": {
+          "actual": "6ddc0e3f292f40383fe3185ffbeb1bab35dee2ee8c0855d3b3cc808b44455bdb",
+          "expected": "6ddc0e3f292f40383fe3185ffbeb1bab35dee2ee8c0855d3b3cc808b44455bdb",
+          "match": true
+        }
+      },
+      "pairs": 576,
+      "retained": 64,
+      "stage_timings_s": {
+        "stage2_worlds_and_translation": 0.028695199987851083,
+        "stage3_candidates": 0.2040687999688089,
+        "stage4_admission": 0.04519590002018958,
+        "stage5_evaluation": 7.597256999928504
+      },
+      "status": "EVALUATED_SYNTHETIC_SCENARIO_ONLY",
+      "tracemalloc_peak_bytes": null
+    },
+    "2/1": {
+      "baseline_pairs": 576,
+      "blocks": 1152,
+      "digest_comparisons": {
+        "baseline_digest_sha256": {
+          "actual": "0f4663b9faaed93488b83bd80c6829c991ed1f1cf9454fa4d961b9f65e1286b0",
+          "expected": "0f4663b9faaed93488b83bd80c6829c991ed1f1cf9454fa4d961b9f65e1286b0",
+          "match": true
+        },
+        "exclusion_stream_digest_sha256": {
+          "actual": "69da6e8767cbf59c59e96225d4fe4f72b8714b0c64a6f427735be5ff2328a754",
+          "expected": "69da6e8767cbf59c59e96225d4fe4f72b8714b0c64a6f427735be5ff2328a754",
+          "match": true
+        },
+        "joint_digest_sha256": {
+          "actual": "0880aa2c848e0fe0a282bae56a2d18764be33dfb6d4dad922db633b2b2f38bf5",
+          "expected": "0880aa2c848e0fe0a282bae56a2d18764be33dfb6d4dad922db633b2b2f38bf5",
+          "match": true
+        },
+        "plans_digest_sha256": {
+          "actual": "335166f300d8a2e2b90076261b99bc6ad70c19bb997115a88cc01de5cc5a8521",
+          "expected": "335166f300d8a2e2b90076261b99bc6ad70c19bb997115a88cc01de5cc5a8521",
+          "match": true
+        }
+      },
+      "pairs": 576,
+      "retained": 64,
+      "stage_timings_s": {
+        "stage2_worlds_and_translation": 0.046923100017011166,
+        "stage3_candidates": 3.573834399925545,
+        "stage4_admission": 0.041835299925878644,
+        "stage5_evaluation": 8.68113230005838
+      },
+      "status": "EVALUATED_SYNTHETIC_SCENARIO_ONLY",
+      "tracemalloc_peak_bytes": null
+    },
+    "2/5": {
+      "baseline_pairs": 360,
+      "blocks": 360,
+      "digest_comparisons": {
+        "baseline_digest_sha256": {
+          "actual": "14bd2c3c5b8020ac006267c5c181d3d6db9d8c9aa85bda15303cb9eb9fb1f3d6",
+          "expected": "14bd2c3c5b8020ac006267c5c181d3d6db9d8c9aa85bda15303cb9eb9fb1f3d6",
+          "match": true
+        },
+        "exclusion_stream_digest_sha256": {
+          "actual": "fd63142e4dd5342fe6af457d9653a387d3fde537f8b09b15ef13d6690a1cc541",
+          "expected": "fd63142e4dd5342fe6af457d9653a387d3fde537f8b09b15ef13d6690a1cc541",
+          "match": true
+        },
+        "joint_digest_sha256": {
+          "actual": "c1f2b81ec5c1776c527d9653c08a3e7d47bed4fd76ab14942f134e18e6682bed",
+          "expected": "c1f2b81ec5c1776c527d9653c08a3e7d47bed4fd76ab14942f134e18e6682bed",
+          "match": true
+        },
+        "plans_digest_sha256": {
+          "actual": "db112fdbb6d9f31d347fef486113d1999c7aeec016439dd2438a522a0e60fbd0",
+          "expected": "db112fdbb6d9f31d347fef486113d1999c7aeec016439dd2438a522a0e60fbd0",
+          "match": true
+        }
+      },
+      "pairs": 360,
+      "retained": 40,
+      "stage_timings_s": {
+        "stage2_worlds_and_translation": 0.029612299986183643,
+        "stage3_candidates": 0.03545930003747344,
+        "stage4_admission": 0.03338200005237013,
+        "stage5_evaluation": 3.0054800999350846
+      },
+      "status": "EVALUATED_SYNTHETIC_SCENARIO_ONLY",
+      "tracemalloc_peak_bytes": null
+    }
+  },
+  "observed_resources": {
+    "anchor_walltime_s": 26.87669730000198,
+    "cap_detail": null,
+    "cap_reason": null,
+    "job_active_processes_at_exit": 0,
+    "job_peak_memory_bytes": 170438656,
+    "job_peak_process_memory_bytes": 169197568,
+    "logical_bytes_read": 15682,
+    "storage_io_stats": {
+      "archive_size_bytes": 33556,
+      "crc_verified": false,
+      "header_bytes_read": 1280,
+      "index_bytes_read": 8101,
+      "metadata_bytes_read": 1421,
+      "os_mapped_ranges": [],
+      "os_paging_note": "Logical byte counts track exact user-space seek/read requests issued by TrackedArchiveReader (separated into index, ZIP metadata, NPY header, and row payload bytes). OS kernel page cache, disk read-ahead, filesystem metadata, and mmap page-fault granularity (e.g., 4 KiB pages / 64 KiB Windows allocation granularity) are outside user-space logical byte accounting.",
+      "read_calls": 52,
+      "read_ranges": [
+        [
+          33534,
+          33556
+        ],
+        [
+          32760,
+          33534
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          666,
+          696
+        ],
+        [
+          696,
+          730
+        ],
+        [
+          730,
+          740
+        ],
+        [
+          740,
+          858
+        ],
+        [
+          1537,
+          1567
+        ],
+        [
+          1567,
+          1593
+        ],
+        [
+          1593,
+          1603
+        ],
+        [
+          1603,
+          1721
+        ],
+        [
+          12761,
+          12791
+        ],
+        [
+          12791,
+          12820
+        ],
+        [
+          12820,
+          12830
+        ],
+        [
+          12830,
+          12948
+        ],
+        [
+          13638,
+          13668
+        ],
+        [
+          13668,
+          13703
+        ],
+        [
+          13703,
+          13713
+        ],
+        [
+          13713,
+          13831
+        ],
+        [
+          13861,
+          13891
+        ],
+        [
+          13891,
+          13928
+        ],
+        [
+          13928,
+          13938
+        ],
+        [
+          13938,
+          14056
+        ],
+        [
+          14086,
+          14116
+        ],
+        [
+          14116,
+          14148
+        ],
+        [
+          14148,
+          14158
+        ],
+        [
+          14158,
+          14276
+        ],
+        [
+          31672,
+          31702
+        ],
+        [
+          31702,
+          31734
+        ],
+        [
+          31734,
+          31744
+        ],
+        [
+          31744,
+          31862
+        ],
+        [
+          32102,
+          32132
+        ],
+        [
+          32132,
+          32168
+        ],
+        [
+          32168,
+          32178
+        ],
+        [
+          32178,
+          32296
+        ],
+        [
+          32326,
+          32356
+        ],
+        [
+          32356,
+          32392
+        ],
+        [
+          32392,
+          32402
+        ],
+        [
+          32402,
+          32520
+        ],
+        [
+          314,
+          442
+        ],
+        [
+          922,
+          986
+        ],
+        [
+          4665,
+          7609
+        ],
+        [
+          13132,
+          13316
+        ],
+        [
+          13839,
+          13847
+        ],
+        [
+          14064,
+          14072
+        ],
+        [
+          15684,
+          17092
+        ],
+        [
+          31926,
+          31990
+        ],
+        [
+          32304,
+          32312
+        ],
+        [
+          32584,
+          32648
+        ]
+      ],
+      "requested_ranges": [
+        [
+          33534,
+          33556
+        ],
+        [
+          32760,
+          33534
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          666,
+          696
+        ],
+        [
+          696,
+          730
+        ],
+        [
+          730,
+          740
+        ],
+        [
+          740,
+          858
+        ],
+        [
+          1537,
+          1567
+        ],
+        [
+          1567,
+          1593
+        ],
+        [
+          1593,
+          1603
+        ],
+        [
+          1603,
+          1721
+        ],
+        [
+          12761,
+          12791
+        ],
+        [
+          12791,
+          12820
+        ],
+        [
+          12820,
+          12830
+        ],
+        [
+          12830,
+          12948
+        ],
+        [
+          13638,
+          13668
+        ],
+        [
+          13668,
+          13703
+        ],
+        [
+          13703,
+          13713
+        ],
+        [
+          13713,
+          13831
+        ],
+        [
+          13861,
+          13891
+        ],
+        [
+          13891,
+          13928
+        ],
+        [
+          13928,
+          13938
+        ],
+        [
+          13938,
+          14056
+        ],
+        [
+          14086,
+          14116
+        ],
+        [
+          14116,
+          14148
+        ],
+        [
+          14148,
+          14158
+        ],
+        [
+          14158,
+          14276
+        ],
+        [
+          31672,
+          31702
+        ],
+        [
+          31702,
+          31734
+        ],
+        [
+          31734,
+          31744
+        ],
+        [
+          31744,
+          31862
+        ],
+        [
+          32102,
+          32132
+        ],
+        [
+          32132,
+          32168
+        ],
+        [
+          32168,
+          32178
+        ],
+        [
+          32178,
+          32296
+        ],
+        [
+          32326,
+          32356
+        ],
+        [
+          32356,
+          32392
+        ],
+        [
+          32392,
+          32402
+        ],
+        [
+          32402,
+          32520
+        ],
+        [
+          314,
+          442
+        ],
+        [
+          922,
+          986
+        ],
+        [
+          4665,
+          7609
+        ],
+        [
+          13132,
+          13316
+        ],
+        [
+          13839,
+          13847
+        ],
+        [
+          14064,
+          14072
+        ],
+        [
+          15684,
+          17092
+        ],
+        [
+          31926,
+          31990
+        ],
+        [
+          32304,
+          32312
+        ],
+        [
+          32584,
+          32648
+        ]
+      ],
+      "row_bytes_read": 4880,
+      "seek_calls": 52,
+      "total_logical_bytes_read": 15682,
+      "whole_archive_hashed": false
+    },
+    "terminated_by_watchdog": false,
+    "worker_exit_code": 0,
+    "worker_peak_private_bytes": 168685568,
+    "worker_peak_working_set_bytes": 145805312,
+    "worker_pid": 42728,
+    "worker_spawned": true
+  },
+  "outer_walltime_s": 26.881163400015794,
+  "reason_codes": [
+    "EVALUATED_SYNTHETIC_SCENARIO_ONLY"
+  ],
+  "status": "EVALUATED_SYNTHETIC_SCENARIO_ONLY"
+}

@@ -1,0 +1,529 @@
+{
+  "status": "EVALUATED_SYNTHETIC_SCENARIO_ONLY",
+  "observed_resources": {
+    "anchor_walltime_s": 22.342844099970534,
+    "logical_bytes_read": 15660,
+    "storage_io_stats": {
+      "archive_size_bytes": 33556,
+      "crc_verified": false,
+      "header_bytes_read": 1280,
+      "index_bytes_read": 8079,
+      "metadata_bytes_read": 1421,
+      "os_mapped_ranges": [],
+      "os_paging_note": "Logical byte counts track exact user-space seek/read requests issued by TrackedArchiveReader (separated into index, ZIP metadata, NPY header, and row payload bytes). OS kernel page cache, disk read-ahead, filesystem metadata, and mmap page-fault granularity (e.g., 4 KiB pages / 64 KiB Windows allocation granularity) are outside user-space logical byte accounting.",
+      "read_calls": 52,
+      "read_ranges": [
+        [
+          33534,
+          33556
+        ],
+        [
+          32760,
+          33534
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          666,
+          696
+        ],
+        [
+          696,
+          730
+        ],
+        [
+          730,
+          740
+        ],
+        [
+          740,
+          858
+        ],
+        [
+          1537,
+          1567
+        ],
+        [
+          1567,
+          1593
+        ],
+        [
+          1593,
+          1603
+        ],
+        [
+          1603,
+          1721
+        ],
+        [
+          12761,
+          12791
+        ],
+        [
+          12791,
+          12820
+        ],
+        [
+          12820,
+          12830
+        ],
+        [
+          12830,
+          12948
+        ],
+        [
+          13638,
+          13668
+        ],
+        [
+          13668,
+          13703
+        ],
+        [
+          13703,
+          13713
+        ],
+        [
+          13713,
+          13831
+        ],
+        [
+          13861,
+          13891
+        ],
+        [
+          13891,
+          13928
+        ],
+        [
+          13928,
+          13938
+        ],
+        [
+          13938,
+          14056
+        ],
+        [
+          14086,
+          14116
+        ],
+        [
+          14116,
+          14148
+        ],
+        [
+          14148,
+          14158
+        ],
+        [
+          14158,
+          14276
+        ],
+        [
+          31672,
+          31702
+        ],
+        [
+          31702,
+          31734
+        ],
+        [
+          31734,
+          31744
+        ],
+        [
+          31744,
+          31862
+        ],
+        [
+          32102,
+          32132
+        ],
+        [
+          32132,
+          32168
+        ],
+        [
+          32168,
+          32178
+        ],
+        [
+          32178,
+          32296
+        ],
+        [
+          32326,
+          32356
+        ],
+        [
+          32356,
+          32392
+        ],
+        [
+          32392,
+          32402
+        ],
+        [
+          32402,
+          32520
+        ],
+        [
+          314,
+          442
+        ],
+        [
+          922,
+          986
+        ],
+        [
+          4665,
+          7609
+        ],
+        [
+          13132,
+          13316
+        ],
+        [
+          13839,
+          13847
+        ],
+        [
+          14064,
+          14072
+        ],
+        [
+          15684,
+          17092
+        ],
+        [
+          31926,
+          31990
+        ],
+        [
+          32304,
+          32312
+        ],
+        [
+          32584,
+          32648
+        ]
+      ],
+      "requested_ranges": [
+        [
+          33534,
+          33556
+        ],
+        [
+          32760,
+          33534
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          666,
+          696
+        ],
+        [
+          696,
+          730
+        ],
+        [
+          730,
+          740
+        ],
+        [
+          740,
+          858
+        ],
+        [
+          1537,
+          1567
+        ],
+        [
+          1567,
+          1593
+        ],
+        [
+          1593,
+          1603
+        ],
+        [
+          1603,
+          1721
+        ],
+        [
+          12761,
+          12791
+        ],
+        [
+          12791,
+          12820
+        ],
+        [
+          12820,
+          12830
+        ],
+        [
+          12830,
+          12948
+        ],
+        [
+          13638,
+          13668
+        ],
+        [
+          13668,
+          13703
+        ],
+        [
+          13703,
+          13713
+        ],
+        [
+          13713,
+          13831
+        ],
+        [
+          13861,
+          13891
+        ],
+        [
+          13891,
+          13928
+        ],
+        [
+          13928,
+          13938
+        ],
+        [
+          13938,
+          14056
+        ],
+        [
+          14086,
+          14116
+        ],
+        [
+          14116,
+          14148
+        ],
+        [
+          14148,
+          14158
+        ],
+        [
+          14158,
+          14276
+        ],
+        [
+          31672,
+          31702
+        ],
+        [
+          31702,
+          31734
+        ],
+        [
+          31734,
+          31744
+        ],
+        [
+          31744,
+          31862
+        ],
+        [
+          32102,
+          32132
+        ],
+        [
+          32132,
+          32168
+        ],
+        [
+          32168,
+          32178
+        ],
+        [
+          32178,
+          32296
+        ],
+        [
+          32326,
+          32356
+        ],
+        [
+          32356,
+          32392
+        ],
+        [
+          32392,
+          32402
+        ],
+        [
+          32402,
+          32520
+        ],
+        [
+          314,
+          442
+        ],
+        [
+          922,
+          986
+        ],
+        [
+          4665,
+          7609
+        ],
+        [
+          13132,
+          13316
+        ],
+        [
+          13839,
+          13847
+        ],
+        [
+          14064,
+          14072
+        ],
+        [
+          15684,
+          17092
+        ],
+        [
+          31926,
+          31990
+        ],
+        [
+          32304,
+          32312
+        ],
+        [
+          32584,
+          32648
+        ]
+      ],
+      "row_bytes_read": 4880,
+      "seek_calls": 52,
+      "total_logical_bytes_read": 15660,
+      "whole_archive_hashed": false
+    },
+    "worker_spawned": true,
+    "worker_pid": 24648,
+    "worker_exit_code": 0,
+    "terminated_by_watchdog": false,
+    "cap_reason": null,
+    "cap_detail": null,
+    "job_peak_memory_bytes": 140689408,
+    "job_peak_process_memory_bytes": 139460608,
+    "job_active_processes_at_exit": 0,
+    "worker_peak_working_set_bytes": 114282496,
+    "worker_peak_private_bytes": 133980160
+  },
+  "horizons": {
+    "2/5": {
+      "retained": 1,
+      "eligible": 1,
+      "considered": 5680,
+      "matrix": {
+        "baseline_blocks_attempted": 9,
+        "baseline_pairs_attempted": 9,
+        "certified_capped_pairs": 0,
+        "certified_pairs_checked": 9,
+        "expected_relaxed_blocks": 9,
+        "expected_scheduled_pairs": 9,
+        "plan_count": 1,
+        "plan_ids_identical_and_ordered": true,
+        "world_count": 9,
+        "world_ids_identical_and_ordered": true
+      },
+      "digests": {
+        "plans_digest_sha256": "4aa64e66a405fdf69407e5bddcd37ccf90bfd5fc5b6c36c4a987e0a9dd6e7a3f",
+        "exclusion_stream_digest_sha256": "b0fbebded05bd53ad1d7541e66855515f5368fea191b285988aa1237605ae901",
+        "joint_digest_sha256": "da896d38c72e715bb446dc55bfbaf2ce255cc99d5567d95d1d484f1b0833d27d",
+        "baseline_digest_sha256": "ecdd8db89b3da57b867f429465ac84509d15fdb597f4e12e219c74fffe19b9d7"
+      },
+      "frozen_041_digest_parity": true,
+      "tracemalloc_peak_bytes": null
+    },
+    "1/1": {
+      "retained": 64,
+      "eligible": 161,
+      "considered": 114200,
+      "matrix": {
+        "baseline_blocks_attempted": 1008,
+        "baseline_pairs_attempted": 576,
+        "certified_capped_pairs": 0,
+        "certified_pairs_checked": 576,
+        "expected_relaxed_blocks": 1008,
+        "expected_scheduled_pairs": 576,
+        "plan_count": 64,
+        "plan_ids_identical_and_ordered": true,
+        "world_count": 9,
+        "world_ids_identical_and_ordered": true
+      },
+      "digests": {
+        "plans_digest_sha256": "790baad3c58e1f24b54f239baf0806451b9b7acd9f5100332596a55913f7e311",
+        "exclusion_stream_digest_sha256": "f708881d7364cbd7fe923d7013dbaceaf908e04c94117d469675157bdd756ca6",
+        "joint_digest_sha256": "0b5472f13ac2e1161b1df9916416545c27d519d0ec08c6ad36cf1390dc90da15",
+        "baseline_digest_sha256": "5f4ce11694e4540d6072083908b9b9d9141eae1ae1e354aed2e3188f911da750"
+      },
+      "frozen_041_digest_parity": true,
+      "tracemalloc_peak_bytes": null
+    },
+    "2/1": {
+      "retained": 64,
+      "eligible": 27455,
+      "considered": 988400,
+      "matrix": {
+        "baseline_blocks_attempted": 1143,
+        "baseline_pairs_attempted": 576,
+        "certified_capped_pairs": 0,
+        "certified_pairs_checked": 576,
+        "expected_relaxed_blocks": 1143,
+        "expected_scheduled_pairs": 576,
+        "plan_count": 64,
+        "plan_ids_identical_and_ordered": true,
+        "world_count": 9,
+        "world_ids_identical_and_ordered": true
+      },
+      "digests": {
+        "plans_digest_sha256": "0e0fc6fccc2c80cd0f3c90fc0d1b1ff0870352b0104a3945d38dce7e8e7bb92d",
+        "exclusion_stream_digest_sha256": "c6ef16323f10842c4e40c4426bed25d08d305cee78d37b755a4536e89bba2345",
+        "joint_digest_sha256": "7573e393412ef5b24413f256c5d953de970483a619b51a893cd2eeeb47219a71",
+        "baseline_digest_sha256": "5ed274240b42edee25531b9e0e3285a7b40c249704b5dfd4ae250a8c3613bef0"
+      },
+      "frozen_041_digest_parity": true,
+      "tracemalloc_peak_bytes": null
+    }
+  }
+}

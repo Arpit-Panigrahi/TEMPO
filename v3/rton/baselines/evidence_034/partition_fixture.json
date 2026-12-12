@@ -1,0 +1,517 @@
+{
+  "plan": {
+    "id": "partition",
+    "initial_holder": "p",
+    "ball_path": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        4,
+        2,
+        0
+      ],
+      [
+        5,
+        4,
+        0
+      ],
+      [
+        6,
+        4,
+        0
+      ]
+    ],
+    "passes": [
+      {
+        "passer": "p",
+        "receiver": "q",
+        "release": 1,
+        "receive": 2
+      },
+      {
+        "passer": "q",
+        "receiver": "r",
+        "release": 4,
+        "receive": 5
+      }
+    ]
+  },
+  "worlds": [
+    {
+      "id": "A",
+      "complete": true,
+      "quality_ok": true,
+      "player_paths": {
+        "p": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ],
+        "q": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            6,
+            2,
+            0
+          ]
+        ],
+        "r": [
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            6,
+            4,
+            0
+          ]
+        ],
+        "d": [
+          [
+            0,
+            2,
+            -3
+          ],
+          [
+            6,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "complete": true,
+      "quality_ok": true,
+      "player_paths": {
+        "p": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ],
+        "q": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            6,
+            2,
+            0
+          ]
+        ],
+        "r": [
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            6,
+            4,
+            0
+          ]
+        ],
+        "d": [
+          [
+            0,
+            1,
+            "-3/2"
+          ],
+          [
+            6,
+            1,
+            "9/2"
+          ]
+        ]
+      }
+    }
+  ],
+  "config": {
+    "horizon": 6,
+    "contact_radius": "1/10",
+    "capture_speed_limit": 2,
+    "min_dwell": 1,
+    "max_pair_checks": 100,
+    "roster": {
+      "p": "red",
+      "q": "red",
+      "r": "red",
+      "d": "blue"
+    }
+  },
+  "expected": {
+    "block_statuses": {
+      "A": [
+        "INVALID",
+        "VALID"
+      ],
+      "B": [
+        "INVALID",
+        "VALID"
+      ]
+    },
+    "joint_statuses": {
+      "A": "INVALID",
+      "B": "INVALID"
+    },
+    "joint_E": "INVALID",
+    "relaxed_E": "INVALID",
+    "frozen_edges": {
+      "A": [
+        "VALID",
+        "INVALID"
+      ],
+      "B": [
+        "INVALID",
+        "VALID"
+      ]
+    },
+    "frozen_relaxed_E": "VALID",
+    "contact_witnesses": {
+      "A": {
+        "time": "3",
+        "distance_squared": "0"
+      },
+      "B": {
+        "time": "3/2",
+        "distance_squared": "0"
+      }
+    }
+  },
+  "actual": {
+    "plans": {
+      "partition": {
+        "worlds": [
+          {
+            "world_key": [
+              "id",
+              "A"
+            ],
+            "blocks": [
+              {
+                "status": "INVALID",
+                "reason": "conjunction of closed-interval checks",
+                "evidence": {
+                  "checks": [
+                    {
+                      "status": "VALID",
+                      "reason": "Exact control interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "1",
+                            "distance_squared": "8",
+                            "contact": false
+                          }
+                        }
+                      },
+                      "kind": "control"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "Exact flight interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "2",
+                            "distance_squared": "1",
+                            "contact": false
+                          }
+                        },
+                        "relative_speed_squared": "4"
+                      },
+                      "kind": "flight"
+                    },
+                    {
+                      "status": "INVALID",
+                      "reason": "Opponent contact blocks uncontested control",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "3",
+                            "distance_squared": "0",
+                            "contact": true
+                          }
+                        }
+                      },
+                      "kind": "control"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "flight"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "control"
+                    }
+                  ]
+                }
+              },
+              {
+                "status": "VALID",
+                "reason": "conjunction of closed-interval checks",
+                "evidence": {
+                  "checks": [
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "control"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "flight"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "control"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "Exact flight interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "4",
+                            "distance_squared": "1",
+                            "contact": false
+                          }
+                        },
+                        "relative_speed_squared": "4"
+                      },
+                      "kind": "flight"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "Exact control interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "5",
+                            "distance_squared": "8",
+                            "contact": false
+                          }
+                        }
+                      },
+                      "kind": "control"
+                    }
+                  ]
+                }
+              }
+            ],
+            "joint": "INVALID"
+          },
+          {
+            "world_key": [
+              "id",
+              "B"
+            ],
+            "blocks": [
+              {
+                "status": "INVALID",
+                "reason": "conjunction of closed-interval checks",
+                "evidence": {
+                  "checks": [
+                    {
+                      "status": "VALID",
+                      "reason": "Exact control interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "1",
+                            "distance_squared": "5/4",
+                            "contact": false
+                          }
+                        }
+                      },
+                      "kind": "control"
+                    },
+                    {
+                      "status": "INVALID",
+                      "reason": "Opponent contact during closed flight interval",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "3/2",
+                            "distance_squared": "0",
+                            "contact": true
+                          }
+                        },
+                        "relative_speed_squared": "4"
+                      },
+                      "kind": "flight"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "Exact control interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "2",
+                            "distance_squared": "5/4",
+                            "contact": false
+                          }
+                        }
+                      },
+                      "kind": "control"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "flight"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "control"
+                    }
+                  ]
+                }
+              },
+              {
+                "status": "VALID",
+                "reason": "conjunction of closed-interval checks",
+                "evidence": {
+                  "checks": [
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "control"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "flight"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "outside this block",
+                      "evidence": {},
+                      "kind": "control"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "Exact flight interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "4",
+                            "distance_squared": "29/4",
+                            "contact": false
+                          }
+                        },
+                        "relative_speed_squared": "4"
+                      },
+                      "kind": "flight"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "Exact control interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "5",
+                            "distance_squared": "85/4",
+                            "contact": false
+                          }
+                        }
+                      },
+                      "kind": "control"
+                    }
+                  ]
+                }
+              }
+            ],
+            "joint": "INVALID"
+          }
+        ],
+        "joint_E": "INVALID",
+        "relaxed_E": "INVALID",
+        "block_E": [
+          "INVALID",
+          "VALID"
+        ],
+        "joint_witnesses": [],
+        "block_witnesses": [
+          [],
+          [
+            [
+              "id",
+              "A"
+            ],
+            [
+              "id",
+              "B"
+            ]
+          ]
+        ]
+      }
+    },
+    "pairs_attempted": 2,
+    "blocks_attempted": 4
+  },
+  "frozen_actual": {
+    "per_plan": {
+      "partition": {
+        "plan_id": "partition",
+        "E_independent_edge": "VALID",
+        "R_independent_edge": "INVALID",
+        "edge0_world_statuses": [
+          "VALID",
+          "INVALID"
+        ],
+        "edge1_world_statuses": [
+          "INVALID",
+          "VALID"
+        ]
+      }
+    }
+  }
+}

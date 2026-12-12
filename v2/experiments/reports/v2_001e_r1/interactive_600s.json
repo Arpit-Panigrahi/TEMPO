@@ -1,0 +1,200 @@
+{
+  "ticket": "V2-001E-R1",
+  "target_duration_s": 605.0,
+  "actual_duration_s": 610.6,
+  "cycles_completed": 42,
+  "action_count": 294,
+  "max_chunk_count": 5,
+  "max_frame_count": 1000,
+  "heap_start_mb": 3.312,
+  "heap_end_mb": 5.606,
+  "heap_min_mb": 3.312,
+  "heap_max_mb": 8.793,
+  "errors": {
+    "console_errors": [],
+    "exceptions": [],
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "action_log_head": [
+    {
+      "t_s": 0.0,
+      "match": "DFL-MAT-J03WMX",
+      "action": "load_match",
+      "ok": true
+    },
+    {
+      "t_s": 0.22,
+      "match": "DFL-MAT-J03WMX",
+      "action": "half2_plus_minus_1",
+      "before": 70708
+    },
+    {
+      "t_s": 0.62,
+      "match": "DFL-MAT-J03WMX",
+      "action": "scrub_and_flip_toggle"
+    },
+    {
+      "t_s": 1.28,
+      "match": "DFL-MAT-J03WMX",
+      "action": "event_search_and_jump",
+      "hasJumpBtn": true,
+      "hasUnavailableVisible": true,
+      "jumpedIdx": 61
+    },
+    {
+      "t_s": 1.45,
+      "match": "DFL-MAT-J03WMX",
+      "action": "player_click_inspect",
+      "read": "#11 (DFL-OBJ-0027AX)"
+    },
+    {
+      "t_s": 1.46,
+      "match": "DFL-MAT-J03WMX",
+      "action": "responsive_resizes_pass"
+    },
+    {
+      "t_s": 2.52,
+      "match": "DFL-MAT-J03WMX",
+      "action": "play_burst_12s",
+      "playingRenders": 300,
+      "skippedPlayingSteps": 0,
+      "index": 400
+    },
+    {
+      "t_s": 14.54,
+      "match": "metrica_game_1",
+      "action": "load_match",
+      "ok": true
+    },
+    {
+      "t_s": 14.71,
+      "match": "metrica_game_1",
+      "action": "half2_plus_minus_1",
+      "before": 71268
+    },
+    {
+      "t_s": 15.03,
+      "match": "metrica_game_1",
+      "action": "scrub_and_flip_toggle"
+    },
+    {
+      "t_s": 15.59,
+      "match": "metrica_game_1",
+      "action": "event_search_and_jump",
+      "hasJumpBtn": true,
+      "hasUnavailableVisible": true,
+      "jumpedIdx": 0
+    },
+    {
+      "t_s": 15.76,
+      "match": "metrica_game_1",
+      "action": "player_click_inspect",
+      "read": "#11"
+    },
+    {
+      "t_s": 15.76,
+      "match": "metrica_game_1",
+      "action": "responsive_resizes_pass"
+    },
+    {
+      "t_s": 16.84,
+      "match": "metrica_game_1",
+      "action": "play_burst_12s",
+      "playingRenders": 299,
+      "skippedPlayingSteps": 0,
+      "index": 399
+    }
+  ],
+  "action_log_tail": [
+    {
+      "t_s": 581.52,
+      "match": "DFL-MAT-J03WMX",
+      "action": "load_match",
+      "ok": true
+    },
+    {
+      "t_s": 581.69,
+      "match": "DFL-MAT-J03WMX",
+      "action": "half2_plus_minus_1",
+      "before": 70708
+    },
+    {
+      "t_s": 582.12,
+      "match": "DFL-MAT-J03WMX",
+      "action": "scrub_and_flip_toggle"
+    },
+    {
+      "t_s": 582.83,
+      "match": "DFL-MAT-J03WMX",
+      "action": "event_search_and_jump",
+      "hasJumpBtn": true,
+      "hasUnavailableVisible": true,
+      "jumpedIdx": 61
+    },
+    {
+      "t_s": 582.99,
+      "match": "DFL-MAT-J03WMX",
+      "action": "player_click_inspect",
+      "read": "#11 (DFL-OBJ-0027AX)"
+    },
+    {
+      "t_s": 582.99,
+      "match": "DFL-MAT-J03WMX",
+      "action": "responsive_resizes_pass"
+    },
+    {
+      "t_s": 584.07,
+      "match": "DFL-MAT-J03WMX",
+      "action": "play_burst_12s",
+      "playingRenders": 300,
+      "skippedPlayingSteps": 0,
+      "index": 400
+    },
+    {
+      "t_s": 596.08,
+      "match": "metrica_game_1",
+      "action": "load_match",
+      "ok": true
+    },
+    {
+      "t_s": 596.29,
+      "match": "metrica_game_1",
+      "action": "half2_plus_minus_1",
+      "before": 71268
+    },
+    {
+      "t_s": 596.68,
+      "match": "metrica_game_1",
+      "action": "scrub_and_flip_toggle"
+    },
+    {
+      "t_s": 597.3,
+      "match": "metrica_game_1",
+      "action": "event_search_and_jump",
+      "hasJumpBtn": true,
+      "hasUnavailableVisible": true,
+      "jumpedIdx": 0
+    },
+    {
+      "t_s": 597.48,
+      "match": "metrica_game_1",
+      "action": "player_click_inspect",
+      "read": "#11"
+    },
+    {
+      "t_s": 597.49,
+      "match": "metrica_game_1",
+      "action": "responsive_resizes_pass"
+    },
+    {
+      "t_s": 598.57,
+      "match": "metrica_game_1",
+      "action": "play_burst_12s",
+      "playingRenders": 300,
+      "skippedPlayingSteps": 0,
+      "index": 400
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,478 @@
+<!-- TEMPO - Team Rest-Defence -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed":"#001c37","surface":"#10141a","error-container":"#93000a","on-secondary":"#003259","on-primary-fixed-variant":"#00513a","surface-variant":"#31353c","primary-container":"#16e0a6","on-error-container":"#ffdad6","surface-container-lowest":"#0a0e14","on-surface-variant":"#bacac0","on-secondary-fixed-variant":"#00497e","tertiary":"#ffd9dc","error":"#ffb4ab","surface-bright":"#353940","on-tertiary-fixed":"#400011","on-tertiary-container":"#a2113c","primary-fixed":"#4efec1","on-primary-container":"#005e43","surface-container-highest":"#31353c","on-background":"#dfe2eb","inverse-on-surface":"#2d3137","outline":"#84948b","on-tertiary-fixed-variant":"#910032","secondary-fixed-dim":"#a0caff","on-primary":"#003827","surface-dim":"#10141a","secondary-container":"#3694ec","surface-tint":"#18e1a7","primary-fixed-dim":"#18e1a7","on-surface":"#dfe2eb","on-secondary-container":"#002b4e","surface-container-low":"#181c22","outline-variant":"#3b4a42","primary":"#4dfdc1","background":"#10141a","inverse-surface":"#dfe2eb","tertiary-container":"#ffb1ba","on-error":"#690005","surface-container":"#1c2026","secondary-fixed":"#d2e4ff","on-tertiary":"#670021","surface-container-high":"#262a31","on-primary-fixed":"#002115","tertiary-fixed-dim":"#ffb2bb","tertiary-fixed":"#ffd9dc","inverse-primary":"#006c4e","secondary":"#a0caff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter-desktop":"12px","panel-padding":"12px","space-2xl":"32px","space-xxs":"2px","space-sm":"8px","space-xs":"4px","space-xl":"24px","space-lg":"16px","space-md":"12px","gutter-mobile":"8px"},"fontFamily":{"body-sm":["Manrope"],"body-md":["Manrope"],"label-code-lg":["JetBrains Mono"],"headline-lg":["Space Grotesk"],"body-lg":["Manrope"],"headline-md":["Space Grotesk"],"headline-xl":["Space Grotesk"],"label-code-sm":["JetBrains Mono"],"label-code-md":["JetBrains Mono"]},"fontSize":{"body-sm":["11px",{"lineHeight":"16px","fontWeight":"500"}],"body-md":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-code-lg":["13px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-lg":["15px",{"lineHeight":"22px","fontWeight":"400"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-code-sm":["9px",{"lineHeight":"12px","letterSpacing":"0.06em","fontWeight":"600"}],"label-code-md":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-50 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex items-center gap-space-md"><img alt="Brand logo. - Primary color: #16e0a6
+- Font: spaceGrotesk
+- Mode: dark
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WRItxX77liWvxRpTPoHFa4eq2FY0vD4_w9K-KNTd34VFc_aI37Q5YbSXC-JzXtczTCKgMPVv0iOxQE_GI-yHIXlmJR6_OBryy6igHJ78Vi5P-YPweFWX2Lv5QfgFu3sHHfje7a-_1jPRnkRPpNQfrENC4Qdx5etGtWQdQO7udfCWttmVHQnAv1CgyjIc9v7cLDBytNVMYDeMWitNgtbwJzT_7pGnFVUOeup_VbOTe3nPFSQhS-Ess-w3o"/><div class="flex items-center gap-space-sm"><span class="font-headline-md text-headline-md tracking-wider text-on-surface font-bold uppercase">TEMPO</span><span class="px-space-xs py-space-xxs rounded bg-surface-container-high text-on-surface-variant font-label-code-sm text-label-code-sm tracking-widest border border-outline-variant/40 uppercase">PRO MATCH INTEL</span></div></div><div class="hidden md:flex items-center gap-space-sm px-space-md py-space-xs rounded bg-surface-container text-on-surface-variant"><span class="material-symbols-outlined text-primary text-[16px]">sports_soccer</span><span class="font-label-code-md text-label-code-md tracking-wide text-on-surface">Premier League · Matchday 23</span><span class="text-outline-variant">|</span><span class="font-headline-md text-body-md font-semibold text-primary">Arsenal 1–0 Liverpool</span></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container-low border border-outline-variant/30"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-code-md text-label-code-md text-on-surface tracking-wide">59:55 Telemetry Invariant</span></div><button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container text-on-surface font-label-code-md text-label-code-md hover:bg-surface-container-high hover:text-primary transition-colors border border-outline-variant/40"><span class="material-symbols-outlined text-[16px]">download</span><span>Export Report</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest z-40 flex flex-col justify-between p-space-md border-r border-outline-variant/20 overflow-y-auto"><div class="space-y-space-xl"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-widest">MATCH ANALYSIS</div><nav class="flex flex-col gap-space-xxs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="domino-moments" href="#"><span class="material-symbols-outlined text-[18px]">flare</span><span>Domino Moments</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="pitch-canvas-structure" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Pitch Canvas &amp; Structure</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-xs transition-all bg-primary-container text-on-primary-container font-semibold rounded" data-path="team-rest-defence" href="#"><span class="material-symbols-outlined text-[18px]">shield</span><span>Team Rest-Defence</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="counterfactual-sims" href="#"><span class="material-symbols-outlined text-[18px]">alt_route</span><span>Counterfactual Sims</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-widest">OPERATIONAL HUB</div><nav class="flex flex-col gap-space-xxs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="matches" href="#"><span class="material-symbols-outlined text-[18px]">sports</span><span>Matches</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="teams-squads" href="#"><span class="material-symbols-outlined text-[18px]">groups</span><span>Teams &amp; Squads</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="players-telemetry" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span>Players &amp; Telemetry</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="post-match-dossier" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span>Post-Match Dossier</span></a></nav></div></div><div class="space-y-space-sm pt-space-md border-t border-outline-variant/20"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="search-match-catalog" href="#"><span class="material-symbols-outlined text-[18px]">search</span><span>Search match catalog</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-primary hover:bg-surface-container hover:text-primary-fixed transition-all font-body-md text-body-md" data-path="ask-tempo-tactical-ai" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span><span>Ask TEMPO Tactical AI</span></a><div class="px-space-sm py-space-xs rounded bg-surface-container-low border border-outline-variant/30 flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span class="font-label-code-sm text-label-code-sm text-on-surface-variant tracking-wider uppercase">Sync Engine</span></div><span class="font-label-code-sm text-label-code-sm text-primary font-bold">99.8% CALIBRATED</span></div></div></aside><div class="pl-64"><main class="relative pt-16 bg-surface min-h-screen w-full px-space-lg"><div class="flex flex-col w-full pb-space-2xl space-y-space-lg">
+<!-- Breadcrumb & Telemetry Invariant Status -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm py-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-code-sm text-label-code-sm text-primary uppercase tracking-widest bg-surface-container-high px-space-xs py-space-xxs rounded">CANVAS ID: RD-5955-ARS-LIV</span>
+<span class="text-outline-variant font-label-code-sm">/</span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-wider">REST-DEFENCE AUDIT · 3+2 DYNAMICS</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="text-error font-semibold">HIGH EXPOSURE FLAG (+0.42 xT)</span>
+</div>
+<div class="h-3 w-px bg-surface-variant"></div>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant">IN-POSSESSION PHASE · T2 DEPLOYED</span>
+</div>
+</div>
+<!-- Editorial Tactical Context Header -->
+<section class="bg-surface-container-low rounded p-space-lg shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-space-lg">
+<div class="max-w-4xl space-y-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-code-md text-label-code-md tracking-wider uppercase">
+<span class="material-symbols-outlined text-error text-[16px]">warning</span>
+<span>59:55 · Rest-Defence Audit · In-Possession Transition Exposure</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
+          Rest-defence collapsed when Saliba stepped out of anchor line.
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          With Rice delayed by 0.8s in recovery, Saliba breaking the 18.0m benchmark rest line compromised the entire 3+2 safety net, leaving 14.2m of unprotected space for runners.
+        </p>
+</div>
+<!-- Action Pills Toolbar -->
+<div class="flex flex-wrap lg:flex-col gap-space-xs shrink-0 self-start">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-code-md text-label-code-md transition-colors shadow-sm text-left">
+<span class="material-symbols-outlined text-primary text-[16px]">polyline</span>
+<span>Inspect 3+2 rest structure</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-code-md text-label-code-md transition-colors shadow-sm text-left">
+<span class="material-symbols-outlined text-error text-[16px]">calculate</span>
+<span>Calculate transition risk</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-code-md text-label-code-md transition-colors shadow-sm text-left">
+<span class="material-symbols-outlined text-secondary text-[16px]">replay</span>
+<span>Replay counter-press</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Interactive Tactical Workbench Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- LEFT: Main Spatial Canvas (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col space-y-space-xs">
+<!-- Canvas Control Header & Viewport Toggles -->
+<div class="bg-surface-container flex flex-wrap items-center justify-between px-space-md py-space-xs rounded">
+<div class="flex items-center gap-space-md">
+<span class="font-label-code-md text-label-code-md text-on-surface font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[15px]">crop_free</span>
+<span>FIFA 105m × 68m SPATIAL PITCH ENGINE</span>
+</span>
+<span class="font-label-code-sm text-label-code-sm text-outline px-space-xs py-space-xxs rounded bg-surface-container-lowest">GRID RES: 0.5m²</span>
+</div>
+<div class="flex items-center gap-space-xxs">
+<button class="px-space-sm py-space-xxs rounded bg-primary text-on-primary font-label-code-md text-label-code-md font-semibold transition-all" id="btn-view-2d">2D Rest-Shape</button>
+<button class="px-space-sm py-space-xxs rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-code-md text-label-code-md transition-all" id="btn-view-3d">3D Transition View</button>
+<button class="px-space-sm py-space-xxs rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-code-md text-label-code-md transition-all" id="btn-view-vid">Video Angle 02</button>
+</div>
+</div>
+<!-- Pitch Surface Container -->
+<div class="relative w-full aspect-[16/10] bg-surface-container-lowest rounded overflow-hidden shadow-xl select-none">
+<!-- Pitch Field SVG Grid Overlay -->
+<svg class="absolute inset-0 w-full h-full text-outline-variant/30" fill="none" preserveaspectratio="none" viewbox="0 0 1050 680">
+<!-- Outer Boundary & Technical Grids -->
+<rect height="640" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" width="1010" x="20" y="20"></rect>
+<line stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" x1="525" x2="525" y1="20" y2="660"></line>
+<circle cx="525" cy="340" r="91.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"></circle>
+<circle cx="525" cy="340" fill="currentColor" fill-opacity="0.6" r="3"></circle>
+<!-- Defensive Half Penalty Box (Arsenal Left End) -->
+<rect height="402" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2" width="165" x="20" y="139"></rect>
+<rect height="184" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2" width="55" x="20" y="248"></rect>
+<path d="M 185 275 A 91.5 91.5 0 0 1 185 405" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"></path>
+<!-- Attacking Half Penalty Box (Liverpool Right End) -->
+<rect height="402" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2" width="165" x="865" y="139"></rect>
+<rect height="184" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2" width="55" x="975" y="248"></rect>
+<path d="M 865 275 A 91.5 91.5 0 0 0 865 405" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"></path>
+<!-- Tactical Lanes (5 Corridors: Left Flank, Half-Space, Central, Half-Space, Right Flank) -->
+<line stroke="currentColor" stroke-dasharray="3 6" stroke-opacity="0.2" stroke-width="0.75" x1="20" x2="1030" y1="139" y2="139"></line>
+<line stroke="currentColor" stroke-dasharray="3 6" stroke-opacity="0.2" stroke-width="0.75" x1="20" x2="1030" y1="250" y2="250"></line>
+<line stroke="currentColor" stroke-dasharray="3 6" stroke-opacity="0.2" stroke-width="0.75" x1="20" x2="1030" y1="430" y2="430"></line>
+<line stroke="currentColor" stroke-dasharray="3 6" stroke-opacity="0.2" stroke-width="0.75" x1="20" x2="1030" y1="541" y2="541"></line>
+<!-- BENCHMARK REST ANCHOR LINE (18.0m from Box Edge = X: 345) -->
+<line stroke="#4dfdc1" stroke-dasharray="6 4" stroke-opacity="0.75" stroke-width="1.8" x1="345" x2="345" y1="60" y2="620"></line>
+<text fill="#4dfdc1" font-family="JetBrains Mono" font-size="11" letter-spacing="1" x="350" y="55">18.0m BENCHMARK REST ANCHOR LINE</text>
+<!-- Zone 14 High Threat Poly / Ruptured Sector Highlight -->
+<!-- Saliba step displacement polygon (+3.8m displacement = X: 383) -->
+<polygon fill="#ff5c7c" fill-opacity="0.12" points="345,260 410,240 430,370 345,390" stroke="#ff5c7c" stroke-dasharray="4 3" stroke-width="1.2"></polygon>
+<text fill="#ff5c7c" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="350" y="325">RUPTURED VOID (14.2m)</text>
+<!-- Voronoi Central Control Loss lines -->
+<path d="M 320,180 L 410,240 L 480,310 L 390,440 L 310,500" stroke="#a0caff" stroke-dasharray="2 3" stroke-opacity="0.4" stroke-width="1"></path>
+<path d="M 410,240 L 530,220 L 580,340 L 480,310" stroke="#ff5c7c" stroke-opacity="0.5" stroke-width="1"></path>
+<!-- Pass Vector from Alexis Mac Allister (#10) into Zone 14 Run Corridor -->
+<path d="M 610,300 Q 520,310 440,335" marker-end="url(#arrow-blue)" stroke="#a0caff" stroke-linecap="round" stroke-width="2.2"></path>
+<circle cx="610" cy="300" fill="#a0caff" r="3"></circle>
+<!-- Run Vector: Darwin Nunez (#9) Blindside Infiltration -->
+<path d="M 470,230 Q 420,270 365,330" stroke="#ff5c7c" stroke-dasharray="5 3" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Vector Arrowhead Markers -->
+<defs>
+<marker id="arrow-blue" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="6" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 9 5 L 0 9 z" fill="#a0caff"></path>
+</marker>
+<marker id="arrow-coral" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="6" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 9 5 L 0 9 z" fill="#ff5c7c"></path>
+</marker>
+</defs>
+<path d="M 375,320 L 365,330 L 372,338" fill="none" stroke="#ff5c7c" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<!-- Player Nodes Placed Tactically on Field -->
+<!-- ARSENAL DEFENSIVE ANCHOR LINE (White, Saliba [Displaced], Gabriel) -->
+<!-- White (#4) - Deep Right Central -->
+<div class="absolute group cursor-pointer" style="left: 31%; top: 28%; transform: translate(-50%, -50%);">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-label-code-sm text-label-code-sm font-bold shadow-md group-hover:scale-110 transition-transform">
+            4
+          </div>
+<div class="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap font-label-code-sm text-label-code-sm text-on-surface bg-surface-container-lowest/80 px-1 py-0.5 rounded">White (18.1m)</div>
+</div>
+<!-- Gabriel (#6) - Deep Left Central -->
+<div class="absolute group cursor-pointer" style="left: 31.5%; top: 72%; transform: translate(-50%, -50%);">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-label-code-sm text-label-code-sm font-bold shadow-md group-hover:scale-110 transition-transform">
+            6
+          </div>
+<div class="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap font-label-code-sm text-label-code-sm text-on-surface bg-surface-container-lowest/80 px-1 py-0.5 rounded">Gabriel (17.9m)</div>
+</div>
+<!-- Saliba (#2) - DISPLACED NODE (+3.8m) -->
+<div class="absolute group cursor-pointer animate-bounce duration-1000" style="left: 39%; top: 48%; transform: translate(-50%, -50%);">
+<div class="relative">
+<!-- Ripple warning ring -->
+<span class="absolute -inset-2 rounded-full bg-error/20 animate-ping"></span>
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest border-2 border-error flex items-center justify-center text-error font-label-code-md text-label-code-md font-bold shadow-lg">
+              2
+            </div>
+</div>
+<!-- Node Tactical Metadata Card -->
+<div class="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap font-label-code-sm text-label-code-sm bg-error-container text-on-error-container px-space-xs py-space-xxs rounded shadow">
+            Saliba +3.8m JUMP
+          </div>
+</div>
+<!-- Ghost Marker for Saliba's Intended Anchor Position -->
+<div class="absolute" style="left: 32.8%; top: 48%; transform: translate(-50%, -50%);">
+<div class="w-7 h-7 rounded-full border border-dashed border-primary/60 flex items-center justify-center">
+<span class="font-label-code-sm text-label-code-sm text-primary/70">#2*</span>
+</div>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap font-label-code-sm text-label-code-sm text-primary/70">Benchmark</div>
+</div>
+<!-- Rice (#41) - Delayed Recovery Node in Central Pivot -->
+<div class="absolute group cursor-pointer" style="left: 48%; top: 62%; transform: translate(-50%, -50%);">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface font-label-code-sm text-label-code-sm font-bold shadow">
+            41
+          </div>
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap font-label-code-sm text-label-code-sm bg-surface-container-highest text-on-surface px-1 py-0.5 rounded flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Rice (+0.8s)
+          </div>
+</div>
+<!-- Partey / Zinchenko - Pivot Balance Node -->
+<div class="absolute group cursor-pointer" style="left: 46%; top: 32%; transform: translate(-50%, -50%);">
+<div class="w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface font-label-code-sm text-label-code-sm">
+            5
+          </div>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap font-label-code-sm text-label-code-sm text-on-surface-variant">Partey</div>
+</div>
+<!-- OPPONENT THREAT NODES (Liverpool) -->
+<!-- Alexis Mac Allister (#10) in Zone 14 Entry with Ball -->
+<div class="absolute group cursor-pointer" style="left: 58%; top: 44%; transform: translate(-50%, -50%);">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container font-label-code-sm text-label-code-sm font-bold flex items-center justify-center shadow">
+              10
+            </div>
+<!-- Soccer ball indicator -->
+<span class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-white border border-black"></span>
+</div>
+<div class="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap font-label-code-sm text-label-code-sm text-secondary bg-surface-container-lowest/90 px-1 py-0.5 rounded">Mac Allister</div>
+</div>
+<!-- Darwin Núñez (#9) Rupturing Central Space -->
+<div class="absolute group cursor-pointer" style="left: 45%; top: 34%; transform: translate(-50%, -50%);">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container font-label-code-sm text-label-code-sm font-bold flex items-center justify-center shadow-md">
+            9
+          </div>
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap font-label-code-sm text-label-code-sm bg-tertiary-container text-on-tertiary-container font-semibold px-1 py-0.5 rounded">
+            Núñez (Sprint 31.4 km/h)
+          </div>
+</div>
+<!-- Spatial Overlay Metric HUD Badges (Floating on Pitch) -->
+<div class="absolute top-space-sm left-space-sm bg-surface-container-lowest/90 backdrop-blur px-space-sm py-space-xs rounded flex items-center gap-space-md shadow">
+<div class="flex flex-col">
+<span class="font-label-code-sm text-label-code-sm text-outline">CENTRAL DENSITY</span>
+<span class="font-label-code-md text-label-code-md font-bold text-error">38% <span class="font-normal text-on-surface-variant line-through text-[10px]">64%</span></span>
+</div>
+<div class="w-px h-6 bg-surface-variant"></div>
+<div class="flex flex-col">
+<span class="font-label-code-sm text-label-code-sm text-outline">EXPOSURE VECTOR</span>
+<span class="font-label-code-md text-label-code-md font-bold text-error">+14.2m LINE BREAK</span>
+</div>
+<div class="w-px h-6 bg-surface-variant"></div>
+<div class="flex flex-col">
+<span class="font-label-code-sm text-label-code-sm text-outline">SAFE RECOVERY MARGIN</span>
+<span class="font-label-code-md text-label-code-md font-bold text-tertiary-container">-1.2s MARGIN LOST</span>
+</div>
+</div>
+<!-- Interactive Field Overlay Layers Selector -->
+<div class="absolute bottom-space-sm right-space-sm flex items-center gap-space-xs bg-surface-container-lowest/90 backdrop-blur p-space-xs rounded">
+<button class="px-space-xs py-space-xxs rounded bg-surface-container-high text-primary font-label-code-sm text-label-code-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_box</span> 3+2 Rest Base
+          </button>
+<button class="px-space-xs py-space-xxs rounded bg-surface-container text-on-surface-variant font-label-code-sm text-label-code-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">layers</span> Voronoi Mesh
+          </button>
+<button class="px-space-xs py-space-xxs rounded bg-surface-container text-on-surface-variant font-label-code-sm text-label-code-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">visibility</span> Blindside Vectors
+          </button>
+</div>
+</div>
+<!-- Quick Telemetry Sub-Strip below Pitch -->
+<div class="grid grid-cols-3 gap-space-xs pt-space-xs">
+<div class="bg-surface-container p-space-sm rounded flex items-center justify-between">
+<div class="space-y-space-xxs">
+<div class="font-label-code-sm text-label-code-sm text-outline uppercase">Dominant Corridor</div>
+<div class="font-headline-md text-headline-md text-on-surface font-semibold">Half-Space (L)</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[24px]">call_split</span>
+</div>
+<div class="bg-surface-container p-space-sm rounded flex items-center justify-between">
+<div class="space-y-space-xxs">
+<div class="font-label-code-sm text-label-code-sm text-outline uppercase">Anchor Distortion</div>
+<div class="font-headline-md text-headline-md text-error font-semibold">+3.8m Delta</div>
+</div>
+<span class="material-symbols-outlined text-error text-[24px]">trending_up</span>
+</div>
+<div class="bg-surface-container p-space-sm rounded flex items-center justify-between">
+<div class="space-y-space-xxs">
+<div class="font-label-code-sm text-label-code-sm text-outline uppercase">xT Delta Incurred</div>
+<div class="font-headline-md text-headline-md text-error font-semibold">+0.42 xThreat</div>
+</div>
+<span class="material-symbols-outlined text-tertiary-container text-[24px]">report</span>
+</div>
+</div>
+</div>
+<!-- RIGHT: Quantitative Rest-Defence Audit Drawer (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col space-y-space-md">
+<!-- Module 1: Structural Breakdown (3+2 vs Counter) -->
+<div class="bg-surface-container-low rounded p-space-md space-y-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">security</span>
+<span class="font-headline-md text-body-lg font-bold text-on-surface uppercase tracking-wide">Structural Breakdown</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm px-space-xs py-space-xxs rounded bg-surface-container text-on-surface-variant">3+2 MODEL</span>
+</div>
+<div class="space-y-space-sm">
+<!-- Metric 1: Anchor Line Integrity -->
+<div class="space-y-space-xxs">
+<div class="flex justify-between font-label-code-sm text-label-code-sm">
+<span class="text-on-surface-variant">Anchor Line Integrity</span>
+<span class="text-error font-bold">42% (Critical Risk)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 42%;"></div>
+</div>
+<div class="font-body-sm text-body-sm text-outline-variant">Baseline threshold for Arsenal rest-defence is 85%.</div>
+</div>
+<!-- Metric 2: Longitudinal Corridor Void -->
+<div class="space-y-space-xxs">
+<div class="flex justify-between font-label-code-sm text-label-code-sm">
+<span class="text-on-surface-variant">Longitudinal Corridor Void</span>
+<span class="text-error font-bold">14.2m Unchecked</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+<!-- Metric 3: Recovery Time to Compactness -->
+<div class="space-y-space-xxs">
+<div class="flex justify-between font-label-code-sm text-label-code-sm">
+<span class="text-on-surface-variant">Recovery to Compactness</span>
+<span class="text-tertiary-container font-bold">3.4s <span class="font-normal text-on-surface-variant">(Target: &lt; 2.2s)</span></span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Module 2: Vulnerability Cascade (Causal Engine Chain) -->
+<div class="bg-surface-container-low rounded p-space-md space-y-space-sm shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">account_tree</span>
+<span class="font-headline-md text-body-lg font-bold text-on-surface uppercase tracking-wide">Vulnerability Cascade</span>
+</div>
+<div class="space-y-space-xs font-label-code-sm text-label-code-sm">
+<!-- Cascade Step 1 -->
+<div class="p-space-xs rounded bg-surface-container flex items-start gap-space-xs">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant shrink-0">TRIGGER</span>
+<div class="text-on-surface font-body-sm text-body-sm">Central pivot pressed too high without second-ball guarantee.</div>
+</div>
+<!-- Vector connection icon -->
+<div class="flex justify-center text-outline-variant">
+<span class="material-symbols-outlined text-[16px]">south</span>
+</div>
+<!-- Cascade Step 2 -->
+<div class="p-space-xs rounded bg-surface-container flex items-start gap-space-xs">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-tertiary shrink-0">DOMINO</span>
+<div class="text-on-surface font-body-sm text-body-sm">Center-back stepped early to intercept, creating dynamic depth void.</div>
+</div>
+<!-- Vector connection icon -->
+<div class="flex justify-center text-outline-variant">
+<span class="material-symbols-outlined text-[16px]">south</span>
+</div>
+<!-- Cascade Step 3 -->
+<div class="p-space-xs rounded bg-error-container/20 border-l-2 border-error p-space-xs flex items-start gap-space-xs">
+<span class="px-1.5 py-0.5 rounded bg-error text-on-error font-bold shrink-0">EXPOSURE</span>
+<div class="text-on-surface font-body-sm text-body-sm font-semibold">Center-back isolated 1v1 without cover; +0.42 xT generated.</div>
+</div>
+</div>
+</div>
+<!-- Module 3: Historical Recurrence (Last 5 Fixtures) -->
+<div class="bg-surface-container-low rounded p-space-md space-y-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">history</span>
+<span class="font-headline-md text-body-lg font-bold text-on-surface uppercase tracking-wide">Historical Recurrence</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-error font-bold">4 OF LAST 5 MATCHES</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-normal">
+          4 occurrences observed under identical second-half transition fatigue profiles (Min 55–75) when sustaining dominant high territorial control (&gt;62% field tilt).
+        </p>
+<!-- Sparkline visualization of transition rupture events -->
+<div class="bg-surface-container p-space-xs rounded space-y-space-xxs">
+<div class="flex justify-between font-label-code-sm text-label-code-sm text-outline">
+<span>GW19 (AVL)</span>
+<span>GW20 (FUL)</span>
+<span>GW21 (CRY)</span>
+<span>GW22 (NFO)</span>
+<span class="text-primary font-bold">GW23 (LIV)</span>
+</div>
+<div class="h-8 flex items-end gap-2 px-1 pt-1">
+<div class="flex-1 bg-surface-variant h-3 rounded-t"></div>
+<div class="flex-1 bg-error h-6 rounded-t"></div>
+<div class="flex-1 bg-error h-5 rounded-t"></div>
+<div class="flex-1 bg-error h-7 rounded-t"></div>
+<div class="flex-1 bg-error h-8 rounded-t relative">
+<span class="absolute -top-3 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Module 4: Direct Coaching Prescription -->
+<div class="bg-surface-container-high rounded p-space-md space-y-space-xs shadow-md">
+<div class="flex items-center gap-space-xs text-primary font-label-code-md text-label-code-md font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Tactical Directive · Arteta Rest Protocol</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-semibold leading-snug">
+          “Center-backs must anchor at 18.0m until midfield pressure is sealed. Do not jump early.”
+        </p>
+<div class="pt-space-xs flex items-center justify-between text-on-surface-variant font-label-code-sm text-label-code-sm">
+<span>Enforcement Rule: RD-02</span>
+<span class="text-primary cursor-pointer hover:underline">Push to Bench Tablet →</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM: Synchronized 90-Minute Match Scrubber & Timeline -->
+<footer class="bg-surface-container-low rounded p-space-md space-y-space-sm shadow-md">
+<!-- Timeline Control Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<button class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary-fixed transition-colors shadow" id="btn-play-pause">
+<span class="material-symbols-outlined text-[20px]">pause</span>
+</button>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">59:55</span>
+<span class="font-label-code-sm text-label-code-sm text-outline">/ 90:00 (+4:00)</span>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs px-space-xs py-space-xxs rounded bg-surface-container font-label-code-sm text-label-code-sm text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span>DOMINO MOMENT #4 DETECTED</span>
+</div>
+</div>
+<!-- Scrubber Legend Pills -->
+<div class="flex items-center gap-space-md font-label-code-sm text-label-code-sm text-on-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Transition Rupture</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Controlled 3+2 Rest-Def</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>In-Possession Turnover</span>
+</div>
+</div>
+</div>
+<!-- Interactive Visual Track Slider -->
+<div class="relative w-full py-space-xs cursor-pointer select-none" id="timeline-scrubber">
+<!-- 90-min Base Track -->
+<div class="relative w-full h-2 bg-surface-container-highest rounded overflow-hidden">
+<!-- Progress Bar up to 59:55 (approx 66.5% of 90m) -->
+<div class="absolute left-0 top-0 bottom-0 bg-primary/40 rounded" style="width: 66.5%;"></div>
+</div>
+<!-- Rupture / Controlled Node Markers along timeline -->
+<!-- 12m (Arsenal controlled) -->
+<div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary" style="left: 13.3%;" title="12:00 Controlled Build"></div>
+<!-- 28m (Turnover recovered) -->
+<div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-secondary" style="left: 31.1%;" title="28:00 Counter-press successful"></div>
+<!-- 39m (Liverpool threat) -->
+<div class="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-error" style="left: 43.3%;" title="39:00 Defensive dislocation"></div>
+<!-- 45m (HT) -->
+<div class="absolute top-0 bottom-0 w-px bg-outline-variant/60" style="left: 50%;"></div>
+<!-- 51m (Arsenal stable) -->
+<div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary" style="left: 56.6%;" title="51:00 Structurally sound"></div>
+<!-- 59:55 ACTIVE RUPTURE NODE (The Target Moment) -->
+<div class="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-error border-2 border-surface-container-lowest shadow-lg" style="left: 66.5%; transform: translate(-50%, -50%);" title="59:55 Saliba Step-out Collapse">
+<span class="absolute -inset-1 rounded-full bg-error/30 animate-ping"></span>
+</div>
+<!-- 74m (Projected danger) -->
+<div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-error/60" style="left: 82.2%;" title="74:00 Fatigue drop"></div>
+<!-- Scrub Handle Tooltip Indicator -->
+<div class="absolute -top-7 font-label-code-sm text-label-code-sm bg-primary text-on-primary px-space-xs py-space-xxs rounded font-bold" style="left: 66.5%; transform: translateX(-50%);">
+        59:55
+      </div>
+</div>
+<!-- Timeline Tick Markers -->
+<div class="flex justify-between font-label-code-sm text-label-code-sm text-outline-variant px-1">
+<span>00:00</span>
+<span>15:00</span>
+<span>30:00</span>
+<span>45:00 (HT)</span>
+<span class="text-on-surface font-semibold">60:00</span>
+<span>75:00</span>
+<span>90:00</span>
+</div>
+</footer>
+</div>
+<script>
+  // Simple micro-interactions for Workbench view toggling
+  const btn2d = document.getElementById('btn-view-2d');
+  const btn3d = document.getElementById('btn-view-3d');
+  const btnVid = document.getElementById('btn-view-vid');
+  const playBtn = document.getElementById('btn-play-pause');
+
+  const viewButtons = [btn2d, btn3d, btnVid];
+
+  viewButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      viewButtons.forEach(b => {
+        b.className = "px-space-sm py-space-xxs rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-code-md text-label-code-md transition-all";
+      });
+      button.className = "px-space-sm py-space-xxs rounded bg-primary text-on-primary font-label-code-md text-label-code-md font-semibold transition-all";
+    });
+  });
+
+  let isPlaying = false;
+  playBtn.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    playBtn.innerHTML = isPlaying 
+      ? '<span class="material-symbols-outlined text-[20px]">play_arrow</span>' 
+      : '<span class="material-symbols-outlined text-[20px]">pause</span>';
+  });
+</script></main></div></body></html>

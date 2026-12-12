@@ -1,0 +1,28 @@
+{
+  "command": "python -B: compile(source, path, exec) for non-experiment v2/**/*.py; no bytecode written",
+  "exit_code": 0,
+  "files": [
+    "v2/contracts/events.py",
+    "v2/contracts/invariants.py",
+    "v2/contracts/tracking.py",
+    "v2/data/integrity.py",
+    "v2/data/providers/metrica.py",
+    "v2/data/raw_oracle.py",
+    "v2/data/validate.py",
+    "v2/features/kinematics.py",
+    "v2/tests/test_metrica.py",
+    "v2/tests/test_r1.py"
+  ],
+  "sha256": {
+    "v2/contracts/events.py": "743a398b4a461c79225a29e219c6506b8874b7a93598d5cba63544a9381ec49d",
+    "v2/contracts/invariants.py": "00f7414b21bf18752f10165e872100ecb4731e7cbd294667fceb51cc3945336b",
+    "v2/contracts/tracking.py": "30df3cf633f59b3342192555e3e0edd52b1b2ac5a032fb4cc7636f1dcb71c075",
+    "v2/data/integrity.py": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "v2/data/providers/metrica.py": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3",
+    "v2/data/raw_oracle.py": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "v2/data/validate.py": "b957f387128ab86a7575d593cca1639e5f4c839511f7756a0b5623098dc4fc83",
+    "v2/features/kinematics.py": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "v2/tests/test_metrica.py": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "v2/tests/test_r1.py": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e"
+  }
+}

@@ -4,6 +4,7 @@ Spearman Pitch Control Engine, and SCM Domino Detection.
 Uses pure Python standard assertions (zero external test dependencies).
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -11,11 +12,24 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import numpy as np
+import pytest
 from tempo.data.metrica_io import MetricaLoader, PITCH_LENGTH, PITCH_WIDTH
+from tempo.data.episode_catalog import EpisodeCatalog
 from tempo.analytics.pitch_control import PitchControlEngine
 from tempo.causal.scm_domino import SCMDominoDetector
 
 
+@pytest.mark.skipif(
+    not all(
+        (Path("data/metrica") / name).is_file()
+        for name in (
+            "Sample_Game_1_RawEventsData.csv",
+            "Sample_Game_1_RawTrackingData_Home_Team.csv",
+            "Sample_Game_1_RawTrackingData_Away_Team.csv",
+        )
+    ),
+    reason="Real Metrica Game 1 files not present",
+)
 def test_metrica_ingestion():
     print("[*] Testing Metrica Data Ingestion & Normalization...")
     loader = MetricaLoader("data/metrica")
@@ -56,6 +70,17 @@ def test_pitch_control_engine():
     print("  [✓] Spearman Pitch Control Mathematical Bounds Verified.")
 
 
+@pytest.mark.skipif(
+    not all(
+        (Path("data/metrica") / name).is_file()
+        for name in (
+            "Sample_Game_1_RawEventsData.csv",
+            "Sample_Game_1_RawTrackingData_Home_Team.csv",
+            "Sample_Game_1_RawTrackingData_Away_Team.csv",
+        )
+    ),
+    reason="Real Metrica Game 1 files not present",
+)
 def test_scm_domino_real_goal():
     print("[*] Testing SCM Domino Detector on Real Goal Sequence...")
     loader = MetricaLoader("data/metrica")
@@ -82,6 +107,89 @@ def test_scm_domino_real_goal():
     assert res.lead_time_sec >= 2.0, f"Expected lead time >= 2.0s, got {res.lead_time_sec:.2f}s"
     assert len(res.causal_root_jersey) > 0, "Causal root defender must be identified"
     print(f"  [✓] Real Goal Domino Moment Detected: lead time = {res.lead_time_sec:.2f}s, Causal Defender #{res.causal_root_jersey}")
+
+
+@pytest.mark.parametrize("T", [0, 1, 2, 5, 10])
+def test_compute_velocities_short_partial_and_gap_safety(T):
+    # Partial NaN in x only, NaN in y only, inf, and all-missing player without crashes
+    coords = np.zeros((T, 4, 2), dtype=float)
+    if T > 0:
+        t_axis = np.arange(T, dtype=float)
+        coords[:, 0, 0] = 50.0 + 0.1 * t_axis
+        coords[:, 0, 1] = 34.0
+        coords[:, 1, 0] = 40.0 + 0.1 * t_axis
+        coords[:, 1, 1] = np.nan  # y missing while x finite
+        coords[:, 2, 0] = np.nan  # x missing while y finite
+        coords[:, 2, 1] = 20.0
+        coords[:, 3, :] = np.inf
+        if T >= 3:
+            coords[T // 2, 0, 1] = np.nan  # interior gap
+
+    vels = MetricaLoader.compute_velocities(coords, fps=25.0)
+    assert vels.shape == coords.shape
+    assert np.all(np.isfinite(vels))
+    if T > 0:
+        # Missing x or y or inf tracks stay neutral 0.0
+        assert np.all(vels[:, 1:, :] == 0.0)
+    if T >= 3:
+        assert np.all(vels[T // 2, 0, :] == 0.0)
+
+
+def test_compute_velocities_no_cross_gap_interpolation():
+    T = 25
+    coords = np.full((T, 1, 2), np.nan, dtype=float)
+    coords[0:8, 0, 0] = np.linspace(10.0, 11.4, 8)
+    coords[0:8, 0, 1] = 34.0
+    # Unobserved interior stretch frames 8..16
+    coords[17:25, 0, 0] = np.linspace(30.0, 31.4, 8)
+    coords[17:25, 0, 1] = 34.0
+
+    vels = MetricaLoader.compute_velocities(coords, fps=25.0)
+    assert np.all(np.isfinite(vels))
+    assert np.all(vels[8:17, 0, :] == 0.0)
+
+
+@pytest.mark.parametrize(
+    "att_pos,att_vel,def_pos,def_vel",
+    [
+        (np.empty((0, 2)), np.empty((0, 2)), np.array([[80.0, 34.0]]), np.array([[0.0, 0.0]])),
+        (np.array([[np.nan, 34.0], [70.0, np.nan]]), np.array([[1.0, 0.0], [1.0, 0.0]]), np.array([[80.0, 34.0]]), np.array([[0.0, 0.0]])),
+        (np.array([[np.inf, 34.0], [72.0, 34.0]]), np.array([[1.0, 0.0], [np.nan, np.inf]]), np.array([[82.0, 34.0]]), np.array([[np.nan, 0.0]])),
+    ],
+)
+def test_pitch_control_missing_and_nonfinite_inputs(att_pos, att_vel, def_pos, def_vel):
+    pc = PitchControlEngine(grid_nx=20, grid_ny=16)
+    res = pc.compute_frame_pitch_control(att_pos, att_vel, def_pos, def_vel)
+    assert np.all(np.isfinite(res["ppcf"]))
+    assert np.isfinite(res["att_controlled_area"])
+    assert np.isfinite(res["def_controlled_area"])
+    assert np.isfinite(res["dangerous_space_control"])
+    serialized = json.dumps(
+        {
+            "ppcf": res["ppcf"].tolist(),
+            "att_area": res["att_controlled_area"],
+            "def_area": res["def_controlled_area"],
+            "danger": res["dangerous_space_control"],
+        },
+        allow_nan=False,
+    )
+    assert len(serialized) > 0
+
+
+def test_all_metrica_catalog_episodes_strict_json():
+    metrica_dir = Path(__file__).resolve().parent.parent / "data" / "metrica"
+    if not (metrica_dir / "Sample_Game_1_RawEventsData.csv").exists():
+        pytest.skip("Real Metrica CSVs not present")
+    cat = EpisodeCatalog(str(metrica_dir))
+    manifest = cat.get_manifest()
+    assert len(manifest) >= 8
+    for item in manifest:
+        ep = cat.get_episode_data(item["id"])
+        raw = json.dumps(ep, allow_nan=False)
+        assert len(raw) > 100
+        assert np.all(np.isfinite(ep["structural_scores"]))
+        assert np.all(np.isfinite(ep["actual_danger_scores"]))
+        assert np.all(np.isfinite(ep["cf_danger_scores"]))
 
 
 if __name__ == "__main__":

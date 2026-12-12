@@ -1,0 +1,284 @@
+--- before_codex/app/static/matches.js
++++ after_r2/app/static/matches.js
+@@ -61,6 +61,8 @@
+     pcSurfaceCache: {}, // `${epId}:${f}:${cf}:${scnId}` -> ppcf grid
+     activeScenario: null,
+     scenarioFetchSeq: 0,
++    episodeLoadSeq: 0,
++    requestedEpisodeId: null,
+     fetchSlot: window.TempoUI ? window.TempoUI.createAbortControllerSlot() : null,
+     activeTrapCleanup: null,
+     replay: null,
+@@ -86,6 +88,7 @@
+       canvas: canvas,
+       initialFrame: state.currentFrame,
+       initialSpeed: state.playSpeed,
++      dragCausalOnly: true,
+       layers: {
+         players: state.layers.players,
+         labels: state.layers.labels,
+@@ -1399,6 +1402,9 @@
+   }
+ 
+   async function loadEpisode(id) {
++    const seq = ++state.episodeLoadSeq;
++    state.requestedEpisodeId = id;
++    state.scenarioFetchSeq++;
+     stopPlayback();
+     setReplayTransportReady(false);
+     const errBanner = $('#matchesErrorBanner');
+@@ -1409,13 +1415,15 @@
+       const res = await fetch(`/api/episode/${encodeURIComponent(id)}`, signal ? { signal } : undefined);
+       if (!res.ok) throw new Error('HTTP ' + res.status);
+       const data = await res.json();
++      if (seq !== state.episodeLoadSeq) return;
+       if (data.episode_id && data.episode_id !== id) {
+         throw new Error('Episode payload mismatch.');
+       }
+       state.data = data;
+       state.activeEpisodeId = data.episode_id || id;
+       state.totalFrames = data.total_frames || (Array.isArray(data.times_sec) ? data.times_sec.length : 0);
+-      state.currentFrame = data.domino_frame_idx !== undefined ? data.domino_frame_idx : 0;
++      const initialFrame = data.domino_frame_idx ?? 0;
++      state.currentFrame = initialFrame;
+       state.customDefenderPos = null;
+       state.pcSurfaceCache = {};
+       state.activeScenario = null;
+@@ -1427,7 +1435,7 @@
+         state.replay.counterfactualMode = false;
+         state.replay.mode = 'full';
+         state.replay.setData(data);
+-        state.replay.seek(state.currentFrame);
++        state.replay.seek(initialFrame);
+       }
+ 
+       const url = new URL(window.location);
+@@ -1445,7 +1453,7 @@
+       fetchEpisodeTacticalAndVideoStatus(state.activeEpisodeId);
+       await restoreActiveScenarioForEpisode(state.activeEpisodeId);
+     } catch (e) {
+-      if (e && e.name === 'AbortError') return;
++      if (seq !== state.episodeLoadSeq || (e && e.name === 'AbortError')) return;
+       console.error('Error loading episode:', e);
+       state.data = null;
+       state.totalFrames = 0;
+@@ -1949,7 +1957,7 @@
+           initWorkstation();
+           return;
+         }
+-        const target = state.activeEpisodeId || ($('#episodeSelect') && $('#episodeSelect').value);
++        const target = state.requestedEpisodeId || ($('#episodeSelect') && $('#episodeSelect').value);
+         if (target) loadEpisode(target);
+         else initWorkstation();
+       });
+--- before_codex/app/static/tempo_pitch_replay.js
++++ after_r2/app/static/tempo_pitch_replay.js
+@@ -75,6 +75,7 @@
+     this.selectedPlayer = null;
+     this.hoveredPlayer = null;
+     this.dragTarget = null;
++    this.dragCausalOnly = Boolean(opts.dragCausalOnly);
+     this.customPositions = {};
+     this.customDefenderPos = null;
+     this.counterfactualMode = Boolean(opts.counterfactualMode);
+@@ -532,18 +533,19 @@
+   TempoPitchReplay.prototype._fetchPitchControlGrid = function (epId, f, isCf, scnId) {
+     var self = this;
+     var key = epId + ':' + f + ':' + (isCf ? 1 : 0) + ':' + (scnId || 'base');
+-    if (this.pcSurfaceCache[key]) return;
+-
+-    this.pcSurfaceCache[key] = { status: 'loading', ppcf: null };
++    var cache = this.pcSurfaceCache;
++    if (cache[key]) return;
++
++    cache[key] = { status: 'loading', ppcf: null };
+     var qs = 'counterfactual=' + (isCf ? 'true' : 'false') + (scnId ? '&scenario_id=' + encodeURIComponent(scnId) : '');
+     fetch('/api/pitch_control/' + encodeURIComponent(epId) + '/' + f + '?' + qs)
+       .then(function (res) { return res.ok ? res.json() : null; })
+       .then(function (json) {
+-        if (!self.data || self.data.episode_id !== epId) return;
++        if (self.pcSurfaceCache !== cache) return;
+         if (!json || json.available === false || !Array.isArray(json.ppcf)) {
+-          self.pcSurfaceCache[key] = { status: 'unavailable', ppcf: null };
++          cache[key] = { status: 'unavailable', ppcf: null };
+         } else {
+-          self.pcSurfaceCache[key] = {
++          cache[key] = {
+             status: 'ready',
+             ppcf: json.ppcf,
+             attAreaM2: json.att_area_m2,
+@@ -555,7 +557,7 @@
+         }
+       })
+       .catch(function () {
+-        self.pcSurfaceCache[key] = { status: 'error', ppcf: null };
++        if (self.pcSurfaceCache === cache) cache[key] = { status: 'error', ppcf: null };
+       });
+   };
+ 
+@@ -1079,6 +1081,13 @@
+     return null;
+   };
+ 
++  TempoPitchReplay.prototype._canDragPlayer = function (hit) {
++    if (!hit || hit.team !== 'def') return false;
++    if (!this.dragCausalOnly) return true;
++    var trackCtx = this.getInterpolatedContext(this.currentFrame, false);
++    return trackCtx && hit.index === trackCtx.causalIdx;
++  };
++
+   TempoPitchReplay.prototype._onPointerDown = function (e) {
+     var rect = this.canvas.getBoundingClientRect();
+     var cx = e.clientX - rect.left;
+@@ -1088,7 +1097,7 @@
+     if (hit) {
+       var sameSelection = this.selectedPlayer && this.selectedPlayer.team === hit.team && this.selectedPlayer.index === hit.index;
+       this.selectedPlayer = sameSelection ? null : hit;
+-      if (hit.team === 'def') {
++      if (this._canDragPlayer(hit)) {
+         this.dragTarget = hit;
+       }
+       if (this.onPlayerSelect) this.onPlayerSelect(this.selectedPlayer);
+@@ -1110,11 +1119,11 @@
+       var newX = bounds.fromX(cx);
+       var newY = bounds.fromY(cy);
+       var pt = [Number(newX.toFixed(2)), Number(newY.toFixed(2))];
+-      this.customPositions[this.dragTarget.index] = pt;
+-
+       var trackCtx = this.getInterpolatedContext(this.currentFrame, false);
+       if (trackCtx && this.dragTarget.index === trackCtx.causalIdx) {
+         this.customDefenderPos = pt;
++      } else {
++        this.customPositions = Object.assign({}, this.customPositions, { [this.dragTarget.index]: pt });
+       }
+ 
+       if (this.onDefenderDrag) {
+@@ -1128,7 +1137,7 @@
+     if ((hover && !this.hoveredPlayer) || (!hover && this.hoveredPlayer) ||
+         (hover && this.hoveredPlayer && (hover.team !== this.hoveredPlayer.team || hover.index !== this.hoveredPlayer.index))) {
+       this.hoveredPlayer = hover;
+-      this.canvas.style.cursor = hover ? (hover.team === 'def' ? 'grab' : 'pointer') : 'default';
++      this.canvas.style.cursor = hover ? (this._canDragPlayer(hover) ? 'grab' : 'pointer') : 'default';
+       this.render();
+     }
+   };
+--- before_codex/docs/PITCH_REPLAY_ACCEPTANCE.md
++++ after_r2/docs/PITCH_REPLAY_ACCEPTANCE.md
+@@ -8,7 +8,7 @@
+ 
+ > **Historical Preservation & Adoption Update (2026-12-12):**  
+ > - **Historical Run 11 verdict preserved:** Run 11 rejection and all historical Run 11 tables/metrics below remain untouched and are *not* retroactively reclassified as visual acceptance.  
+-> - **New owner directive (`product_readiness_062`):** Owner explicitly approved adopting the additive SkillCorner-style `/replay` presentation/interaction as TEMPO's main product pitch replay in Match Center (`/matches`), unified via shared `app/static/skillcorner_replay_core.js` across `TempoPitchReplay` (`/matches`, `/coach`), `/replay` (backward-compatible focused view), `/warroom`, and `/structure`.  
++> - **New owner directive (`product_readiness_062`):** Owner explicitly approved adopting the additive SkillCorner-style `/replay` presentation and interaction in TEMPO Match Center (`/matches`). The shared `app/static/skillcorner_replay_core.js` supports Match Center, the focused `/replay` view, `/warroom`, and `/structure`. Coach receives the episode and scenario handoff.  
+ > - **Pending gate:** Final integrated visual acceptance in Match Center on actual owner match data remains pending owner inspection.    
+ 
+ ---
+--- before_codex/v3/rton/empirical/product_readiness_062/integrated_replay_regression.cjs
++++ after_r2/v3/rton/empirical/product_readiness_062/integrated_replay_regression.cjs
+@@ -292,6 +292,7 @@
+     const st = win.TempoMatchCenter.getState();
+     assert.equal(st.activeEpisodeId, 'ep_1');
+     assert(st.replay, 'TempoPitchReplay instance must be active');
++    assert.equal(st.replay.currentFrame, ep1.domino_frame_idx);
+     assert.equal(getEl('pitchHudBall').textContent, '');
+ 
+     // Step to missing-ball frame 2 -> HUD indicates Ball missing - hidden
+@@ -312,10 +313,51 @@
+     assert.equal(f2.opts.signal.aborted, false);
+     const pB = win.TempoMatchCenter.loadEpisode('ep_1');
+     assert.equal(f2.opts.signal.aborted, true);
++    pendingFetches.at(-1).resolve({ ok: true, status: 200, json: async () => ep1 });
++    await pB;
+     f2.resolve({ ok: true, status: 200, json: async () => ep2 });
+-    pendingFetches.at(-1).resolve({ ok: true, status: 200, json: async () => ep1 });
+     await Promise.all([pA, pB]);
+     assert.equal(win.TempoMatchCenter.getState().activeEpisodeId, 'ep_1');
++    assert.equal(st.replay.currentFrame, ep1.domino_frame_idx);
++
++    const oldLoad = win.TempoMatchCenter.loadEpisode('ep_1');
++    const oldRequest = pendingFetches.at(-1);
++    const newLoad = win.TempoMatchCenter.loadEpisode('ep_2');
++    pendingFetches.at(-1).resolve({ ok: false, status: 503 });
++    await newLoad;
++    oldRequest.resolve({ ok: true, status: 200, json: async () => ep1 });
++    await oldLoad;
++    assert.equal(st.data, null);
++    await getEl('matchesRetryBtn').fire('click');
++    const retry = pendingFetches.at(-1);
++    assert.equal(retry.url, '/api/episode/ep_2');
++    retry.resolve({ ok: true, status: 200, json: async () => ep2 });
++    await new Promise((r) => setImmediate(r));
++    assert.equal(st.activeEpisodeId, 'ep_2');
++
++    const bounds = st.replay.getBounds();
++    const pointerAt = (x, y) => ({ clientX: bounds.toX(x), clientY: bounds.toY(y) });
++    const track = st.replay.getInterpolatedContext(st.replay.currentFrame, false);
++    await getEl('pitchCanvas').fire('pointermove', pointerAt(...track.defCoords[0]));
++    assert.equal(getEl('pitchCanvas').style.cursor, 'pointer');
++    await getEl('pitchCanvas').fire('pointerdown', pointerAt(...track.defCoords[0]));
++    assert.equal(st.replay.selectedPlayer.index, 0);
++    await getEl('pitchCanvas').fire('pointermove', pointerAt(35, 40));
++    assert.equal(st.customDefenderPos, null);
++    assert.equal(st.replay.customPositions[0], undefined);
++    await win.fire('pointerup');
++    await getEl('pitchCanvas').fire('pointerdown', pointerAt(...track.defCoords[1]));
++    await getEl('pitchCanvas').fire('pointermove', pointerAt(70, 40));
++    assert.deepEqual(Array.from(st.customDefenderPos), [70, 40]);
++    await win.fire('pointerup');
++    assert.equal(st.replay.dragTarget, null);
++    st.replay.customDefenderPos = null; // same preview reset performed by Match Center on mode change
++    assert.equal(st.replay._findPlayerAt(bounds.toX(70), bounds.toY(40)), null);
++    assert.equal(st.replay._findPlayerAt(bounds.toX(track.defCoords[1][0]), bounds.toY(track.defCoords[1][1])).index, 1);
++    await getEl('pitchCanvas').fire('pointermove', pointerAt(...track.attCoords[0]));
++    assert.equal(st.replay.hoveredPlayer.team, 'att');
++    await getEl('pitchCanvas').fire('pointerdown', pointerAt(50, 10));
++    assert.equal(st.replay.selectedPlayer, null);
+ 
+     // Scrubber input while playing stops playback cleanly and seeks to the target value
+     win.TempoMatchCenter.startPlayback();
+@@ -554,3 +596,45 @@
+   }
+   replay.destroy();
+ });
++
++test('PPCF draws the selected scenario grid and rejects an old response after reloading', async () => {
++  const TempoPitchReplay = require(path.join(staticDir, 'tempo_pitch_replay.js'));
++  const episode = makeSyntheticEpisode('ep_control');
++  const pending = [];
++  const originalFetch = global.fetch;
++  global.fetch = (url) => new Promise((resolve) => pending.push({ url, resolve }));
++  try {
++    const replay = new TempoPitchReplay({ data: episode, counterfactualMode: true });
++    const calls = [];
++    const ctx = {
++      save() {},
++      restore() {},
++      fillRect(...rect) { calls.push([this.fillStyle, ...rect]); },
++    };
++    const bounds = replay.getBounds();
++    const drawGrid = () => replay._renderPitchControl(ctx, bounds, replay.getInterpolatedContext(0, false));
++    const selectScenario = () => {
++      replay.activeScenario = { episode_id: episode.episode_id, scenario_id: 'scn_test' };
++    };
++    selectScenario();
++    drawGrid();
++    assert.equal(pending[0].url, '/api/pitch_control/ep_control/0?counterfactual=true&scenario_id=scn_test');
++    replay.setData(episode);
++    selectScenario();
++    drawGrid();
++    pending[0].resolve({ ok: true, json: async () => ({ ppcf: [[0.9]] }) });
++    await new Promise((resolve) => setImmediate(resolve));
++    drawGrid();
++    assert.equal(calls.length, 0, 'Old response must not color the new replay');
++
++    pending[1].resolve({ ok: true, json: async () => ({ ppcf: [[0.9, 0.5], [0.1, 0.5]] }) });
++    await new Promise((resolve) => setImmediate(resolve));
++    drawGrid();
++    assert.equal(calls.length, 2, 'Neutral cells stay transparent');
++    assert.match(calls[0][0], /248, 81, 73/);
++    assert.match(calls[1][0], /50, 254, 107/);
++    assert(calls[0][2] > calls[1][2], 'First grid row is at the bottom of the pitch');
++  } finally {
++    global.fetch = originalFetch;
++  }
++});

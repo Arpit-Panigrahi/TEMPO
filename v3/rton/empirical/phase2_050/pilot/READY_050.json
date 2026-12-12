@@ -1,0 +1,235 @@
+{
+  "blockers": [
+    "Source allowlist empty. Verified event-free real index and source admission unavailable.",
+    "Independent real approval bound to source, anchor, prefix, context and exact model artifacts is unavailable.",
+    "Phase 1 preservation approval for the existing .gitignore additions remains pending."
+  ],
+  "dependency_marker_sha256": {
+    "model": "0cfa578a297df3e33425cb27320404da228658d2e024daed9f16bc4afb2b9d70",
+    "source": "8273ef6edd698666b344a371ae6613e4c0975104deed72554a9cd20f0b52379d"
+  },
+  "observed_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "owned_files_sha256": {
+    "PILOT_CONTRACT_050.md": "1ba2b4995c1c5b16a968e5d9d532d2b2631ddcebd61031ec0af5c2003505553c",
+    "SYNTHETIC_EVIDENCE_050.json": "a28ca35dc7e29635fb2111058fdbcf0230e0a687fac2e5aac399eb93caa74a7f",
+    "adapters_050.py": "2370a58a05c0c27046ff327330408781fc6a6ce6c17e0bda75f2be7f28d5049b",
+    "admission_050.py": "9ea090d6ca10d9bed6a43318929eb85851879f97ee7fa6d5fa719129aee1babb",
+    "cli_050.py": "73934f52adc2956f8072fc4fe3ea08b11edf4332ccab27b4ef8e18f117fc5ec0",
+    "coverage_050.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "coverage_050.txt": "7fa062d7ce3eefa44534de7d6b4fa540c395f09b3df18349882e6205e2cbd899",
+    "coverage_collection_red_050.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "coverage_collection_red_050.txt": "a00019b585c6ed983b59498b43da07698ee4affe9bd8815c516b1d1e0a2357f1",
+    "dependencies_050.py": "8b1674f811517c08be8892b403566c234be398401fb66d34ca18be19ea96c0fc",
+    "direct_050.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "direct_050.txt": "8872a203e4bdccc075602b1b07feffc021ad24fb6ed2d9ef83b6052b0ed0b0e4",
+    "forecast_050.py": "afb0277a83b34be9ab711bf1bf3cfcfa5185e6eaabe47e755e0ed8055fa69010",
+    "metrics_050.py": "c054b4951bc093fbedc3cb626e0c6e26368ee96b7a76d0aa31e0707eb73e2ff4",
+    "protocol_050.py": "85314beefe46e133d16fd5b0864bf7d17e5a77f2b3ab33ce9764be7645fa5bc9",
+    "runner_050.py": "0564ee85263ce65598b41518756157cfd3b99b793a37b9a124ca1dab85782cc5",
+    "test_protocol_050.py": "c73c1d49599b7a001ca1de1cf87f30a0b057e42636033bf2dff4f28da25005aa",
+    "test_runner_050.py": "1ee9f61f6352c5f76044e32be9520f770482a58ba564313c5734f15a2998d623",
+    "verify_050.py": "923de97edbf86b1b23979d457024c7fd50c410cb6a594ea7154cdb9051366feb",
+    "watchdog_050.py": "f5497ea4a9b3e6a7ee1e7e8472aa2e100478bb82b3e75cb99b0538fa5abc7de7",
+    "worker_050.py": "1da4310c9cdc33fb999920867aa2b63457a3bd0cc0f09c97a986e6de9598598d"
+  },
+  "phase1_formal_status": "NO_GO_PENDING_OWNER_PRESERVATION_APPROVAL",
+  "public_api": {
+    "cli": "python -B -m v3.rton.empirical.phase2_050.pilot.cli_050",
+    "documented_arguments": "PILOT_CONTRACT_050.md",
+    "run_pilot": "run_pilot(spec, output) -> dict"
+  },
+  "readiness_scope": "file_backed_synthetic_integration_verified",
+  "real_access": {
+    "event_opens": 0,
+    "index_scans": 0,
+    "logical_bytes": 0,
+    "online_prefixes": 0,
+    "payload_opens": 0,
+    "posthoc_windows": 0
+  },
+  "real_pilot_status": "BLOCKED",
+  "schema_version": "rton.empirical.phase2_050.pilot.readiness.v1",
+  "status": "READY",
+  "tests": {
+    "coverage": {
+      "files": {
+        "adapters_050.py": {
+          "covered": 57,
+          "executable": 61,
+          "uncovered": [
+            38,
+            51,
+            71,
+            77
+          ]
+        },
+        "admission_050.py": {
+          "covered": 16,
+          "executable": 22,
+          "uncovered": [
+            14,
+            19,
+            21,
+            24,
+            26,
+            28
+          ]
+        },
+        "cli_050.py": {
+          "covered": 26,
+          "executable": 38,
+          "uncovered": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            44
+          ]
+        },
+        "dependencies_050.py": {
+          "covered": 37,
+          "executable": 39,
+          "uncovered": [
+            28,
+            36
+          ]
+        },
+        "forecast_050.py": {
+          "covered": 49,
+          "executable": 49,
+          "uncovered": []
+        },
+        "metrics_050.py": {
+          "covered": 70,
+          "executable": 74,
+          "uncovered": [
+            15,
+            56,
+            73,
+            78
+          ]
+        },
+        "protocol_050.py": {
+          "covered": 125,
+          "executable": 135,
+          "uncovered": [
+            61,
+            64,
+            87,
+            108,
+            114,
+            129,
+            132,
+            165,
+            167,
+            170
+          ]
+        },
+        "runner_050.py": {
+          "covered": 97,
+          "executable": 122,
+          "uncovered": [
+            36,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            63,
+            84,
+            95,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            129,
+            130
+          ]
+        },
+        "watchdog_050.py": {
+          "covered": 110,
+          "executable": 134,
+          "uncovered": [
+            55,
+            67,
+            68,
+            72,
+            94,
+            113,
+            115,
+            116,
+            117,
+            118,
+            119,
+            124,
+            125,
+            127,
+            136,
+            138,
+            140,
+            141,
+            142,
+            143,
+            157,
+            158,
+            160,
+            162
+          ]
+        },
+        "worker_050.py": {
+          "covered": 176,
+          "executable": 198,
+          "uncovered": [
+            49,
+            56,
+            57,
+            61,
+            62,
+            124,
+            137,
+            143,
+            147,
+            155,
+            163,
+            177,
+            209,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234
+          ]
+        }
+      },
+      "percent": 87.5,
+      "pytest_exit": 0,
+      "worker_trace_count": 6
+    },
+    "coverage_collection_initial_exit": 2,
+    "direct_exit": 0,
+    "direct_passed": 16,
+    "traced_exit": 0,
+    "traced_passed": 16
+  }
+}

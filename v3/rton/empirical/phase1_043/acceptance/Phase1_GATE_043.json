@@ -1,0 +1,699 @@
+{
+  "A_reconciliation": {
+    "path": "v3/rton/empirical/phase1_043/acceptance/review_11bf335edad84ca7a978f46dd8d1858a/R13A_RECONCILIATION_043.json",
+    "sealed_marker_sha256": "0fa04e80ab0bf2d559d093c26d5835070bfab5989cb68d5293d756f3d94dbabf",
+    "sha256": "3a6f173f8e2c4bf1b5729c4c38b037942b93a836066e6e1cf1743960cd3fb669"
+  },
+  "benchmarks": {
+    "dense_close": {
+      "baseline_blocks": 2655,
+      "bounded_anchor_s": 26.87669730000198,
+      "bounded_outer_s": 26.881163400015794,
+      "checkpoint_frames": 195,
+      "frozen_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/dense_close/reference.json",
+      "full_digest_fields": {
+        "match": 12,
+        "total": 12
+      },
+      "job_active_processes_at_exit": 0,
+      "offline_frozen_s": 185.90818789997138,
+      "pairs_per_method": 1512,
+      "pass": true,
+      "peak_job_commit_bytes": 170438656,
+      "raw_semantics_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/raw_semantics_and_streams.json",
+      "retained": [
+        40,
+        64,
+        64
+      ],
+      "runtime_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/dense_close/runtime.json"
+    },
+    "dense_far": {
+      "baseline_blocks": 2664,
+      "bounded_anchor_s": 33.805172199965455,
+      "bounded_outer_s": 33.81183130003046,
+      "checkpoint_frames": 222,
+      "frozen_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/dense_far/reference.json",
+      "full_digest_fields": {
+        "match": 12,
+        "total": 12
+      },
+      "job_active_processes_at_exit": 0,
+      "offline_frozen_s": 184.64070850005373,
+      "pairs_per_method": 1512,
+      "pass": true,
+      "peak_job_commit_bytes": 170835968,
+      "raw_semantics_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/raw_semantics_and_streams.json",
+      "retained": [
+        40,
+        64,
+        64
+      ],
+      "runtime_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/dense_far/runtime.json"
+    },
+    "reachable": {
+      "baseline_blocks": 2160,
+      "bounded_anchor_s": 28.08905439998489,
+      "bounded_outer_s": 28.09310459997505,
+      "checkpoint_frames": 195,
+      "frozen_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/reachable/reference.json",
+      "full_digest_fields": {
+        "match": 12,
+        "total": 12
+      },
+      "job_active_processes_at_exit": 0,
+      "offline_frozen_s": 72.41677080001682,
+      "pairs_per_method": 1161,
+      "pass": true,
+      "peak_job_commit_bytes": 140902400,
+      "raw_semantics_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/raw_semantics_and_streams.json",
+      "retained": [
+        1,
+        64,
+        64
+      ],
+      "runtime_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/reachable/runtime.json"
+    }
+  },
+  "coverage": {
+    "evidence": "v3/rton/empirical/phase1_043/acceptance/review_11bf335edad84ca7a978f46dd8d1858a/coverage_recomputed.json",
+    "executable": 1603,
+    "executed": 1289,
+    "final_worker_pids": [
+      11700,
+      15216,
+      31996,
+      36616,
+      41540,
+      42436,
+      5016,
+      6420
+    ],
+    "fresh_measurement": false,
+    "independent_recomputation": true,
+    "parent_pids": [
+      13260
+    ],
+    "percent": 80.41172800998129
+  },
+  "engineering_verdict": "ENGINEERING_TECHNICAL_PASS_PENDING_OWNER_PRESERVATION_APPROVAL",
+  "formal_phase1_verdict": "NO_GO_PENDING_OWNER_PRESERVATION_APPROVAL",
+  "fresh_tests": {
+    "counts_scope": "fresh node IDs only; no historical aggregate",
+    "distinct_collected": 72,
+    "runs": {
+      "targeted": {
+        "encoding": "utf-16",
+        "exit": 0,
+        "exit_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "leading_hex": "fffe3d003d003d003d003d00",
+        "nul_byte_count": 2924,
+        "passed_nodeids": [
+          "v3/rton/empirical/phase1_043/acceptance/test_review_043.py::test_actual_worker_mid_batch_rejection_is_atomic",
+          "v3/rton/empirical/phase1_043/acceptance/test_review_043.py::test_real_source_gate_observes_zero_open_attempts",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_ack_binds_exact_frame",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[bad_status]",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[bool]",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[duplicate_key]",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[float]",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[order]",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_crash_before_persistence_leaves_no_ack_or_progress",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_duplicate_acks_cannot_advance_next_frame",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_exact_cap_events_are_retained_without_computation[caps0]",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_exact_cap_events_are_retained_without_computation[caps1]",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_exact_cap_events_are_retained_without_computation[caps2]",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_failed_batch_leaves_mapper_unchanged",
+          "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_lost_ack_after_persistence_and_torn_tail",
+          "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_real_source_blocked_before_worker_or_artifact",
+          "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_safe_os_memory_cap",
+          "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[1-None-1-0-0]",
+          "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[2-None-2-0-1]",
+          "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[5-None-5-2-2]",
+          "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[None-2-1-0-0]"
+        ],
+        "sha256": "c3e83e82c83761ff4b4283b65f68508ecac4091dbad72e650b97933fdc7198cf",
+        "summary": "============================= 21 passed in 33.49s ============================="
+      },
+      "untraced_b": {
+        "encoding": "utf-16",
+        "exit": 0,
+        "exit_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "leading_hex": "fffe3d003d003d003d003d00",
+        "nul_byte_count": 6777,
+        "passed_nodeids": [
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_ack_transport_loss_leaves_durable_partial_and_exact_bounds",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_caps_preserve_unknown_source_without_inventing_counts",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_journal_creation_failure_is_terminal_and_never_acknowledged",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[bool_counter]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[delimiter]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[duplicate_key]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[empty]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[float]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[list]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[out_of_order]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[partial_transaction]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[premature_complete]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[truncated]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[wrong_horizon]",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_receiver_budgets_count_sources_not_frames",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_receiver_rejects_unadmitted_and_capped_frames",
+          "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_replay_rejects_torn_chain_and_stale_digest",
+          "v3/rton/empirical/phase1_043/coverage/test_oracle_042.py::test_capped_records_cannot_count_as_computed",
+          "v3/rton/empirical/phase1_043/coverage/test_oracle_042.py::test_crash_after_block_keeps_pair_unknown",
+          "v3/rton/empirical/phase1_043/coverage/test_oracle_042.py::test_frozen_witness_results_and_order",
+          "v3/rton/empirical/phase1_043/coverage/test_oracle_042.py::test_last_record_is_required_for_matrix_completion",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_actual_job_rejects_memory_pressure",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_benchmark_cli_denies_output_outside_runtime",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_benchmark_selects_guarded_synthetic_fixture[dense_close]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_benchmark_selects_guarded_synthetic_fixture[dense_far]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_benchmark_selects_guarded_synthetic_fixture[reachable]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_expired_and_missing_approval",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[[]]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[{\"ack\":1,\"ack\":1}]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[{\"ack\":1}]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[{]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_invalid_batch_leaves_machine_replayable[duplicate]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_invalid_batch_leaves_machine_replayable[identity]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_invalid_batch_leaves_machine_replayable[order]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_invalid_batch_leaves_machine_replayable[type]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_native_trace_cli_executes_worker_empty_request",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_pilot_deadline_precedes_spawn",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_pilot_stops_before_second_anchor_after_shared_deadline",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_public_limits_and_artifact_path_refuse_invalid_requests",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_source_gate_before_spawn",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_watchdog_preserves_only_durable_progress[pause0-0]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_watchdog_preserves_only_durable_progress[pause1-1]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_worker_refuses_lost_ack_or_blocked_source[ack_eof]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_worker_refuses_lost_ack_or_blocked_source[blocked]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_runtime_refuses_missing_optimized_siblings",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_small_real_worker_completion[empty]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_small_real_worker_completion[reachable]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_small_real_worker_completion[witness]",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_unproven_backend_rejected_before_a_worker",
+          "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_watchdog_rejects_malformed_live_worker_frame"
+        ],
+        "sha256": "eb432d7bb3176f4194b7d96f750c697ec9b5d5f1d854d48092a7d12c5b97bd1a",
+        "summary": "============================= 51 passed in 31.33s ============================="
+      }
+    }
+  },
+  "gates": {
+    "A_reconciliation": true,
+    "fresh_tests": true,
+    "isolated_anchor_and_frozen_parity": true,
+    "scoped_preservation": true,
+    "seal_integrity": true,
+    "subprocess_coverage": true
+  },
+  "owner_preservation_approval": false,
+  "phase1_accepted": false,
+  "preservation": {
+    "A_preservation_union_matches": 416,
+    "additional_runtime_scratch": [
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_close",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_close/artifacts",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_close/artifacts/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_close/artifacts/horizon_1_1.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_close/artifacts/horizon_2_1.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_close/artifacts/horizon_2_5.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_close/fixture",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_close/fixture/bench042_dense_close_11v11.arrays.npz",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_close/fixture/bench042_dense_close_11v11.npz_index.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_far",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_far/artifacts",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_far/artifacts/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_far/artifacts/horizon_1_1.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_far/artifacts/horizon_2_1.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_far/artifacts/horizon_2_5.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_far/fixture",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_far/fixture/bench042_dense_far_11v11.arrays.npz",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/dense_far/fixture/bench042_dense_far_11v11.npz_index.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/reachable",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/reachable/artifacts",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/reachable/artifacts/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/reachable/artifacts/horizon_1_1.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/reachable/artifacts/horizon_2_1.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/reachable/artifacts/horizon_2_5.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/reachable/fixture",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/reachable/fixture/bench042_reachable_11v11.arrays.npz",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_benchmark_ei5z7ona/reachable/fixture/bench042_reachable_11v11.npz_index.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/full0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/full0/artifacts",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/full0/artifacts/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/full0/artifacts/horizon_1_1.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/full0/child.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/fullcurrent",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/synthetic0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/synthetic0/fixture",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/synthetic0/fixture/bench042_reachable_11v11.arrays.npz",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/synthetic0/fixture/bench042_reachable_11v11.npz_index.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/syntheticcurrent",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_actual_worker_mid_batch_r0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_actual_worker_mid_batch_r0/artifacts",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_actual_worker_mid_batch_r0/artifacts/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_actual_worker_mid_batch_r0/fixture",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_actual_worker_mid_batch_r0/fixture/bench042_dense_close_11v11.arrays.npz",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_actual_worker_mid_batch_r0/fixture/bench042_dense_close_11v11.npz_index.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_actual_worker_mid_batch_rcurrent",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p0/checkpoint.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p1",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p1/checkpoint.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p2",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p2/checkpoint.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p3",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p3/checkpoint.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p4",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_p4/checkpoint.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_bad_second_event_has_no_pcurrent",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_crash_before_persistence_0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_crash_before_persistence_0/checkpoint.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_crash_before_persistence_current",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_lost_ack_after_persistenc0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_lost_ack_after_persistenc0/checkpoint.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_lost_ack_after_persistenccurrent",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_real_source_blocked_befor0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_real_source_blocked_beforcurrent",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_real_source_gate_observes0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_real_source_gate_observes0/fixture",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_real_source_gate_observes0/fixture/bench042_reachable_11v11.arrays.npz",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_real_source_gate_observes0/fixture/bench042_reachable_11v11.npz_index.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_real_source_gate_observescurrent",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_safe_os_memory_ca0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_safe_os_memory_ca0/memory",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_safe_os_memory_ca0/memory/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_safe_os_memory_cacurrent",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re0",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re0/interrupted",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re0/interrupted/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re1",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re1/interrupted",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re1/interrupted/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re2",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re2/interrupted",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re2/interrupted/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re3",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re3/interrupted",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_re3/interrupted/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/r13c_tests_c8dc9c89776449faa54d9d9d75ca7edf/test_windows_watchdog_exact_recurrent",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/run_892u_c_3",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/run_892u_c_3/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/run_892u_c_3/horizon_2_5.json",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/run_8_8gakgm",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/run_8_8gakgm/checkpoint_frames.log",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/run_etg84_bu",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/run_fz3ah6gh",
+      "v3/rton/empirical/phase1_043/runtime/_worker_scratch/run_fz3ah6gh/checkpoint_frames.log"
+    ],
+    "changed": [],
+    "git": {
+      "ancestor": true,
+      "approved": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+      "diff": "diff --git a/.gitignore b/.gitignore\nindex cb0cb6a..353629d 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -66,3 +66,14 @@ secrets/\n *.cert\n *.crt\n \n+# Raw match XMLs & large >100 MiB NPZ data caches\n+DFL_*_DFL-MAT-J03WMX.xml\n+v2/experiments/reports/v2_001c/cache/\n+v2/experiments/reports/v2_001e_r1/cache/\n+v2/runtime/cache/\n+\n+# Pytest temporary basetemp scratch directories\n+**/_tmp_*/\n+v2/experiments/reports/v2_001b/rton_phase1_041_v2_regression/\n+\n+\n",
+      "expected_observed": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+      "head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+      "new_blob_sha256": "c00ad79149cfaebc819b9634ef6e04f3303f4e0ed7400a94e091c893a3eadc05",
+      "old_blob_sha256": "903a92f3820f9e39a7c7a119bef6bb4e1bdd63a923ba9c8a4ae0b5699dbeeab3",
+      "parents": [
+        "45337adf42b6a40a453b9628059c8e3caf78fc55"
+      ],
+      "subject": "chore: commit TEMPO V2/V3 updates, R11 Phase 1 modules, and acceptance deliverables",
+      "worktree_sha256": "c00ad79149cfaebc819b9634ef6e04f3303f4e0ed7400a94e091c893a3eadc05"
+    },
+    "matched_pre_post_intersection": 6855,
+    "post_bytes": 2141763129,
+    "post_comparisons": {
+      "A_preservation_post": {
+        "expected_count": 416,
+        "matched_count": 415,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "missing": [
+          "v3/rton/empirical/phase1_042/runtime/report_initial_042/report_042.json"
+        ],
+        "missing_count": 1
+      },
+      "A_preservation_pre": {
+        "expected_count": 416,
+        "matched_count": 415,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "missing": [
+          "v3/rton/empirical/phase1_042/runtime/report_initial_042/report_042.json"
+        ],
+        "missing_count": 1
+      },
+      "R11_6088": {
+        "expected_count": 6088,
+        "matched_count": 6087,
+        "mismatch_count": 1,
+        "mismatches": [
+          {
+            "actual": "c00ad79149cfaebc819b9634ef6e04f3303f4e0ed7400a94e091c893a3eadc05",
+            "expected": "903a92f3820f9e39a7c7a119bef6bb4e1bdd63a923ba9c8a4ae0b5699dbeeab3",
+            "path": ".gitignore"
+          }
+        ],
+        "missing": [],
+        "missing_count": 0
+      },
+      "R12A": {
+        "expected_count": 227,
+        "matched_count": 226,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "missing": [
+          "v3/rton/empirical/phase1_042/runtime/report_initial_042/report_042.json"
+        ],
+        "missing_count": 1
+      },
+      "R12B_6327": {
+        "expected_count": 6327,
+        "matched_count": 6326,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "missing": [
+          "v3/rton/empirical/phase1_042/runtime/report_initial_042/report_042.json"
+        ],
+        "missing_count": 1
+      },
+      "R13A": {
+        "expected_count": 160,
+        "matched_count": 160,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "missing": [],
+        "missing_count": 0
+      },
+      "R13B": {
+        "expected_count": 376,
+        "matched_count": 376,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "missing": [],
+        "missing_count": 0
+      },
+      "historical": {
+        "expected_count": 5451,
+        "matched_count": 5451,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "missing": [],
+        "missing_count": 0
+      },
+      "latest": {
+        "expected_count": 465,
+        "matched_count": 464,
+        "mismatch_count": 1,
+        "mismatches": [
+          {
+            "actual": "c00ad79149cfaebc819b9634ef6e04f3303f4e0ed7400a94e091c893a3eadc05",
+            "expected": "903a92f3820f9e39a7c7a119bef6bb4e1bdd63a923ba9c8a4ae0b5699dbeeab3",
+            "path": ".gitignore"
+          }
+        ],
+        "missing": [],
+        "missing_count": 0
+      },
+      "oracle": {
+        "expected_count": 6,
+        "matched_count": 6,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "missing": [],
+        "missing_count": 0
+      },
+      "protected": {
+        "expected_count": 274,
+        "matched_count": 273,
+        "mismatch_count": 1,
+        "mismatches": [
+          {
+            "actual": "c00ad79149cfaebc819b9634ef6e04f3303f4e0ed7400a94e091c893a3eadc05",
+            "expected": "903a92f3820f9e39a7c7a119bef6bb4e1bdd63a923ba9c8a4ae0b5699dbeeab3",
+            "path": ".gitignore"
+          }
+        ],
+        "missing": [],
+        "missing_count": 0
+      }
+    },
+    "post_skips": [
+      {
+        "path": "v3/rton/empirical/phase1_042/runtime/report_initial_042/report_042.json",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 43841217
+      }
+    ],
+    "post_snapshot": "v3/rton/empirical/phase1_043/acceptance/review_11bf335edad84ca7a978f46dd8d1858a/preservation_post.json",
+    "pre_bytes": 2147483357,
+    "pre_skips": [
+      {
+        "path": "v2/experiments/reports/v2_002f/idsse_temporal_dynamics.jsonl",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 13873223
+      },
+      {
+        "path": "v2/experiments/reports/v2_002f/metrica_temporal_dynamics.jsonl",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 7912023
+      },
+      {
+        "path": "v2/experiments/reports/v2_002g/metrica_baseline_candidates.jsonl",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 1346072
+      },
+      {
+        "path": "v2/experiments/reports/v2_002h/idsse_forecast_anchors.jsonl",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 7520143
+      },
+      {
+        "path": "v2/experiments/reports/v2_002h/metrica_forecast_anchors.jsonl",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 3978466
+      },
+      {
+        "path": "v2/experiments/reports/v2_003p/backend/final/DFL-MAT-J03WMX_smoke.json",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 358500
+      },
+      {
+        "path": "v2/experiments/reports/v2_003p/backend/final/metrica_game_1_smoke.json",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 225871
+      },
+      {
+        "path": "v2/experiments/reports/v2_003p/backend/metrica_game_1_smoke.json",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 209838
+      },
+      {
+        "path": "v2/experiments/reports/v2_003p/backend/preservation.json",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 289321
+      },
+      {
+        "path": "v2/experiments/reports/v2_003p/preflight_20261203T060921064512Z.json",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 1195290
+      },
+      {
+        "path": "v2/experiments/reports/v2_003p_r1/run1/preservation_post_600s.json",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 467906
+      },
+      {
+        "path": "v2/experiments/reports/v2_003p_r1/run1/prior_backend_inventory_check.json",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 198650
+      },
+      {
+        "path": "v2/features/temporal.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 23553
+      },
+      {
+        "path": "v2/research/experiments.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 106797
+      },
+      {
+        "path": "v2/research/forecasting_baselines.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 19779
+      },
+      {
+        "path": "v2/research/precursor_baselines.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 10469
+      },
+      {
+        "path": "v2/research/sampling.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 18593
+      },
+      {
+        "path": "v2/tests/test_api_v2.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 10306
+      },
+      {
+        "path": "v2/tests/test_idsse.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 13689
+      },
+      {
+        "path": "v2/tests/test_metrica.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 7734
+      },
+      {
+        "path": "v2/tests/test_r1.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 6040
+      },
+      {
+        "path": "v2/tests/test_research_002a.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 18940
+      },
+      {
+        "path": "v2/tests/test_research_002b.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 15613
+      },
+      {
+        "path": "v2/tests/test_research_002c.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 14419
+      },
+      {
+        "path": "v2/tests/test_research_002d.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 12641
+      },
+      {
+        "path": "v2/tests/test_research_002e.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 9225
+      },
+      {
+        "path": "v2/tests/test_research_002f.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 7352
+      },
+      {
+        "path": "v2/tests/test_research_002g.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 7106
+      },
+      {
+        "path": "v2/tests/test_research_002h.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 7263
+      },
+      {
+        "path": "v2/tests/test_science_003p.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 7454
+      },
+      {
+        "path": "v2/tests/test_science_web_003p.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 2167
+      },
+      {
+        "path": "v2/tests/test_snapshot_003p.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 3106
+      },
+      {
+        "path": "v2/tests/test_web_v2.py",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 44645
+      },
+      {
+        "path": "v2/web/analysis_controller.js",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 11105
+      },
+      {
+        "path": "v2/web/app.js",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 66307
+      },
+      {
+        "path": "v2/web/direction_context.js",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 2647
+      },
+      {
+        "path": "v2/web/event_nav.js",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 17304
+      },
+      {
+        "path": "v2/web/frame_buffer.js",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 16403
+      },
+      {
+        "path": "v2/web/index.html",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 15180
+      },
+      {
+        "path": "v2/web/pitch_geometry.js",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 5967
+      },
+      {
+        "path": "v2/web/pitch_renderer.js",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 14421
+      },
+      {
+        "path": "v2/web/playback_clock.js",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 5750
+      },
+      {
+        "path": "v2/web/science_layer.js",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 2998
+      },
+      {
+        "path": "v2/web/styles.css",
+        "reason": "2GiB_pass_budget_exceeded",
+        "size": 17941
+      }
+    ],
+    "pre_snapshot": "v3/rton/empirical/phase1_043/acceptance/review_11bf335edad84ca7a978f46dd8d1858a/preservation_pre.json",
+    "regression_evidence": {
+      "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_v2_041.exit": {
+        "head_blob_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "worktree_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_v2_041.txt": {
+        "head_blob_sha256": "bb8c2c525ec89fa50e9e05db2384fde8af758d6c0dc40c9ea33d499ae3cc6251",
+        "worktree_sha256": "bb8c2c525ec89fa50e9e05db2384fde8af758d6c0dc40c9ea33d499ae3cc6251"
+      },
+      "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_v3_core_041.exit": {
+        "head_blob_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "worktree_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_v3_core_041.txt": {
+        "head_blob_sha256": "729e123534f0cfcdfc41597143a8a6520b2ce65522adb6ecf718c3ad94b22e53",
+        "worktree_sha256": "729e123534f0cfcdfc41597143a8a6520b2ce65522adb6ecf718c3ad94b22e53"
+      }
+    }
+  },
+  "real_tracking": "BLOCKED_EVALUATION",
+  "reproduce": "& ./v3/rton/empirical/phase1_043/acceptance/run_review.ps1",
+  "review": "R13-C independent acceptance by Codex GPT-6.2 Sol",
+  "schema_version": "rton.empirical.phase1_043.independent_acceptance.v1"
+}

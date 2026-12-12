@@ -1,0 +1,666 @@
+{
+  "experiment_id": "V2_002C_001",
+  "ticket": "V2-002C",
+  "output_class": "ASSUMPTION_CONDITIONAL",
+  "claim_status": "exploratory",
+  "raw_hashes_unchanged_after_run": true,
+  "v2_002a_artifacts_unchanged": true,
+  "runtime_s": 299.994,
+  "peak_memory_bytes": 545783808,
+  "per_match": {
+    "metrica_game_1": {
+      "match_id": "metrica_game_1",
+      "provider": "metrica",
+      "runtime_s": 6.589,
+      "eligible_002a_anchors_checked": 617,
+      "anchor_status_counts": {
+        "evaluated": 617
+      },
+      "baselines": {
+        "velocity_aware": {
+          "home": {
+            "total_candidate_rows_in_distance_scope_checked": 6787,
+            "valid_candidates": 5369,
+            "unavailable_reasons": {
+              "above_max_pass_distance": 1217,
+              "below_min_pass_distance": 201
+            },
+            "proportion_positive_clearance": 0.576271,
+            "clearance_margin_s": {
+              "count": 5369,
+              "median": 0.1803,
+              "q25": -0.5098,
+              "q75": 0.7811,
+              "iqr": 1.2909,
+              "min": -2.4998,
+              "max": 8.4851
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 5369,
+              "median": 0.4537,
+              "q25": -0.3415,
+              "q75": 1.1573,
+              "iqr": 1.4987,
+              "min": -2.4864,
+              "max": 8.7929
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 5069,
+              "median": 0.8099,
+              "q25": 0.1122,
+              "q75": 1.5168,
+              "iqr": 1.4046,
+              "min": -1.2755,
+              "max": 2.6105
+            },
+            "pass_distance_m": {
+              "count": 5369,
+              "median": 21.2481,
+              "q25": 13.241,
+              "q75": 29.2754,
+              "iqr": 16.0344,
+              "min": 1.0184,
+              "max": 39.9974
+            },
+            "active_ball_only": null
+          },
+          "away": {
+            "total_candidate_rows_in_distance_scope_checked": 6787,
+            "valid_candidates": 5367,
+            "unavailable_reasons": {
+              "below_min_pass_distance": 170,
+              "above_max_pass_distance": 1250
+            },
+            "proportion_positive_clearance": 0.595118,
+            "clearance_margin_s": {
+              "count": 5367,
+              "median": 0.2654,
+              "q25": -0.4863,
+              "q75": 0.9171,
+              "iqr": 1.4034,
+              "min": -2.5051,
+              "max": 8.4302
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 5367,
+              "median": 0.4916,
+              "q25": -0.3095,
+              "q75": 1.2343,
+              "iqr": 1.5438,
+              "min": -2.5051,
+              "max": 10.1862
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 5030,
+              "median": 0.7009,
+              "q25": 0.0678,
+              "q75": 1.4313,
+              "iqr": 1.3635,
+              "min": -1.2497,
+              "max": 2.6133
+            },
+            "pass_distance_m": {
+              "count": 5367,
+              "median": 19.9688,
+              "q25": 12.5042,
+              "q75": 28.5793,
+              "iqr": 16.0751,
+              "min": 1.0092,
+              "max": 39.9925
+            },
+            "active_ball_only": null
+          }
+        },
+        "position_only": {
+          "home": {
+            "total_candidate_rows_in_distance_scope_checked": 6787,
+            "valid_candidates": 5369,
+            "unavailable_reasons": {
+              "above_max_pass_distance": 1217,
+              "below_min_pass_distance": 201
+            },
+            "proportion_positive_clearance": 0.26653,
+            "clearance_margin_s": {
+              "count": 5369,
+              "median": -0.5731,
+              "q25": -1.2577,
+              "q75": 0.0464,
+              "iqr": 1.304,
+              "min": -3.3119,
+              "max": 7.5588
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 5369,
+              "median": -0.3262,
+              "q25": -1.0866,
+              "q75": 0.3715,
+              "iqr": 1.4582,
+              "min": -3.3119,
+              "max": 7.8657
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 5369,
+              "median": 1.7707,
+              "q25": 1.1034,
+              "q75": 2.4396,
+              "iqr": 1.3362,
+              "min": 0.0849,
+              "max": 3.3331
+            },
+            "pass_distance_m": {
+              "count": 5369,
+              "median": 21.2481,
+              "q25": 13.241,
+              "q75": 29.2754,
+              "iqr": 16.0344,
+              "min": 1.0184,
+              "max": 39.9974
+            },
+            "active_ball_only": null
+          },
+          "away": {
+            "total_candidate_rows_in_distance_scope_checked": 6787,
+            "valid_candidates": 5367,
+            "unavailable_reasons": {
+              "below_min_pass_distance": 170,
+              "above_max_pass_distance": 1250
+            },
+            "proportion_positive_clearance": 0.310229,
+            "clearance_margin_s": {
+              "count": 5367,
+              "median": -0.4988,
+              "q25": -1.2248,
+              "q75": 0.1088,
+              "iqr": 1.3336,
+              "min": -3.3146,
+              "max": 3.9927
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 5367,
+              "median": -0.2948,
+              "q25": -1.0769,
+              "q75": 0.4149,
+              "iqr": 1.4917,
+              "min": -3.3146,
+              "max": 5.3585
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 5367,
+              "median": 1.6641,
+              "q25": 1.042,
+              "q75": 2.3816,
+              "iqr": 1.3396,
+              "min": 0.0841,
+              "max": 3.3327
+            },
+            "pass_distance_m": {
+              "count": 5367,
+              "median": 19.9688,
+              "q25": 12.5042,
+              "q75": 28.5793,
+              "iqr": 16.0751,
+              "min": 1.0092,
+              "max": 39.9925
+            },
+            "active_ball_only": null
+          }
+        }
+      },
+      "pilot_parameter_sensitivity": [
+        {
+          "ball_speed_mps": 8.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.342723,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": -0.4523,
+            "q25": -1.6332,
+            "q75": 0.3618,
+            "iqr": 1.995,
+            "min": -3.5106,
+            "max": 3.0171
+          }
+        },
+        {
+          "ball_speed_mps": 8.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.342723,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": -0.4499,
+            "q25": -1.6332,
+            "q75": 0.3618,
+            "iqr": 1.995,
+            "min": -3.5106,
+            "max": 3.0173
+          }
+        },
+        {
+          "ball_speed_mps": 12.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.558685,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": 0.1272,
+            "q25": -0.6037,
+            "q75": 0.7449,
+            "iqr": 1.3486,
+            "min": -1.9562,
+            "max": 3.0897
+          }
+        },
+        {
+          "ball_speed_mps": 12.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.558685,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": 0.1296,
+            "q25": -0.6037,
+            "q75": 0.7449,
+            "iqr": 1.3486,
+            "min": -1.9562,
+            "max": 3.0897
+          }
+        },
+        {
+          "ball_speed_mps": 18.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.741784,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": 0.479,
+            "q25": -0.0021,
+            "q75": 0.8991,
+            "iqr": 0.9011,
+            "min": -0.9863,
+            "max": 3.4551
+          }
+        },
+        {
+          "ball_speed_mps": 18.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.746479,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": 0.479,
+            "q25": -0.0006,
+            "q75": 0.8991,
+            "iqr": 0.8997,
+            "min": -0.9863,
+            "max": 3.4551
+          }
+        }
+      ],
+      "artifacts": {
+        "passing_anchors": "v2/experiments/reports/v2_002c/metrica_passing_anchors.jsonl",
+        "passing_candidates": "v2/experiments/reports/v2_002c/metrica_passing_candidates.jsonl",
+        "pilot_example": "v2/experiments/reports/v2_002c/metrica_pilot_example.json"
+      }
+    },
+    "DFL-MAT-J03WMX": {
+      "match_id": "DFL-MAT-J03WMX",
+      "provider": "idsse",
+      "runtime_s": 8.186,
+      "eligible_002a_anchors_checked": 1167,
+      "anchor_status_counts": {
+        "excluded_airborne_ball": 177,
+        "excluded_inactive_ball": 477,
+        "evaluated": 513
+      },
+      "baselines": {
+        "velocity_aware": {
+          "home": {
+            "total_candidate_rows_in_distance_scope_checked": 5643,
+            "valid_candidates": 4513,
+            "unavailable_reasons": {
+              "above_max_pass_distance": 1023,
+              "below_min_pass_distance": 107
+            },
+            "proportion_positive_clearance": 0.555506,
+            "clearance_margin_s": {
+              "count": 4513,
+              "median": 0.1525,
+              "q25": -0.5785,
+              "q75": 0.8093,
+              "iqr": 1.3878,
+              "min": -2.5239,
+              "max": 6.0863
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 4513,
+              "median": 0.3398,
+              "q25": -0.4312,
+              "q75": 1.0971,
+              "iqr": 1.5283,
+              "min": -2.5215,
+              "max": 7.8386
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 4176,
+              "median": 0.8047,
+              "q25": 0.1303,
+              "q75": 1.5351,
+              "iqr": 1.4047,
+              "min": -1.2871,
+              "max": 2.5849
+            },
+            "pass_distance_m": {
+              "count": 4513,
+              "median": 21.3002,
+              "q25": 12.9962,
+              "q75": 29.7851,
+              "iqr": 16.7889,
+              "min": 1.0102,
+              "max": 39.995
+            },
+            "active_ball_only": {
+              "valid_candidates": 4513,
+              "proportion_positive_clearance": 0.555506,
+              "clearance_margin_s": {
+                "count": 4513,
+                "median": 0.1525,
+                "q25": -0.5785,
+                "q75": 0.8093,
+                "iqr": 1.3878,
+                "min": -2.5239,
+                "max": 6.0863
+              }
+            }
+          },
+          "away": {
+            "total_candidate_rows_in_distance_scope_checked": 5643,
+            "valid_candidates": 4410,
+            "unavailable_reasons": {
+              "below_min_pass_distance": 142,
+              "above_max_pass_distance": 1091
+            },
+            "proportion_positive_clearance": 0.534921,
+            "clearance_margin_s": {
+              "count": 4410,
+              "median": 0.1008,
+              "q25": -0.663,
+              "q75": 0.7841,
+              "iqr": 1.4471,
+              "min": -2.4037,
+              "max": 6.3919
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 4410,
+              "median": 0.2989,
+              "q25": -0.5104,
+              "q75": 1.0754,
+              "iqr": 1.5858,
+              "min": -2.4037,
+              "max": 7.3913
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 4113,
+              "median": 0.8636,
+              "q25": 0.1676,
+              "q75": 1.5785,
+              "iqr": 1.4109,
+              "min": -1.2806,
+              "max": 2.5813
+            },
+            "pass_distance_m": {
+              "count": 4410,
+              "median": 21.5706,
+              "q25": 13.4932,
+              "q75": 30.3797,
+              "iqr": 16.8865,
+              "min": 1.0005,
+              "max": 39.9692
+            },
+            "active_ball_only": {
+              "valid_candidates": 4410,
+              "proportion_positive_clearance": 0.534921,
+              "clearance_margin_s": {
+                "count": 4410,
+                "median": 0.1008,
+                "q25": -0.663,
+                "q75": 0.7841,
+                "iqr": 1.4471,
+                "min": -2.4037,
+                "max": 6.3919
+              }
+            }
+          }
+        },
+        "position_only": {
+          "home": {
+            "total_candidate_rows_in_distance_scope_checked": 5643,
+            "valid_candidates": 4513,
+            "unavailable_reasons": {
+              "above_max_pass_distance": 1023,
+              "below_min_pass_distance": 107
+            },
+            "proportion_positive_clearance": 0.268558,
+            "clearance_margin_s": {
+              "count": 4513,
+              "median": -0.5848,
+              "q25": -1.3002,
+              "q75": 0.0371,
+              "iqr": 1.3374,
+              "min": -3.1862,
+              "max": 4.9863
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 4513,
+              "median": -0.418,
+              "q25": -1.167,
+              "q75": 0.2649,
+              "iqr": 1.4319,
+              "min": -3.1862,
+              "max": 5.848
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 4513,
+              "median": 1.775,
+              "q25": 1.083,
+              "q75": 2.4821,
+              "iqr": 1.3991,
+              "min": 0.0842,
+              "max": 3.3329
+            },
+            "pass_distance_m": {
+              "count": 4513,
+              "median": 21.3002,
+              "q25": 12.9962,
+              "q75": 29.7851,
+              "iqr": 16.7889,
+              "min": 1.0102,
+              "max": 39.995
+            },
+            "active_ball_only": {
+              "valid_candidates": 4513,
+              "proportion_positive_clearance": 0.268558,
+              "clearance_margin_s": {
+                "count": 4513,
+                "median": -0.5848,
+                "q25": -1.3002,
+                "q75": 0.0371,
+                "iqr": 1.3374,
+                "min": -3.1862,
+                "max": 4.9863
+              }
+            }
+          },
+          "away": {
+            "total_candidate_rows_in_distance_scope_checked": 5643,
+            "valid_candidates": 4410,
+            "unavailable_reasons": {
+              "below_min_pass_distance": 142,
+              "above_max_pass_distance": 1091
+            },
+            "proportion_positive_clearance": 0.244444,
+            "clearance_margin_s": {
+              "count": 4410,
+              "median": -0.6743,
+              "q25": -1.3757,
+              "q75": -0.0135,
+              "iqr": 1.3622,
+              "min": -3.1763,
+              "max": 4.7526
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 4410,
+              "median": -0.4659,
+              "q25": -1.2317,
+              "q75": 0.2251,
+              "iqr": 1.4568,
+              "min": -3.1556,
+              "max": 5.4493
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 4410,
+              "median": 1.7976,
+              "q25": 1.1244,
+              "q75": 2.5316,
+              "iqr": 1.4072,
+              "min": 0.0834,
+              "max": 3.3308
+            },
+            "pass_distance_m": {
+              "count": 4410,
+              "median": 21.5706,
+              "q25": 13.4932,
+              "q75": 30.3797,
+              "iqr": 16.8865,
+              "min": 1.0005,
+              "max": 39.9692
+            },
+            "active_ball_only": {
+              "valid_candidates": 4410,
+              "proportion_positive_clearance": 0.244444,
+              "clearance_margin_s": {
+                "count": 4410,
+                "median": -0.6743,
+                "q25": -1.3757,
+                "q75": -0.0135,
+                "iqr": 1.3622,
+                "min": -3.1763,
+                "max": 4.7526
+              }
+            }
+          }
+        }
+      },
+      "pilot_parameter_sensitivity": [
+        {
+          "ball_speed_mps": 8.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.362319,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": -0.387,
+            "q25": -1.5978,
+            "q75": 0.3292,
+            "iqr": 1.927,
+            "min": -3.6188,
+            "max": 4.7101
+          }
+        },
+        {
+          "ball_speed_mps": 8.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.362319,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": -0.3861,
+            "q25": -1.5978,
+            "q75": 0.3297,
+            "iqr": 1.9275,
+            "min": -3.6188,
+            "max": 4.7101
+          }
+        },
+        {
+          "ball_speed_mps": 12.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.601449,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": 0.1654,
+            "q25": -0.5013,
+            "q75": 0.7244,
+            "iqr": 1.2257,
+            "min": -2.0085,
+            "max": 4.7518
+          }
+        },
+        {
+          "ball_speed_mps": 12.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.608696,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": 0.1654,
+            "q25": -0.4943,
+            "q75": 0.7244,
+            "iqr": 1.2187,
+            "min": -2.0069,
+            "max": 4.7518
+          }
+        },
+        {
+          "ball_speed_mps": 18.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.797101,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": 0.5985,
+            "q25": 0.1477,
+            "q75": 0.9097,
+            "iqr": 0.762,
+            "min": -0.9822,
+            "max": 4.7795
+          }
+        },
+        {
+          "ball_speed_mps": 18.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.804348,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": 0.6032,
+            "q25": 0.1477,
+            "q75": 0.9097,
+            "iqr": 0.762,
+            "min": -0.9714,
+            "max": 4.7795
+          }
+        }
+      ],
+      "artifacts": {
+        "passing_anchors": "v2/experiments/reports/v2_002c/idsse_passing_anchors.jsonl",
+        "passing_candidates": "v2/experiments/reports/v2_002c/idsse_passing_candidates.jsonl",
+        "pilot_example": "v2/experiments/reports/v2_002c/idsse_pilot_example.json"
+      }
+    }
+  }
+}

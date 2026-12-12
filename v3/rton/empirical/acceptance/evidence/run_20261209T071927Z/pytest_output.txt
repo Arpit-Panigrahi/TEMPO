@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.0.3, pluggy-1.6.0 -- C:\Python314\python.exe
+rootdir: C:\Users\arpit\Desktop\fcie
+configfile: pyproject.toml
+plugins: anyio-4.12.1, platformdirs-4.13.3, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 13 items
+
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_valid_prefix_handoffs_and_source_frame_id_consistency PASSED [  7%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_adversarial_prefix_malformed_future_cutoff_numeric_and_events PASSED [ 15%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_prefix_quality_positive_control_and_gross_spike_rejection PASSED [ 23%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_no_false_inference_labels_or_flag_forcing_on_frozen_gate PASSED [ 30%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_lattice_ties_even_and_cv_sample_selection PASSED [ 38%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_deterministic_seed3504_ranking_and_permutations PASSED [ 46%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_nine_worlds_shared_focal_and_no_defender_dependent_universe PASSED [ 53%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_exact_physics_two_pass_c_equals_a_tangent_capture_and_dwell PASSED [ 61%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_horizon_04_zero_twopass_proof PASSED [ 69%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_1cm_focal_perturbation_collapse_and_r07d_nuance_counterexample PASSED [ 76%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_canonical_key_collinear_and_endpoint_dedup PASSED [ 84%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_matched_schedule_unknown_bounds_and_resource_ceilings PASSED [ 92%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_lazy_harness_and_mock_reader_io_proof PASSED [100%]
+
+============================= 13 passed in 0.90s ==============================

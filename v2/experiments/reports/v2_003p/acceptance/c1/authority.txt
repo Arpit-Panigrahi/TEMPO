@@ -1,0 +1,608 @@
+PAGE 2
+Decision TEMPO V2 choice Reason
+Primary product One full-pitch analysis
+workspace
+Professional analysis products emphasize
+synchronized video/data/timelines, tagging,
+notes, filtering and presentation rather than
+fragmented dashboards. 
+Primary research
+question
+Detect and rank precursor
+structural breakdowns
+without conditioning on a
+later shot/goal
+Makes the problem falsifiable and removes the
+biggest leakage in the earlier shot-centred
+workflow.
+“Causal”
+language
+Reserved for identified causal
+estimands only
+Counterfactual simulation alone is not
+identification; exchangeability, positivity,
+consistency and interference remain central
+problems. 
+Counterfactual
+output
+Model-based alternative
+scenario, never “what really
+would have happened”
+Multi-agent response is inherently uncertain and
+depends on unobserved intentions and adaptive
+opponents. 
+Data priority
+Add the seven-match DFL/
+IDSSE set before advanced
+modeling
+It provides complete, synchronized official
+tracking and events at 25 Hz under CC BY 4.0,
+while even its authors caution that seven matches
+are insufficient for broad generalization. 
+First learned
+model
+None until labels and
+baselines exist
+Strong physics/rule/statistical baselines are
+available and interpretable; sophisticated models
+should earn their complexity empirically. 
+Architecture Python modular monolith +
+browser client
+Fits local CPU-first use and avoids the 27-service
+architecture before workload requires it.
+Visualization
+Reuse a proven pitch/data
+layer , but own the analyst
+workflow
+SkillCorner provides an MIT-licensed browser
+tracking viewer; PitchKit, mplsoccer , floodlight
+and kloppy provide useful open foundations. 
+V1 Freeze and preserve V1 remains the reproducible baseline against
+which V2 must demonstrate improvement.
+A successful TEMPO V2 does five things exceptionally well: it replays the actual full match correctly; it
+lets an analyst identify and annotate a sequence; it computes transparent spatial/structural evidence
+without future leakage; it proposes and ranks candidate precursor moments against strong baselines; and
+it compares a small number of physically plausible alternative decisions while exposing uncertainty and
+model assumptions. Everything else is later .
+The following are explicit non-goals for the V2 MVP: video computer vision reconstruction; real-time live-
+match inference; scouting; sports-science telemetry; season dashboards; automated training
+recommendations; general-purpose Coach AI; RL agents; 3D replay; graph databases; microservices; cloud
+deployment; commercial pricing; “root cause player” assertions; do-calculus claims; and generative tactical
+recommendations. Those are not rejected forever—they are rejected until the core evidence pipeline works.
+4
+5
+6
+7
+8
+9
+2
+PAGE 3
+Product specification: one analyst workspace
+The best precedent is not another dashboard grid. Hudl Sportscode centres analysis around video, timeline
+instances, labels, notes, synchronized data, scripting and telestration; Catapult MatchTracker describes
+workflows combining data, filtering, tagged sequences, notes and review; Metrica’s commercial tools
+similarly emphasize tagging, tracking, visual analysis and presentation.  TEMPO should borrow the 
+workflow logic, not imitate proprietary visual design or claim equivalent commercial capability.
+The primary analyst job is:
+“Show me the sequence where our defensive structure first became meaningfully vulnerable,
+explain what changed in observable terms, let me inspect alternative interpretations, and let
+me test one plausible alternative decision without pretending the simulation is ground truth.”
+The exact primary workflow is:
+Open match → see one full pitch, match clock, possession/event timeline, data-quality state.
+Navigate → search or scrub to a possession, transition, final-third entry, shot, turnover or analyst
+annotation.
+Inspect factual state → player/ball positions, observed velocities, possession, pitch direction,
+missingness, event alignment.
+Inspect descriptive state → team width/depth, line heights, compactness, control/arrival fields,
+passing lanes, nearest-defender relations.
+Run precursor detector → candidate moments appear as ranked timeline markers, with features
+that moved and confidence/uncertainty.
+Annotate → analyst accepts, rejects, marks ambiguous, or creates a different precursor; mechanism
+tags are recorded independently of model output.
+Compare → analyst selects one player and a constrained alternative action such as “hold line,” “delay
+press,” “cover inside,” or a target region rather than dragging a player arbitrarily.
+Simulate → observed state remains fixed until intervention time; multiple model rollouts show
+plausible response envelopes and the change in descriptive/predictive quantities.
+Conclude → export a compact evidence card containing factual observations, model outputs, analyst
+annotation, uncertainty and assumptions.
+A concrete sequence should look like this:
+Match  J03WMX
+Period 2 | 63:41.20 | Home possession
+Observed
+  Ball: (54.8 m, 31.4 m)
+  Away #6: (49.1 m, 29.7 m), vx = -1.2 m/s, vy = 0.4 m/s
+  All positions valid; ball observed
+  Event: progressive pass at 63:43.04
+Candidate precursor
+10
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+3
+PAGE 4
+  63:41.76
+  Evidence:
+    defensive-line depth change       +2.3 m
+    central gap                       +1.8 m
+    receiver arrival margin           +0.42 s
+    local control probability         0.44 → 0.61
+  Detector confidence: moderate
+  No future event features used
+Analyst annotation
+  "6 jumps to press; 8 fails to cover inside"
+  Label: structural breakdown
+  Alternative interpretation: press trigger valid, cover response late
+Model-based intervention
+  constrain #6 to remain within 1.0 m of line for 0.8 s
+  opponent and teammates allowed to react under baseline policy
+Comparison
+  50 sampled rollouts
+  pass-reception probability: observed-model 0.68
+                             intervention-model median 0.49 [0.37,0.61]
+  defensive gap at +1.5 s: observed 6.4 m
+                            intervention median 4.8 m [4.1,5.9]
+Claim level
+  FACT: observed locations and event
+  DESCRIPTIVE: gap/control calculations
+  PREDICTIVE: reception probability
+  HYPOTHETICAL: intervention rollouts
+  CAUSAL: not identified
+Those numbers are an interface example, not experimental findings.
+The single-workspace wireframe should be:
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Match ▾  P2 63:41.76     ◀ 1f  ▶  Play  0.5× 1× 2×   Search/Jump         │
+├──────────────────────────────────────────────────────────────┬───────────────┤
+│                                                              │ EVIDENCE      │
+│                    FULL TACTICAL PITCH                       │               │
+│                                                              │ FACTUAL       │
+│     observed players • ball • selected player • trails       │ position      │
+│     optional: arrival/control / lines / lanes / relations     │ velocity      
+│
+│                                                              │ validity      │
+4
+PAGE 5
+│                                                              │               │
+│                                                              │ DESCRIPTIVE   │
+│                                                              │ width/depth   │
+│                                                              │ gaps/control  │
+│                                                              │               │
+│                                                              │ HYPOTHETICAL  │
+│                                                              │ intervention  │
+│                                                              │ rollouts      │
+├──────────────────────────────────────────────────────────────┴───────────────┤
+│ TIMELINE                                                                     │
+│ events ──────────│turnover│────────pass──────────shot──────────────────────  │
+│ model  ─────△────────────△────★────────────────────────────────────────────  │
+│ analyst ────────────────[breakdown]────────────────────────────────────────  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Sequence notes | mechanism tags | Accept / Reject / Ambiguous | Compare      │
+└──────────────────────────────────────────────────────────────────────────────┘
+There are only four interaction modes: Replay, Inspect, Annotate, Compare. Mode changes must be
+explicit. A hypothetical trajectory must never visually overwrite an observed trajectory. Observed data use
+solid marks; predictions use dashed envelopes; interventions use a separate labelled layer . Missing
+observations must be rendered as unavailable or extrapolated according to provenance, never silently held
+or invented.
+The UI data contract should revolve around a single immutable FrameState :
+FrameState
+  match_id
+  period
+  frame_id
+  timestamp_s
+  attacking_direction
+  possession_team: optional
+  ball:
+    xy_m
+    z_m: optional
+    observed: bool
+    source
+  players[stable_player_id]:
+    team_id
+    xy_m
+    velocity_mps
+    observed: bool
+    on_pitch: bool
+  events[]
+  quality_flags[]
+  provenance
+5
+PAGE 6
+DerivedFrame
+  source_frame_key
+  feature_version
+  spatial_features
+  relational_features
+  uncertainty
+  future_information_used: false
+CandidateMoment
+  sequence_id
+  t_candidate
+  score
+  components
+  model_version
+  calibration_state
+  evidence_window
+  label_status
+Scenario
+  factual_frame_key
+  intervention_time
+  intervention_definition
+  simulator_version
+  seed
+  rollout_count
+  outputs
+  uncertainty
+The visual acceptance gate is deliberately stronger than “tests pass.” At 1920×1080, 1440×900 and
+1280×720, the whole pitch must remain usable without horizontal scrolling; the ball must be visibly distinct
+from all players; shirt/team identity must remain legible; 25 Hz source frames must map to the correct
+clock; one-frame stepping must advance exactly one source frame; seeking to a known source frame must
+reproduce player and ball coordinates within the renderer’s numerical tolerance; the user must complete
+“open match → find event → inspect precursor → annotate → compare intervention” without navigating to
+another page. The user must personally approve the rendered workspace before additional frontend
+surfaces are built.
+For the pitch layer , SkillCorner’s viewer should be treated as a reference and reusable source, not as
+the product itself. Its current open-data viewer supports browser playback, 0.25×–4× speed, 2D pitch
+rendering, Voronoi/pitch-control overlays, roster and inspection, and the repository’s software license is
+MIT.  PitchKit is particularly attractive for V2 because it is browser-native, handles several football
+coordinate systems and exposes Metrica and SkillCorner data providers; mplsoccer is the mature Python
+visual reference; kloppy and floodlight are stronger candidates for ingestion/standardization than for
+defining the final UX.  The integration decision should therefore be: standardize data server-side;
+render with a browser-native pitch component; borrow interaction ideas from open viewers; do not
+embed an upstream viewer as an isolated second product.
+11
+12
+6
+PAGE 16
+in memory, where nodes are active players plus ball, and edges are generated from a declared rule: k-
+nearest, Delaunay, marking candidate, pass-lane relation or ball-carrier relation. The adjacency rule itself is
+versioned. Recent shape-graph work demonstrates the value of spatial network representations while
+avoiding the assumption that a graph database is necessary. 
+The experiment registry must store: experiment ID; git revision; dirty-state indicator; dataset manifest/hash;
+match split; sampling policy; feature version; label version; model configuration; random seeds; metrics by
+match; artifact paths; runtime; machine information; and a claim-status field ( exploratory , 
+replicated , held_out , external_test ). No headline result should exist without a registry entry.
+The migration map is:
+V1 area V2 decision
+Canonical world-state
+concepts Reuse conceptually, verify contracts and tests
+Metrica adapter Reuse only after parity tests; add IDSSE/SkillCorner adapters
+Past-only kinematics Reuse if independently verified
+Spatial geometry primitives Reuse after unit/invariance tests
+Existing “pitch control” Rename baseline accurately; compare with literature implementation
+Episode catalogue Replace editorial episode-first design with full-match sequence
+sampler
+Domino detector Archive as baseline; do not evolve directly
+Existing temporal graph Archive/benchmark; redesign from explicit edge definitions
+Existing reactive simulator Keep as baseline only
+Existing frontend pages Freeze in V1
+/replay  experiment Reuse upstream lessons/assets where license permits; not as V2 UX
+Coach/LLM Defer
+Admin/enterprise workflows Defer
+The public V1 README currently makes much stronger claims—“Causal Root,” “SCM,” specific counterfactual
+mitigation, and “William Spearman (2018) PPCF Engine”—than V2 should allow unless reproduced and
+validated.  V2 should enforce output classes in every API and export:
+OBSERVED
+    direct data or synchronized event
+G=t (V,E,X,E )t t t t
+attr
+24
+36
+16
+PAGE 17
+DESCRIPTIVE
+    deterministic transformation of observations
+PREDICTIVE
+    learned/statistical estimate with calibration metadata
+HYPOTHETICAL
+    simulator output under explicit intervention
+CAUSAL
+    disabled unless an estimand and identification strategy are documented
+For the Intel Core Ultra 9 185H laptop, the targets should be practical rather than marketing claims: full-
+match ingestion runs offline; frame retrieval feels instantaneous; common spatial overlays render
+interactively; sequence feature computation can be cached; baseline evaluation completes in minutes
+rather than hours where feasible; deep models are not admitted if routine experimentation requires
+unavailable GPU infrastructure. These are design budgets to measure, not claimed current performance.
+Dependency policy should pin exact versions and licenses. Raw match data stays local. The browser should
+make no external network calls during analysis. Optional LLM narration should remain absent from the
+research MVP because it adds no evidence and can blur the provenance boundary. Public datasets should
+retain their attribution and license metadata alongside dataset manifests. Metrica’s public sample has
+attribution guidance but a less explicit licensing posture than DFL CC BY 4.0 or SkillCorner’s MIT-licensed
+software, so redistribution decisions must be source-specific. 
+Gated implementation and experimental roadmap
+The roadmap is conditional: a failed gate changes the research direction instead of being hidden by another
+frontend feature.
+Gate Artifact Acceptance Go/no-go
+Evidence
+foundation
+Dataset inventory +
+canonical schema + one
+synchronized replay
+Known frames match provider
+coordinates/events; missingness
+and direction verified
+No research
+modeling if parity
+fails
+Analyst
+construct
+Annotation UI +
+handbook + pilot labels
+Reviewers can apply breakdown
+labels consistently and timing
+disagreement is measurable
+Redefine construct
+if labels are
+unstable
+Baseline
+benchmark
+Full-match outcome-blind
+sampler + B0–B3
+No shot-conditioning; match-
+level metrics; reproducible
+registry
+No ML if simple
+baselines are
+already adequate
+Precursor
+model
+Interpretable predictive
+model
+Held-out-match improvement
+over strongest baseline;
+calibration reported
+Reject model if gain
+is unstable
+37
+17
+PAGE 18
+Gate Artifact Acceptance Go/no-go
+Forecast
+benchmark Four trajectory baselines Identical windows; ADE/FDE and
+physical feasibility
+No scenario engine
+if forecasting
+invalid
+Scenario
+prototype
+One intervention type
+with uncertainty
+Prefix identity; intervention
+provenance; multiple response
+rollouts; no causal wording
+Keep descriptive
+only if sensitivity is
+high
+Product slice Unified analyst
+workspace
+User completes primary
+workflow and approves visual
+experience
+No more pages
+before approval
+The first two-week work programme should be extremely concrete.
+Day Work Deliverable
+1 Freeze V1 reference and write V2 decision record;
+no code migration yet V2 charter + baseline revision reference
+2 Build dataset/license manifest from local
+holdings and intended public sources datasets_manifest.yaml  specification
+3 Define canonical Match , Frame , 
+PlayerState , BallState , Event  contracts Schema document + invariants
+4 Specify parity fixtures from known Metrica and
+IDSSE frames/events Golden-fixture plan
+5 Build/verify adapter test design Provider-normalization acceptance report
+6 Define tactical-breakdown construct and
+annotation handbook Annotation v0.1
+7 Build paper prototype of single workspace; user
+reviews pitch/timeline/evidence arrangement Signed visual decision
+8 Define full-match exposure sampler and leakage
+rules Sampling specification
+9 Define B0–B3 baselines and metrics Benchmark protocol
+10 Annotate a small blind pilot from multiple full-
+match regions Pilot label set
+11 Review disagreements and update handbook Annotation v0.2
+12 Run conceptual dry audit of evaluation pipeline
+and match splits Pre-registration style protocol
+13 Specify implementation tickets for the first
+vertical slice Bounded tickets
+18
+PAGE 19
+Day Work Deliverable
+14 Go/no-go review Decision: implement / redefine construct /
+acquire more data
+The first two weeks should not contain GNN training, RL, a new Coach page, enterprise dashboards or a
+counterfactual engine.
+The 90-day plan is conditional:
+Days 1–30: evidence layer. Normalize at least Metrica + IDSSE; establish frame/event parity; implement
+simple replay; create annotation workflow; annotate an initial outcome-blind corpus; establish B0–B3
+precursor baselines. The research artifact is a reproducible benchmark report, even if the result is “the
+proposed features do not beat largest-gap change.”
+Days 31–60: precursor model. Only if the labels are stable, evaluate logistic regression and a small tree-
+based model against B0–B3 with grouped match validation, ablations and calibration. Add shape/relational
+features only when an ablation demonstrates need. The artifact is a proper held-out-match precursor-
+detection report.
+Days 61–90: forecast and one intervention. Build stationary, CV, acceleration-limited and reactive
+forecasts; evaluate ADE/FDE/physical constraints; only if one forecast is adequate at short horizons
+introduce one constrained intervention. Integrate this into the single workspace. The artifact is a scenario-
+validity report plus the first user-approved vertical product slice.
+The prioritized backlog is simple:
+Priority Items
+Must
+canonical data contract; IDSSE adapter; full-match sampler; annotation protocol;
+replay parity; simple structural features; baseline detector; grouped evaluation; single
+workspace
+Should SkillCorner adapter/domain test; pass-accessibility surface; shape-graph descriptors;
+calibrated simple ML; short-horizon reactive simulator; export evidence card
+Later learned GNN trajectory model; EPV integration; retrieval of similar situations; video
+synchronization; advanced scenario generation
+Explicitly
+deferred
+RL; generative world model; LLM Coach; microservices; Neo4j; cloud; 3D; automated
+“causal root”; commercial scouting
+Resource expectations should stay modest. The V2 foundation can be developed and evaluated locally with
+Python scientific tooling and browser rendering. Large learned models such as SoccerMap-style surfaces,
+graph trajectory models or diffusion world models require orders of magnitude more training examples
+than the current one-match context and are not justified merely because papers demonstrate them on
+substantially larger proprietary or specialized datasets. SoccerMap and tracking-based EPV were developed
+19
+PAGE 20
+with high-frequency tracking and, in the EPV work, hundreds of matches; Graph Imputer used 105 matches.
+The risk register is:
+Risk Consequence Mitigation / stop rule
+Breakdown construct not
+reproducible
+Research target
+meaningless Independent annotation before modeling
+Too few matches Overfit claims Descriptive/benchmark-only language; add
+DFL and external test
+Provider coordinate
+mistakes Invalid features Golden parity fixtures and direction tests
+Event/tracking
+misalignment Wrong labels Explicit synchronization tolerance and audit
+plots
+Future leakage Inflated detector
+performance Past-only feature contract enforced in tests
+Outcome-conditioning “Detector” only finds
+known shots Full-match exposure sampling
+Simulator unrealistic False tactical stories Forecast benchmark before interventions
+Unobserved intent/
+confounding
+False causal
+interpretation
+Model-based language; causal output
+disabled
+Frontend consumes project Research stagnates One approved vertical slice only
+Agent fabricates progress False confidence Independent reviewer + exact artifacts/
+commands
+The decision log should begin with five immutable V2 decisions: single analyst persona; single
+workspace; outcome-blind precursor detection; no causal claim from simulation; no advanced model
+before baseline/annotation gate.
+Agent usage should also change. ChatGPT’s role is problem definition, literature synthesis, mathematical
+contract, acceptance criteria and synthesis of independent review. Codex/Antigravity should receive one
+bounded ticket at a time. Every ticket must identify exact inputs, allowed files, expected outputs, tests,
+empirical metrics and evidence artifacts. A separate reviewer inspects source and results. Agents may not
+claim that a metric was obtained unless the actual command output exists; may not weaken tests to pass;
+may not silently substitute synthetic data for real data; may not redesign the product while implementing a
+research primitive; and may not transform “model changed output” into “causal effect.”
+38
+20
+PAGE 21
+Exact first implementation ticket, acceptance criteria and
+bibliography
+Ticket: V2-001 — Canonical Full-Match Evidence Slice
+Objective: build the smallest vertical V2 slice that proves TEMPO can represent, replay and inspect factual
+match state correctly before any Domino/causal modeling.
+Inputs: one existing local Metrica match and one IDSSE match; provider documentation; V2 canonical
+schema; no network calls during runtime after data is locally available.
+Allowed implementation scope: provider adapter; canonical frame representation; validation; local frame
+API; one pitch view; play/pause/frame-step/scrub; factual evidence panel. No pitch control, detector ,
+simulator , Coach, graphs, ML or new navigation.
+Required output: opening the V2 workspace loads a match and renders the actual 22-player/ball state
+where available; the user can scrub a full half, inspect a selected player , jump to a known event and see
+data-quality/provenance flags.
+Acceptance checklist:
+Provider frame ID, period and source timestamp map deterministically to one canonical key.
+Positions are in metres and pitch dimensions are explicit.
+Team attacking direction is explicit, reversible and tested at half changes.
+Stable player IDs survive every frame in which the player is on the pitch.
+Substitutions/on-pitch state do not become (0,0)  pseudo-players.
+Missing ball/player coordinates remain missing with source flags.
+Velocity is tagged with the method that produced it; past-only derivation cannot access .
+Ten golden source frames from each provider reproduce provider coordinates within declared
+floating-point tolerance.
+At least three synchronized source events jump to the intended canonical time/frame within a
+predeclared tolerance.
+One-frame forward/backward controls move exactly one source frame.
+1× playback reflects provider timing rather than browser-render frequency.
+Pitch, players and ball remain readable at 1920×1080, 1440×900 and 1280×720.
+Ball is visually distinguishable from players at every accepted scale.
+No tactical overlay may hide the raw factual state because none exists in this ticket.
+Browser console has no uncaught exceptions during a 10-minute interaction test.
+Runtime makes no external HTTP requests.
+A screenshot set covers desktop replay, selected-player inspection, missing-data state and event
+jump.
+A machine-readable validation report includes dataset hash, source frame, canonical frame and
+coordinate deltas.
+User performs the final visual acceptance; passing automated tests alone does not close the ticket.
+• 
+• 
+• 
+• 
+• 
+• 
+• t+1
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+21
+PAGE 22
+Go/no-go: V2-002 cannot begin until this ticket passes. If it fails on coordinate, clock, identity or
+missingness parity, no research model may be implemented.
+The research foundation for that decision is strong. Metrica provides synchronized sample tracking/events;
+IDSSE provides seven complete official synchronized tracking/event matches under CC BY 4.0; SkillCorner
+provides a useful 10-match broadcast-tracking external source; kloppy and floodlight offer open provider-
+standardization tooling; PitchKit, mplsoccer and the SkillCorner viewer provide credible visualization
+references. 
+Selected bibliography and verified sources. Spearman et al., Physics-Based Modeling of Pass Probabilities in
+Soccer (MIT Sloan, 2017), provides the physics-based pass/control baseline and reported held-out pass-
+recipient results.  Spearman, Beyond Expected Goals (MIT Sloan, 2018), develops off-ball opportunity
+analysis around pitch control.  Fernández & Bornn, SoccerMap (ECML-PKDD 2020, DOI
+10.1007/978-3-030-67670-4_30), provides full-field pass probability surfaces.  Fernández, Bornn &
+Cervone, A framework for the fine-grained evaluation of the instantaneous expected value of soccer possessions
+(Machine Learning, 2021, DOI 10.1007/s10994-021-05989-6), provides tracking-based decomposed EPV and
+documents its 633-match dataset.  Singh’s xT exposition defines the event-level expected-threat
+formulation and its simplifying assumptions.  Rudolph & Brefeld, Modeling Conditional Dependencies in
+Multiagent Trajectories (AISTATS 2022), provides a graph-aware joint trajectory model.  the Graph
+Imputer work in Scientific Reports evaluates multi-agent football trajectory imputation over 105 matches. 
+ TacticAI (Nature Communications, 2024) demonstrates a carefully delimited AI tactical assistant in the
+corner-kick domain rather than generic open-play causal intelligence.  Bassek et al., An integrated
+dataset of spatiotemporal and event data in elite soccer (Scientific Data, 2025, DOI 10.1038/s41597-025-04505-
+y), is the recommended primary V2 benchmark dataset.  Hernán & Robins, Causal Inference: What If,
+provides the causal-identification framework that TEMPO should use to discipline, rather than decorate, its
+causal language. 
+The resulting V2 is deliberately less grandiose than the original 27-module vision, but scientifically stronger: 
+one trustworthy world state, one clearly defined analyst problem, one outcome-blind benchmark,
+one falsifiable detector, one validated forecasting ladder, one constrained scenario mechanism and
+one excellent workspace. Only after those pieces survive independent evaluation should TEMPO attempt
+the broader ambition of causal tactical intelligence.
+GitHub
+https://raw.githubusercontent.com/Arpit-Panigrahi/TEMPO/main/docs/TEMPO_Research_Vision_Document.md
+GitHub - Arpit-Panigrahi/TEMPO: TEMPO: Tactical Emergence & Multi-agent Predictive Orchestrator ·
+GitHub
+https://github.com/Arpit-Panigrahi/TEMPO
+Performance analysis software | Hudl Sportscode
+https://www.hudl.com/products/sportscode?utm_source=chatgpt.com
+Causal Inference: What If (the book) — Miguel Hernán
+https://miguelhernan.org/whatifbook?utm_source=chatgpt.com
+Modeling Conditional Dependencies in Multiagent Trajectories
+https://proceedings.mlr .press/v151/rudolph22a.html
+39
+16
+17
+18
+19
+20
+21
+22
+23
+7
+40
+1 2 34
+3 36
+4 10
+5 15 40
+6 21
+22

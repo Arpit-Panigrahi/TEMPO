@@ -1,0 +1,296 @@
+{
+  "ledger": {
+    "anchor_key": "synth_idsse_like_01|1|12500",
+    "cap_omissions": 0,
+    "considered": 114200,
+    "duplicate_aliases": [],
+    "duplicates": 0,
+    "eligible": 0,
+    "enumeration": "exhaustive ordered distinct-adjacent focal actors and strictly ordered 1/20 s grid timings",
+    "excluded_count": 114200,
+    "exclusion_log_contract": "Compact bounded ledger: counts + up to 3 exact rational inequality witnesses per exclusion reason + deterministic SHA-256 stream digest over compact canonical JSON lines ({chain,reason,times,witness}); full per-tuple stream available via optional exclusion_sink without unbounded in-memory materialization.",
+    "exclusion_stream_digest_sha256": "eeefc2f3b2ea6ebb2b902b08b6711faa51186e5a131f0156857d54611f79e539",
+    "exclusion_witness_cap_per_reason": 3,
+    "exclusion_witnesses": {
+      "FINAL_DWELL": [
+        {
+          "chain": [
+            "home_01",
+            "home_02",
+            "home_01"
+          ],
+          "reason": "FINAL_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "17/20"
+            ]
+          ],
+          "witness": {
+            "h": "1/1",
+            "lhs": "3/20",
+            "predicate": "h - u_last >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "u_last": "17/20"
+          }
+        },
+        {
+          "chain": [
+            "home_01",
+            "home_02",
+            "home_01"
+          ],
+          "reason": "FINAL_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "9/10"
+            ]
+          ],
+          "witness": {
+            "h": "1/1",
+            "lhs": "1/10",
+            "predicate": "h - u_last >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "u_last": "9/10"
+          }
+        },
+        {
+          "chain": [
+            "home_01",
+            "home_02",
+            "home_01"
+          ],
+          "reason": "FINAL_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "19/20"
+            ]
+          ],
+          "witness": {
+            "h": "1/1",
+            "lhs": "1/20",
+            "predicate": "h - u_last >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "u_last": "19/20"
+          }
+        }
+      ],
+      "GENERATOR_SPEED": [
+        {
+          "chain": [
+            "home_01",
+            "home_02"
+          ],
+          "reason": "GENERATOR_SPEED",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ]
+          ],
+          "witness": {
+            "flight_speed_sq": "5690561/4",
+            "limit_sq": "225/1",
+            "pass_index": 0,
+            "passer": "home_01",
+            "predicate": "flight_speed_sq <= 225/1",
+            "receive": "1/20",
+            "receiver": "home_02",
+            "relation": ">",
+            "release": "0/1"
+          }
+        },
+        {
+          "chain": [
+            "home_01",
+            "home_02",
+            "home_01"
+          ],
+          "reason": "GENERATOR_SPEED",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/4",
+              "3/10"
+            ]
+          ],
+          "witness": {
+            "flight_speed_sq": "5690561/4",
+            "limit_sq": "225/1",
+            "pass_index": 0,
+            "passer": "home_01",
+            "predicate": "flight_speed_sq <= 225/1",
+            "receive": "1/20",
+            "receiver": "home_02",
+            "relation": ">",
+            "release": "0/1"
+          }
+        },
+        {
+          "chain": [
+            "home_01",
+            "home_02",
+            "home_01"
+          ],
+          "reason": "GENERATOR_SPEED",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/4",
+              "7/20"
+            ]
+          ],
+          "witness": {
+            "flight_speed_sq": "5690561/4",
+            "limit_sq": "225/1",
+            "pass_index": 0,
+            "passer": "home_01",
+            "predicate": "flight_speed_sq <= 225/1",
+            "receive": "1/20",
+            "receiver": "home_02",
+            "relation": ">",
+            "release": "0/1"
+          }
+        }
+      ],
+      "MID_DWELL": [
+        {
+          "chain": [
+            "home_01",
+            "home_02",
+            "home_01"
+          ],
+          "reason": "MID_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "3/20"
+            ]
+          ],
+          "witness": {
+            "lhs": "1/20",
+            "predicate": "t2 - u1 >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "t2": "1/10",
+            "u1": "1/20"
+          }
+        },
+        {
+          "chain": [
+            "home_01",
+            "home_02",
+            "home_01"
+          ],
+          "reason": "MID_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "1/5"
+            ]
+          ],
+          "witness": {
+            "lhs": "1/20",
+            "predicate": "t2 - u1 >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "t2": "1/10",
+            "u1": "1/20"
+          }
+        },
+        {
+          "chain": [
+            "home_01",
+            "home_02",
+            "home_01"
+          ],
+          "reason": "MID_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "1/4"
+            ]
+          ],
+          "witness": {
+            "lhs": "1/20",
+            "predicate": "t2 - u1 >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "t2": "1/10",
+            "u1": "1/20"
+          }
+        }
+      ]
+    },
+    "exclusions": {
+      "FINAL_DWELL": 58040,
+      "GENERATOR_SPEED": 28760,
+      "MID_DWELL": 27400
+    },
+    "groups": {},
+    "horizon_s": "1/1",
+    "retained_count": 0
+  },
+  "plans": [],
+  "provenance": {
+    "admission_review": "pending",
+    "anchor_key": "synth_idsse_like_01|1|12500",
+    "config_digest_sha256": "5016716d2ca842a7012bf97f3e19b3f70816bfa54d2d2096f9789642b6376324",
+    "derived_from_real_match": false,
+    "estimator_regime": "exact_rational_cv",
+    "evaluation_performed": false,
+    "events_exposed": false,
+    "future_information_used": false,
+    "horizon_s": "1/1",
+    "inferred_from_measurements": true,
+    "measurement_exact": false,
+    "plans_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "proposal_origin": "prefix_measurement_derived",
+    "proposed_trajectories_are_actual_observations": false,
+    "ranking_seed": "3504",
+    "real_data_certified": false,
+    "schema_version": "rton.empirical.candidate_bundle.v1",
+    "source_kind": "synthetic_fixture",
+    "source_prefix_digest_sha256": "07a8d6626d43eddd20d0c8cb7137dd07516122b979557f599c33a8dcb4836730",
+    "spec_version": "measurement-scenario.0.1",
+    "world_bundle_digest_sha256": "cc4186660617ab410659a907e32b77c04d2c6396704304b94b63ec048e2e9eae"
+  },
+  "reason_codes": [],
+  "schema_version": "rton.empirical.candidate_bundle.v1",
+  "status": "PROPOSALS_READY"
+}

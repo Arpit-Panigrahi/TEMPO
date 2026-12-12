@@ -1,0 +1,690 @@
+{
+  "evaluation": {
+    "files_sha256": {
+      "v3/rton/empirical/phase1_041/evaluation/DELIVERY_EVALUATION_041.md": {
+        "expected": "1567b3fc9e07c20d6e6e7d1cd41138e06009cabf4b6f77dd4e4176d63850edfb",
+        "actual": "1567b3fc9e07c20d6e6e7d1cd41138e06009cabf4b6f77dd4e4176d63850edfb"
+      },
+      "v3/rton/empirical/phase1_041/evaluation/__init__.py": {
+        "expected": "bca613452092f152267db8dab1c08eecf4c8a12352147d0bde5e042d4b0f7bb0",
+        "actual": "bca613452092f152267db8dab1c08eecf4c8a12352147d0bde5e042d4b0f7bb0"
+      },
+      "v3/rton/empirical/phase1_041/evaluation/evidence_041/profile_041_stdout.txt": {
+        "expected": "2090b7a1d0c44ea70a08ea70e4b54cafe5bf70a3f5629c3df1f88e1fe4c9870b",
+        "actual": "2090b7a1d0c44ea70a08ea70e4b54cafe5bf70a3f5629c3df1f88e1fe4c9870b"
+      },
+      "v3/rton/empirical/phase1_041/evaluation/evidence_041/profile_and_benchmark_041.json": {
+        "expected": "b4e039380663284a1986eaa9a778576269427427a062f24650f03fada3ede9ad",
+        "actual": "b4e039380663284a1986eaa9a778576269427427a062f24650f03fada3ede9ad"
+      },
+      "v3/rton/empirical/phase1_041/evaluation/evidence_041/profile_and_benchmark_041.md": {
+        "expected": "41fc850d2ab561d4b0cc1ee7c7007c0842fce01e804b209c6aa4f3e989e66710",
+        "actual": "41fc850d2ab561d4b0cc1ee7c7007c0842fce01e804b209c6aa4f3e989e66710"
+      },
+      "v3/rton/empirical/phase1_041/evaluation/evidence_041/pytest_optimized_041.txt": {
+        "expected": "435b984c0adfde2621565dbede1a86285da28723777736a21cd5e6bcaddd4386",
+        "actual": "435b984c0adfde2621565dbede1a86285da28723777736a21cd5e6bcaddd4386"
+      },
+      "v3/rton/empirical/phase1_041/evaluation/optimized_041.py": {
+        "expected": "a7a31369d8bb9b1f0b0b1dac65d33a985f0ed7027ac69c59b42979c10aaf9374",
+        "actual": "a7a31369d8bb9b1f0b0b1dac65d33a985f0ed7027ac69c59b42979c10aaf9374"
+      },
+      "v3/rton/empirical/phase1_041/evaluation/profile_041.py": {
+        "expected": "0c5e55a4618378072900876ae893a405780c880bac563e9adb60871d414a667a",
+        "actual": "0c5e55a4618378072900876ae893a405780c880bac563e9adb60871d414a667a"
+      },
+      "v3/rton/empirical/phase1_041/evaluation/test_optimized_041.py": {
+        "expected": "e31d1cc58befc67c39fcfb5fe12c8cf38e31664888fe16682a8ec4525fd9f2f8",
+        "actual": "e31d1cc58befc67c39fcfb5fe12c8cf38e31664888fe16682a8ec4525fd9f2f8"
+      }
+    }
+  },
+  "candidates": {
+    "files_sha256": {
+      "v3/rton/empirical/phase1_041/candidates/DELIVERY_CANDIDATES_041.md": {
+        "expected": "a5bfeb368113a0dc4c8f3433a15eb0c41a3464084adbb57b45e350eab038f91c",
+        "actual": "a5bfeb368113a0dc4c8f3433a15eb0c41a3464084adbb57b45e350eab038f91c"
+      },
+      "v3/rton/empirical/phase1_041/candidates/__init__.py": {
+        "expected": "d3995b84d97d794371aa726a6959753b7efd50da78aa6f2ace409481e3a43999",
+        "actual": "d3995b84d97d794371aa726a6959753b7efd50da78aa6f2ace409481e3a43999"
+      },
+      "v3/rton/empirical/phase1_041/candidates/benchmark_candidates_041.py": {
+        "expected": "88d6422b6352465f5d2889361fc343fadcd25360ee98ce69e6f40c14b635fdba",
+        "actual": "88d6422b6352465f5d2889361fc343fadcd25360ee98ce69e6f40c14b635fdba"
+      },
+      "v3/rton/empirical/phase1_041/candidates/evidence_041/benchmark_report_041.json": {
+        "expected": "27e70ab83c753e1045dbd106129ebcb713e60f7619fef915a80a7b783481dde7",
+        "actual": "27e70ab83c753e1045dbd106129ebcb713e60f7619fef915a80a7b783481dde7"
+      },
+      "v3/rton/empirical/phase1_041/candidates/evidence_041/benchmark_report_041.md": {
+        "expected": "44a5d941509c44e53c0ea947e13074d962677477decdcd66d70464ef06d84a34",
+        "actual": "44a5d941509c44e53c0ea947e13074d962677477decdcd66d70464ef06d84a34"
+      },
+      "v3/rton/empirical/phase1_041/candidates/evidence_041/pytest_041.exit": {
+        "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "actual": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "v3/rton/empirical/phase1_041/candidates/evidence_041/pytest_041.txt": {
+        "expected": "000bd0fdc074b3bdb454a5a99196008ff67109463b0788d97cfcaaa3ddd6f437",
+        "actual": "000bd0fdc074b3bdb454a5a99196008ff67109463b0788d97cfcaaa3ddd6f437"
+      },
+      "v3/rton/empirical/phase1_041/candidates/optimized_041.py": {
+        "expected": "5295c57659c69a8e5026c2cb02ca3d85f9afda09db26c2a9f80c62cb8a3ece7e",
+        "actual": "5295c57659c69a8e5026c2cb02ca3d85f9afda09db26c2a9f80c62cb8a3ece7e"
+      },
+      "v3/rton/empirical/phase1_041/candidates/test_optimized_041.py": {
+        "expected": "b6cbf386262159b10ef0c61cc2c79527f122a8bb340551883ce0fef121e8d3dd",
+        "actual": "b6cbf386262159b10ef0c61cc2c79527f122a8bb340551883ce0fef121e8d3dd"
+      }
+    }
+  },
+  "runtime": {
+    "dependencies_sha256": {
+      "v3/rton/baselines/comparator.py": {
+        "expected": "6c693127cde1060cd1f094ce92dea1b49bafe7e410128a256bf992741210938f",
+        "actual": "6c693127cde1060cd1f094ce92dea1b49bafe7e410128a256bf992741210938f"
+      },
+      "v3/rton/baselines/production_adapter.py": {
+        "expected": "8e04f1e165769eb8c655addcd24c7ba991ed9dff1fb3174ad89cd7c11e48f6a3",
+        "actual": "8e04f1e165769eb8c655addcd24c7ba991ed9dff1fb3174ad89cd7c11e48f6a3"
+      },
+      "v3/rton/empirical/acceptance/provenance_039.py": {
+        "expected": "4b8b4cf5f4ff7314d53ca0dff8d9f108b2dcfb0e3dd300cf284e27760c9f12eb",
+        "actual": "4b8b4cf5f4ff7314d53ca0dff8d9f108b2dcfb0e3dd300cf284e27760c9f12eb"
+      },
+      "v3/rton/empirical/eligibility/backend.py": {
+        "expected": "2faf70c9ee0fb9d889f7bd35d8605e88041d7990f8a766ebddd5900633478924",
+        "actual": "2faf70c9ee0fb9d889f7bd35d8605e88041d7990f8a766ebddd5900633478924"
+      },
+      "v3/rton/empirical/eligibility/fixtures.py": {
+        "expected": "b9d68d910c648313fd4f666ef31ac899255fa464451a46e3cd72ede6bdd8c09b",
+        "actual": "b9d68d910c648313fd4f666ef31ac899255fa464451a46e3cd72ede6bdd8c09b"
+      },
+      "v3/rton/empirical/eligibility/ledger.py": {
+        "expected": "c52e6486f7c830bd5f157f10455890a0dd288357c0862b916ba8bc042e7244c2",
+        "actual": "c52e6486f7c830bd5f157f10455890a0dd288357c0862b916ba8bc042e7244c2"
+      },
+      "v3/rton/empirical/eligibility/npz_bridge_040.py": {
+        "expected": "592cdbfb2b69d7d0df38585aaffc9f62492a198b589ae0bdd6f5b2c9e0a2e76d",
+        "actual": "592cdbfb2b69d7d0df38585aaffc9f62492a198b589ae0bdd6f5b2c9e0a2e76d"
+      },
+      "v3/rton/empirical/eligibility/rationals.py": {
+        "expected": "737ab98a016967c079b4c9349e24f62c3e8088329eb845e37ccafaa0720dd37c",
+        "actual": "737ab98a016967c079b4c9349e24f62c3e8088329eb845e37ccafaa0720dd37c"
+      },
+      "v3/rton/empirical/eligibility/reader.py": {
+        "expected": "498237e7b708cf8336ca5878689497efcbe11a80215f5a666a4684e9be6f7fb9",
+        "actual": "498237e7b708cf8336ca5878689497efcbe11a80215f5a666a4684e9be6f7fb9"
+      },
+      "v3/rton/empirical/eligibility/schemas.py": {
+        "expected": "6d455d2c62d5cdf537d11291a211c595ff181cd1ddeaf53ff90d9e14eb8cb74f",
+        "actual": "6d455d2c62d5cdf537d11291a211c595ff181cd1ddeaf53ff90d9e14eb8cb74f"
+      },
+      "v3/rton/empirical/scenarios/candidates_039.py": {
+        "expected": "b95198b5f05a4236f312aa2a106809229e1451de5b5e177c1cbd4fbcf15fd3eb",
+        "actual": "b95198b5f05a4236f312aa2a106809229e1451de5b5e177c1cbd4fbcf15fd3eb"
+      },
+      "v3/rton/empirical/scenarios/candidates_040.py": {
+        "expected": "9460ddf240d89514c64dd356888a84d2596778e33725c86dd8e87b9d75796417",
+        "actual": "9460ddf240d89514c64dd356888a84d2596778e33725c86dd8e87b9d75796417"
+      },
+      "v3/rton/empirical/scenarios/trajectories_039.py": {
+        "expected": "733b8c7a89ab2e79976bc9d6d60803113ed9f47d00d1c4065187f8cb198a8038",
+        "actual": "733b8c7a89ab2e79976bc9d6d60803113ed9f47d00d1c4065187f8cb198a8038"
+      },
+      "v3/rton/empirical/storage/backend.py": {
+        "expected": "cd83b282344b08b0f9449f82ad0ccce430a512903e6c5a7c125de61986195e3a",
+        "actual": "cd83b282344b08b0f9449f82ad0ccce430a512903e6c5a7c125de61986195e3a"
+      },
+      "v3/rton/empirical/storage/errors.py": {
+        "expected": "d15c82f5ba0e54beac0fcd1e0c9f62ffb07dd2be0819509b50b5f9a412caceec",
+        "actual": "d15c82f5ba0e54beac0fcd1e0c9f62ffb07dd2be0819509b50b5f9a412caceec"
+      },
+      "v3/rton/empirical/storage/fixtures.py": {
+        "expected": "30ae47189af8881bfc70123e7b233725804bf56f53c341bbcf16625fa13dc2d6",
+        "actual": "30ae47189af8881bfc70123e7b233725804bf56f53c341bbcf16625fa13dc2d6"
+      },
+      "v3/rton/empirical/storage/io_tracker.py": {
+        "expected": "c61c809bf16a80887fa518ff3a04947f55119aa593ce484b9ee9738af09417b2",
+        "actual": "c61c809bf16a80887fa518ff3a04947f55119aa593ce484b9ee9738af09417b2"
+      },
+      "v3/rton/empirical/storage/npy_slice.py": {
+        "expected": "03f0b67987bf80919ce7c127bcc4edc76dfd02ed97112d58138910ec891f62a0",
+        "actual": "03f0b67987bf80919ce7c127bcc4edc76dfd02ed97112d58138910ec891f62a0"
+      },
+      "v3/rton/empirical/storage/zip_stored.py": {
+        "expected": "8e80843242f87ce6a38eee272b4214d5d1554b3070d700ce24ed1571a1738ec0",
+        "actual": "8e80843242f87ce6a38eee272b4214d5d1554b3070d700ce24ed1571a1738ec0"
+      },
+      "v3/rton/engine/contract_v1_1.py": {
+        "expected": "d8e6bf89639d09f43c2ac1fb4aa35289597a42be1a5ea13a58a28ec8b0e1fdec",
+        "actual": "d8e6bf89639d09f43c2ac1fb4aa35289597a42be1a5ea13a58a28ec8b0e1fdec"
+      },
+      "v3/rton/engine/network_v1_1.py": {
+        "expected": "21b3f2a327f98acd742d9bbf2ef357879bdf1d2e870646de055f8fc810664b90",
+        "actual": "21b3f2a327f98acd742d9bbf2ef357879bdf1d2e870646de055f8fc810664b90"
+      },
+      "v3/rton/engine/sequence.py": {
+        "expected": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852",
+        "actual": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852"
+      },
+      "v3/rton/integration/certified_v1_1.py": {
+        "expected": "1c510622787e0ef0b46933013052f4d082e3fd2d1054e8d8c0592036feb238ea",
+        "actual": "1c510622787e0ef0b46933013052f4d082e3fd2d1054e8d8c0592036feb238ea"
+      },
+      "v3/rton/kinematics/quality.py": {
+        "expected": "707aff44dc007266902417bfc786a521430a99b6ae6066891e2483acfccb0dbf",
+        "actual": "707aff44dc007266902417bfc786a521430a99b6ae6066891e2483acfccb0dbf"
+      },
+      "v3/rton/physics/certified_v1_1.py": {
+        "expected": "e9399126cf4f1f21db2d43ef234f66c9f3248c5e4c1c6829f20c8b2491d0cc46",
+        "actual": "e9399126cf4f1f21db2d43ef234f66c9f3248c5e4c1c6829f20c8b2491d0cc46"
+      },
+      "v3/rton/physics/exact_v1_1.py": {
+        "expected": "38cda5cc40b9312cb18de1866a44f1738338a24b2fed607b5ae8063d034d8edc",
+        "actual": "38cda5cc40b9312cb18de1866a44f1738338a24b2fed607b5ae8063d034d8edc"
+      },
+      "v3/rton/physics/primitives.py": {
+        "expected": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715",
+        "actual": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715"
+      },
+      "v3/rton/quality_gate/adapter.py": {
+        "expected": "a602f1f9c710dafdf8f725c2d7fc75dbc1ea94e831a1d6c1cd2547d9a1c0a47c",
+        "actual": "a602f1f9c710dafdf8f725c2d7fc75dbc1ea94e831a1d6c1cd2547d9a1c0a47c"
+      }
+    },
+    "files_sha256": {
+      "v3/rton/empirical/phase1_041/runtime/DELIVERY_RUNTIME_041.md": {
+        "expected": "ae510f3ec996ac9f49e7f36f435b9ab2434588c34b7404747f1fe3cc92225e7b",
+        "actual": "ae510f3ec996ac9f49e7f36f435b9ab2434588c34b7404747f1fe3cc92225e7b"
+      },
+      "v3/rton/empirical/phase1_041/runtime/__init__.py": {
+        "expected": "1c3be1cd1de08c56904eba0ce8cf09d25d4b79c79167a7f652908b9bd8364f68",
+        "actual": "1c3be1cd1de08c56904eba0ce8cf09d25d4b79c79167a7f652908b9bd8364f68"
+      },
+      "v3/rton/empirical/phase1_041/runtime/_worker_041.py": {
+        "expected": "b2b5db58397ae5287f1ef81e7e64181e4f7a2f16343410c15e17ea642cb560b9",
+        "actual": "b2b5db58397ae5287f1ef81e7e64181e4f7a2f16343410c15e17ea642cb560b9"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1.exit": {
+        "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "actual": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1.txt": {
+        "expected": "8076dc0a80ace694f6797e0d4979d2b908d7521d98592477e9091e51975a79b6",
+        "actual": "8076dc0a80ace694f6797e0d4979d2b908d7521d98592477e9091e51975a79b6"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1/_fixtures/empty/empty_candidates_11v11.arrays.npz": {
+        "expected": "9b50ce02c6f453228a462f363af98da7f9c4b4ad5cb5cb9ac7d16ba9c342c810",
+        "actual": "9b50ce02c6f453228a462f363af98da7f9c4b4ad5cb5cb9ac7d16ba9c342c810"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1/_fixtures/empty/empty_candidates_11v11.npz_index.json": {
+        "expected": "70fe0c4995c24401e78056d50b25e66940e94cab929a9c5083e7287b6a2eb8df",
+        "actual": "70fe0c4995c24401e78056d50b25e66940e94cab929a9c5083e7287b6a2eb8df"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1/_fixtures/reachable/reachable_11v11.arrays.npz": {
+        "expected": "fca496fde4d836ba317ff983822449e99ac62f93fe73dd3a91dbd24b99d24f1f",
+        "actual": "fca496fde4d836ba317ff983822449e99ac62f93fe73dd3a91dbd24b99d24f1f"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1/_fixtures/reachable/reachable_11v11.npz_index.json": {
+        "expected": "e8a8682774c10c9328473c5c99d6ec210c11bf7508e6d3492ca26a11b58d5ff7",
+        "actual": "e8a8682774c10c9328473c5c99d6ec210c11bf7508e6d3492ca26a11b58d5ff7"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1/_fixtures/witness/joint_vs_relaxed_11v11.arrays.npz": {
+        "expected": "cef37958c579a6c3bd73833b8d8763c9a4e2195c818960070a37eb4455e2305b",
+        "actual": "cef37958c579a6c3bd73833b8d8763c9a4e2195c818960070a37eb4455e2305b"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1/_fixtures/witness/joint_vs_relaxed_11v11.npz_index.json": {
+        "expected": "349931111aeb0b1d65132b4cb667ba742546923ef075627f88d7bf057ec2b8fc",
+        "actual": "349931111aeb0b1d65132b4cb667ba742546923ef075627f88d7bf057ec2b8fc"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1/report_041.json": {
+        "expected": "0502af74e4bbae2963475afe509a8d07829109b776017c6b38ea99a6cefed711",
+        "actual": "0502af74e4bbae2963475afe509a8d07829109b776017c6b38ea99a6cefed711"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/cli_sample_r1/report_041.md": {
+        "expected": "4bbf7bad56c0b669a796151d7edb9682269ffbff5cce312fcd2c457e827937ea",
+        "actual": "4bbf7bad56c0b669a796151d7edb9682269ffbff5cce312fcd2c457e827937ea"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r1.exit": {
+        "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+        "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r1.txt": {
+        "expected": "8bc607e00103b0a7c72989122675431d0517b8864934af691881749a909cd595",
+        "actual": "8bc607e00103b0a7c72989122675431d0517b8864934af691881749a909cd595"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r2.exit": {
+        "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+        "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r2.txt": {
+        "expected": "3432fd3d47561b57804c4f46c803490c4c18438edc7f1a610f5c73189e20e4d5",
+        "actual": "3432fd3d47561b57804c4f46c803490c4c18438edc7f1a610f5c73189e20e4d5"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r3.exit": {
+        "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+        "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r3.txt": {
+        "expected": "0969b9bb6921cc2e543184f08b9d5718ce17fb0cedffc1547f573207424fa707",
+        "actual": "0969b9bb6921cc2e543184f08b9d5718ce17fb0cedffc1547f573207424fa707"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r4.exit": {
+        "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+        "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r4.txt": {
+        "expected": "1477d860182d26951833a3fd373a26b055e5d6134d1e11b911e5d08a28d1f6eb",
+        "actual": "1477d860182d26951833a3fd373a26b055e5d6134d1e11b911e5d08a28d1f6eb"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r5.exit": {
+        "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "actual": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "v3/rton/empirical/phase1_041/runtime/evidence_041/pytest_runtime_041_r5.txt": {
+        "expected": "65cabf58e84d58f454f7bc0ec196d7b44957679e67848c98e46a00a65cecd66a",
+        "actual": "65cabf58e84d58f454f7bc0ec196d7b44957679e67848c98e46a00a65cecd66a"
+      },
+      "v3/rton/empirical/phase1_041/runtime/fixtures_041.py": {
+        "expected": "077d14c8f589c41dc338b005fc99390e3f034e2af78328a6a9dea5663c844752",
+        "actual": "077d14c8f589c41dc338b005fc99390e3f034e2af78328a6a9dea5663c844752"
+      },
+      "v3/rton/empirical/phase1_041/runtime/ledger_041.py": {
+        "expected": "c49ea5ba5141eefa633a8a61de5c1a0f88bc6ec512679651c023752af89b5d41",
+        "actual": "c49ea5ba5141eefa633a8a61de5c1a0f88bc6ec512679651c023752af89b5d41"
+      },
+      "v3/rton/empirical/phase1_041/runtime/mocks_041.py": {
+        "expected": "5dfbd117ceab7721253fbfacc9cb6d1d6c178d84094b33f774dfd56b56436767",
+        "actual": "5dfbd117ceab7721253fbfacc9cb6d1d6c178d84094b33f774dfd56b56436767"
+      },
+      "v3/rton/empirical/phase1_041/runtime/orchestrator_041.py": {
+        "expected": "997ef38ec74069c693b012ba6be17d0ea37942d83537593ad064c177033b9f87",
+        "actual": "997ef38ec74069c693b012ba6be17d0ea37942d83537593ad064c177033b9f87"
+      },
+      "v3/rton/empirical/phase1_041/runtime/policy_041.py": {
+        "expected": "7ce1339f54319ea6e38f72c8d764fc926cd2c9705d70a4715b15e08d89c09cc1",
+        "actual": "7ce1339f54319ea6e38f72c8d764fc926cd2c9705d70a4715b15e08d89c09cc1"
+      },
+      "v3/rton/empirical/phase1_041/runtime/resolver_041.py": {
+        "expected": "906b06a80ed6399a27ce0d2d488727d1c862a0cf20c7e8e57153700a7b983772",
+        "actual": "906b06a80ed6399a27ce0d2d488727d1c862a0cf20c7e8e57153700a7b983772"
+      },
+      "v3/rton/empirical/phase1_041/runtime/run_041.py": {
+        "expected": "af3a6300702291964322ffb79059ff1a4003c91c9b1ce923b73c0b6dff95f693",
+        "actual": "af3a6300702291964322ffb79059ff1a4003c91c9b1ce923b73c0b6dff95f693"
+      },
+      "v3/rton/empirical/phase1_041/runtime/test_runtime_041.py": {
+        "expected": "b6a3855ce9f01e80e140e36d7c5e164e75c184acfc2a0a650f975aa2e16bcfd0",
+        "actual": "b6a3855ce9f01e80e140e36d7c5e164e75c184acfc2a0a650f975aa2e16bcfd0"
+      },
+      "v3/rton/empirical/phase1_041/runtime/watchdog_041.py": {
+        "expected": "4461d3613aa4ae14a713114f4a8ee9dada7dac5d5344250bfaba4345b7de44c7",
+        "actual": "4461d3613aa4ae14a713114f4a8ee9dada7dac5d5344250bfaba4345b7de44c7"
+      }
+    }
+  },
+  "prior_manifest_source_subset": {
+    "v3/rton/acceptance/analytic_cases.py": {
+      "expected": "76fc77e653ec529f61247b351bca0b77ca9fe1b5abf03161b73038f43eadbefb",
+      "actual": "76fc77e653ec529f61247b351bca0b77ca9fe1b5abf03161b73038f43eadbefb"
+    },
+    "v3/rton/acceptance/baseline_034.py": {
+      "expected": "0a029a8392ca5bb787311c4f5cbe0b9c37ed43ffa595d9595c05e3b3b20d2c11",
+      "actual": "0a029a8392ca5bb787311c4f5cbe0b9c37ed43ffa595d9595c05e3b3b20d2c11"
+    },
+    "v3/rton/acceptance/candidate_034.py": {
+      "expected": "d14d4cf7bb8def78a7dbba4397c8841f8c2607c5e1f5a746f97f622b8d801343",
+      "actual": "d14d4cf7bb8def78a7dbba4397c8841f8c2607c5e1f5a746f97f622b8d801343"
+    },
+    "v3/rton/acceptance/gates_034.py": {
+      "expected": "de73d77e67ca2d780ced54bf4c0c87ac09455860c6548e4fd67cbd3c179eba9e",
+      "actual": "de73d77e67ca2d780ced54bf4c0c87ac09455860c6548e4fd67cbd3c179eba9e"
+    },
+    "v3/rton/acceptance/harness.py": {
+      "expected": "f191d7fac6f8aa79c2acd24c3e9304eac7dfa455f537086330a48d8622fdba7d",
+      "actual": "f191d7fac6f8aa79c2acd24c3e9304eac7dfa455f537086330a48d8622fdba7d"
+    },
+    "v3/rton/acceptance/harness_v1_1.py": {
+      "expected": "99fe661939fc7668f6528a24fe5abcfe267890c343e4116d6cfc047faec0bc23",
+      "actual": "99fe661939fc7668f6528a24fe5abcfe267890c343e4116d6cfc047faec0bc23"
+    },
+    "v3/rton/acceptance/primitive_034.py": {
+      "expected": "069f9755b0cbf577418756eb5c10198f21718f11f35c893c121a409d162d2090",
+      "actual": "069f9755b0cbf577418756eb5c10198f21718f11f35c893c121a409d162d2090"
+    },
+    "v3/rton/acceptance/quality_034.py": {
+      "expected": "bdc6f95d938a1e2bae63fb0bb618569c8d0532de0c2833563793f35940347321",
+      "actual": "bdc6f95d938a1e2bae63fb0bb618569c8d0532de0c2833563793f35940347321"
+    },
+    "v3/rton/acceptance/raw_034.py": {
+      "expected": "a9978102b819c81b19677ee954fe4b19d60b76155cdfe9f38bd5118cdea588cf",
+      "actual": "a9978102b819c81b19677ee954fe4b19d60b76155cdfe9f38bd5118cdea588cf"
+    },
+    "v3/rton/acceptance/run_acceptance.py": {
+      "expected": "ce7c1aa96eed01d34a9b3e50d30320db4dcd792ab9cf93f18b64c49c7990c442",
+      "actual": "ce7c1aa96eed01d34a9b3e50d30320db4dcd792ab9cf93f18b64c49c7990c442"
+    },
+    "v3/rton/acceptance/run_acceptance_034.py": {
+      "expected": "4ad93216896649d91556b31804f9b6f556d98772a58bf5da662126734e9acbad",
+      "actual": "4ad93216896649d91556b31804f9b6f556d98772a58bf5da662126734e9acbad"
+    },
+    "v3/rton/acceptance/run_acceptance_v1_1.py": {
+      "expected": "cd51f0f25a39c4bb68b271d4bc508da35e2b13a61c1247d195edc7a8bde1ea54",
+      "actual": "cd51f0f25a39c4bb68b271d4bc508da35e2b13a61c1247d195edc7a8bde1ea54"
+    },
+    "v3/rton/acceptance/test_acceptance_spec.py": {
+      "expected": "852611a4b10e2829f5e2653cca04f0e35416efb9e51c94674a58b0173e9e81c2",
+      "actual": "852611a4b10e2829f5e2653cca04f0e35416efb9e51c94674a58b0173e9e81c2"
+    },
+    "v3/rton/acceptance/test_acceptance_v1_1.py": {
+      "expected": "967d393e1c2a8064abb52c491850bb30003215a47ec1070bfa24431c97af966f",
+      "actual": "967d393e1c2a8064abb52c491850bb30003215a47ec1070bfa24431c97af966f"
+    },
+    "v3/rton/acceptance/test_gates_034.py": {
+      "expected": "a0ff0dbb53a3c00b08226695dbf5caf741e3abe0d6c1f0c8cdf93f967b6912d2",
+      "actual": "a0ff0dbb53a3c00b08226695dbf5caf741e3abe0d6c1f0c8cdf93f967b6912d2"
+    },
+    "v3/rton/baselines/comparator.py": {
+      "expected": "6c693127cde1060cd1f094ce92dea1b49bafe7e410128a256bf992741210938f",
+      "actual": "6c693127cde1060cd1f094ce92dea1b49bafe7e410128a256bf992741210938f"
+    },
+    "v3/rton/baselines/fixtures_034.py": {
+      "expected": "39dbadfcd5c28d792c1145ff138a5539a41f606d14dcad34777a156fbba135fd",
+      "actual": "39dbadfcd5c28d792c1145ff138a5539a41f606d14dcad34777a156fbba135fd"
+    },
+    "v3/rton/baselines/oracle_test_adapter.py": {
+      "expected": "5be7fa8398db982d94dca02dccbe8514fc88876298e9ec3f40315d0b467a4dee",
+      "actual": "5be7fa8398db982d94dca02dccbe8514fc88876298e9ec3f40315d0b467a4dee"
+    },
+    "v3/rton/baselines/production_adapter.py": {
+      "expected": "8e04f1e165769eb8c655addcd24c7ba991ed9dff1fb3174ad89cd7c11e48f6a3",
+      "actual": "8e04f1e165769eb8c655addcd24c7ba991ed9dff1fb3174ad89cd7c11e48f6a3"
+    },
+    "v3/rton/baselines/run_focused_034.py": {
+      "expected": "5a436d812e33c2995b6eb6ba3e03fa4bb3d5889f385dd6872279c0440a962695",
+      "actual": "5a436d812e33c2995b6eb6ba3e03fa4bb3d5889f385dd6872279c0440a962695"
+    },
+    "v3/rton/baselines/test_comparator.py": {
+      "expected": "8de42a3cca6b29cd966406da46a92c2bad8f70ec46f36d8ce227284b44f60aef",
+      "actual": "8de42a3cca6b29cd966406da46a92c2bad8f70ec46f36d8ce227284b44f60aef"
+    },
+    "v3/rton/baselines/test_production_adapter.py": {
+      "expected": "3222f1c04d8c7851dbe3ccffc959e5cde54370efbd82176156b3c936b481a16b",
+      "actual": "3222f1c04d8c7851dbe3ccffc959e5cde54370efbd82176156b3c936b481a16b"
+    },
+    "v3/rton/baselines/test_regressions_034.py": {
+      "expected": "1f3ff36ff6dda0720ec112232c9b2269f57f52ee5919d1471110a82a0c748fa8",
+      "actual": "1f3ff36ff6dda0720ec112232c9b2269f57f52ee5919d1471110a82a0c748fa8"
+    },
+    "v3/rton/engine/contract_v1_1.py": {
+      "expected": "d8e6bf89639d09f43c2ac1fb4aa35289597a42be1a5ea13a58a28ec8b0e1fdec",
+      "actual": "d8e6bf89639d09f43c2ac1fb4aa35289597a42be1a5ea13a58a28ec8b0e1fdec"
+    },
+    "v3/rton/engine/network_v1_1.py": {
+      "expected": "21b3f2a327f98acd742d9bbf2ef357879bdf1d2e870646de055f8fc810664b90",
+      "actual": "21b3f2a327f98acd742d9bbf2ef357879bdf1d2e870646de055f8fc810664b90"
+    },
+    "v3/rton/engine/sequence.py": {
+      "expected": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852",
+      "actual": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852"
+    },
+    "v3/rton/engine/test_sequence.py": {
+      "expected": "609b33c45706289aefb374201c995f16f1cb419a02495d6f252d19086d4e6e70",
+      "actual": "609b33c45706289aefb374201c995f16f1cb419a02495d6f252d19086d4e6e70"
+    },
+    "v3/rton/integration/certified_v1_1.py": {
+      "expected": "1c510622787e0ef0b46933013052f4d082e3fd2d1054e8d8c0592036feb238ea",
+      "actual": "1c510622787e0ef0b46933013052f4d082e3fd2d1054e8d8c0592036feb238ea"
+    },
+    "v3/rton/integration/test_contract_v1_1.py": {
+      "expected": "c45195c7b944b05b9a32c7fef46de16558caddca6d597db2172626e4a038e36e",
+      "actual": "c45195c7b944b05b9a32c7fef46de16558caddca6d597db2172626e4a038e36e"
+    },
+    "v3/rton/integration/test_strict_034.py": {
+      "expected": "f4730ac58e28233b364a259f406dd2fb7bf316bcac7ddc51f4ded17b2c0bc893",
+      "actual": "f4730ac58e28233b364a259f406dd2fb7bf316bcac7ddc51f4ded17b2c0bc893"
+    },
+    "v3/rton/integration/verify_r1.py": {
+      "expected": "5d4f4888b9046181ee18ce2bf7c639a635ffd0e2646d75c0930a47a16d60a700",
+      "actual": "5d4f4888b9046181ee18ce2bf7c639a635ffd0e2646d75c0930a47a16d60a700"
+    },
+    "v3/rton/kinematics/quality.py": {
+      "expected": "707aff44dc007266902417bfc786a521430a99b6ae6066891e2483acfccb0dbf",
+      "actual": "707aff44dc007266902417bfc786a521430a99b6ae6066891e2483acfccb0dbf"
+    },
+    "v3/rton/kinematics/test_quality.py": {
+      "expected": "776572cec99f920157f46779c20b1a40be2b761fde29c82d711bd5c344adb761",
+      "actual": "776572cec99f920157f46779c20b1a40be2b761fde29c82d711bd5c344adb761"
+    },
+    "v3/rton/kinematics/__init__.py": {
+      "expected": "d58934de0fe5f2912e7782f4cd85cd3ae44b1bf68aeec3c5ca6d0f592468a7fc",
+      "actual": "d58934de0fe5f2912e7782f4cd85cd3ae44b1bf68aeec3c5ca6d0f592468a7fc"
+    },
+    "v3/rton/oracle/fixtures.py": {
+      "expected": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+      "actual": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e"
+    },
+    "v3/rton/oracle/geometry.py": {
+      "expected": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+      "actual": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6"
+    },
+    "v3/rton/oracle/integration_spec.py": {
+      "expected": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+      "actual": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00"
+    },
+    "v3/rton/oracle/rational.py": {
+      "expected": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+      "actual": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4"
+    },
+    "v3/rton/oracle/reference.py": {
+      "expected": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+      "actual": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a"
+    },
+    "v3/rton/oracle/test_oracle.py": {
+      "expected": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a",
+      "actual": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a"
+    },
+    "v3/rton/physics/certified_v1_1.py": {
+      "expected": "e9399126cf4f1f21db2d43ef234f66c9f3248c5e4c1c6829f20c8b2491d0cc46",
+      "actual": "e9399126cf4f1f21db2d43ef234f66c9f3248c5e4c1c6829f20c8b2491d0cc46"
+    },
+    "v3/rton/physics/exact_v1_1.py": {
+      "expected": "38cda5cc40b9312cb18de1866a44f1738338a24b2fed607b5ae8063d034d8edc",
+      "actual": "38cda5cc40b9312cb18de1866a44f1738338a24b2fed607b5ae8063d034d8edc"
+    },
+    "v3/rton/physics/primitives.py": {
+      "expected": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715",
+      "actual": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715"
+    },
+    "v3/rton/physics/test_primitives.py": {
+      "expected": "e0c2350592ce74b8852b43933d4fedd85b7b80eb30dbb83784b0a852296a1c39",
+      "actual": "e0c2350592ce74b8852b43933d4fedd85b7b80eb30dbb83784b0a852296a1c39"
+    },
+    "v3/rton/quality_gate/adapter.py": {
+      "expected": "a602f1f9c710dafdf8f725c2d7fc75dbc1ea94e831a1d6c1cd2547d9a1c0a47c",
+      "actual": "a602f1f9c710dafdf8f725c2d7fc75dbc1ea94e831a1d6c1cd2547d9a1c0a47c"
+    },
+    "v3/rton/quality_gate/test_adapter.py": {
+      "expected": "085885d9a26e301251661c9552ce4d9fd7b1bae17eeec0ac840799ce944bd33e",
+      "actual": "085885d9a26e301251661c9552ce4d9fd7b1bae17eeec0ac840799ce944bd33e"
+    },
+    "v3/rton/quality_gate/__init__.py": {
+      "expected": "f31d353db77eb17b76ff4733d2da52f775f9119ce65b29732df159410f4f6c14",
+      "actual": "f31d353db77eb17b76ff4733d2da52f775f9119ce65b29732df159410f4f6c14"
+    },
+    "v3/rton/integration/evidence_034/compare.py": {
+      "expected": "0f85911a7279af15f020bdbc7fa531341ecd0a66c1a0c5c32c98975f982ebf48",
+      "actual": "0f85911a7279af15f020bdbc7fa531341ecd0a66c1a0c5c32c98975f982ebf48"
+    },
+    "v3/rton/empirical/acceptance/fixtures.py": {
+      "expected": "3e4792e07f18921be99a715f1ddd2ecfa18b100ab6dd1c68522ba2b8b6547c37",
+      "actual": "3e4792e07f18921be99a715f1ddd2ecfa18b100ab6dd1c68522ba2b8b6547c37"
+    },
+    "v3/rton/empirical/acceptance/harness.py": {
+      "expected": "201faac2f314bcc4d76721d4f935082ccf03b392148e76a0411e15412a9a9830",
+      "actual": "201faac2f314bcc4d76721d4f935082ccf03b392148e76a0411e15412a9a9830"
+    },
+    "v3/rton/empirical/acceptance/provenance_039.py": {
+      "expected": "4b8b4cf5f4ff7314d53ca0dff8d9f108b2dcfb0e3dd300cf284e27760c9f12eb",
+      "actual": "4b8b4cf5f4ff7314d53ca0dff8d9f108b2dcfb0e3dd300cf284e27760c9f12eb"
+    },
+    "v3/rton/empirical/acceptance/run_selftest.py": {
+      "expected": "9a3ffc325dcf72d1bc44c956fac20b2a834b8fa6c761741cbf1bf3e32489632b",
+      "actual": "9a3ffc325dcf72d1bc44c956fac20b2a834b8fa6c761741cbf1bf3e32489632b"
+    },
+    "v3/rton/empirical/acceptance/test_acceptance_harness.py": {
+      "expected": "247b2e01c12b139d5d0ff34b3e789da71b486c1eefa28bbf2656aa9e6f1f9ceb",
+      "actual": "247b2e01c12b139d5d0ff34b3e789da71b486c1eefa28bbf2656aa9e6f1f9ceb"
+    },
+    "v3/rton/empirical/acceptance/test_provenance_039.py": {
+      "expected": "4a7a299903a409d6738aac8cb2f0a1624b89f50b040ba3fd7d225078b4974e56",
+      "actual": "4a7a299903a409d6738aac8cb2f0a1624b89f50b040ba3fd7d225078b4974e56"
+    },
+    "v3/rton/empirical/acceptance/validators.py": {
+      "expected": "d8be8c096931e87cca92050e688721ad9bf847360df90a7b2685c2c665d6da98",
+      "actual": "d8be8c096931e87cca92050e688721ad9bf847360df90a7b2685c2c665d6da98"
+    },
+    "v3/rton/empirical/acceptance/__init__.py": {
+      "expected": "013eae0aa65568b49362e9d6c3feb6718ffaca16612bc536a3167b99b66eca21",
+      "actual": "013eae0aa65568b49362e9d6c3feb6718ffaca16612bc536a3167b99b66eca21"
+    },
+    "v3/rton/empirical/eligibility/backend.py": {
+      "expected": "2faf70c9ee0fb9d889f7bd35d8605e88041d7990f8a766ebddd5900633478924",
+      "actual": "2faf70c9ee0fb9d889f7bd35d8605e88041d7990f8a766ebddd5900633478924"
+    },
+    "v3/rton/empirical/eligibility/fixtures.py": {
+      "expected": "b9d68d910c648313fd4f666ef31ac899255fa464451a46e3cd72ede6bdd8c09b",
+      "actual": "b9d68d910c648313fd4f666ef31ac899255fa464451a46e3cd72ede6bdd8c09b"
+    },
+    "v3/rton/empirical/eligibility/ledger.py": {
+      "expected": "c52e6486f7c830bd5f157f10455890a0dd288357c0862b916ba8bc042e7244c2",
+      "actual": "c52e6486f7c830bd5f157f10455890a0dd288357c0862b916ba8bc042e7244c2"
+    },
+    "v3/rton/empirical/eligibility/npz_bridge_040.py": {
+      "expected": "592cdbfb2b69d7d0df38585aaffc9f62492a198b589ae0bdd6f5b2c9e0a2e76d",
+      "actual": "592cdbfb2b69d7d0df38585aaffc9f62492a198b589ae0bdd6f5b2c9e0a2e76d"
+    },
+    "v3/rton/empirical/eligibility/rationals.py": {
+      "expected": "737ab98a016967c079b4c9349e24f62c3e8088329eb845e37ccafaa0720dd37c",
+      "actual": "737ab98a016967c079b4c9349e24f62c3e8088329eb845e37ccafaa0720dd37c"
+    },
+    "v3/rton/empirical/eligibility/reader.py": {
+      "expected": "498237e7b708cf8336ca5878689497efcbe11a80215f5a666a4684e9be6f7fb9",
+      "actual": "498237e7b708cf8336ca5878689497efcbe11a80215f5a666a4684e9be6f7fb9"
+    },
+    "v3/rton/empirical/eligibility/schemas.py": {
+      "expected": "6d455d2c62d5cdf537d11291a211c595ff181cd1ddeaf53ff90d9e14eb8cb74f",
+      "actual": "6d455d2c62d5cdf537d11291a211c595ff181cd1ddeaf53ff90d9e14eb8cb74f"
+    },
+    "v3/rton/empirical/eligibility/test_eligibility.py": {
+      "expected": "42463b8addbdc8c87d9722b5739ed8901d09aa22b184164619a26d6f40a325d6",
+      "actual": "42463b8addbdc8c87d9722b5739ed8901d09aa22b184164619a26d6f40a325d6"
+    },
+    "v3/rton/empirical/eligibility/test_npz_bridge_040.py": {
+      "expected": "95f22aaaa9b2392b5b261370905a1d18aecf5d3183ad8f4ab1524dd505cc03a1",
+      "actual": "95f22aaaa9b2392b5b261370905a1d18aecf5d3183ad8f4ab1524dd505cc03a1"
+    },
+    "v3/rton/empirical/eligibility/__init__.py": {
+      "expected": "5d1313b8a3c3d1a5af00dcba3bf1c42d3cec441d71c8c9f48ec27a15ea8a04b4",
+      "actual": "5d1313b8a3c3d1a5af00dcba3bf1c42d3cec441d71c8c9f48ec27a15ea8a04b4"
+    },
+    "v3/rton/empirical/pipeline_040/fixtures_040.py": {
+      "expected": "efb01b4fabd51c2467a899dd193d5e2fcf302226810b21b813507b04caf0527c",
+      "actual": "efb01b4fabd51c2467a899dd193d5e2fcf302226810b21b813507b04caf0527c"
+    },
+    "v3/rton/empirical/pipeline_040/metrics_040.py": {
+      "expected": "ad701e6c8b619cb7028dc9ff6a6161f18069e5667669c94b0d6e58f8a8546394",
+      "actual": "ad701e6c8b619cb7028dc9ff6a6161f18069e5667669c94b0d6e58f8a8546394"
+    },
+    "v3/rton/empirical/pipeline_040/pipeline_040.py": {
+      "expected": "6a7d7df3d70a7ae59d8e720c59c155460a065b7dc9e575c1f2842ec9413d6a4b",
+      "actual": "6a7d7df3d70a7ae59d8e720c59c155460a065b7dc9e575c1f2842ec9413d6a4b"
+    },
+    "v3/rton/empirical/pipeline_040/run_sample_040.py": {
+      "expected": "0efb0a7ecc0984b5c9d3174e38cbcb5b27b99ba4b77c36ed0e7fc9316852b563",
+      "actual": "0efb0a7ecc0984b5c9d3174e38cbcb5b27b99ba4b77c36ed0e7fc9316852b563"
+    },
+    "v3/rton/empirical/pipeline_040/test_pipeline_040.py": {
+      "expected": "fa46fc319548cc356d526f4bd22da32f9aad6b4c27efcd4daf809522f3616f3c",
+      "actual": "fa46fc319548cc356d526f4bd22da32f9aad6b4c27efcd4daf809522f3616f3c"
+    },
+    "v3/rton/empirical/pipeline_040/translation_040.py": {
+      "expected": "8456b9521e9f422339afbe1267ad1feb93d984ea40f2da10aa35512d710d34fc",
+      "actual": "8456b9521e9f422339afbe1267ad1feb93d984ea40f2da10aa35512d710d34fc"
+    },
+    "v3/rton/empirical/pipeline_040/__init__.py": {
+      "expected": "33f3c4355ed02825fadf8858bcf88bd58b54752591fdffb0612d667d912f6413",
+      "actual": "33f3c4355ed02825fadf8858bcf88bd58b54752591fdffb0612d667d912f6413"
+    },
+    "v3/rton/empirical/scenarios/candidates_039.py": {
+      "expected": "b95198b5f05a4236f312aa2a106809229e1451de5b5e177c1cbd4fbcf15fd3eb",
+      "actual": "b95198b5f05a4236f312aa2a106809229e1451de5b5e177c1cbd4fbcf15fd3eb"
+    },
+    "v3/rton/empirical/scenarios/candidates_040.py": {
+      "expected": "9460ddf240d89514c64dd356888a84d2596778e33725c86dd8e87b9d75796417",
+      "actual": "9460ddf240d89514c64dd356888a84d2596778e33725c86dd8e87b9d75796417"
+    },
+    "v3/rton/empirical/scenarios/generator.py": {
+      "expected": "1f66c9ae05b24bf516ae8ff25e3abc9cd9e236f201a7476854be4482ccaa98ef",
+      "actual": "1f66c9ae05b24bf516ae8ff25e3abc9cd9e236f201a7476854be4482ccaa98ef"
+    },
+    "v3/rton/empirical/scenarios/test_candidates_039.py": {
+      "expected": "59e5243a6ccd4a735a59bb12fd3cb1464e6418cbf7b8291d38f979a3beefadee",
+      "actual": "59e5243a6ccd4a735a59bb12fd3cb1464e6418cbf7b8291d38f979a3beefadee"
+    },
+    "v3/rton/empirical/scenarios/test_candidates_040.py": {
+      "expected": "afe2e9cdee3f9a6d54b59be57eaf8c327097b20e8ab3668d0b2abc1db325b383",
+      "actual": "afe2e9cdee3f9a6d54b59be57eaf8c327097b20e8ab3668d0b2abc1db325b383"
+    },
+    "v3/rton/empirical/scenarios/test_generator.py": {
+      "expected": "5fb6c61868eadd3e054442dd08b928b79a3a459bc6d525ed95d641bd08cf050a",
+      "actual": "5fb6c61868eadd3e054442dd08b928b79a3a459bc6d525ed95d641bd08cf050a"
+    },
+    "v3/rton/empirical/scenarios/test_trajectories_039.py": {
+      "expected": "974000b4b2329c7c5c91275efd30403579b87d8873aa789e4fcc3a8c341f7feb",
+      "actual": "974000b4b2329c7c5c91275efd30403579b87d8873aa789e4fcc3a8c341f7feb"
+    },
+    "v3/rton/empirical/scenarios/trajectories_039.py": {
+      "expected": "733b8c7a89ab2e79976bc9d6d60803113ed9f47d00d1c4065187f8cb198a8038",
+      "actual": "733b8c7a89ab2e79976bc9d6d60803113ed9f47d00d1c4065187f8cb198a8038"
+    },
+    "v3/rton/empirical/storage/backend.py": {
+      "expected": "cd83b282344b08b0f9449f82ad0ccce430a512903e6c5a7c125de61986195e3a",
+      "actual": "cd83b282344b08b0f9449f82ad0ccce430a512903e6c5a7c125de61986195e3a"
+    },
+    "v3/rton/empirical/storage/errors.py": {
+      "expected": "d15c82f5ba0e54beac0fcd1e0c9f62ffb07dd2be0819509b50b5f9a412caceec",
+      "actual": "d15c82f5ba0e54beac0fcd1e0c9f62ffb07dd2be0819509b50b5f9a412caceec"
+    },
+    "v3/rton/empirical/storage/fixtures.py": {
+      "expected": "30ae47189af8881bfc70123e7b233725804bf56f53c341bbcf16625fa13dc2d6",
+      "actual": "30ae47189af8881bfc70123e7b233725804bf56f53c341bbcf16625fa13dc2d6"
+    },
+    "v3/rton/empirical/storage/io_tracker.py": {
+      "expected": "c61c809bf16a80887fa518ff3a04947f55119aa593ce484b9ee9738af09417b2",
+      "actual": "c61c809bf16a80887fa518ff3a04947f55119aa593ce484b9ee9738af09417b2"
+    },
+    "v3/rton/empirical/storage/npy_slice.py": {
+      "expected": "03f0b67987bf80919ce7c127bcc4edc76dfd02ed97112d58138910ec891f62a0",
+      "actual": "03f0b67987bf80919ce7c127bcc4edc76dfd02ed97112d58138910ec891f62a0"
+    },
+    "v3/rton/empirical/storage/sidecar_spec.py": {
+      "expected": "3402f06af2eaea45774e9a12409a7d7d491048e8b31965c732c843ed0bfeaf60",
+      "actual": "3402f06af2eaea45774e9a12409a7d7d491048e8b31965c732c843ed0bfeaf60"
+    },
+    "v3/rton/empirical/storage/test_storage.py": {
+      "expected": "07beab74d8225191e7f9439c242934883d61232bdd78d41de500c3916a187d1b",
+      "actual": "07beab74d8225191e7f9439c242934883d61232bdd78d41de500c3916a187d1b"
+    },
+    "v3/rton/empirical/storage/zip_stored.py": {
+      "expected": "8e80843242f87ce6a38eee272b4214d5d1554b3070d700ce24ed1571a1738ec0",
+      "actual": "8e80843242f87ce6a38eee272b4214d5d1554b3070d700ce24ed1571a1738ec0"
+    },
+    "v3/rton/empirical/storage/__init__.py": {
+      "expected": "c6dc8893ce8e758d79903adf95d60573d9d3f8a5c2d42c2504b44fd6948f2de1",
+      "actual": "c6dc8893ce8e758d79903adf95d60573d9d3f8a5c2d42c2504b44fd6948f2de1"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "experiment_id": "V2_002C_001",
+  "ticket": "V2-002C",
+  "output_class": "ASSUMPTION_CONDITIONAL",
+  "model_version": "v2-002c.passing.1",
+  "primary_config": {
+    "model_version": "v2-002c.passing.1",
+    "output_class": "ASSUMPTION_CONDITIONAL",
+    "ball_speed_mps": 12.0,
+    "path_step_m": 0.5,
+    "min_pass_distance_m": 1.0,
+    "max_pass_distance_m": 40.0,
+    "grace_start_m": 1.0,
+    "max_ball_z_m": 0.3,
+    "arrival_config": {
+      "model_version": "v2-002b.arrival.1",
+      "output_class": "ASSUMPTION_CONDITIONAL",
+      "tau_s": 0.7,
+      "effective_tau_s": 0.7,
+      "v_max_mps": 5.0,
+      "velocity_mode": "velocity_aware",
+      "over_vmax_policy": "exclude_and_flag",
+      "grid_step_m": 5.0,
+      "parameter_provenance": "explicitly_assumed_pilot_constants_not_fitted_or_calibrated"
+    },
+    "parameter_provenance": "explicitly_assumed_pilot_constants_not_empirical_pass_speed"
+  },
+  "position_only_baseline": {
+    "model_version": "v2-002c.passing.1",
+    "output_class": "ASSUMPTION_CONDITIONAL",
+    "ball_speed_mps": 12.0,
+    "path_step_m": 0.5,
+    "min_pass_distance_m": 1.0,
+    "max_pass_distance_m": 40.0,
+    "grace_start_m": 1.0,
+    "max_ball_z_m": 0.3,
+    "arrival_config": {
+      "model_version": "v2-002b.arrival.1",
+      "output_class": "ASSUMPTION_CONDITIONAL",
+      "tau_s": 0.0,
+      "effective_tau_s": 0.0,
+      "v_max_mps": 5.0,
+      "velocity_mode": "position_only",
+      "over_vmax_policy": "exclude_and_flag",
+      "grid_step_m": 5.0,
+      "parameter_provenance": "explicitly_assumed_pilot_constants_not_fitted_or_calibrated"
+    },
+    "parameter_provenance": "explicitly_assumed_pilot_constants_not_empirical_pass_speed"
+  },
+  "sensitivity_grid": {
+    "ball_speed_mps": [
+      8.0,
+      12.0,
+      18.0
+    ],
+    "path_step_m": [
+      0.5,
+      1.0
+    ]
+  },
+  "prerequisite_002a_experiment": "V2_002A_001",
+  "prerequisite_002b_experiment": "V2_002B_001"
+}

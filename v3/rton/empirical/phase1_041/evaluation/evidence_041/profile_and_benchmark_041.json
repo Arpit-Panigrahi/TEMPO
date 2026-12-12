@@ -1,0 +1,209 @@
+{
+  "frozen_cprofile_text_summary": "         33046774 function calls (32618200 primitive calls) in 11.726 seconds\n\n   Ordered by: internal time\n   List reduced from 173 to 15 due to restriction <15>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n  2464218    1.163    0.000    4.706    0.000 C:\\Python314\\Lib\\fractions.py:697(forward)\n  2537334    0.975    0.000    1.283    0.000 C:\\Python314\\Lib\\fractions.py:361(_from_coprime_ints)\n  5824449    0.970    0.000    1.512    0.000 {built-in method builtins.isinstance}\n  1200068    0.737    0.000    1.507    0.000 C:\\Python314\\Lib\\fractions.py:810(_sub)\n   434831    0.717    0.000    1.427    0.000 C:\\Python314\\Lib\\fractions.py:206(__new__)\n   799855    0.638    0.000    1.456    0.000 C:\\Python314\\Lib\\fractions.py:1021(_richcmp)\n   473526    0.548    0.000    4.136    0.000 C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\physics\\primitives.py:33(<genexpr>)\n  3985376    0.453    0.000    0.453    0.000 {built-in method math.gcd}\n   157842    0.370    0.000    5.473    0.000 C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\physics\\primitives.py:30(_position)\n  2972165    0.367    0.000    0.367    0.000 {built-in method __new__ of type object at 0x00007FFBF75F6D90}\n   479422    0.333    0.000    0.689    0.000 C:\\Python314\\Lib\\fractions.py:826(_mul)\n   475732    0.306    0.000    0.611    0.000 C:\\Python314\\Lib\\fractions.py:794(_add)\n  1401988    0.287    0.000    0.542    0.000 <frozen abc>:117(__instancecheck__)\n   370628    0.274    0.000    0.546    0.000 C:\\Python314\\Lib\\fractions.py:842(_div)\n  1401988    0.255    0.000    0.255    0.000 {built-in method _abc._abc_instancecheck}\n\n\n",
+  "frozen_cprofile_top_hotspots": [
+    {
+      "cumtime_s": 4.706161,
+      "function": "C:\\Python314\\Lib\\fractions.py:697:forward",
+      "primitive_calls": 2464218,
+      "total_calls": 2464218,
+      "tottime_s": 1.162861
+    },
+    {
+      "cumtime_s": 1.283168,
+      "function": "C:\\Python314\\Lib\\fractions.py:361:_from_coprime_ints",
+      "primitive_calls": 2537334,
+      "total_calls": 2537334,
+      "tottime_s": 0.974735
+    },
+    {
+      "cumtime_s": 1.511679,
+      "function": "~:0:<built-in method builtins.isinstance>",
+      "primitive_calls": 5824449,
+      "total_calls": 5824449,
+      "tottime_s": 0.969642
+    },
+    {
+      "cumtime_s": 1.506569,
+      "function": "C:\\Python314\\Lib\\fractions.py:810:_sub",
+      "primitive_calls": 1200068,
+      "total_calls": 1200068,
+      "tottime_s": 0.736813
+    },
+    {
+      "cumtime_s": 1.42731,
+      "function": "C:\\Python314\\Lib\\fractions.py:206:__new__",
+      "primitive_calls": 434831,
+      "total_calls": 434831,
+      "tottime_s": 0.717371
+    },
+    {
+      "cumtime_s": 1.455753,
+      "function": "C:\\Python314\\Lib\\fractions.py:1021:_richcmp",
+      "primitive_calls": 799855,
+      "total_calls": 799855,
+      "tottime_s": 0.638306
+    },
+    {
+      "cumtime_s": 4.136162,
+      "function": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\physics\\primitives.py:33:<genexpr>",
+      "primitive_calls": 473526,
+      "total_calls": 473526,
+      "tottime_s": 0.547929
+    },
+    {
+      "cumtime_s": 0.453459,
+      "function": "~:0:<built-in method math.gcd>",
+      "primitive_calls": 3985376,
+      "total_calls": 3985376,
+      "tottime_s": 0.453459
+    },
+    {
+      "cumtime_s": 5.473346,
+      "function": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\physics\\primitives.py:30:_position",
+      "primitive_calls": 157842,
+      "total_calls": 157842,
+      "tottime_s": 0.370022
+    },
+    {
+      "cumtime_s": 0.367301,
+      "function": "~:0:<built-in method __new__ of type object at 0x00007FFBF75F6D90>",
+      "primitive_calls": 2972165,
+      "total_calls": 2972165,
+      "tottime_s": 0.367301
+    },
+    {
+      "cumtime_s": 0.689065,
+      "function": "C:\\Python314\\Lib\\fractions.py:826:_mul",
+      "primitive_calls": 479422,
+      "total_calls": 479422,
+      "tottime_s": 0.332832
+    },
+    {
+      "cumtime_s": 0.611082,
+      "function": "C:\\Python314\\Lib\\fractions.py:794:_add",
+      "primitive_calls": 475732,
+      "total_calls": 475732,
+      "tottime_s": 0.306163
+    },
+    {
+      "cumtime_s": 0.542038,
+      "function": "<frozen abc>:117:__instancecheck__",
+      "primitive_calls": 1401988,
+      "total_calls": 1401988,
+      "tottime_s": 0.286989
+    },
+    {
+      "cumtime_s": 0.546466,
+      "function": "C:\\Python314\\Lib\\fractions.py:842:_div",
+      "primitive_calls": 370628,
+      "total_calls": 370628,
+      "tottime_s": 0.274319
+    },
+    {
+      "cumtime_s": 0.255049,
+      "function": "~:0:<built-in method _abc._abc_instancecheck>",
+      "primitive_calls": 1401988,
+      "total_calls": 1401988,
+      "tottime_s": 0.255049
+    }
+  ],
+  "instrumented_tracemalloc_overhead_bounded": {
+    "frozen_tracemalloc_peak_bytes": 4879947,
+    "frozen_tracemalloc_slowdown_x": 4.115,
+    "frozen_with_tracemalloc_s": 10.441303,
+    "optimized_os_memory_instrumented": {
+      "note": "Distinguishes OS process working set (PeakWorkingSetSize/WorkingSetSize) from Python heap allocations (tracemalloc). Unmeasured counters are null, not 0.",
+      "os_measurement_available": true,
+      "os_measurement_source": "win32_K32GetProcessMemoryInfo",
+      "peak_pagefile_bytes": 829227008,
+      "peak_working_set_bytes": 99934208,
+      "private_bytes": 825815040,
+      "tracemalloc_available": true,
+      "tracemalloc_current_bytes": 21976,
+      "tracemalloc_peak_bytes": 5658769,
+      "working_set_bytes": 95973376
+    },
+    "optimized_tracemalloc_peak_bytes": 5658769,
+    "optimized_tracemalloc_slowdown_x": 2.289,
+    "optimized_with_tracemalloc_s": 1.575186
+  },
+  "schema_version": "rton.empirical.phase1_evaluation_profile.041.v1",
+  "uninstrumented_3horizon_max64_optimized": {
+    "eval_only_3horizon_s": 4.553427,
+    "horizons": [
+      {
+        "baseline_blocks_attempted": 9,
+        "control_cache_hits": 0,
+        "evaluate_matched_s": 0.079314,
+        "flight_cache_hits": 0,
+        "horizon_s": "2/5",
+        "horizon_total_s": 0.110751,
+        "plan_count": 1,
+        "prep_worlds_and_candidates_s": 0.031437,
+        "unique_control_intervals": 18,
+        "unique_flight_intervals": 9,
+        "world_count": 9
+      },
+      {
+        "baseline_blocks_attempted": 999,
+        "control_cache_hits": 1242,
+        "evaluate_matched_s": 1.339202,
+        "flight_cache_hits": 621,
+        "horizon_s": "1/1",
+        "horizon_total_s": 1.645304,
+        "plan_count": 64,
+        "prep_worlds_and_candidates_s": 0.306102,
+        "unique_control_intervals": 333,
+        "unique_flight_intervals": 378,
+        "world_count": 9
+      },
+      {
+        "baseline_blocks_attempted": 1143,
+        "control_cache_hits": 891,
+        "evaluate_matched_s": 3.134911,
+        "flight_cache_hits": 387,
+        "horizon_s": "2/1",
+        "horizon_total_s": 6.431195,
+        "plan_count": 64,
+        "prep_worlds_and_candidates_s": 3.296285,
+        "unique_control_intervals": 828,
+        "unique_flight_intervals": 756,
+        "world_count": 9
+      }
+    ],
+    "meets_60s_anchor_ceiling": true,
+    "os_memory_after_uninstrumented": {
+      "note": "Distinguishes OS process working set (PeakWorkingSetSize/WorkingSetSize) from Python heap allocations (tracemalloc). Unmeasured counters are null, not 0.",
+      "os_measurement_available": true,
+      "os_measurement_source": "win32_K32GetProcessMemoryInfo",
+      "peak_pagefile_bytes": 822808576,
+      "peak_working_set_bytes": 93310976,
+      "private_bytes": 822808576,
+      "tracemalloc_available": false,
+      "tracemalloc_current_bytes": null,
+      "tracemalloc_peak_bytes": null,
+      "working_set_bytes": 93310976
+    },
+    "prep_only_3horizon_s": 3.633824,
+    "total_3horizon_s": 8.18732
+  },
+  "uninstrumented_benchmark_bounded": {
+    "frozen_compare_production_s": 1.378511,
+    "frozen_evaluate_network_s": 1.158652,
+    "frozen_total_s": 2.537162,
+    "optimized_evaluate_matched_s": 0.688143,
+    "parity_normalized_equal": true,
+    "parity_raw_baseline_equal": true,
+    "parity_raw_joint_equal": true,
+    "speedup_vs_frozen": 3.687
+  },
+  "workload_bounded": {
+    "baseline_blocks": 261,
+    "fixture": "synth_r10c_reachable_01",
+    "horizon_s": "1/1",
+    "max_candidates": 16,
+    "pairs": 144,
+    "plan_count": 16,
+    "world_count": 9
+  }
+}

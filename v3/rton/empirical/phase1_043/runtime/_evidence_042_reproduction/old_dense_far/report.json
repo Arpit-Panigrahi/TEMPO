@@ -1,0 +1,60 @@
+{
+  "walltime_s": 60.03973479999695,
+  "watchdog": {
+    "worker_spawned": true,
+    "worker_pid": 36888,
+    "terminated_by_watchdog": true,
+    "cap_reason": "PER_ANCHOR_WALLTIME_CAP_EXCEEDED",
+    "cap_detail": "Watchdog terminated worker at elapsed 60.0099s (cap_reason=PER_ANCHOR_WALLTIME_CAP_EXCEEDED)",
+    "exit_code": 1,
+    "job_stats": {
+      "peak_job_memory_bytes": 162856960,
+      "peak_process_memory_bytes": 161607680,
+      "active_processes": 0,
+      "total_processes": 2,
+      "total_terminated_processes": 0
+    },
+    "peak_working_set_bytes": 138649600,
+    "peak_private_bytes": 161607680,
+    "stderr_tail": ""
+  },
+  "checkpoint": {
+    "entry_count": 2472,
+    "total_bytes": 15124322,
+    "head_sha256": "9d48ddf75961454b47d07e6f75aef536593f21e955760de9403c3c708ead9d47",
+    "max_events": 100000,
+    "max_total_bytes": 67108864,
+    "max_line_bytes": 1048576,
+    "tamper_detected": false,
+    "tamper_error": null,
+    "durable_journal_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\_evidence_042_reproduction\\old_dense_far\\artifacts\\acknowledged_events.jsonl",
+    "durable_journal_sha256": "70f86e2443d535b64e53feeb437d5c743a0ab63af2c181bd3ecdf7854028a7d2",
+    "acknowledged_evaluation_events": {
+      "2/5": 722,
+      "1/1": 1730
+    },
+    "in_flight_events_at_termination": "not acknowledged; no completion guarantee"
+  },
+  "stage_timings": {
+    "2/5": {
+      "stage2_worlds_and_translation": 0.0286574000492692,
+      "stage3_candidates": 0.031350200064480305,
+      "stage4_admission": 0.03352840000297874,
+      "stage5_evaluation": 9.927789799985476
+    },
+    "1/1": {
+      "stage2_worlds_and_translation": 0.06536230002529919,
+      "stage3_candidates": 0.4389729999238625,
+      "stage4_admission": 0.09540909994393587,
+      "stage5_evaluation": 42.150614799931645
+    },
+    "2/1": {
+      "stage2_worlds_and_translation": 0.05919890000950545
+    }
+  },
+  "horizon_complete": {
+    "2/5": true,
+    "1/1": true,
+    "2/1": false
+  }
+}

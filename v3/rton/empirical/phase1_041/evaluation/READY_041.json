@@ -1,0 +1,66 @@
+{
+  "benchmark_and_profile_summary": {
+    "instrumented_tracemalloc_overhead_bounded": {
+      "frozen_tracemalloc_peak_bytes": 4879947,
+      "frozen_tracemalloc_slowdown_x": 4.115,
+      "frozen_with_tracemalloc_s": 10.441303,
+      "optimized_tracemalloc_peak_bytes": 5658769,
+      "optimized_tracemalloc_slowdown_x": 2.289,
+      "optimized_with_tracemalloc_s": 1.575186
+    },
+    "os_peak_working_set_bytes": 99934208,
+    "uninstrumented_3horizon_max64_eval_only_s": 4.553427,
+    "uninstrumented_3horizon_max64_meets_60s": true,
+    "uninstrumented_3horizon_max64_total_s": 8.18732,
+    "uninstrumented_benchmark_bounded": {
+      "frozen_compare_production_s": 1.378511,
+      "frozen_evaluate_network_s": 1.158652,
+      "frozen_total_s": 2.537162,
+      "optimized_evaluate_matched_s": 0.688143,
+      "parity_normalized_equal": true,
+      "parity_raw_baseline_equal": true,
+      "parity_raw_joint_equal": true,
+      "speedup_vs_frozen": 3.687
+    }
+  },
+  "dependency_count_checked": 28,
+  "dependency_drift": false,
+  "exclusive_scope": "v3/rton/empirical/phase1_041/evaluation/**",
+  "files_sha256": {
+    "v3/rton/empirical/phase1_041/evaluation/DELIVERY_EVALUATION_041.md": "1567b3fc9e07c20d6e6e7d1cd41138e06009cabf4b6f77dd4e4176d63850edfb",
+    "v3/rton/empirical/phase1_041/evaluation/__init__.py": "bca613452092f152267db8dab1c08eecf4c8a12352147d0bde5e042d4b0f7bb0",
+    "v3/rton/empirical/phase1_041/evaluation/evidence_041/profile_041_stdout.txt": "2090b7a1d0c44ea70a08ea70e4b54cafe5bf70a3f5629c3df1f88e1fe4c9870b",
+    "v3/rton/empirical/phase1_041/evaluation/evidence_041/profile_and_benchmark_041.json": "b4e039380663284a1986eaa9a778576269427427a062f24650f03fada3ede9ad",
+    "v3/rton/empirical/phase1_041/evaluation/evidence_041/profile_and_benchmark_041.md": "41fc850d2ab561d4b0cc1ee7c7007c0842fce01e804b209c6aa4f3e989e66710",
+    "v3/rton/empirical/phase1_041/evaluation/evidence_041/pytest_optimized_041.txt": "435b984c0adfde2621565dbede1a86285da28723777736a21cd5e6bcaddd4386",
+    "v3/rton/empirical/phase1_041/evaluation/optimized_041.py": "a7a31369d8bb9b1f0b0b1dac65d33a985f0ed7027ac69c59b42979c10aaf9374",
+    "v3/rton/empirical/phase1_041/evaluation/profile_041.py": "0c5e55a4618378072900876ae893a405780c880bac563e9adb60871d414a667a",
+    "v3/rton/empirical/phase1_041/evaluation/test_optimized_041.py": "e31d1cc58befc67c39fcfb5fe12c8cf38e31664888fe16682a8ec4525fd9f2f8"
+  },
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "no_writes_after_marker": true,
+  "public_signatures": {
+    "v3.rton.empirical.phase1_041.evaluation.optimized_041.evaluate_matched": "evaluate_matched(plans: 'Sequence[Mapping[str, Any]]', worlds: 'Sequence[Mapping[str, Any]]', config: 'Mapping[str, Any]', *, max_pair_checks: 'Optional[int]' = None, max_block_checks: 'Optional[int]' = None, checkpoint: 'Optional[Callable[[], Any]]' = None, emit: 'Optional[Callable[[Dict[str, Any]], Any]]' = None) -> 'Dict[str, Any]'",
+    "v3.rton.empirical.phase1_041.evaluation.optimized_041.normalize_for_parity": "normalize_for_parity(result: 'Mapping[str, Any]') -> 'Dict[str, Any]'",
+    "v3.rton.empirical.phase1_041.evaluation.optimized_041.reconstruct_partial_results": "reconstruct_partial_results(events: 'Iterable[Mapping[str, Any]]', plans: 'Sequence[Mapping[str, Any]]', worlds: 'Sequence[Mapping[str, Any]]', config: 'Mapping[str, Any]', *, max_pair_checks: 'Optional[int]' = None, max_block_checks: 'Optional[int]' = None) -> 'Dict[str, Any]'",
+    "v3.rton.empirical.phase1_041.evaluation.profile_041.run_profiling_and_benchmark": "run_profiling_and_benchmark() -> 'Dict[str, Any]'"
+  },
+  "return_schema": {
+    "baseline": "frozen_compare_production_raw_mapping",
+    "joint": "frozen_evaluate_network_json_safe_dict",
+    "metrics_schema_version": "rton.empirical.phase1_evaluation.041.v1"
+  },
+  "role": "evaluation_optimization_and_parity",
+  "schema_version": "rton.empirical.phase1_ready_marker.041.v1",
+  "status": "READY",
+  "test_results": {
+    "collected": 20,
+    "command": "python -B -m pytest -p no:cacheprovider -v --basetemp=v3/rton/empirical/phase1_041/evaluation/.pytest_tmp_final v3/rton/empirical/phase1_041/evaluation/test_optimized_041.py",
+    "duration_s": 6.66,
+    "exit_code": 0,
+    "failed": 0,
+    "log_path": "v3/rton/empirical/phase1_041/evaluation/evidence_041/pytest_optimized_041.txt",
+    "passed": 20,
+    "skipped": 0
+  }
+}

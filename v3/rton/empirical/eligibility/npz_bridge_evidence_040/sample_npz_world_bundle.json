@@ -1,0 +1,3071 @@
+{
+  "admission_check": {
+    "anchor_key": "synth_npz_sample_01|1|1050",
+    "blocked": false,
+    "holder_id": "home_01",
+    "kinematics_diagnostics": {
+      "api_version": "rton.kinematics.quality.v1",
+      "certified_trajectory": false,
+      "complete": true,
+      "diagnostic_only": true,
+      "note": "Synthetic estimator diagnostic only; does not convert float diagnostics to exact rational geometry certificates.",
+      "player_flags": {
+        "away_01": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_02": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_03": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_04": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_05": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_06": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_07": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_08": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_09": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_10": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "away_11": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_01": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_02": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_03": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_04": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_05": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_06": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_07": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_08": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_09": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_10": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        },
+        "home_11": {
+          "complete": true,
+          "eligible": true,
+          "quality_ok": true,
+          "raw_valid": true,
+          "reasons": [
+            "OK"
+          ]
+        }
+      },
+      "quality_ok": true,
+      "reasons": [
+        "OK"
+      ],
+      "world_id": "synth_npz_sample_01|1|1050"
+    },
+    "prefix_digest_sha256": "6f6d27854607de5c20894de02731da5f7c45f47be329a1c1f2458d91ad6c1bdc",
+    "reason_codes": [
+      "OK"
+    ],
+    "roster": {
+      "away_01": "away",
+      "away_02": "away",
+      "away_03": "away",
+      "away_04": "away",
+      "away_05": "away",
+      "away_06": "away",
+      "away_07": "away",
+      "away_08": "away",
+      "away_09": "away",
+      "away_10": "away",
+      "away_11": "away",
+      "home_01": "home",
+      "home_02": "home",
+      "home_03": "home",
+      "home_04": "home",
+      "home_05": "home",
+      "home_06": "home",
+      "home_07": "home",
+      "home_08": "home",
+      "home_09": "home",
+      "home_10": "home",
+      "home_11": "home"
+    },
+    "status": "PREFIX_READY",
+    "valid": true
+  },
+  "world_bundle": {
+    "anchor_key": "synth_npz_sample_01|1|1050",
+    "config": {
+      "capture_speed_limit": "12/1",
+      "contact_radius": "1/2",
+      "horizon": "1/1",
+      "max_pair_checks": 576,
+      "min_dwell": "1/5",
+      "roster": {
+        "away_01": "away",
+        "away_02": "away",
+        "away_03": "away",
+        "away_04": "away",
+        "away_05": "away",
+        "away_06": "away",
+        "away_07": "away",
+        "away_08": "away",
+        "away_09": "away",
+        "away_10": "away",
+        "away_11": "away",
+        "home_01": "home",
+        "home_02": "home",
+        "home_03": "home",
+        "home_04": "home",
+        "home_05": "home",
+        "home_06": "home",
+        "home_07": "home",
+        "home_08": "home",
+        "home_09": "home",
+        "home_10": "home",
+        "home_11": "home"
+      }
+    },
+    "holder_id": "home_01",
+    "horizon_s": "1/1",
+    "nominal_states": {
+      "away_01": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "115/1",
+        "y_m": "21/1"
+      },
+      "away_02": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "95/1",
+        "y_m": "29/1"
+      },
+      "away_03": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "99/1",
+        "y_m": "29/1"
+      },
+      "away_04": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "103/1",
+        "y_m": "29/1"
+      },
+      "away_05": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "107/1",
+        "y_m": "29/1"
+      },
+      "away_06": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "111/1",
+        "y_m": "29/1"
+      },
+      "away_07": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "115/1",
+        "y_m": "29/1"
+      },
+      "away_08": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "95/1",
+        "y_m": "37/1"
+      },
+      "away_09": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "99/1",
+        "y_m": "37/1"
+      },
+      "away_10": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "103/1",
+        "y_m": "37/1"
+      },
+      "away_11": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "107/1",
+        "y_m": "37/1"
+      },
+      "home_01": {
+        "vx_mps": "1/1",
+        "vy_mps": "0/1",
+        "x_m": "54/5",
+        "y_m": "20/1"
+      },
+      "home_02": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "69/1",
+        "y_m": "13/1"
+      },
+      "home_03": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "73/1",
+        "y_m": "13/1"
+      },
+      "home_04": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "77/1",
+        "y_m": "13/1"
+      },
+      "home_05": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "81/1",
+        "y_m": "13/1"
+      },
+      "home_06": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "85/1",
+        "y_m": "13/1"
+      },
+      "home_07": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "65/1",
+        "y_m": "21/1"
+      },
+      "home_08": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "69/1",
+        "y_m": "21/1"
+      },
+      "home_09": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "73/1",
+        "y_m": "21/1"
+      },
+      "home_10": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "77/1",
+        "y_m": "21/1"
+      },
+      "home_11": {
+        "vx_mps": "1/2",
+        "vy_mps": "0/1",
+        "x_m": "81/1",
+        "y_m": "21/1"
+      }
+    },
+    "provenance": {
+      "admission_review": "pending",
+      "anchor_key": "synth_npz_sample_01|1|1050",
+      "anchor_key_encoding": "canonical_pipe_delimited_with_delimiter_rejection",
+      "cohort": "assumption_conditional_context_unknown",
+      "cutoff_s": "100/1",
+      "diagnostics": {
+        "certified_trajectory": false,
+        "diagnostic_only": true,
+        "gross_step_flagged": false,
+        "kinematics_api_version": "rton.kinematics.quality.v1",
+        "reasons": [
+          "OK"
+        ],
+        "world_complete": true,
+        "world_quality_ok": true
+      },
+      "estimator_regime": "exact_rational_cv",
+      "estimator_sample_times": {
+        "dt_s": "1/5",
+        "lag_t0_s": "0/1",
+        "lag_t1_s": "0/1",
+        "t0_s": "499/5",
+        "t1_s": "100/1",
+        "target_t0_s": "499/5"
+      },
+      "inferred_from_measurements": true,
+      "measurement_exact": false,
+      "proposal_origin": "prefix_measurement_derived",
+      "quantization": {
+        "bound_scope": "relative_to_unquantized_affine_proposal_only_not_sensor_or_forecast_error",
+        "component_pos_bound_m": "1/200",
+        "component_vel_bound_mps": "1/200",
+        "p_grid_m": "1/100",
+        "per_player_residuals": {
+          "away_01": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_02": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_03": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_04": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_05": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_06": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_07": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_08": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_09": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_10": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "away_11": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_01": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_02": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_03": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_04": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_05": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_06": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_07": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_08": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_09": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_10": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          },
+          "home_11": {
+            "dvx_mps": "0/1",
+            "dvy_mps": "0/1",
+            "dx_m": "0/1",
+            "dy_m": "0/1"
+          }
+        },
+        "propagated_horizon_bound_m": "1/100",
+        "rounding": "ties_to_even",
+        "t_grid_s": "1/20",
+        "v_grid_mps": "1/100"
+      },
+      "quantization_only": true,
+      "real_data_certified": false,
+      "scenario_semantics": "hypothetical_assumption",
+      "schema_version": "rton.empirical.world_bundle.v1",
+      "sensitivity_design": {
+        "focal_paths_shared": true,
+        "focal_team": "home",
+        "limitations": [
+          "correlated_axis_stresses_not_cartesian_uncertainty_box",
+          "1cm_focal_perturbation_collapse_avoided_by_focal_sharing_not_empirical_robustness"
+        ],
+        "opponent_only_shifts": true,
+        "shift_magnitude_pos_m": "1/4",
+        "shift_magnitude_vel_mps": "1/4",
+        "world_count": 9,
+        "world_order": [
+          "nominal",
+          "pos_px",
+          "pos_nx",
+          "pos_py",
+          "pos_ny",
+          "vel_px",
+          "vel_nx",
+          "vel_py",
+          "vel_ny"
+        ]
+      },
+      "source_kind": "synthetic_fixture",
+      "source_prefix_digest": "6f6d27854607de5c20894de02731da5f7c45f47be329a1c1f2458d91ad6c1bdc",
+      "spec_version": "measurement-scenario.0.1",
+      "toy_flags_meaning": "Toy declaration eligibility for honest synthetic fixtures only; not real measurement truth."
+    },
+    "reason_codes": [
+      "PROPOSALS_READY",
+      "SYNTHETIC_CV_WORLDS_BUILT"
+    ],
+    "schema_version": "rton.empirical.world_bundle.v1",
+    "status": "PROPOSALS_READY",
+    "worlds": [
+      {
+        "complete": true,
+        "id": "nominal",
+        "player_paths": {
+          "away_01": [
+            [
+              "0/1",
+              "115/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "21/1"
+            ]
+          ],
+          "away_02": [
+            [
+              "0/1",
+              "95/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "29/1"
+            ]
+          ],
+          "away_03": [
+            [
+              "0/1",
+              "99/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "29/1"
+            ]
+          ],
+          "away_04": [
+            [
+              "0/1",
+              "103/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "29/1"
+            ]
+          ],
+          "away_05": [
+            [
+              "0/1",
+              "107/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "29/1"
+            ]
+          ],
+          "away_06": [
+            [
+              "0/1",
+              "111/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "223/2",
+              "29/1"
+            ]
+          ],
+          "away_07": [
+            [
+              "0/1",
+              "115/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "29/1"
+            ]
+          ],
+          "away_08": [
+            [
+              "0/1",
+              "95/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "37/1"
+            ]
+          ],
+          "away_09": [
+            [
+              "0/1",
+              "99/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "37/1"
+            ]
+          ],
+          "away_10": [
+            [
+              "0/1",
+              "103/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "37/1"
+            ]
+          ],
+          "away_11": [
+            [
+              "0/1",
+              "107/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "37/1"
+            ]
+          ],
+          "home_01": [
+            [
+              "0/1",
+              "54/5",
+              "20/1"
+            ],
+            [
+              "1/1",
+              "59/5",
+              "20/1"
+            ]
+          ],
+          "home_02": [
+            [
+              "0/1",
+              "69/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "13/1"
+            ]
+          ],
+          "home_03": [
+            [
+              "0/1",
+              "73/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "13/1"
+            ]
+          ],
+          "home_04": [
+            [
+              "0/1",
+              "77/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "13/1"
+            ]
+          ],
+          "home_05": [
+            [
+              "0/1",
+              "81/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "13/1"
+            ]
+          ],
+          "home_06": [
+            [
+              "0/1",
+              "85/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "171/2",
+              "13/1"
+            ]
+          ],
+          "home_07": [
+            [
+              "0/1",
+              "65/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "131/2",
+              "21/1"
+            ]
+          ],
+          "home_08": [
+            [
+              "0/1",
+              "69/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "21/1"
+            ]
+          ],
+          "home_09": [
+            [
+              "0/1",
+              "73/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "21/1"
+            ]
+          ],
+          "home_10": [
+            [
+              "0/1",
+              "77/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "21/1"
+            ]
+          ],
+          "home_11": [
+            [
+              "0/1",
+              "81/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "21/1"
+            ]
+          ]
+        },
+        "quality_ok": true
+      },
+      {
+        "complete": true,
+        "id": "pos_px",
+        "player_paths": {
+          "away_01": [
+            [
+              "0/1",
+              "461/4",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "463/4",
+              "21/1"
+            ]
+          ],
+          "away_02": [
+            [
+              "0/1",
+              "381/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "383/4",
+              "29/1"
+            ]
+          ],
+          "away_03": [
+            [
+              "0/1",
+              "397/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "399/4",
+              "29/1"
+            ]
+          ],
+          "away_04": [
+            [
+              "0/1",
+              "413/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "415/4",
+              "29/1"
+            ]
+          ],
+          "away_05": [
+            [
+              "0/1",
+              "429/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "431/4",
+              "29/1"
+            ]
+          ],
+          "away_06": [
+            [
+              "0/1",
+              "445/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "447/4",
+              "29/1"
+            ]
+          ],
+          "away_07": [
+            [
+              "0/1",
+              "461/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "463/4",
+              "29/1"
+            ]
+          ],
+          "away_08": [
+            [
+              "0/1",
+              "381/4",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "383/4",
+              "37/1"
+            ]
+          ],
+          "away_09": [
+            [
+              "0/1",
+              "397/4",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "399/4",
+              "37/1"
+            ]
+          ],
+          "away_10": [
+            [
+              "0/1",
+              "413/4",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "415/4",
+              "37/1"
+            ]
+          ],
+          "away_11": [
+            [
+              "0/1",
+              "429/4",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "431/4",
+              "37/1"
+            ]
+          ],
+          "home_01": [
+            [
+              "0/1",
+              "54/5",
+              "20/1"
+            ],
+            [
+              "1/1",
+              "59/5",
+              "20/1"
+            ]
+          ],
+          "home_02": [
+            [
+              "0/1",
+              "69/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "13/1"
+            ]
+          ],
+          "home_03": [
+            [
+              "0/1",
+              "73/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "13/1"
+            ]
+          ],
+          "home_04": [
+            [
+              "0/1",
+              "77/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "13/1"
+            ]
+          ],
+          "home_05": [
+            [
+              "0/1",
+              "81/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "13/1"
+            ]
+          ],
+          "home_06": [
+            [
+              "0/1",
+              "85/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "171/2",
+              "13/1"
+            ]
+          ],
+          "home_07": [
+            [
+              "0/1",
+              "65/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "131/2",
+              "21/1"
+            ]
+          ],
+          "home_08": [
+            [
+              "0/1",
+              "69/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "21/1"
+            ]
+          ],
+          "home_09": [
+            [
+              "0/1",
+              "73/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "21/1"
+            ]
+          ],
+          "home_10": [
+            [
+              "0/1",
+              "77/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "21/1"
+            ]
+          ],
+          "home_11": [
+            [
+              "0/1",
+              "81/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "21/1"
+            ]
+          ]
+        },
+        "quality_ok": true
+      },
+      {
+        "complete": true,
+        "id": "pos_nx",
+        "player_paths": {
+          "away_01": [
+            [
+              "0/1",
+              "459/4",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "461/4",
+              "21/1"
+            ]
+          ],
+          "away_02": [
+            [
+              "0/1",
+              "379/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "381/4",
+              "29/1"
+            ]
+          ],
+          "away_03": [
+            [
+              "0/1",
+              "395/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "397/4",
+              "29/1"
+            ]
+          ],
+          "away_04": [
+            [
+              "0/1",
+              "411/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "413/4",
+              "29/1"
+            ]
+          ],
+          "away_05": [
+            [
+              "0/1",
+              "427/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "429/4",
+              "29/1"
+            ]
+          ],
+          "away_06": [
+            [
+              "0/1",
+              "443/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "445/4",
+              "29/1"
+            ]
+          ],
+          "away_07": [
+            [
+              "0/1",
+              "459/4",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "461/4",
+              "29/1"
+            ]
+          ],
+          "away_08": [
+            [
+              "0/1",
+              "379/4",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "381/4",
+              "37/1"
+            ]
+          ],
+          "away_09": [
+            [
+              "0/1",
+              "395/4",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "397/4",
+              "37/1"
+            ]
+          ],
+          "away_10": [
+            [
+              "0/1",
+              "411/4",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "413/4",
+              "37/1"
+            ]
+          ],
+          "away_11": [
+            [
+              "0/1",
+              "427/4",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "429/4",
+              "37/1"
+            ]
+          ],
+          "home_01": [
+            [
+              "0/1",
+              "54/5",
+              "20/1"
+            ],
+            [
+              "1/1",
+              "59/5",
+              "20/1"
+            ]
+          ],
+          "home_02": [
+            [
+              "0/1",
+              "69/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "13/1"
+            ]
+          ],
+          "home_03": [
+            [
+              "0/1",
+              "73/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "13/1"
+            ]
+          ],
+          "home_04": [
+            [
+              "0/1",
+              "77/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "13/1"
+            ]
+          ],
+          "home_05": [
+            [
+              "0/1",
+              "81/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "13/1"
+            ]
+          ],
+          "home_06": [
+            [
+              "0/1",
+              "85/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "171/2",
+              "13/1"
+            ]
+          ],
+          "home_07": [
+            [
+              "0/1",
+              "65/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "131/2",
+              "21/1"
+            ]
+          ],
+          "home_08": [
+            [
+              "0/1",
+              "69/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "21/1"
+            ]
+          ],
+          "home_09": [
+            [
+              "0/1",
+              "73/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "21/1"
+            ]
+          ],
+          "home_10": [
+            [
+              "0/1",
+              "77/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "21/1"
+            ]
+          ],
+          "home_11": [
+            [
+              "0/1",
+              "81/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "21/1"
+            ]
+          ]
+        },
+        "quality_ok": true
+      },
+      {
+        "complete": true,
+        "id": "pos_py",
+        "player_paths": {
+          "away_01": [
+            [
+              "0/1",
+              "115/1",
+              "85/4"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "85/4"
+            ]
+          ],
+          "away_02": [
+            [
+              "0/1",
+              "95/1",
+              "117/4"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "117/4"
+            ]
+          ],
+          "away_03": [
+            [
+              "0/1",
+              "99/1",
+              "117/4"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "117/4"
+            ]
+          ],
+          "away_04": [
+            [
+              "0/1",
+              "103/1",
+              "117/4"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "117/4"
+            ]
+          ],
+          "away_05": [
+            [
+              "0/1",
+              "107/1",
+              "117/4"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "117/4"
+            ]
+          ],
+          "away_06": [
+            [
+              "0/1",
+              "111/1",
+              "117/4"
+            ],
+            [
+              "1/1",
+              "223/2",
+              "117/4"
+            ]
+          ],
+          "away_07": [
+            [
+              "0/1",
+              "115/1",
+              "117/4"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "117/4"
+            ]
+          ],
+          "away_08": [
+            [
+              "0/1",
+              "95/1",
+              "149/4"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "149/4"
+            ]
+          ],
+          "away_09": [
+            [
+              "0/1",
+              "99/1",
+              "149/4"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "149/4"
+            ]
+          ],
+          "away_10": [
+            [
+              "0/1",
+              "103/1",
+              "149/4"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "149/4"
+            ]
+          ],
+          "away_11": [
+            [
+              "0/1",
+              "107/1",
+              "149/4"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "149/4"
+            ]
+          ],
+          "home_01": [
+            [
+              "0/1",
+              "54/5",
+              "20/1"
+            ],
+            [
+              "1/1",
+              "59/5",
+              "20/1"
+            ]
+          ],
+          "home_02": [
+            [
+              "0/1",
+              "69/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "13/1"
+            ]
+          ],
+          "home_03": [
+            [
+              "0/1",
+              "73/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "13/1"
+            ]
+          ],
+          "home_04": [
+            [
+              "0/1",
+              "77/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "13/1"
+            ]
+          ],
+          "home_05": [
+            [
+              "0/1",
+              "81/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "13/1"
+            ]
+          ],
+          "home_06": [
+            [
+              "0/1",
+              "85/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "171/2",
+              "13/1"
+            ]
+          ],
+          "home_07": [
+            [
+              "0/1",
+              "65/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "131/2",
+              "21/1"
+            ]
+          ],
+          "home_08": [
+            [
+              "0/1",
+              "69/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "21/1"
+            ]
+          ],
+          "home_09": [
+            [
+              "0/1",
+              "73/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "21/1"
+            ]
+          ],
+          "home_10": [
+            [
+              "0/1",
+              "77/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "21/1"
+            ]
+          ],
+          "home_11": [
+            [
+              "0/1",
+              "81/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "21/1"
+            ]
+          ]
+        },
+        "quality_ok": true
+      },
+      {
+        "complete": true,
+        "id": "pos_ny",
+        "player_paths": {
+          "away_01": [
+            [
+              "0/1",
+              "115/1",
+              "83/4"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "83/4"
+            ]
+          ],
+          "away_02": [
+            [
+              "0/1",
+              "95/1",
+              "115/4"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "115/4"
+            ]
+          ],
+          "away_03": [
+            [
+              "0/1",
+              "99/1",
+              "115/4"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "115/4"
+            ]
+          ],
+          "away_04": [
+            [
+              "0/1",
+              "103/1",
+              "115/4"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "115/4"
+            ]
+          ],
+          "away_05": [
+            [
+              "0/1",
+              "107/1",
+              "115/4"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "115/4"
+            ]
+          ],
+          "away_06": [
+            [
+              "0/1",
+              "111/1",
+              "115/4"
+            ],
+            [
+              "1/1",
+              "223/2",
+              "115/4"
+            ]
+          ],
+          "away_07": [
+            [
+              "0/1",
+              "115/1",
+              "115/4"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "115/4"
+            ]
+          ],
+          "away_08": [
+            [
+              "0/1",
+              "95/1",
+              "147/4"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "147/4"
+            ]
+          ],
+          "away_09": [
+            [
+              "0/1",
+              "99/1",
+              "147/4"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "147/4"
+            ]
+          ],
+          "away_10": [
+            [
+              "0/1",
+              "103/1",
+              "147/4"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "147/4"
+            ]
+          ],
+          "away_11": [
+            [
+              "0/1",
+              "107/1",
+              "147/4"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "147/4"
+            ]
+          ],
+          "home_01": [
+            [
+              "0/1",
+              "54/5",
+              "20/1"
+            ],
+            [
+              "1/1",
+              "59/5",
+              "20/1"
+            ]
+          ],
+          "home_02": [
+            [
+              "0/1",
+              "69/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "13/1"
+            ]
+          ],
+          "home_03": [
+            [
+              "0/1",
+              "73/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "13/1"
+            ]
+          ],
+          "home_04": [
+            [
+              "0/1",
+              "77/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "13/1"
+            ]
+          ],
+          "home_05": [
+            [
+              "0/1",
+              "81/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "13/1"
+            ]
+          ],
+          "home_06": [
+            [
+              "0/1",
+              "85/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "171/2",
+              "13/1"
+            ]
+          ],
+          "home_07": [
+            [
+              "0/1",
+              "65/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "131/2",
+              "21/1"
+            ]
+          ],
+          "home_08": [
+            [
+              "0/1",
+              "69/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "21/1"
+            ]
+          ],
+          "home_09": [
+            [
+              "0/1",
+              "73/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "21/1"
+            ]
+          ],
+          "home_10": [
+            [
+              "0/1",
+              "77/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "21/1"
+            ]
+          ],
+          "home_11": [
+            [
+              "0/1",
+              "81/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "21/1"
+            ]
+          ]
+        },
+        "quality_ok": true
+      },
+      {
+        "complete": true,
+        "id": "vel_px",
+        "player_paths": {
+          "away_01": [
+            [
+              "0/1",
+              "115/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "463/4",
+              "21/1"
+            ]
+          ],
+          "away_02": [
+            [
+              "0/1",
+              "95/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "383/4",
+              "29/1"
+            ]
+          ],
+          "away_03": [
+            [
+              "0/1",
+              "99/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "399/4",
+              "29/1"
+            ]
+          ],
+          "away_04": [
+            [
+              "0/1",
+              "103/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "415/4",
+              "29/1"
+            ]
+          ],
+          "away_05": [
+            [
+              "0/1",
+              "107/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "431/4",
+              "29/1"
+            ]
+          ],
+          "away_06": [
+            [
+              "0/1",
+              "111/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "447/4",
+              "29/1"
+            ]
+          ],
+          "away_07": [
+            [
+              "0/1",
+              "115/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "463/4",
+              "29/1"
+            ]
+          ],
+          "away_08": [
+            [
+              "0/1",
+              "95/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "383/4",
+              "37/1"
+            ]
+          ],
+          "away_09": [
+            [
+              "0/1",
+              "99/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "399/4",
+              "37/1"
+            ]
+          ],
+          "away_10": [
+            [
+              "0/1",
+              "103/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "415/4",
+              "37/1"
+            ]
+          ],
+          "away_11": [
+            [
+              "0/1",
+              "107/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "431/4",
+              "37/1"
+            ]
+          ],
+          "home_01": [
+            [
+              "0/1",
+              "54/5",
+              "20/1"
+            ],
+            [
+              "1/1",
+              "59/5",
+              "20/1"
+            ]
+          ],
+          "home_02": [
+            [
+              "0/1",
+              "69/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "13/1"
+            ]
+          ],
+          "home_03": [
+            [
+              "0/1",
+              "73/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "13/1"
+            ]
+          ],
+          "home_04": [
+            [
+              "0/1",
+              "77/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "13/1"
+            ]
+          ],
+          "home_05": [
+            [
+              "0/1",
+              "81/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "13/1"
+            ]
+          ],
+          "home_06": [
+            [
+              "0/1",
+              "85/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "171/2",
+              "13/1"
+            ]
+          ],
+          "home_07": [
+            [
+              "0/1",
+              "65/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "131/2",
+              "21/1"
+            ]
+          ],
+          "home_08": [
+            [
+              "0/1",
+              "69/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "21/1"
+            ]
+          ],
+          "home_09": [
+            [
+              "0/1",
+              "73/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "21/1"
+            ]
+          ],
+          "home_10": [
+            [
+              "0/1",
+              "77/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "21/1"
+            ]
+          ],
+          "home_11": [
+            [
+              "0/1",
+              "81/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "21/1"
+            ]
+          ]
+        },
+        "quality_ok": true
+      },
+      {
+        "complete": true,
+        "id": "vel_nx",
+        "player_paths": {
+          "away_01": [
+            [
+              "0/1",
+              "115/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "461/4",
+              "21/1"
+            ]
+          ],
+          "away_02": [
+            [
+              "0/1",
+              "95/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "381/4",
+              "29/1"
+            ]
+          ],
+          "away_03": [
+            [
+              "0/1",
+              "99/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "397/4",
+              "29/1"
+            ]
+          ],
+          "away_04": [
+            [
+              "0/1",
+              "103/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "413/4",
+              "29/1"
+            ]
+          ],
+          "away_05": [
+            [
+              "0/1",
+              "107/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "429/4",
+              "29/1"
+            ]
+          ],
+          "away_06": [
+            [
+              "0/1",
+              "111/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "445/4",
+              "29/1"
+            ]
+          ],
+          "away_07": [
+            [
+              "0/1",
+              "115/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "461/4",
+              "29/1"
+            ]
+          ],
+          "away_08": [
+            [
+              "0/1",
+              "95/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "381/4",
+              "37/1"
+            ]
+          ],
+          "away_09": [
+            [
+              "0/1",
+              "99/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "397/4",
+              "37/1"
+            ]
+          ],
+          "away_10": [
+            [
+              "0/1",
+              "103/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "413/4",
+              "37/1"
+            ]
+          ],
+          "away_11": [
+            [
+              "0/1",
+              "107/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "429/4",
+              "37/1"
+            ]
+          ],
+          "home_01": [
+            [
+              "0/1",
+              "54/5",
+              "20/1"
+            ],
+            [
+              "1/1",
+              "59/5",
+              "20/1"
+            ]
+          ],
+          "home_02": [
+            [
+              "0/1",
+              "69/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "13/1"
+            ]
+          ],
+          "home_03": [
+            [
+              "0/1",
+              "73/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "13/1"
+            ]
+          ],
+          "home_04": [
+            [
+              "0/1",
+              "77/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "13/1"
+            ]
+          ],
+          "home_05": [
+            [
+              "0/1",
+              "81/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "13/1"
+            ]
+          ],
+          "home_06": [
+            [
+              "0/1",
+              "85/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "171/2",
+              "13/1"
+            ]
+          ],
+          "home_07": [
+            [
+              "0/1",
+              "65/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "131/2",
+              "21/1"
+            ]
+          ],
+          "home_08": [
+            [
+              "0/1",
+              "69/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "21/1"
+            ]
+          ],
+          "home_09": [
+            [
+              "0/1",
+              "73/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "21/1"
+            ]
+          ],
+          "home_10": [
+            [
+              "0/1",
+              "77/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "21/1"
+            ]
+          ],
+          "home_11": [
+            [
+              "0/1",
+              "81/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "21/1"
+            ]
+          ]
+        },
+        "quality_ok": true
+      },
+      {
+        "complete": true,
+        "id": "vel_py",
+        "player_paths": {
+          "away_01": [
+            [
+              "0/1",
+              "115/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "85/4"
+            ]
+          ],
+          "away_02": [
+            [
+              "0/1",
+              "95/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "117/4"
+            ]
+          ],
+          "away_03": [
+            [
+              "0/1",
+              "99/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "117/4"
+            ]
+          ],
+          "away_04": [
+            [
+              "0/1",
+              "103/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "117/4"
+            ]
+          ],
+          "away_05": [
+            [
+              "0/1",
+              "107/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "117/4"
+            ]
+          ],
+          "away_06": [
+            [
+              "0/1",
+              "111/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "223/2",
+              "117/4"
+            ]
+          ],
+          "away_07": [
+            [
+              "0/1",
+              "115/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "117/4"
+            ]
+          ],
+          "away_08": [
+            [
+              "0/1",
+              "95/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "149/4"
+            ]
+          ],
+          "away_09": [
+            [
+              "0/1",
+              "99/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "149/4"
+            ]
+          ],
+          "away_10": [
+            [
+              "0/1",
+              "103/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "149/4"
+            ]
+          ],
+          "away_11": [
+            [
+              "0/1",
+              "107/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "149/4"
+            ]
+          ],
+          "home_01": [
+            [
+              "0/1",
+              "54/5",
+              "20/1"
+            ],
+            [
+              "1/1",
+              "59/5",
+              "20/1"
+            ]
+          ],
+          "home_02": [
+            [
+              "0/1",
+              "69/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "13/1"
+            ]
+          ],
+          "home_03": [
+            [
+              "0/1",
+              "73/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "13/1"
+            ]
+          ],
+          "home_04": [
+            [
+              "0/1",
+              "77/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "13/1"
+            ]
+          ],
+          "home_05": [
+            [
+              "0/1",
+              "81/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "13/1"
+            ]
+          ],
+          "home_06": [
+            [
+              "0/1",
+              "85/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "171/2",
+              "13/1"
+            ]
+          ],
+          "home_07": [
+            [
+              "0/1",
+              "65/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "131/2",
+              "21/1"
+            ]
+          ],
+          "home_08": [
+            [
+              "0/1",
+              "69/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "21/1"
+            ]
+          ],
+          "home_09": [
+            [
+              "0/1",
+              "73/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "21/1"
+            ]
+          ],
+          "home_10": [
+            [
+              "0/1",
+              "77/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "21/1"
+            ]
+          ],
+          "home_11": [
+            [
+              "0/1",
+              "81/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "21/1"
+            ]
+          ]
+        },
+        "quality_ok": true
+      },
+      {
+        "complete": true,
+        "id": "vel_ny",
+        "player_paths": {
+          "away_01": [
+            [
+              "0/1",
+              "115/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "83/4"
+            ]
+          ],
+          "away_02": [
+            [
+              "0/1",
+              "95/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "115/4"
+            ]
+          ],
+          "away_03": [
+            [
+              "0/1",
+              "99/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "115/4"
+            ]
+          ],
+          "away_04": [
+            [
+              "0/1",
+              "103/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "115/4"
+            ]
+          ],
+          "away_05": [
+            [
+              "0/1",
+              "107/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "115/4"
+            ]
+          ],
+          "away_06": [
+            [
+              "0/1",
+              "111/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "223/2",
+              "115/4"
+            ]
+          ],
+          "away_07": [
+            [
+              "0/1",
+              "115/1",
+              "29/1"
+            ],
+            [
+              "1/1",
+              "231/2",
+              "115/4"
+            ]
+          ],
+          "away_08": [
+            [
+              "0/1",
+              "95/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "191/2",
+              "147/4"
+            ]
+          ],
+          "away_09": [
+            [
+              "0/1",
+              "99/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "199/2",
+              "147/4"
+            ]
+          ],
+          "away_10": [
+            [
+              "0/1",
+              "103/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "207/2",
+              "147/4"
+            ]
+          ],
+          "away_11": [
+            [
+              "0/1",
+              "107/1",
+              "37/1"
+            ],
+            [
+              "1/1",
+              "215/2",
+              "147/4"
+            ]
+          ],
+          "home_01": [
+            [
+              "0/1",
+              "54/5",
+              "20/1"
+            ],
+            [
+              "1/1",
+              "59/5",
+              "20/1"
+            ]
+          ],
+          "home_02": [
+            [
+              "0/1",
+              "69/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "13/1"
+            ]
+          ],
+          "home_03": [
+            [
+              "0/1",
+              "73/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "13/1"
+            ]
+          ],
+          "home_04": [
+            [
+              "0/1",
+              "77/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "13/1"
+            ]
+          ],
+          "home_05": [
+            [
+              "0/1",
+              "81/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "13/1"
+            ]
+          ],
+          "home_06": [
+            [
+              "0/1",
+              "85/1",
+              "13/1"
+            ],
+            [
+              "1/1",
+              "171/2",
+              "13/1"
+            ]
+          ],
+          "home_07": [
+            [
+              "0/1",
+              "65/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "131/2",
+              "21/1"
+            ]
+          ],
+          "home_08": [
+            [
+              "0/1",
+              "69/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "139/2",
+              "21/1"
+            ]
+          ],
+          "home_09": [
+            [
+              "0/1",
+              "73/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "147/2",
+              "21/1"
+            ]
+          ],
+          "home_10": [
+            [
+              "0/1",
+              "77/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "155/2",
+              "21/1"
+            ]
+          ],
+          "home_11": [
+            [
+              "0/1",
+              "81/1",
+              "21/1"
+            ],
+            [
+              "1/1",
+              "163/2",
+              "21/1"
+            ]
+          ]
+        },
+        "quality_ok": true
+      }
+    ]
+  }
+}

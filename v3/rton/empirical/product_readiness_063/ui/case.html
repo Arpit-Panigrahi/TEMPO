@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>TEMPO — RTON Evidence Explorer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0D0F0C;
+      --surface-2: #141813;
+      --surface-3: #1A2019;
+      --line: #363B32;
+      --line-soft: rgba(201, 240, 181, 0.14);
+      --line-strong: #4A5245;
+      --text: #FFFFFF;
+      --muted: #B8C0B5;
+      --quiet: #9EA89A;
+      --accent: #C9F0B1;
+      --accent-ink: #000000;
+      --accent-hover: #D8F5C6;
+      --accent-subtle: rgba(201, 240, 181, 0.14);
+      --red: #FF5247;
+      --red-subtle: rgba(255, 82, 71, 0.16);
+      --radius: 8px;
+      --radius-sm: 6px;
+      --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+      --mono: 'Cascadia Mono', 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 var(--font);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: transparent; border: none; cursor: pointer; }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -64px;
+      left: 16px;
+      z-index: 200;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: 700 12px/1 var(--font);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link:focus { top: 10px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font: 800 14.5px/1 var(--font);
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .brand-sub {
+      margin-top: 2px;
+      font: 600 9.5px/1.2 var(--mono);
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font: 500 12.5px/1.2 var(--font);
+      color: var(--muted);
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .nav-link:hover {
+      background: var(--surface-2);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .nav-link[aria-current="page"] {
+      background: var(--surface-3);
+      border-color: rgba(201, 240, 181, 0.4);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      min-width: 0;
+    }
+    .app:focus { outline: none; }
+
+    .eyebrow {
+      font: 700 10.5px/1.35 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--quiet);
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .status-banner.error {
+      border-color: rgba(255, 82, 71, 0.55);
+      background: var(--red-subtle);
+      color: #FFD3D0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font: 600 12.5px/1.2 var(--font);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-3);
+      border-color: var(--line-strong);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .case-head {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .case-head-main {
+      max-width: 74ch;
+      min-width: 0;
+    }
+    .case-title {
+      margin: 8px 0 8px;
+      font: 700 clamp(20px, 2.2vw, 28px)/1.2 var(--font);
+      letter-spacing: -0.02em;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .case-summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .semantics-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    .semantics-card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .semantics-card strong { color: var(--text); }
+
+    .section-heading {
+      margin: 0 0 12px;
+      font: 700 16px/1.3 var(--font);
+      color: var(--text);
+    }
+
+    .empty-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .empty-panel h2 {
+      margin: 0;
+      font: 700 17px/1.3 var(--font);
+      color: var(--text);
+    }
+    .empty-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      max-width: 65ch;
+    }
+
+    .horizon-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: 16px;
+    }
+
+    .horizon-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .horizon-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .horizon-title {
+      margin: 0;
+      font: 700 19px/1.2 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font: 600 11px/1.2 var(--mono);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge-accent {
+      border-color: rgba(201, 240, 181, 0.4);
+      background: var(--accent-subtle);
+      color: var(--accent);
+    }
+
+    .metric-dl {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+    .metric-row dt {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+      min-width: 0;
+    }
+    .dt-note {
+      display: block;
+      font: 500 11px/1.35 var(--mono);
+      color: var(--quiet);
+      margin-top: 2px;
+    }
+    .metric-row dd {
+      margin: 0;
+      font: 700 17px/1.2 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .horizon-empty-note {
+      margin: 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 14px; }
+      .app { padding: 16px 14px 36px; }
+      .case-head { padding: 16px; }
+      .nav-link { padding: 6px 9px; font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to evidence explorer</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="TEMPO workstation overview">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="6" fill="#0D0F0C" stroke="#363B32" stroke-width="1"/>
+        <path d="M7 9H21M14 9V20" stroke="#C9F0B1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="9" r="2.2" fill="#FFFFFF"/>
+        <circle cx="21" cy="9" r="1.5" fill="#C9F0B1"/>
+      </svg>
+      <div>
+        <div class="brand-name">TEMPO</div>
+        <div class="brand-sub">EVIDENCE EXPLORER</div>
+      </div>
+    </a>
+
+    <nav class="top-nav" aria-label="Workstation navigation">
+      <a class="nav-link" href="/">Overview</a>
+      <a class="nav-link" href="/matches">Match Center</a>
+      <a class="nav-link" href="/structure">Structure</a>
+      <a class="nav-link" href="/warroom">War Room</a>
+      <a class="nav-link" href="/coach">Coach</a>
+      <a class="nav-link active" href="/rton-case" aria-current="page">RTON Case</a>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="app" tabindex="-1">
+    <div id="caseErrorBanner" class="status-banner error" role="alert" hidden>
+      <span id="caseErrorText">Unable to load RTON case evidence.</span>
+      <button id="caseRetryBtn" class="btn" type="button">Retry</button>
+    </div>
+
+    <div id="caseStatusBanner" class="status-banner" role="status" aria-live="polite">
+      Loading RTON case evidence…
+    </div>
+
+    <section class="case-head" aria-labelledby="caseTitle">
+      <div class="case-head-main">
+        <div class="eyebrow">Stage A · RTON Evidence Explorer</div>
+        <h1 id="caseTitle" class="case-title">Loading RTON case…</h1>
+        <p id="caseSummary" class="case-summary">Fetching aggregated nine-world horizon evidence.</p>
+      </div>
+      <div>
+        <button id="caseRefreshBtn" class="btn btn-primary" type="button">Refresh case</button>
+      </div>
+    </section>
+
+    <aside id="semanticsNote" class="semantics-card" aria-label="Metric semantics">
+      <div class="eyebrow">Metric Definitions &amp; Interpretation</div>
+      <p>
+        Numbers show <strong>aggregated plan category counts</strong> across nine modeled worlds.
+        Categories are <strong>non-exclusive</strong> (a plan that works in all nine also works in at least one) and are <strong>not probabilities</strong>.
+        <strong>Works in at least one modeled case</strong> is existential across nine worlds; <strong>Works in all nine</strong> holds across every modeled world.
+        <strong>Unresolved anchors</strong> counts unresolved anchors, not plans. A horizon with <strong>evaluated = 0</strong> has no eligible plans.
+      </p>
+    </aside>
+
+    <section id="unavailableState" class="empty-panel" aria-labelledby="unavailableHeading" hidden>
+      <h2 id="unavailableHeading">Horizon evidence unavailable</h2>
+      <p>No horizon rows were returned for this RTON case. Retry when horizon evidence is ready, or return to the TEMPO workstation.</p>
+      <button id="unavailableRetryBtn" class="btn" type="button">Retry</button>
+    </section>
+
+    <section id="horizonsSection" aria-labelledby="horizonsHeading" hidden>
+      <h2 id="horizonsHeading" class="section-heading">Horizon Breakdown</h2>
+      <ul id="horizonList" class="horizon-grid"></ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const API_ENDPOINT = '/api/rton-case';
+      const state = {
+        requestSeq: 0,
+        controller: null,
+        loading: false,
+        caseData: null,
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function isFiniteNonNegativeNumber(value) {
+        return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+      }
+
+      function formatSeconds(seconds) {
+        const rounded = Number(seconds.toFixed(4));
+        return `${rounded} s`;
+      }
+
+      function parseHorizonRow(row, index) {
+        if (!row || typeof row !== 'object' || Array.isArray(row)) {
+          throw new Error(`Malformed horizon row at index ${index}`);
+        }
+        const fields = ['seconds', 'evaluated', 'possible', 'robust', 'unknown_anchors'];
+        for (const field of fields) {
+          if (!isFiniteNonNegativeNumber(row[field])) {
+            throw new Error(`Invalid horizon field "${field}" at index ${index}`);
+          }
+        }
+        return {
+          seconds: row.seconds,
+          evaluated: row.evaluated,
+          possible: row.possible,
+          robust: row.robust,
+          unknown_anchors: row.unknown_anchors,
+        };
+      }
+
+      function parseRtonCasePayload(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+          throw new Error('Invalid RTON case payload');
+        }
+        if (typeof raw.case_label !== 'string') {
+          throw new Error('Invalid RTON case_label field');
+        }
+        if (!Array.isArray(raw.horizons)) {
+          throw new Error('Invalid RTON horizons field');
+        }
+        if (typeof raw.summary !== 'string') {
+          throw new Error('Invalid RTON summary field');
+        }
+        return {
+          case_label: raw.case_label,
+          summary: raw.summary,
+          horizons: raw.horizons.map(parseHorizonRow),
+        };
+      }
+
+      function createMetricRow(labelText, valueText, noteText) {
+        const row = document.createElement('div');
+        row.className = 'metric-row';
+
+        const dt = document.createElement('dt');
+        dt.textContent = labelText;
+        if (noteText) {
+          const note = document.createElement('span');
+          note.className = 'dt-note';
+          note.textContent = noteText;
+          dt.appendChild(note);
+        }
+
+        const dd = document.createElement('dd');
+        dd.textContent = valueText;
+
+        row.appendChild(dt);
+        row.appendChild(dd);
+        return row;
+      }
+
+      function buildHorizonCard(row) {
+        const card = document.createElement('li');
+        card.className = 'horizon-card';
+
+        const head = document.createElement('div');
+        head.className = 'horizon-card-head';
+
+        const title = document.createElement('h3');
+        title.className = 'horizon-title';
+        title.textContent = formatSeconds(row.seconds);
+
+        const badge = document.createElement('span');
+        const hasEligible = row.evaluated > 0;
+        badge.className = hasEligible ? 'badge badge-accent' : 'badge';
+        badge.textContent = hasEligible ? `${row.evaluated} evaluated` : 'No eligible plans';
+
+        head.appendChild(title);
+        head.appendChild(badge);
+
+        const dl = document.createElement('dl');
+        dl.className = 'metric-dl';
+        dl.appendChild(createMetricRow(
+          'Evaluated plans',
+          String(row.evaluated),
+          hasEligible ? 'Eligible plans checked at this horizon' : 'No eligible plans (evaluated = 0)'
+        ));
+        dl.appendChild(createMetricRow(
+          'Works in at least one modeled case',
+          String(row.possible),
+          'Existential across nine worlds'
+        ));
+        dl.appendChild(createMetricRow(
+          'Works in all nine',
+          String(row.robust),
+          'Robust across all nine worlds'
+        ));
+        dl.appendChild(createMetricRow(
+          'Unresolved anchors',
+          String(row.unknown_anchors),
+          'Counts unresolved anchors, not plans'
+        ));
+
+        card.appendChild(head);
+        card.appendChild(dl);
+
+        if (!hasEligible) {
+          const note = document.createElement('p');
+          note.className = 'horizon-empty-note';
+          note.textContent = 'No eligible plans were found at this horizon (evaluated = 0).';
+          card.appendChild(note);
+        }
+
+        return card;
+      }
+
+      function setError(message) {
+        const banner = el('caseErrorBanner');
+        const text = el('caseErrorText');
+        if (!banner || !text) return;
+        if (message) {
+          text.textContent = message;
+          banner.hidden = false;
+        } else {
+          banner.hidden = true;
+        }
+      }
+
+      function setStatus(message) {
+        const banner = el('caseStatusBanner');
+        if (banner) banner.textContent = message;
+      }
+
+      function setLoading(loading) {
+        state.loading = loading;
+        const main = el('mainContent');
+        if (main) main.setAttribute('aria-busy', loading ? 'true' : 'false');
+        const refreshBtn = el('caseRefreshBtn');
+        if (refreshBtn) refreshBtn.disabled = loading;
+      }
+
+      function renderCase(data) {
+        state.caseData = data;
+        const label = data.case_label.trim() || 'Untitled RTON Case';
+        const summary = data.summary.trim() || 'No summary provided for this case.';
+
+        el('caseTitle').textContent = label;
+        el('caseSummary').textContent = summary;
+
+        const list = el('horizonList');
+        const section = el('horizonsSection');
+        const unavailable = el('unavailableState');
+
+        if (data.horizons.length === 0) {
+          list.replaceChildren();
+          section.hidden = true;
+          unavailable.hidden = false;
+          setStatus(`Horizon evidence unavailable for ${label}.`);
+          return;
+        }
+
+        unavailable.hidden = true;
+        section.hidden = false;
+        list.replaceChildren(...data.horizons.map(buildHorizonCard));
+        setStatus(`Loaded ${data.horizons.length} horizon(s) for ${label}.`);
+      }
+
+      async function loadRtonCase() {
+        if (state.controller) {
+          try { state.controller.abort(); } catch (_err) {}
+        }
+        const seq = ++state.requestSeq;
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        state.controller = controller;
+
+        setError(null);
+        setLoading(true);
+        setStatus('Loading RTON case evidence…');
+
+        try {
+          const response = await fetch(
+            API_ENDPOINT,
+            controller ? { signal: controller.signal } : undefined
+          );
+          if (seq !== state.requestSeq) return null;
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status} while loading RTON case`);
+          }
+          const raw = await response.json();
+          if (seq !== state.requestSeq) return null;
+          const parsed = parseRtonCasePayload(raw);
+          renderCase(parsed);
+          return parsed;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return null;
+          if (seq !== state.requestSeq) return null;
+          const msg = err && err.message ? err.message : 'Failed to load RTON case';
+          setError(msg);
+          setStatus('Failed to load RTON case evidence.');
+          if (!state.caseData) {
+            el('caseTitle').textContent = 'RTON Evidence Explorer';
+            el('caseSummary').textContent = 'Unable to display case details until the request succeeds.';
+            el('horizonsSection').hidden = true;
+            el('unavailableState').hidden = true;
+          }
+          return null;
+        } finally {
+          if (seq === state.requestSeq) {
+            state.controller = null;
+            setLoading(false);
+          }
+        }
+      }
+
+      function init() {
+        const retryBtn = el('caseRetryBtn');
+        const refreshBtn = el('caseRefreshBtn');
+        const unavailBtn = el('unavailableRetryBtn');
+        if (retryBtn) retryBtn.addEventListener('click', loadRtonCase);
+        if (refreshBtn) refreshBtn.addEventListener('click', loadRtonCase);
+        if (unavailBtn) unavailBtn.addEventListener('click', loadRtonCase);
+        loadRtonCase();
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+
+      window.TempoRtonCase = {
+        API_ENDPOINT,
+        getState: () => ({
+          loading: state.loading,
+          caseData: state.caseData,
+        }),
+        parseRtonCasePayload,
+        loadRtonCase,
+      };
+    }());
+  </script>
+</body>
+</html>

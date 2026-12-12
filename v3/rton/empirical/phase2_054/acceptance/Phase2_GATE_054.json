@@ -1,0 +1,115 @@
+{
+  "blocked_reasons": [
+    "EXACT_TYPE_NOT_DISCLOSED_BY_DIAGNOSTIC",
+    "COMPETING_TEAM_AND_OFFICIAL_ROLES_UNVERIFIED"
+  ],
+  "diagnostic": {
+    "diagnostic_sha256": "a22a8b6991c4f0d2aba2de53560e02ea7a6ded422e7cc5f646d95ea6fdc064cd",
+    "first_65536_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822",
+    "job": {
+      "exit": 0,
+      "job": {
+        "active_processes": 0,
+        "peak_job_memory_bytes": 777748480,
+        "peak_process_memory_bytes": 776527872,
+        "total_processes": 2,
+        "total_terminated_processes": 0
+      },
+      "memory_limit_bytes": 2147483648,
+      "timed_out": false,
+      "wall_seconds": 1.094299399992451
+    },
+    "job_sha256": "626d19b7bdee668c47d82aaa7e0090d90598ac9c1dd8d41ca11784e58bb36891",
+    "latch_sha256": "4d5dc743a9ad703bf7c74e3b515d83c51943393427b9e6db405bd5e28eb2da81",
+    "partial_sha256": "b54a0089fc7d723745e1831c43e8198414b63bc079bf92c6c690aa30ee777a8a",
+    "receipt_sha256": "b76238c59094bd434c9375969fdc926da6ec2b7deffec7666ed3889ee799a90c",
+    "source_bytes_by_A": 4194304,
+    "source_opens_by_A": 1,
+    "source_opens_by_D": 0,
+    "source_reads_by_A": 1,
+    "status": "PASS_DIAGNOSTIC_ACCOUNTING_INDEX_APPROVAL_WITHHELD",
+    "type_length": 10,
+    "type_literal_retained": false,
+    "type_sha256": "d7aa4dd5d3e23ed5dba3d55020c9929424b764dfabd39cdf3a693b00abaf447a"
+  },
+  "diagnostic_ready_sha256": "daf1cf70395a8287dc3eb0f6ca41a7f06917cbb74da1d0f7319b2b6746136215",
+  "diagnostic_sealed_files_verified": 13,
+  "full_local_sha_verified": false,
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "grant": "6f5c29013a4c1bfdf5b7c9d4dc35c7c0/authorize-source-053",
+  "index_approval": "WITHHELD",
+  "index_passes": 0,
+  "index_source_opens": 0,
+  "index_status": "UNRUN",
+  "match_id": "DFL-MAT-J03WMX",
+  "phase1_formal_status": "PASS",
+  "physical_sqlite_page_isolation_verified": false,
+  "preservation": {
+    "r16_scoped_hashes": 91,
+    "source_owner_pins": 61,
+    "status": "PASS",
+    "workflow_contract_hashes": 11
+  },
+  "prior_local_sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49",
+  "prior_workflow": {
+    "choice": "authorize",
+    "receipt_sha256": "b76238c59094bd434c9375969fdc926da6ec2b7deffec7666ed3889ee799a90c",
+    "source_opens": 0,
+    "status": "STOPPED",
+    "tests_run": 0
+  },
+  "publisher_checksum_verified": false,
+  "real_data_certified": false,
+  "real_denominators": {
+    "approved_proposals": 0,
+    "attempted_primary": 0,
+    "complete_nonempty_primary": 0,
+    "complete_primary": 0,
+    "eligible_pool": null,
+    "paired_forecast_windows": 0,
+    "planned_primary": 10,
+    "primary_frozen": null,
+    "reserve_frozen": null,
+    "reserve_promotions": 0
+  },
+  "real_forecast_metrics": null,
+  "real_matched_metrics": null,
+  "real_posthoc_status": "UNRUN",
+  "real_selection_status": "UNRUN",
+  "real_tactics_status": "UNRUN",
+  "retries": 0,
+  "reviewer_reads": {
+    "derived_index": 0,
+    "events": 0,
+    "future": 0,
+    "raw": 0
+  },
+  "schema_version": "rton.empirical.phase2_gate.v054",
+  "source_admission_status": "BLOCKED",
+  "status": "BLOCKED",
+  "strict_witness": null,
+  "tests": {
+    "diagnostic_default_import": {
+      "exit": 2,
+      "passed": 0,
+      "reason": "relative import during collection"
+    },
+    "diagnostic_importlib": {
+      "exit": 0,
+      "passed": 10
+    },
+    "diagnostic_owner_traced": {
+      "exit": 0,
+      "line_coverage_counts": [
+        198,
+        216
+      ],
+      "line_coverage_percent": 91.66666666666666,
+      "passed": 10
+    },
+    "proposal_verifier": {
+      "exit": 0,
+      "passed": 12
+    }
+  }
+}

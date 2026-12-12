@@ -1,0 +1,537 @@
+[
+  {
+    "canonical_index": 19500,
+    "source_frame_id": 29500,
+    "period": 1,
+    "node_coverage": {
+      "observed_player_count": 22,
+      "velocity_valid_player_count": 22,
+      "missing_player_count": 18,
+      "ball_observed": true
+    },
+    "temporal_persistence": {
+      "lookback_status": "ok",
+      "prior_canonical_index": 19475,
+      "lookback_dt_s": 1.0,
+      "node_membership_changed": false,
+      "common_player_count": 22,
+      "added_player_ids": [],
+      "removed_player_ids": [],
+      "same_team_knn_jaccard_common": 0.87234,
+      "opposing_team_knn_jaccard_common": 0.833333,
+      "mutual_nearest_jaccard_common": 1.0,
+      "edge_turnover_rate_same_per_s": 0.12766,
+      "edge_turnover_rate_opp_per_s": 0.166667
+    },
+    "sample_edges": {
+      "same_team_knn": [
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G0",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 13.309564,
+          "delta_xy_m": [
+            -3.43,
+            -12.86
+          ],
+          "rel_velocity_mps": [
+            -0.25,
+            0.25
+          ],
+          "closing_rate_mps": -0.177128,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 15.947642,
+          "delta_xy_m": [
+            -11.47,
+            11.08
+          ],
+          "rel_velocity_mps": [
+            2.0,
+            1.25
+          ],
+          "closing_rate_mps": -0.56999,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 17.707267,
+          "delta_xy_m": [
+            -16.72,
+            5.83
+          ],
+          "rel_velocity_mps": [
+            0.0,
+            1.25
+          ],
+          "closing_rate_mps": 0.411554,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G0",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 21.34112,
+          "delta_xy_m": [
+            -20.15,
+            -7.03
+          ],
+          "rel_velocity_mps": [
+            -0.25,
+            1.5
+          ],
+          "closing_rate_mps": -0.25807,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002DR",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J017RE",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 16.168565,
+          "delta_xy_m": [
+            15.03,
+            5.96
+          ],
+          "rel_velocity_mps": [
+            3.0,
+            2.5
+          ],
+          "closing_rate_mps": 3.710286,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002DR",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 21.583765,
+          "delta_xy_m": [
+            20.85,
+            -5.58
+          ],
+          "rel_velocity_mps": [
+            2.5,
+            1.25
+          ],
+          "closing_rate_mps": 2.09185,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J017RE",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 12.92455,
+          "delta_xy_m": [
+            -5.82,
+            11.54
+          ],
+          "rel_velocity_mps": [
+            0.5,
+            1.25
+          ],
+          "closing_rate_mps": 0.89094,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01B8N",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 13.988481,
+          "delta_xy_m": [
+            8.3,
+            11.26
+          ],
+          "rel_velocity_mps": [
+            -2.25,
+            0.25
+          ],
+          "closing_rate_mps": -1.13379,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        }
+      ],
+      "opposing_team_knn": [
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0028BD",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 7.960528,
+          "delta_xy_m": [
+            -7.84,
+            -1.38
+          ],
+          "rel_velocity_mps": [
+            1.5,
+            -0.25
+          ],
+          "closing_rate_mps": -1.43395,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002G4A",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 10.873757,
+          "delta_xy_m": [
+            7.31,
+            8.05
+          ],
+          "rel_velocity_mps": [
+            1.0,
+            1.5
+          ],
+          "closing_rate_mps": 1.782732,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-00012X",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 6.820007,
+          "delta_xy_m": [
+            -6.1,
+            3.05
+          ],
+          "rel_velocity_mps": [
+            2.25,
+            2.5
+          ],
+          "closing_rate_mps": -0.894427,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01D1W",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 12.50124,
+          "delta_xy_m": [
+            0.53,
+            12.49
+          ],
+          "rel_velocity_mps": [
+            -0.25,
+            3.75
+          ],
+          "closing_rate_mps": 3.736029,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002DR",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 19.850426,
+          "delta_xy_m": [
+            19.63,
+            -2.95
+          ],
+          "rel_velocity_mps": [
+            1.75,
+            3.0
+          ],
+          "closing_rate_mps": 1.284733,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002DR",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-000270",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 25.595564,
+          "delta_xy_m": [
+            24.15,
+            -8.48
+          ],
+          "rel_velocity_mps": [
+            0.75,
+            1.5
+          ],
+          "closing_rate_mps": 0.210681,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 2.89919,
+          "delta_xy_m": [
+            -1.22,
+            2.63
+          ],
+          "rel_velocity_mps": [
+            -0.75,
+            1.75
+          ],
+          "closing_rate_mps": 1.903118,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-000270",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 4.393177,
+          "delta_xy_m": [
+            3.3,
+            -2.9
+          ],
+          "rel_velocity_mps": [
+            -1.75,
+            0.25
+          ],
+          "closing_rate_mps": -1.479567,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        }
+      ],
+      "mutual_nearest_opponent_candidate": [
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0028BD",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 7.960528,
+          "delta_xy_m": [
+            -7.84,
+            -1.38
+          ],
+          "rel_velocity_mps": [
+            1.5,
+            -0.25
+          ],
+          "closing_rate_mps": -1.43395,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-00012X",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 6.820007,
+          "delta_xy_m": [
+            -6.1,
+            3.05
+          ],
+          "rel_velocity_mps": [
+            2.25,
+            2.5
+          ],
+          "closing_rate_mps": -0.894427,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 2.89919,
+          "delta_xy_m": [
+            -1.22,
+            2.63
+          ],
+          "rel_velocity_mps": [
+            -0.75,
+            1.75
+          ],
+          "closing_rate_mps": 1.903118,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0026PM",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0002BO",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 4.855935,
+          "delta_xy_m": [
+            -0.24,
+            -4.85
+          ],
+          "rel_velocity_mps": [
+            -0.0,
+            1.5
+          ],
+          "closing_rate_mps": -1.498167,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G6",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027B6",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 5.413409,
+          "delta_xy_m": [
+            5.05,
+            -1.95
+          ],
+          "rel_velocity_mps": [
+            -0.5,
+            0.5
+          ],
+          "closing_rate_mps": -0.646543,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01B8N",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002GKO",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 3.486044,
+          "delta_xy_m": [
+            2.46,
+            -2.47
+          ],
+          "rel_velocity_mps": [
+            1.25,
+            1.0
+          ],
+          "closing_rate_mps": 0.173549,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        }
+      ],
+      "ball_proximity": [
+        {
+          "edge_type": "ball_proximity",
+          "directed": true,
+          "src_id": "BALL",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J017RE",
+          "src_team": "ball",
+          "dst_team": "away",
+          "distance_m": 0.508035,
+          "delta_xy_m": [
+            -0.3,
+            -0.41
+          ],
+          "rel_velocity_mps": [
+            -2.75,
+            -4.75
+          ],
+          "closing_rate_mps": 5.457297,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "ball_proximity",
+          "directed": true,
+          "src_id": "BALL",
+          "dst_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "src_team": "ball",
+          "dst_team": "home",
+          "distance_m": 10.264132,
+          "delta_xy_m": [
+            4.3,
+            -9.32
+          ],
+          "rel_velocity_mps": [
+            -4.0,
+            -4.25
+          ],
+          "closing_rate_mps": 2.183331,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "ball_proximity",
+          "directed": true,
+          "src_id": "BALL",
+          "dst_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+          "src_team": "ball",
+          "dst_team": "away",
+          "distance_m": 13.163316,
+          "delta_xy_m": [
+            5.52,
+            -11.95
+          ],
+          "rel_velocity_mps": [
+            -3.25,
+            -6.0
+          ],
+          "closing_rate_mps": 4.084077,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        }
+      ]
+    }
+  }
+]

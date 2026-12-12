@@ -1,0 +1,195 @@
+{
+  "schema_version": "rton.empirical_prep.source_audit.v1",
+  "audit_mode": "metadata_and_recorded_reports_only_no_raw_scans_no_network",
+  "repository_head_expected": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "sources": [
+    {
+      "match_id": "metrica_game_1",
+      "provider": "metrica",
+      "proposed_pilot_role": "dev_external_provider_shift",
+      "local_availability": "present_local_3_files",
+      "data_dir": "data/metrica",
+      "files": [
+        {
+          "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+          "size_bytes": 32782961,
+          "local_sha256": "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364",
+          "publisher_checksum": null,
+          "publisher_checksum_verified": false,
+          "citation": "v2/experiments/registry/V2_002A_001.json:11-15"
+        },
+        {
+          "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+          "size_bytes": 32782073,
+          "local_sha256": "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618",
+          "publisher_checksum": null,
+          "publisher_checksum_verified": false,
+          "citation": "v2/experiments/registry/V2_002A_001.json:16-20"
+        },
+        {
+          "path": "data/metrica/Sample_Game_1_RawEventsData.csv",
+          "size_bytes": 139446,
+          "local_sha256": "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05",
+          "publisher_checksum": null,
+          "publisher_checksum_verified": false,
+          "citation": "v2/experiments/registry/V2_002A_001.json:21-25"
+        }
+      ],
+      "match_fingerprint_sha256": "916b367a1ff9f2e55379c1576947958c6e125161cf5b2dd97df60ca548ac164c",
+      "match_fingerprint_citation": "v2/experiments/registry/V2_002A_001.json:117",
+      "official_checksum_verified": false,
+      "license_status": "unknown_local_evidence_absent",
+      "rights_verified": false,
+      "rights_citation": [
+        "data/idsse/ATTRIBUTION.md:17",
+        "data/idsse/MANIFEST.json:138",
+        "v2/data/providers/metrica.py:167"
+      ],
+      "catalog_capabilities": {
+        "ball_z_m": false,
+        "ball_in_play": false,
+        "attack_direction": "unknown",
+        "roster_membership": "unknown",
+        "past_only_velocity": true,
+        "event_linkage": "frame_keyed",
+        "citation": "v2/data/catalog.py:55-73"
+      },
+      "pitch_dimensions_m": [105.0, 68.0],
+      "pitch_status": "assumed",
+      "pitch_source": "caller supplied dimensions; physical dimensions unverified (v2/data/providers/metrica.py:164)",
+      "recorded_summary_counts": {
+        "frames_total": 145006,
+        "period_1_frames": 71268,
+        "period_2_frames": 73738,
+        "roster_players": 28,
+        "observed_player_count_histogram": { "22": 145000, "23": 6 },
+        "ball_valid_frames": 88251,
+        "ball_unknown_frames": 56755,
+        "on_pitch_unknown_slots": 4060168,
+        "events_count": 1745,
+        "citation": "v2/experiments/reports/v2_001a_r1/full_match.json:37-110; docs/v2/V2_001A.md:143-147"
+      }
+    },
+    {
+      "match_id": "DFL-MAT-J03WMX",
+      "provider": "idsse",
+      "proposed_pilot_role": "descriptive_transfer_primary_optical",
+      "local_availability": "present_local_3_files_owner_supplied_repo_root",
+      "data_dir": ".",
+      "note_on_manifest_drift": "data/idsse/MANIFEST.json:47 retains pre-upload status 'not_acquired_blocked' from 2026-12-01 Figshare WAF block; owner later supplied the 3 XMLs into repo root as documented in data/idsse/LOCAL_PROVENANCE.json:4.",
+      "files": [
+        {
+          "path": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+          "size_bytes": 11930,
+          "local_sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9",
+          "publisher_checksum": null,
+          "publisher_checksum_verified": false,
+          "citation": "data/idsse/LOCAL_PROVENANCE.json:8-13"
+        },
+        {
+          "path": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+          "size_bytes": 776578,
+          "local_sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00",
+          "publisher_checksum": null,
+          "publisher_checksum_verified": false,
+          "citation": "data/idsse/LOCAL_PROVENANCE.json:15-20"
+        },
+        {
+          "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+          "size_bytes": 418524833,
+          "local_sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49",
+          "publisher_checksum": null,
+          "publisher_checksum_verified": false,
+          "citation": "data/idsse/LOCAL_PROVENANCE.json:22-27"
+        }
+      ],
+      "match_fingerprint_sha256": "e938663b89cce928295e69bd28e092268d9bed11041680a3fa00a2e3de4411c9",
+      "match_fingerprint_citation": "v2/experiments/registry/V2_002A_001.json:469",
+      "official_checksum_verified": false,
+      "license_status": "CC_BY_4_0_published_subject_to_unverified_figshare_checksum_and_redistribution_review",
+      "rights_verified": false,
+      "rights_citation": [
+        "data/idsse/ATTRIBUTION.md:3-17",
+        "data/idsse/LOCAL_PROVENANCE.json:5,12,19,26",
+        "v2/data/catalog.py:82",
+        "docs/v2/V2_003P_R1.md:74"
+      ],
+      "acquisition_blocker": {
+        "figshare_api": "HTTP 403 Forbidden (Server: awselb/2.0)",
+        "figshare_doi": "HTTP 403 Forbidden (Cloudflare Cf-Mitigated: challenge)",
+        "nature_article": "Springer Nature bot challenge",
+        "citation": "data/idsse/MANIFEST.json:16-20"
+      },
+      "catalog_capabilities": {
+        "ball_z_m": true,
+        "ball_in_play": true,
+        "attack_direction": "unknown",
+        "roster_membership": "unknown",
+        "past_only_velocity": true,
+        "event_linkage": "iso8601_time_aligned_20ms",
+        "citation": "v2/data/catalog.py:74-92"
+      },
+      "pitch_dimensions_m": [105.0, 68.0],
+      "pitch_status": "provider_documented",
+      "pitch_source": "DFL_02_01_matchinformation Environment/@PitchX,@PitchY (v2/data/providers/idsse.py:479-480)",
+      "recorded_summary_counts": {
+        "frames_total": 145967,
+        "period_1_frames": 70708,
+        "period_2_frames": 75259,
+        "roster_players": 40,
+        "ignored_non_roster_framesets": 6,
+        "observed_player_count_histogram": { "22": 145967 },
+        "ball_valid_frames": 145967,
+        "ball_z_valid_frames": 145967,
+        "ball_in_play_active_frames": 85369,
+        "ball_in_play_inactive_frames": 60598,
+        "ball_in_play_unknown_frames": 0,
+        "on_pitch_unknown_slots": 5838680,
+        "events_raw_xml_records": 1715,
+        "events_published_floodlight_split_count": 1840,
+        "event_time_offset_note": "-0.37 +- 1.82 s, max 27.34 s per Bassek et al. (2025), data/idsse/MANIFEST.json:136",
+        "citation": "v2/experiments/reports/v2_001b_r1/idsse_full_match.json:38-120; docs/v2/V2_001C.md:12"
+      }
+    }
+  ],
+  "unacquired_idsse_corpus_matches": [
+    "DFL-MAT-J03WN1",
+    "DFL-MAT-J03WOH",
+    "DFL-MAT-J03WOY",
+    "DFL-MAT-J03WPY",
+    "DFL-MAT-J03WQQ",
+    "DFL-MAT-J03WR9"
+  ],
+  "existing_local_cache_directories": [
+    {
+      "path": "v2/runtime/cache/DFL-MAT-J03WMX_523ebca75648eeb7916e67b7",
+      "arrays_npz_bytes": 215742512,
+      "meta_json_bytes": 1917044
+    },
+    {
+      "path": "v2/runtime/cache/DFL-MAT-J03WMX_c3b61a161516a95ab0dbd221",
+      "arrays_npz_bytes": 215742512,
+      "meta_json_bytes": 1917044
+    },
+    {
+      "path": "v2/runtime/cache/metrica_game_1_2d3843d4af48fae40ecfc858",
+      "arrays_npz_bytes": 153273868,
+      "meta_json_bytes": 1231878
+    },
+    {
+      "path": "v2/runtime/cache/metrica_game_1_5e7e6b0ede2594ba7753afde",
+      "arrays_npz_bytes": 153273868,
+      "meta_json_bytes": 1231878
+    },
+    {
+      "path": "v2/experiments/reports/v2_001c/cache/DFL-MAT-J03WMX_4a90168b6df8134a86eab038",
+      "arrays_npz_bytes": 215742512,
+      "meta_json_bytes": 1917044
+    },
+    {
+      "path": "v2/experiments/reports/v2_001c/cache/metrica_game_1_b1e7e4b877378142e3225b02",
+      "arrays_npz_bytes": 153273868,
+      "meta_json_bytes": 1231878
+    }
+  ]
+}

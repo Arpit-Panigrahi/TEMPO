@@ -1,0 +1,65 @@
+{
+  "groups": {
+    "historical": {
+      "pre": {
+        "entries": 5451,
+        "matched": 5451,
+        "mismatch": [],
+        "skipped": []
+      },
+      "post": {
+        "entries": 5451,
+        "matched": 5451,
+        "mismatch": [],
+        "skipped": []
+      }
+    },
+    "oracle": {
+      "pre": {
+        "entries": 6,
+        "matched": 6,
+        "mismatch": [],
+        "skipped": []
+      },
+      "post": {
+        "entries": 6,
+        "matched": 6,
+        "mismatch": [],
+        "skipped": []
+      }
+    },
+    "protected": {
+      "pre": {
+        "entries": 274,
+        "matched": 274,
+        "mismatch": [],
+        "skipped": []
+      },
+      "post": {
+        "entries": 274,
+        "matched": 274,
+        "mismatch": [],
+        "skipped": []
+      }
+    },
+    "latest": {
+      "pre": {
+        "entries": 465,
+        "matched": 465,
+        "mismatch": [],
+        "skipped": []
+      },
+      "post": {
+        "entries": 465,
+        "matched": 465,
+        "mismatch": [],
+        "skipped": []
+      }
+    }
+  },
+  "drift": [],
+  "post_unverified": [],
+  "pre_count": 5776,
+  "post_count": 5776,
+  "test_exit": 0
+}

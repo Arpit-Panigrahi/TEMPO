@@ -1,0 +1,114 @@
+{
+  "metrics": {
+    "benchmark": {
+      "requests": 10,
+      "available": 0,
+      "status_codes": [
+        200
+      ],
+      "warm_p95_ms": 14.529285015305504,
+      "cold_max_ms": 44.41229999065399,
+      "max_payload_bytes": 1643
+    },
+    "candidates": {
+      "requests": 10,
+      "available": 0,
+      "status_codes": [
+        200
+      ],
+      "warm_p95_ms": 9.683950012549749,
+      "cold_max_ms": 10.77269995585084,
+      "max_payload_bytes": 1642
+    },
+    "changes": {
+      "requests": 10,
+      "available": 7,
+      "status_codes": [
+        200
+      ],
+      "warm_p95_ms": 13.337459909962481,
+      "cold_max_ms": 72.87270005326718,
+      "max_payload_bytes": 13194
+    },
+    "forecast": {
+      "requests": 10,
+      "available": 7,
+      "status_codes": [
+        200
+      ],
+      "warm_p95_ms": 4.217839986085892,
+      "cold_max_ms": 20.769399940036237,
+      "max_payload_bytes": 3328
+    },
+    "passing": {
+      "requests": 10,
+      "available": 1,
+      "status_codes": [
+        200
+      ],
+      "warm_p95_ms": 22.36982503673059,
+      "cold_max_ms": 14.27980000153184,
+      "max_payload_bytes": 13288
+    },
+    "passing_selected": {
+      "requests": 1,
+      "available": 1,
+      "status_codes": [
+        200
+      ]
+    },
+    "relations": {
+      "requests": 10,
+      "available": 10,
+      "status_codes": [
+        200
+      ],
+      "warm_p95_ms": 19.738590007182182,
+      "cold_max_ms": 18.849999993108213,
+      "max_payload_bytes": 46084
+    },
+    "shape": {
+      "requests": 10,
+      "available": 10,
+      "status_codes": [
+        200
+      ],
+      "warm_p95_ms": 12.730190070578825,
+      "cold_max_ms": 391.77500002551824,
+      "max_payload_bytes": 4496
+    },
+    "space": {
+      "requests": 10,
+      "available": 7,
+      "status_codes": [
+        200
+      ],
+      "warm_p95_ms": 19.586614990839735,
+      "cold_max_ms": 46.41369997989386,
+      "max_payload_bytes": 20604
+    }
+  },
+  "exact_keys": {
+    "metrica_game_1": [
+      250,
+      616,
+      2370,
+      71518
+    ],
+    "DFL-MAT-J03WMX": [
+      0,
+      45,
+      132,
+      250,
+      34708,
+      70958
+    ]
+  },
+  "cache": {
+    "entries": 64,
+    "bytes": 404439
+  },
+  "additional_idsse_valid_pass_index": 25,
+  "test_count": 88,
+  "acceptance": "PARTIAL backend; product/scientific review pending"
+}

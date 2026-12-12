@@ -1,0 +1,37 @@
+[
+  {
+    "path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\integration\\baseline-tests-exit.txt",
+    "pre": null,
+    "post": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\integration\\baseline-tests.txt",
+    "pre": null,
+    "post": "7c13c67dc548b3c28bff4f68cc77119e3364cb97a93a9e516e58902c1c7b6acc"
+  },
+  {
+    "path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\integration\\DELIVERY-R05.md",
+    "pre": null,
+    "post": "3ada9992bf96d83d3d992ebbf5a4b24eb7d2ffced5901f77ab00b86d777ccb64"
+  },
+  {
+    "path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\integration\\preservation-R05.json",
+    "pre": null,
+    "post": "f84eb16414878382243f77cdfcad155da0f9fb22abea31d6d9168022a4aad7b3"
+  },
+  {
+    "path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\integration\\primitive-comparison.json",
+    "pre": null,
+    "post": "c939d498a3dd2318b93f4a2e92fdafcd1bd4d235d8b131febf73b9c1f1db1e62"
+  },
+  {
+    "path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\integration\\raw-cli-exit.txt",
+    "pre": null,
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\integration\\raw-cli.txt",
+    "pre": null,
+    "post": "8714069dc98c53d88f3fe2d6c4aa922bc96d48c5d3cde4b4b46798140956a322"
+  }
+]

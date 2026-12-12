@@ -1,0 +1,140 @@
+{
+  "/": {
+    "status": 200,
+    "bytes": 64373,
+    "sha256": "3aa9dba7bc8934837154e6d1c2d9c17d620b71d51e5df01f12c399363482e1dc",
+    "headers": {
+      "date": "Mon, 30 Nov 2026 19:33:44 GMT",
+      "server": "uvicorn",
+      "content-type": "text/html; charset=utf-8",
+      "accept-ranges": "bytes",
+      "content-length": "64373",
+      "last-modified": "Mon, 30 Nov 2026 09:49:11 GMT",
+      "etag": "\"e917af3d3d887d452d66e90493cbd960\"",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "x-xss-protection": "1; mode=block",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "geolocation=(), camera=(), microphone=()",
+      "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none';",
+      "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
+      "pragma": "no-cache",
+      "expires": "0",
+      "connection": "close"
+    }
+  },
+  "/matches": {
+    "status": 200,
+    "bytes": 84206,
+    "sha256": "a7371b1efbfc6e229f85e6311e036b11e3dcd9de77e55c6df26d10d17413a80d",
+    "headers": {
+      "date": "Mon, 30 Nov 2026 19:33:44 GMT",
+      "server": "uvicorn",
+      "content-type": "text/html; charset=utf-8",
+      "accept-ranges": "bytes",
+      "content-length": "84206",
+      "last-modified": "Mon, 30 Nov 2026 13:38:36 GMT",
+      "etag": "\"e31ad4d56be4a7da40253cf85c56a079\"",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "x-xss-protection": "1; mode=block",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "geolocation=(), camera=(), microphone=()",
+      "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none';",
+      "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
+      "pragma": "no-cache",
+      "expires": "0",
+      "connection": "close"
+    }
+  },
+  "/replay": {
+    "status": 200,
+    "bytes": 82411,
+    "sha256": "bc4f20d093cb04c150cc60f0506bbdf05d6a357a28a35ae8fa80ab1fb175e71f",
+    "headers": {
+      "date": "Mon, 30 Nov 2026 19:33:44 GMT",
+      "server": "uvicorn",
+      "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
+      "content-type": "text/html; charset=utf-8",
+      "accept-ranges": "bytes",
+      "content-length": "82411",
+      "last-modified": "Mon, 30 Nov 2026 13:42:08 GMT",
+      "etag": "\"b0e43717d1d98131c5a6c532b53fceaf\"",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "x-xss-protection": "1; mode=block",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "geolocation=(), camera=(), microphone=()",
+      "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none';",
+      "pragma": "no-cache",
+      "expires": "0",
+      "connection": "close"
+    }
+  },
+  "/api/episodes": {
+    "status": 200,
+    "bytes": 3429,
+    "sha256": "8477a1816fbcfb2a7f8f82ef8746ffb6831c8cfb50056250df47a74145064233",
+    "headers": {
+      "date": "Mon, 30 Nov 2026 19:33:44 GMT",
+      "server": "uvicorn",
+      "content-length": "3429",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "x-xss-protection": "1; mode=block",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "geolocation=(), camera=(), microphone=()",
+      "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none';",
+      "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
+      "pragma": "no-cache",
+      "expires": "0",
+      "connection": "close"
+    }
+  },
+  "/api/episode/ep_07_goal_player10": {
+    "status": 200,
+    "bytes": 262912,
+    "sha256": "ebb169606ecda8f973db2d56f544f62fe4bbe9a8853c491387d8e7f38e26f34b",
+    "headers": {
+      "date": "Mon, 30 Nov 2026 19:33:44 GMT",
+      "server": "uvicorn",
+      "content-length": "262912",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "x-xss-protection": "1; mode=block",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "geolocation=(), camera=(), microphone=()",
+      "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none';",
+      "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
+      "pragma": "no-cache",
+      "expires": "0",
+      "connection": "close"
+    }
+  },
+  "/static/replay_adapter.js": {
+    "status": 200,
+    "bytes": 4027,
+    "sha256": "1a6e5f7c5b83a36afa6233b71a2b41fc096b2cfea5ccb5e55c9a9397fa857969",
+    "headers": {
+      "date": "Mon, 30 Nov 2026 19:33:44 GMT",
+      "server": "uvicorn",
+      "content-type": "application/javascript",
+      "accept-ranges": "bytes",
+      "content-length": "4027",
+      "last-modified": "Mon, 30 Nov 2026 13:42:58 GMT",
+      "etag": "\"dddb8e01bcc2c681041649db50f321d1\"",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "x-xss-protection": "1; mode=block",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "geolocation=(), camera=(), microphone=()",
+      "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none';",
+      "cache-control": "no-cache, no-store, must-revalidate, max-age=0",
+      "pragma": "no-cache",
+      "expires": "0",
+      "connection": "close"
+    }
+  }
+}

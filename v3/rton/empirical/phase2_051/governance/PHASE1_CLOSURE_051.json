@@ -1,0 +1,249 @@
+{
+  "effective_baseline": "Additive overlay for the historical .gitignore digest only",
+  "effective_gitignore": {
+    "added_patterns": [
+      "DFL_*_DFL-MAT-J03WMX.xml",
+      "v2/experiments/reports/v2_001c/cache/",
+      "v2/experiments/reports/v2_001e_r1/cache/",
+      "v2/runtime/cache/",
+      "**/_tmp_*/",
+      "v2/experiments/reports/v2_001b/rton_phase1_041_v2_regression/"
+    ],
+    "direct_parent_verified": true,
+    "exact_diff": "diff --git a/.gitignore b/.gitignore\nindex cb0cb6a..353629d 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -66,3 +66,14 @@ secrets/\n *.cert\n *.crt\n \n+# Raw match XMLs & large >100 MiB NPZ data caches\n+DFL_*_DFL-MAT-J03WMX.xml\n+v2/experiments/reports/v2_001c/cache/\n+v2/experiments/reports/v2_001e_r1/cache/\n+v2/runtime/cache/\n+\n+# Pytest temporary basetemp scratch directories\n+**/_tmp_*/\n+v2/experiments/reports/v2_001b/rton_phase1_041_v2_regression/\n+\n+\n",
+    "head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+    "head_blob_sha256": "c00ad79149cfaebc819b9634ef6e04f3303f4e0ed7400a94e091c893a3eadc05",
+    "old_blob_sha256": "903a92f3820f9e39a7c7a119bef6bb4e1bdd63a923ba9c8a4ae0b5699dbeeab3",
+    "old_commit": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+    "removed_patterns": [],
+    "worktree_sha256": "c00ad79149cfaebc819b9634ef6e04f3303f4e0ed7400a94e091c893a3eadc05"
+  },
+  "historical_audit": {
+    "fresh_audit_path": "PRESERVATION_AUDIT_051.json",
+    "fresh_audit_sha256": "2c5957070918644b8b08019e84cb35d857d10dc1fb5b08f9e0d39f32f66c6e62",
+    "inventory_counts": {
+      "historical": 5451,
+      "oracle": 6,
+      "protected": 274
+    },
+    "inventory_path": "v3/rton/acceptance/final_036_v2/inventory.json",
+    "inventory_sha256": "f6102eb106bf8dd75e0167175e146276a43534dc6a66f8b5f5a4d0e376aca743",
+    "live_rechecked": 493,
+    "manifest_path": "v3/rton/empirical/phase1_043/acceptance/SHA256_MANIFEST_043.json",
+    "manifest_sha256": "9531da44f9905d00eaaf8b4d90a7627bc0904f5bf778bf796225e45d52a6f40f",
+    "payload_rehash_count": 0,
+    "pre_post_intersection": 6855,
+    "sealed_union": 6904
+  },
+  "historical_reconciliation": {
+    "path": "v3/rton/empirical/phase1_043/acceptance/review_11bf335edad84ca7a978f46dd8d1858a/R13A_RECONCILIATION_043.json",
+    "sealed_marker_sha256": "0fa04e80ab0bf2d559d093c26d5835070bfab5989cb68d5293d756f3d94dbabf",
+    "sha256": "3a6f173f8e2c4bf1b5729c4c38b037942b93a836066e6e1cf1743960cd3fb669"
+  },
+  "original_gate": {
+    "historical_verdict": "NO_GO_PENDING_OWNER_PRESERVATION_APPROVAL",
+    "path": "v3/rton/empirical/phase1_043/acceptance/Phase1_GATE_043.json",
+    "sha256": "d46dd08acf58a5ecab3a458901f3d1c9186445a19ee6101245623df21f6c6ab4"
+  },
+  "owner_approval": {
+    "sha256_utf8": "ac33d67ed1a1a2d6bea12317bbe6da566755f4f3f3b204fcdcf20f4e7c69683c",
+    "verbatim": "I approve the six previously documented .gitignore changes for the preservation baseline and authorize bounded event-free indexing and conditional real-data admission for IDSSE DFL-MAT-J03WMX only. Preserve all historical evidence and complete the real Phase 2 pilot subject to independent source verification."
+  },
+  "phase1_accepted": true,
+  "schema_version": "rton.empirical.phase1_closure.v051",
+  "sealed_technical_evidence": {
+    "benchmarks": {
+      "dense_close": {
+        "baseline_blocks": 2655,
+        "bounded_anchor_s": 26.87669730000198,
+        "bounded_outer_s": 26.881163400015794,
+        "checkpoint_frames": 195,
+        "frozen_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/dense_close/reference.json",
+        "full_digest_fields": {
+          "match": 12,
+          "total": 12
+        },
+        "job_active_processes_at_exit": 0,
+        "offline_frozen_s": 185.90818789997138,
+        "pairs_per_method": 1512,
+        "pass": true,
+        "peak_job_commit_bytes": 170438656,
+        "raw_semantics_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/raw_semantics_and_streams.json",
+        "retained": [
+          40,
+          64,
+          64
+        ],
+        "runtime_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/dense_close/runtime.json"
+      },
+      "dense_far": {
+        "baseline_blocks": 2664,
+        "bounded_anchor_s": 33.805172199965455,
+        "bounded_outer_s": 33.81183130003046,
+        "checkpoint_frames": 222,
+        "frozen_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/dense_far/reference.json",
+        "full_digest_fields": {
+          "match": 12,
+          "total": 12
+        },
+        "job_active_processes_at_exit": 0,
+        "offline_frozen_s": 184.64070850005373,
+        "pairs_per_method": 1512,
+        "pass": true,
+        "peak_job_commit_bytes": 170835968,
+        "raw_semantics_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/raw_semantics_and_streams.json",
+        "retained": [
+          40,
+          64,
+          64
+        ],
+        "runtime_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/dense_far/runtime.json"
+      },
+      "reachable": {
+        "baseline_blocks": 2160,
+        "bounded_anchor_s": 28.08905439998489,
+        "bounded_outer_s": 28.09310459997505,
+        "checkpoint_frames": 195,
+        "frozen_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/reachable/reference.json",
+        "full_digest_fields": {
+          "match": 12,
+          "total": 12
+        },
+        "job_active_processes_at_exit": 0,
+        "offline_frozen_s": 72.41677080001682,
+        "pairs_per_method": 1161,
+        "pass": true,
+        "peak_job_commit_bytes": 140902400,
+        "raw_semantics_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/raw_semantics_and_streams.json",
+        "retained": [
+          1,
+          64,
+          64
+        ],
+        "runtime_evidence": "v3/rton/empirical/phase1_043/acceptance/benchmark_gpcdy3kn/reachable/runtime.json"
+      }
+    },
+    "coverage": {
+      "evidence": "v3/rton/empirical/phase1_043/acceptance/review_11bf335edad84ca7a978f46dd8d1858a/coverage_recomputed.json",
+      "executable": 1603,
+      "executed": 1289,
+      "final_worker_pids": [
+        11700,
+        15216,
+        31996,
+        36616,
+        41540,
+        42436,
+        5016,
+        6420
+      ],
+      "fresh_measurement": false,
+      "independent_recomputation": true,
+      "parent_pids": [
+        13260
+      ],
+      "percent": 80.41172800998129
+    },
+    "fresh_tests": {
+      "counts_scope": "fresh node IDs only; no historical aggregate",
+      "distinct_collected": 72,
+      "runs": {
+        "targeted": {
+          "encoding": "utf-16",
+          "exit": 0,
+          "exit_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "leading_hex": "fffe3d003d003d003d003d00",
+          "nul_byte_count": 2924,
+          "passed_nodeids": [
+            "v3/rton/empirical/phase1_043/acceptance/test_review_043.py::test_actual_worker_mid_batch_rejection_is_atomic",
+            "v3/rton/empirical/phase1_043/acceptance/test_review_043.py::test_real_source_gate_observes_zero_open_attempts",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_ack_binds_exact_frame",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[bad_status]",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[bool]",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[duplicate_key]",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[float]",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[order]",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_crash_before_persistence_leaves_no_ack_or_progress",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_duplicate_acks_cannot_advance_next_frame",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_exact_cap_events_are_retained_without_computation[caps0]",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_exact_cap_events_are_retained_without_computation[caps1]",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_exact_cap_events_are_retained_without_computation[caps2]",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_failed_batch_leaves_mapper_unchanged",
+            "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_lost_ack_after_persistence_and_torn_tail",
+            "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_real_source_blocked_before_worker_or_artifact",
+            "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_safe_os_memory_cap",
+            "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[1-None-1-0-0]",
+            "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[2-None-2-0-1]",
+            "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[5-None-5-2-2]",
+            "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[None-2-1-0-0]"
+          ],
+          "sha256": "c3e83e82c83761ff4b4283b65f68508ecac4091dbad72e650b97933fdc7198cf",
+          "summary": "============================= 21 passed in 33.49s ============================="
+        },
+        "untraced_b": {
+          "encoding": "utf-16",
+          "exit": 0,
+          "exit_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "leading_hex": "fffe3d003d003d003d003d00",
+          "nul_byte_count": 6777,
+          "passed_nodeids": [
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_ack_transport_loss_leaves_durable_partial_and_exact_bounds",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_caps_preserve_unknown_source_without_inventing_counts",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_journal_creation_failure_is_terminal_and_never_acknowledged",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[bool_counter]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[delimiter]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[duplicate_key]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[empty]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[float]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[list]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[out_of_order]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[partial_transaction]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[premature_complete]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[truncated]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_malformed_receiver_frame_never_commits[wrong_horizon]",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_receiver_budgets_count_sources_not_frames",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_receiver_rejects_unadmitted_and_capped_frames",
+            "v3/rton/empirical/phase1_043/coverage/test_ledger_043.py::test_replay_rejects_torn_chain_and_stale_digest",
+            "v3/rton/empirical/phase1_043/coverage/test_oracle_042.py::test_capped_records_cannot_count_as_computed",
+            "v3/rton/empirical/phase1_043/coverage/test_oracle_042.py::test_crash_after_block_keeps_pair_unknown",
+            "v3/rton/empirical/phase1_043/coverage/test_oracle_042.py::test_frozen_witness_results_and_order",
+            "v3/rton/empirical/phase1_043/coverage/test_oracle_042.py::test_last_record_is_required_for_matrix_completion",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_actual_job_rejects_memory_pressure",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_benchmark_cli_denies_output_outside_runtime",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_benchmark_selects_guarded_synthetic_fixture[dense_close]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_benchmark_selects_guarded_synthetic_fixture[dense_far]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_benchmark_selects_guarded_synthetic_fixture[reachable]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_expired_and_missing_approval",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[[]]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[{\"ack\":1,\"ack\":1}]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[{\"ack\":1}]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_incomplete_or_unbound_ack_is_rejected[{]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_invalid_batch_leaves_machine_replayable[duplicate]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_invalid_batch_leaves_machine_replayable[identity]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_invalid_batch_leaves_machine_replayable[order]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_invalid_batch_leaves_machine_replayable[type]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_native_trace_cli_executes_worker_empty_request",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_pilot_deadline_precedes_spawn",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_pilot_stops_before_second_anchor_after_shared_deadline",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_public_limits_and_artifact_path_refuse_invalid_requests",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_source_gate_before_spawn",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_watchdog_preserves_only_durable_progress[pause0-0]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_watchdog_preserves_only_durable_progress[pause1-1]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_worker_refuses_lost_ack_or_blocked_source[ack_eof]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_real_worker_refuses_lost_ack_or_blocked_source[blocked]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_runtime_refuses_missing_optimized_siblings",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_small_real_worker_completion[empty]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_small_real_worker_completion[reachable]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_small_real_worker_completion[witness]",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_unproven_backend_rejected_before_a_worker",
+            "v3/rton/empirical/phase1_043/coverage/test_runtime_043.py::test_watchdog_rejects_malformed_live_worker_frame"
+          ],
+          "sha256": "eb432d7bb3176f4194b7d96f750c697ec9b5d5f1d854d48092a7d12c5b97bd1a",
+          "summary": "============================= 51 passed in 31.33s ============================="
+        }
+      }
+    }
+  },
+  "status": "PASS"
+}

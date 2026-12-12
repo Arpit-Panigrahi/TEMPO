@@ -1,0 +1,55 @@
+{
+  "batch": "03.3",
+  "head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "ownership": "v3/rton/quality_gate/**",
+  "files": [
+    {
+      "path": "v3/rton/quality_gate/__init__.py",
+      "pre_sha256": "d0b6c189c384823a9e32ce1ddf500835268d0318e412e2fe358311d677017a5b",
+      "post_sha256": "f31d353db77eb17b76ff4733d2da52f775f9119ce65b29732df159410f4f6c14"
+    },
+    {
+      "path": "v3/rton/quality_gate/adapter.py",
+      "pre_sha256": "1682e7e10a73c05e1acfb941a6efafd529750e3518fed670f7c941952129efe7",
+      "post_sha256": "a602f1f9c710dafdf8f725c2d7fc75dbc1ea94e831a1d6c1cd2547d9a1c0a47c"
+    },
+    {
+      "path": "v3/rton/quality_gate/DELIVERY.md",
+      "pre_sha256": "c562344ce81ccf774b6a20e494820c5670ba5360c007813a0576b3f00dfbbbe4",
+      "post_sha256": "c562344ce81ccf774b6a20e494820c5670ba5360c007813a0576b3f00dfbbbe4"
+    },
+    {
+      "path": "v3/rton/quality_gate/SHA256.txt",
+      "pre_sha256": "073acf55acf8e4d91fe33079b480ab7d248f809e834cc45d9c408b39449b435e",
+      "post_sha256": "073acf55acf8e4d91fe33079b480ab7d248f809e834cc45d9c408b39449b435e"
+    },
+    {
+      "path": "v3/rton/quality_gate/test_adapter.py",
+      "pre_sha256": "b41fba95275492a87201303c9d2d5d124ac3aa4bd955891ea93c597f46add411",
+      "post_sha256": "085885d9a26e301251661c9552ce4d9fd7b1bae17eeec0ac840799ce944bd33e"
+    },
+    {
+      "path": "v3/rton/quality_gate/DELIVERY_033.md",
+      "pre_sha256": null,
+      "post_sha256": "125af97b8ad9ac78f38258b6bc066b7cd15c0de29e9f889a3a4fee50322f14df"
+    },
+    {
+      "path": "v3/rton/quality_gate/evidence_033/examples.json",
+      "pre_sha256": null,
+      "post_sha256": "a73bbc9af1e14f8b7fa7660fa4248f8aa7fb4f59a1cf2ca54d7828a9e0c2ae54"
+    },
+    {
+      "path": "v3/rton/quality_gate/evidence_033/test_final.txt",
+      "pre_sha256": null,
+      "post_sha256": "eb6210b54a9426917cbdcc971b22d2aa83f63a37c98bed177b78686a5d99a2b4"
+    }
+  ],
+  "oracle_hashes_verified": {
+    "v3/rton/oracle/fixtures.py": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+    "v3/rton/oracle/geometry.py": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+    "v3/rton/oracle/integration_spec.py": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+    "v3/rton/oracle/rational.py": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+    "v3/rton/oracle/reference.py": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+    "v3/rton/oracle/test_oracle.py": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "blocked_reason": "STATIC_METADATA_EVENT_FREE_GRAMMAR_UNVERIFIED",
+  "diagnostic": {
+    "first_65536_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822",
+    "job": {
+      "exit": 0,
+      "job": {
+        "active_processes": 0,
+        "peak_job_memory_bytes": 776941568,
+        "peak_process_memory_bytes": 775716864,
+        "total_processes": 2,
+        "total_terminated_processes": 0
+      },
+      "memory_limit_bytes": 2147483648,
+      "timed_out": false,
+      "wall_seconds": 1.0735038000857458
+    },
+    "job_sha256": "85b1614d6a3f1c40ae207cbf914bbcceda9100874bf4878f12717dee690fb75e",
+    "latch_sha256": "56865cd56fcc9f65095d6dc981790a4a25a8f91667de94fe8591c3861b339b18",
+    "partial_sha256": "b54a0089fc7d723745e1831c43e8198414b63bc079bf92c6c690aa30ee777a8a",
+    "pitch_m": [
+      105,
+      68
+    ],
+    "scan_sha256": "0e063bf224519ccf1dc5387005d7ab08e9466a25d51bb6df4d3958270d7d9688",
+    "source_bytes": 4194304,
+    "source_opens": 1,
+    "source_reads": 1,
+    "status": "COMPLETE",
+    "type_fixture_verified": true,
+    "type_sha256": "d7aa4dd5d3e23ed5dba3d55020c9929424b764dfabd39cdf3a693b00abaf447a"
+  },
+  "event_xml_opens": 0,
+  "full_local_sha_verified": false,
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "index_approval": "WITHHELD",
+  "index_passes": 0,
+  "index_source_opens": 0,
+  "index_status": "UNRUN",
+  "match_id": "DFL-MAT-J03WMX",
+  "phase1_formal_status": "PASS",
+  "preservation_verified_counts": {
+    "diagnostic_seal": 12,
+    "historical_054_source": 13,
+    "historical_source_owner_pins": 61,
+    "policy_basis": 13,
+    "source_ready_seal": 13
+  },
+  "prior_conditional_pass_consumed": false,
+  "publisher_checksum_verified": false,
+  "real_data_certified": false,
+  "real_denominators": {
+    "approved_proposals": 0,
+    "attempted_primary": 0,
+    "complete_nonempty_primary": 0,
+    "complete_primary": 0,
+    "eligible_pool": null,
+    "paired_forecast_windows": 0,
+    "planned_primary": 10,
+    "reserve_promotions": 0
+  },
+  "real_forecast_metrics": null,
+  "real_matched_metrics": null,
+  "real_posthoc_status": "UNRUN",
+  "real_selection_status": "UNRUN",
+  "real_tactics_status": "UNRUN",
+  "retries": 0,
+  "review_scope_lapse": "A retained provenance manifest was printed in full during review, exposing published summary outcomes in the tool transcript. No event XML was opened and no pilot, selection or model proposal ran.",
+  "reviewer_raw_opens": 0,
+  "schema_version": "rton.empirical.phase2_gate.v055",
+  "source_admission_status": "BLOCKED",
+  "source_kind": "idsse_tracking_measurement",
+  "source_seals_sha256": {
+    "DIAGNOSTIC_READY_055.json": "2d68ff6bce6cf8b96129fb78201c8e4789c78e58cdab1faf0298afb9b4c6a5ed",
+    "READY_055.json": "421f72ae805da848a9b05a18884ec444632a966a56721e9c3fb5f661a87783ea"
+  },
+  "static_metadata_source_opens": 0,
+  "static_roster_status": "WITHHELD",
+  "status": "BLOCKED",
+  "tests": {
+    "coverage": {
+      "core": {
+        "covered": 121,
+        "executable": 129,
+        "percent": 93.8
+      },
+      "exit": 0,
+      "note": "Core covers policy, parser, stat and bounded capture. Windows launcher and worker verified by actual Job run, untraced.",
+      "whole_module_fixture_trace": {
+        "covered": 124,
+        "executable": 183,
+        "percent": 67.76
+      }
+    },
+    "exit": 0,
+    "passed": 9
+  }
+}

@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>TEMPO — Coach AI Tactical Copilot</title>
+  
+  <meta property="og:title" content="TEMPO — Coach AI Tactical Copilot"/>
+  <meta property="og:description" content="Conversational causal tactical copilot powered by Structural Causal Models and Gemini AI."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D0F0C'/><circle cx='16' cy='16' r='6' fill='%23C9F0B1'/></svg>"/>
+  <link rel="stylesheet" href="/static/tempo_core.css"/>
+
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    .app { flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+    .page { width: min(100%, 1040px); flex: 1; display: flex; flex-direction: column; }
+
+    .context-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .context-card-title {
+      font: 700 18px/1.25 var(--display);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .context-card-sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 16px;
+      min-height: 320px;
+    }
+
+    .debrief-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .debrief-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line-soft);
+      padding-bottom: 10px;
+    }
+    .debrief-title {
+      font: 700 12px var(--mono);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .debrief-section {
+      border-top: 1px solid var(--line-soft);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .debrief-section-label {
+      font: 700 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .debrief-text {
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.6;
+      max-width: 75ch;
+    }
+
+    .evidence-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font: 600 11px var(--mono);
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .chip-accent { background: var(--accent-subtle); border-color: rgba(201, 240, 181, 0.35); color: var(--accent); }
+    .chip-danger { background: var(--red-subtle); border-color: rgba(255, 82, 71, 0.35); color: #FFB4AE; }
+    .chip-blue { background: rgba(108, 182, 255, 0.14); border-color: rgba(108, 182, 255, 0.35); color: var(--blue); }
+
+    .action-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .user-bubble {
+      align-self: flex-end;
+      max-width: 650px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 15px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .ai-bubble {
+      align-self: flex-start;
+      max-width: 780px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-queries-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .quick-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font: 500 12px var(--font);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .quick-btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+
+    .input-dock {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 6px 8px 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .input-dock input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      font-size: 13.5px;
+      color: var(--text);
+      min-width: 0;
+    }
+    .input-dock input::placeholder { color: var(--quiet); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainWorkspace">Skip to copilot</a>
+
+  <!-- Inline SVG Sprite for Clean Rendering (Zero External Fonts) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10l4-3ZM3.5 9.5 8 10m8 0 4.5-.5M9.5 15l-2 4m7-4 2 4M12 7V3"/></symbol>
+    <symbol id="i-pitch" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 8h3v8H3m18-8h-3v8h3M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-7"/><circle cx="19" cy="6" r="1"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  </svg>
+
+  <!-- ========================================================================
+       TOPBAR NAVIGATION
+       ======================================================================== -->
+  <header class="topbar">
+    <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open navigation">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    
+    <a class="brand" href="/" aria-label="TEMPO home">
+      <svg class="brand-logo-svg" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="6" fill="#0D0F0C" stroke="#363B32" stroke-width="1"/>
+        <path d="M7 9H21M14 9V20" stroke="#C9F0B1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="9" r="2.2" fill="#FFFFFF"/>
+        <circle cx="21" cy="9" r="1.5" fill="#C9F0B1"/>
+      </svg>
+      <div>
+        <div class="brand-name">TEMPO</div>
+        <div class="brand-sub">MATCH INTELLIGENCE</div>
+      </div>
+    </a>
+
+    <div class="topbar-context">
+      <span>Intelligence</span>
+      <span class="context-sep">/</span>
+      <strong>Coach AI Copilot</strong>
+      <span class="context-sep">/</span>
+      <span class="muted">Metrica Game 1</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="top-actions">
+      <a href="/matches" class="btn btn-sm">
+        <span>Match Center</span>
+      </a>
+      <a href="/warroom" class="btn btn-sm">
+        <svg class="icon"><use href="#i-tune"/></svg>
+        <span>War Room</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SIDEBAR NAVIGATION (Single Truth Rail)
+       ======================================================================== -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Primary workspace navigation">
+    <div class="side-group">
+      <div class="side-label eyebrow">Workstation</div>
+      <nav class="side-nav" aria-label="Primary routes">
+        <a class="side-link" href="/matches">
+          <svg class="icon"><use href="#i-ball"/></svg>
+          <span>Match Center</span>
+          <span class="side-count">—</span>
+        </a>
+        <a class="side-link" href="/structure">
+          <svg class="icon"><use href="#i-pitch"/></svg>
+          <span>Structure</span>
+        </a>
+        <a class="side-link" href="/warroom">
+          <svg class="icon"><use href="#i-users"/></svg>
+          <span>War Room</span>
+        </a>
+        <a class="side-link" href="/analytics">
+          <svg class="icon"><use href="#i-chart"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a class="side-link active" href="/coach" aria-current="page">
+          <svg class="icon"><use href="#i-spark"/></svg>
+          <span>Coach Copilot</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-group">
+      <div class="side-label eyebrow">Project</div>
+      <nav class="side-nav" aria-label="System links">
+        <a class="side-link" href="/">
+          <svg class="icon"><use href="#i-doc"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="side-link" href="/admin">
+          <svg class="icon"><use href="#i-clock"/></svg>
+          <span>Admin Vault</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-bottom">
+      <div class="workspace-status">
+        <span class="status-dot" id="coachGeminiDot"></span>
+        <span id="coachLlmStatusLabel">Deterministic Copilot</span>
+      </div>
+      <div class="side-status-meta">METRICA GAME 1 · PHASE 10R</div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN APP WORKSPACE
+       ======================================================================== -->
+  <main class="app" id="mainWorkspace">
+    <div class="page">
+      
+      <!-- Context Banner -->
+      <section class="context-card" aria-label="Active analysis context">
+        <div>
+          <h1 class="context-card-title">
+            <svg class="icon positive"><use href="#i-spark"/></svg>
+            <span>Coach AI Tactical Copilot</span>
+          </h1>
+          <div class="context-card-sub" id="coachContextSubtitle">
+            Grounded in selected episode tracking, Spearman PPCF, and active scenario results.
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <select id="coachEpisodeSelect" aria-label="Select match episode" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:600 12px var(--font);">
+            <option value="">Loading episodes…</option>
+          </select>
+          <span class="badge badge-accent" id="coachModeChip">Deterministic Rule Engine</span>
+          <span class="badge" id="coachScenarioChip" style="display:none;"></span>
+        </div>
+      </section>
+
+      <div id="coachLoadError" class="status-banner error" style="display:none;" role="alert">
+        <span id="coachLoadErrorText">Unable to load episode context.</span>
+        <button id="coachRetryBtn" class="btn btn-sm">Retry</button>
+      </div>
+
+      <!-- Chat Stream -->
+      <div id="coachChatStream" class="chat-stream" role="log" aria-live="polite" aria-label="Coach tactical Q&A transcript">
+        
+        <!-- Dynamic Episode Summary Card -->
+        <article class="debrief-card" id="coachInitialCard">
+          <div class="debrief-head">
+            <div class="debrief-title">
+              <svg class="icon positive"><use href="#i-spark"/></svg>
+              <span id="coachInitTitle">TEMPO Candidate Summary</span>
+            </div>
+            <span class="chip chip-accent" id="coachInitModeChip">Fixed-Context Illustrative</span>
+          </div>
+
+          <div class="debrief-section" style="border-top:none;padding-top:0;">
+            <span class="debrief-section-label danger">Candidate Breakdown</span>
+            <p class="debrief-text" id="coachInitSummary">
+              Loading selected episode metrics from backend…
+            </p>
+          </div>
+
+          <div class="evidence-chips" id="coachInitChips">
+            <span class="eyebrow" style="margin-right:2px;">Computed Evidence:</span>
+          </div>
+
+          <div class="action-links">
+            <a href="/matches" class="btn btn-primary btn-sm" id="coachMatchesLink">
+              <svg class="icon"><use href="#i-play"/></svg>
+              <span>Replay in Match Center</span>
+            </a>
+            <a href="/warroom" class="btn btn-sm" id="coachWarroomLink">
+              <svg class="icon"><use href="#i-tune"/></svg>
+              <span>Adjust in War Room</span>
+            </a>
+            <a href="/analytics" class="btn btn-sm" id="coachAnalyticsLink">
+              <svg class="icon"><use href="#i-chart"/></svg>
+              <span>Spatial Comparison</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Quick Suggestion Chips -->
+      <div class="quick-queries-bar" role="group" aria-label="Suggested tactical queries">
+        <span class="eyebrow" style="margin-right:4px;">Tactical Queries:</span>
+        <button class="quick-btn" data-prompt="Explain the candidate backline breakdown for this episode">
+          Explain candidate breakdown
+        </button>
+        <button class="quick-btn" data-prompt="Summarize the lead time window and backline 2D gap">
+          Lead time &amp; backline gap
+        </button>
+        <button class="quick-btn" data-prompt="What does the active counterfactual scenario change?">
+          Counterfactual delta impact
+        </button>
+      </div>
+
+      <!-- Chat Input Dock -->
+      <div class="input-dock">
+        <input id="coachInputText" type="text" aria-label="Ask Coach Copilot a question about this episode" placeholder="Ask TEMPO Coach AI about the selected episode or active scenario..."/>
+        <button id="coachSendBtn" class="btn btn-primary btn-sm">
+          <span id="coachSendLabel">Ask Copilot</span>
+          <svg class="icon"><use href="#i-send"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/static/tempo_ui.js"></script>
+  <script>
+    let activeEpisodeData = null;
+    let activeScenarioData = null;
+    let isQueryInFlight = false;
+
+    function addEvidenceChip(parent, text, cls = "chip") {
+      const span = document.createElement("span");
+      span.className = cls;
+      span.textContent = text;
+      parent.appendChild(span);
+    }
+
+    function setQueryControlsBusy(busy) {
+      isQueryInFlight = busy;
+      const sendBtn = document.getElementById("coachSendBtn");
+      const sendLbl = document.getElementById("coachSendLabel");
+      if (sendBtn) sendBtn.disabled = busy;
+      if (sendLbl) sendLbl.textContent = busy ? "Evaluating…" : "Ask Copilot";
+      document.querySelectorAll(".quick-btn").forEach(b => { b.disabled = busy; });
+    }
+
+    async function refreshLlmStatus() {
+      const dot = document.getElementById("coachGeminiDot");
+      const lbl = document.getElementById("coachLlmStatusLabel");
+      const chip = document.getElementById("coachModeChip");
+      try {
+        const res = await fetch("/api/llm_status");
+        if (!res.ok) return;
+        const st = await res.json();
+        const ready = Boolean(st.has_api_key);
+        if (dot) dot.className = ready ? "status-dot" : "status-dot warn";
+        if (lbl) lbl.textContent = ready ? "Rule Engine + Gemini Ready" : "Deterministic Rule Engine";
+        if (chip) chip.textContent = ready ? "Rule + Optional Gemini" : "Deterministic Rule Engine";
+      } catch (_e) {
+        /* Leave deterministic fallback label active */
+      }
+    }
+
+    async function loadCoachEpisode(epId, scenarioId) {
+      const errBanner = document.getElementById("coachLoadError");
+      const errText = document.getElementById("coachLoadErrorText");
+      if (errBanner) errBanner.style.display = "none";
+
+      try {
+        const reqs = [fetch(`/api/episode/${encodeURIComponent(epId)}`)];
+        if (scenarioId) reqs.push(fetch(`/api/scenarios/${encodeURIComponent(scenarioId)}`));
+        const [epRes, scnRes] = await Promise.all(reqs);
+        if (!epRes.ok) throw new Error(`Episode HTTP ${epRes.status}`);
+        const ep = await epRes.json();
+        activeEpisodeData = ep;
+
+        activeScenarioData = null;
+        if (scnRes && scnRes.ok) {
+          const candidateScn = await scnRes.json();
+          if (candidateScn.episode_id === ep.episode_id) activeScenarioData = candidateScn;
+        }
+
+        const initTitle = document.getElementById("coachInitTitle");
+        const initModeChip = document.getElementById("coachInitModeChip");
+        const initSummary = document.getElementById("coachInitSummary");
+        const initChips = document.getElementById("coachInitChips");
+        const scnChip = document.getElementById("coachScenarioChip");
+        const mLink = document.getElementById("coachMatchesLink");
+        const wLink = document.getElementById("coachWarroomLink");
+        const aLink = document.getElementById("coachAnalyticsLink");
+
+        if (initTitle) initTitle.textContent = `TEMPO Candidate Summary · ${ep.episode_id}`;
+        if (initModeChip) {
+          initModeChip.textContent = activeScenarioData
+            ? `${activeScenarioData.action_type} (${activeScenarioData.realism_label})`
+            : "Fixed-Context Illustrative";
+        }
+        if (scnChip) {
+          if (activeScenarioData) {
+            scnChip.style.display = "inline-flex";
+            scnChip.textContent = `Scenario ${activeScenarioData.scenario_id.slice(0, 12)}`;
+          } else {
+            scnChip.style.display = "none";
+          }
+        }
+        if (initSummary && ep.cf_dossier) {
+          initSummary.textContent = ep.cf_dossier.executive_summary || ep.causal_error_desc || "";
+        }
+        if (initChips) {
+          initChips.textContent = "";
+          const label = document.createElement("span");
+          label.className = "eyebrow";
+          label.style.marginRight = "2px";
+          label.textContent = "Computed Evidence:";
+          initChips.appendChild(label);
+
+          addEvidenceChip(initChips, `Frame ${ep.domino_frame_idx} -> ${ep.threat_frame_idx}`, "chip chip-accent");
+          addEvidenceChip(initChips, `Lead: ${ep.lead_time_sec.toFixed(2)}s`, "chip chip-blue");
+          addEvidenceChip(initChips, `${ep.defending_team} #${ep.causal_defender_jersey || "N/A"}`, "chip");
+          if (typeof ep.actual_gap_width_m === "number") {
+            addEvidenceChip(initChips, `Gap: ${ep.actual_gap_width_m.toFixed(1)}m -> ${typeof ep.cf_gap_width_m === "number" ? ep.cf_gap_width_m.toFixed(1) + "m" : "N/A"}`, "chip");
+          }
+          addEvidenceChip(initChips, `Shot PPCF: ${ep.shot_zone_ppcf_actual.toFixed(3)} -> ${ep.shot_zone_ppcf_cf.toFixed(3)}`, "chip");
+          if (activeScenarioData) {
+            addEvidenceChip(initChips, `Scenario Delta: ${activeScenarioData.shot_zone_delta_ppcf >= 0 ? "+" : ""}${activeScenarioData.shot_zone_delta_ppcf.toFixed(3)} PPCF`, "chip chip-accent");
+          }
+        }
+        const qBase = `?episode=${encodeURIComponent(ep.episode_id)}` + (activeScenarioData ? `&scenario_id=${encodeURIComponent(activeScenarioData.scenario_id)}` : "");
+        if (mLink) mLink.href = `/matches${qBase}`;
+        if (wLink) wLink.href = `/warroom?episode=${encodeURIComponent(ep.episode_id)}`;
+        if (aLink) aLink.href = `/analytics${qBase}`;
+      } catch (err) {
+        if (errBanner && errText) {
+          errText.textContent = `Failed to load episode "${epId}": ${err.message}`;
+          errBanner.style.display = "flex";
+        }
+      }
+    }
+
+    async function sendCoachQuery(queryText) {
+      if (isQueryInFlight) return;
+      const cleanQuery = (queryText || "").trim();
+      if (cleanQuery.length < 2) return;
+
+      const chatStream = document.getElementById("coachChatStream");
+      const input = document.getElementById("coachInputText");
+      const select = document.getElementById("coachEpisodeSelect");
+      const selectedEpisodeId = (activeEpisodeData && activeEpisodeData.episode_id) || (select && select.value) || null;
+      const selectedFrameIdx = activeEpisodeData ? activeEpisodeData.domino_frame_idx : null;
+
+      if (input) input.value = "";
+      setQueryControlsBusy(true);
+
+      const userMsg = document.createElement("div");
+      userMsg.className = "user-bubble";
+      userMsg.textContent = cleanQuery;
+      chatStream.appendChild(userMsg);
+
+      const typing = document.createElement("div");
+      typing.className = "ai-bubble";
+      typing.textContent = "Querying TEMPO backend diagnostic engine…";
+      chatStream.appendChild(typing);
+      chatStream.scrollTop = chatStream.scrollHeight;
+
+      try {
+        const payload = {
+          query: cleanQuery,
+          episode_id: selectedEpisodeId,
+          frame_idx: selectedFrameIdx
+        };
+        if (activeScenarioData && activeScenarioData.scenario_id) {
+          payload.scenario_id = activeScenarioData.scenario_id;
+        }
+        const res = await fetch("/api/coach_ai/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        typing.remove();
+
+        if (!res.ok) {
+          const errCard = document.createElement("div");
+          errCard.className = "ai-bubble";
+          const errSpan = document.createElement("span");
+          errSpan.className = "danger";
+          errSpan.textContent = `Coach AI request failed (HTTP ${res.status}): ${data.detail || "Unexpected server error."}`;
+          const retryBtn = document.createElement("button");
+          retryBtn.className = "btn btn-sm";
+          retryBtn.textContent = "Retry Query";
+          retryBtn.addEventListener("click", () => {
+            errCard.remove();
+            sendCoachQuery(cleanQuery);
+          });
+          errCard.append(errSpan, retryBtn);
+          chatStream.appendChild(errCard);
+          chatStream.scrollTop = chatStream.scrollHeight;
+          return;
+        }
+
+        const aiMsg = document.createElement("article");
+        aiMsg.className = "debrief-card";
+
+        const head = document.createElement("div");
+        head.className = "debrief-head";
+        const titleWrap = document.createElement("div");
+        titleWrap.className = "debrief-title";
+        titleWrap.textContent = data.headline || "TEMPO Coach AI";
+        const srcBadge = document.createElement("span");
+        srcBadge.className = "chip chip-accent";
+        srcBadge.textContent = data.fallback_used
+          ? `Fallback (${data.source || "rule-engine"})`
+          : `${data.source || "tempo-rule-engine"} · ${data.model || ""}`;
+        head.append(titleWrap, srcBadge);
+
+        const body = document.createElement("div");
+        body.className = "debrief-text";
+        body.style.whiteSpace = "pre-wrap";
+        body.textContent = data.answer || "No response text returned by server.";
+
+        aiMsg.append(head, body);
+
+        if (data.ai_error) {
+          const warn = document.createElement("div");
+          warn.className = "muted mono";
+          warn.style.fontSize = "11px";
+          warn.textContent = `External LLM unavailable (${data.ai_error}); showing deterministic summary.`;
+          aiMsg.appendChild(warn);
+        }
+
+        const links = document.createElement("div");
+        links.className = "action-links";
+        links.style.borderTop = "1px solid var(--line-soft)";
+        links.style.paddingTop = "8px";
+        const scnParam = activeScenarioData ? `&scenario_id=${encodeURIComponent(activeScenarioData.scenario_id)}` : "";
+        const epQuery = data.episode_id ? `?episode=${encodeURIComponent(data.episode_id)}${scnParam}` : "";
+        const mA = document.createElement("a");
+        mA.href = `/matches${epQuery}`;
+        mA.className = "btn btn-sm";
+        mA.textContent = "Match Center Replay";
+        const wA = document.createElement("a");
+        wA.href = `/warroom${data.episode_id ? `?episode=${encodeURIComponent(data.episode_id)}` : ""}`;
+        wA.className = "btn btn-sm";
+        wA.textContent = "War Room Sandbox";
+        links.append(mA, wA);
+        aiMsg.appendChild(links);
+
+        chatStream.appendChild(aiMsg);
+        chatStream.scrollTop = chatStream.scrollHeight;
+      } catch (err) {
+        typing.remove();
+        const errCard = document.createElement("div");
+        errCard.className = "ai-bubble";
+        const errSpan = document.createElement("span");
+        errSpan.className = "danger";
+        errSpan.textContent = `Network error querying Coach AI: ${err.message}`;
+        const retryBtn = document.createElement("button");
+        retryBtn.className = "btn btn-sm";
+        retryBtn.textContent = "Retry Query";
+        retryBtn.addEventListener("click", () => {
+          errCard.remove();
+          sendCoachQuery(cleanQuery);
+        });
+        errCard.append(errSpan, retryBtn);
+        chatStream.appendChild(errCard);
+      } finally {
+        setQueryControlsBusy(false);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (window.TempoUI) window.TempoUI.initSidebarNavigation();
+      refreshLlmStatus();
+
+      const sendBtn = document.getElementById("coachSendBtn");
+      const input = document.getElementById("coachInputText");
+      const select = document.getElementById("coachEpisodeSelect");
+      const retryBtn = document.getElementById("coachRetryBtn");
+
+      document.querySelectorAll(".quick-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const prompt = btn.getAttribute("data-prompt");
+          if (prompt) sendCoachQuery(prompt);
+        });
+      });
+
+      if (sendBtn && input) {
+        sendBtn.addEventListener("click", () => sendCoachQuery(input.value));
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendCoachQuery(input.value);
+          }
+        });
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlEp = urlParams.get("episode");
+      const urlScn = urlParams.get("scenario_id");
+
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          if (select && select.value) loadCoachEpisode(select.value, urlScn);
+        });
+      }
+
+      try {
+        const res = await fetch("/api/episodes");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const eps = data.episodes || [];
+        document.querySelectorAll(".side-count").forEach(el => {
+          el.textContent = String(eps.length);
+        });
+        if (select) {
+          select.textContent = "";
+          eps.forEach(ep => {
+            const opt = document.createElement("option");
+            opt.value = ep.id;
+            opt.textContent = ep.label;
+            select.appendChild(opt);
+          });
+          select.addEventListener("change", (e) => {
+            loadCoachEpisode(e.target.value, null);
+          });
+        }
+        const initial = (urlEp && eps.find(e => e.id === urlEp)) || eps.find(e => e.id === "ep_07_goal_player10") || eps[0];
+        if (initial) {
+          if (select) select.value = initial.id;
+          await loadCoachEpisode(initial.id, urlScn);
+        }
+      } catch (e) {
+        const errBanner = document.getElementById("coachLoadError");
+        const errText = document.getElementById("coachLoadErrorText");
+        if (errBanner && errText) {
+          errText.textContent = `Could not initialize Coach catalog: ${e.message}`;
+          errBanner.style.display = "flex";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

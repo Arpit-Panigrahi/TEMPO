@@ -1,0 +1,105 @@
+﻿{
+  "baseline": {
+    "detection": {
+      "false_alerts_per_90_min": 0.0,
+      "fn": 0,
+      "fp": 0,
+      "matched_leads_sec": {
+        "2": 1.0,
+        "3": 1.0
+      },
+      "mean_lead_sec": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 2,
+      "tp": 2
+    },
+    "probability": {
+      "available": true,
+      "average_precision": 1.0,
+      "brier_score": 0.064198,
+      "ece_calibration": 0.228155,
+      "log_loss": 0.269269,
+      "positive_count": 2,
+      "sample_count": 4,
+      "status": "measured"
+    }
+  },
+  "baseline_fit": {
+    "intercept": 0.0,
+    "model": "L2-regularized logistic regression",
+    "optimizer_converged": true,
+    "registered": false,
+    "support": {
+      "test_matches": 1,
+      "train_matches": 2
+    },
+    "training_fit_metrics_legacy": {
+      "available": true,
+      "brier_score": 0.023535,
+      "ece_calibration": 0.135655,
+      "log_loss": 0.14923,
+      "positive_count": 4,
+      "sample_count": 8,
+      "status": "measured"
+    },
+    "weights": [
+      1.34128
+    ]
+  },
+  "candidate": {
+    "detection": {
+      "false_alerts_per_90_min": 112.5,
+      "fn": 0,
+      "fp": 1,
+      "matched_leads_sec": {
+        "2": 3.0,
+        "3": 3.0
+      },
+      "mean_lead_sec": 3.0,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 2
+    },
+    "probability": {
+      "available": true,
+      "average_precision": 0.8333333333333333,
+      "brier_score": 0.145,
+      "ece_calibration": 0.1,
+      "log_loss": 0.458145,
+      "positive_count": 2,
+      "sample_count": 4,
+      "status": "measured"
+    }
+  },
+  "cluster_ci_available": false,
+  "coverage": {
+    "eligible_matches": 1,
+    "eligible_negative_windows": 2,
+    "eligible_positive_windows": 2,
+    "eligible_seconds": 48,
+    "eligible_windows": 4,
+    "independently_labeled_windows": 4,
+    "label_exclusions": {},
+    "label_exclusions_by_window": {},
+    "paired_exclusions": {},
+    "planned_seconds": 48,
+    "planned_windows": 4
+  },
+  "empirical_validation_status": "BLOCKED_SINGLE_EMPIRICAL_MATCH",
+  "harness_version": "9.0.0",
+  "lead_bounds_sec": [
+    0.4,
+    10.0
+  ],
+  "model_registered": false,
+  "paired_window_ids": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "scope": "synthetic_engineering_only",
+  "time_unit": "seconds"
+}

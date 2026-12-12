@@ -1,0 +1,91 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.0.3, pluggy-1.6.0 -- C:\Python314\python.exe
+rootdir: C:\Users\arpit\Desktop\fcie
+configfile: pyproject.toml
+plugins: anyio-4.12.1, platformdirs-4.13.3, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 13 items
+
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_valid_prefix_handoffs_and_source_frame_id_consistency PASSED [  7%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_adversarial_prefix_malformed_future_cutoff_numeric_and_events PASSED [ 15%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_prefix_quality_positive_control_and_gross_spike_rejection PASSED [ 23%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_no_false_inference_labels_or_flag_forcing_on_frozen_gate PASSED [ 30%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_lattice_ties_even_and_cv_sample_selection PASSED [ 38%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_deterministic_seed3504_ranking_and_permutations PASSED [ 46%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_nine_worlds_shared_focal_and_no_defender_dependent_universe PASSED [ 53%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_exact_physics_two_pass_c_equals_a_tangent_capture_and_dwell PASSED [ 61%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_horizon_04_zero_twopass_proof PASSED [ 69%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_1cm_focal_perturbation_collapse_and_r07d_nuance_counterexample PASSED [ 76%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_canonical_key_collinear_and_endpoint_dedup PASSED [ 84%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_matched_schedule_unknown_bounds_and_resource_ceilings FAILED [ 92%]
+v3/rton/empirical/acceptance/test_acceptance_harness.py::test_lazy_harness_and_mock_reader_io_proof FAILED [100%]
+
+================================== FAILURES ===================================
+_________ test_matched_schedule_unknown_bounds_and_resource_ceilings __________
+
+    def test_matched_schedule_unknown_bounds_and_resource_ceilings() -> None:
+        matched = build_matched_schedule_and_cap_case()
+        net_cap = evaluate_network(matched["plans"], matched["worlds"], {**matched["config"], "max_pair_checks": 10})
+        cmp_cap = compare_production(matched["plans"], matched["worlds"], matched["config"], max_pair_checks=10, max_block_checks=15)
+    
+        p2_id = matched["plans"][1]["id"]
+        assert net_cap["pairs_checked"] == 10
+        assert cmp_cap["pairs_attempted"] == 10
+>       assert cmp_cap["blocks_attempted"] == 15
+E       assert 11 == 15
+
+v3\rton\empirical\acceptance\test_acceptance_harness.py:354: AssertionError
+_________________ test_lazy_harness_and_mock_reader_io_proof __________________
+
+    def test_lazy_harness_and_mock_reader_io_proof() -> None:
+        def _mock_bounded_reader(req: dict) -> dict:
+            return {
+                "frames": [{"source_frame_id": "1250", "t_s": "50/1"}],
+                "roster": make_compact_roster(),
+                "eligibility": "ELIGIBLE",
+                "selection_rank_sha256": "a" * 64,
+                "io_bounds": {
+                    "whole_match_loaded": False,
+                    "future_frames_exposed": False,
+                    "events_exposed": False,
+                    "bytes_read_window": 4096,
+                    "peak_rss_bytes": 64 * 1024 * 1024,
+                },
+            }
+    
+        def _mock_unsupported_reader(req: dict) -> dict:
+            return {
+                "status": "BLOCKED_UNSUPPORTED_STORAGE",
+                "reason_codes": ["BLOCKED_UNSUPPORTED_STORAGE"],
+            }
+    
+        io_proof = verify_bounded_reader_io_proof(
+            _mock_bounded_reader,
+            clean_request={"match_id": "synth", "period": "1", "cutoff_s": "50/1"},
+            future_mutated_request={"match_id": "synth", "period": "1", "cutoff_s": "50/1", "future_bytes_mutated": True},
+        )
+        assert io_proof["passed"] is True
+    
+        unsup_proof = verify_bounded_reader_io_proof(
+            _mock_unsupported_reader,
+            clean_request={"match_id": "synth"},
+            future_mutated_request={"match_id": "synth"},
+            unsupported_storage_request={"storage": "compressed_npz"},
+        )
+        assert unsup_proof["checks"]["unsupported_storage_blocked"] is True
+        assert unsup_proof["passed"] is False  # mock unsupported lacked io_bounds for clean read
+    
+        # Real-source cross-module execution remains BLOCKED_EVALUATION
+        blocked = run_cross_module_acceptance(synthetic_only=False)
+        assert blocked["status"] == "BLOCKED_EVALUATION"
+    
+        # Full built-in synthetic acceptance suite passes
+        suite = run_synthetic_acceptance_suite(include_frozen_production=True)
+>       assert suite["overall_passed"] is True
+E       assert False is True
+
+v3\rton\empirical\acceptance\test_acceptance_harness.py:434: AssertionError
+=========================== short test summary info ===========================
+FAILED v3/rton/empirical/acceptance/test_acceptance_harness.py::test_matched_schedule_unknown_bounds_and_resource_ceilings
+FAILED v3/rton/empirical/acceptance/test_acceptance_harness.py::test_lazy_harness_and_mock_reader_io_proof
+======================== 2 failed, 11 passed in 0.94s =========================

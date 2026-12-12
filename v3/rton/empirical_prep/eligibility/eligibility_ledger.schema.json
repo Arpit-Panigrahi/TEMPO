@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fcie.local/schemas/rton/empirical_prep/eligibility_ledger.v1.schema.json",
+  "title": "RTON Empirical Prep Eligibility Ledger (rton.empirical_prep.eligibility.v1)",
+  "description": "Versioned machine-readable schema for causal online anchor eligibility, cohort routing, outcome-blind seed-3504 ranking, and separated posthoc horizon availability.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "header",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "rton.empirical_prep.eligibility.v1"
+    },
+    "header": {
+      "$ref": "#/$defs/EligibilityLedgerHeader"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EligibilityLedgerRecord"
+      }
+    }
+  },
+  "$defs": {
+    "ReasonCode": {
+      "type": "string",
+      "enum": [
+        "ELIGIBLE_STRICT_CONTEXT_CONFIRMED",
+        "ELIGIBLE_ASSUMPTION_CONDITIONAL_IDSSE_PARTIAL",
+        "ELIGIBLE_ASSUMPTION_CONDITIONAL_METRICA_ASSUMED",
+        "MISSING_ANCHOR_WITHIN_TOLERANCE",
+        "ROSTER_MEMBERSHIP_UNKNOWN",
+        "ROSTER_IDENTITY_UNSTABLE_OVERLAP",
+        "INCOMPLETE_ROSTER_NO_SILENT_DROP",
+        "ATTACK_DIRECTION_UNKNOWN",
+        "BALL_POSITION_MISSING_OR_CONFLICT",
+        "BALL_Z_UNKNOWN",
+        "BALL_AIRBORNE_ABOVE_MAX_Z",
+        "BALL_IN_PLAY_UNKNOWN",
+        "BALL_INACTIVE",
+        "PREFIX_PERIOD_TRUNCATED",
+        "PREFIX_INSUFFICIENT_SAMPLES",
+        "PREFIX_TIME_GAP",
+        "PREFIX_NON_CHRONOLOGICAL_OR_INVALID_TS",
+        "PREFIX_MISSING_PLAYER_OBSERVATION",
+        "KINEMATICS_GROSS_STEP_EXCEEDED",
+        "KINEMATICS_POST_SPIKE_ABSTENTION",
+        "KINEMATICS_SPEED_GATE_EXCEEDED",
+        "FUTURE_INPUT_DETECTED",
+        "EVENT_LEAKAGE_FORBIDDEN",
+        "HOLDER_PROXIMAL_PREFIX_EVIDENCE",
+        "HOLDER_AMBIGUOUS_CONTESTED",
+        "HOLDER_NO_EVIDENCE_FREE_BALL",
+        "HOLDER_BALL_MISSING",
+        "HORIZON_AVAILABLE",
+        "HORIZON_NOT_EVALUATED_ONLINE",
+        "HORIZON_PERIOD_TRUNCATED",
+        "HORIZON_FUTURE_GAP",
+        "HORIZON_FUTURE_MISSING_ROSTER",
+        "HORIZON_CLOCK_DRIFT"
+      ]
+    },
+    "CohortClass": {
+      "type": "string",
+      "enum": [
+        "strict_context_confirmed",
+        "assumption_conditional_context_unknown",
+        "excluded_ineligible"
+      ]
+    },
+    "ConditionalTier": {
+      "type": "string",
+      "enum": [
+        "none",
+        "idsse_partial_context_grounded",
+        "metrica_full_context_assumed"
+      ]
+    },
+    "SelectionRole": {
+      "type": "string",
+      "enum": [
+        "primary_top10",
+        "reserve_frozen",
+        "unselected_eligible",
+        "excluded"
+      ]
+    },
+    "OperationalCeilings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchors_per_match",
+        "plans_per_anchor",
+        "worlds_per_anchor",
+        "horizons_count",
+        "horizons_s",
+        "max_pairs_per_method",
+        "workers",
+        "max_ram_gib",
+        "max_seconds_per_anchor",
+        "max_total_minutes",
+        "ceilings_are_operational_not_success_thresholds"
+      ],
+      "properties": {
+        "anchors_per_match": { "const": 10 },
+        "plans_per_anchor": { "const": 64 },
+        "worlds_per_anchor": { "const": 9 },
+        "horizons_count": { "const": 3 },
+        "horizons_s": {
+          "type": "array",
+          "prefixItems": [
+            { "const": 0.4 },
+            { "const": 1.0 },
+            { "const": 2.0 }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "max_pairs_per_method": { "const": 34560 },
+        "workers": { "const": 1 },
+        "max_ram_gib": { "const": 2.0 },
+        "max_seconds_per_anchor": { "const": 60.0 },
+        "max_total_minutes": { "const": 30.0 },
+        "ceilings_are_operational_not_success_thresholds": { "const": true }
+      }
+    },
+    "EligibilityLedgerHeader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "policy_version",
+        "match_id",
+        "provider",
+        "match_fingerprint_sha256",
+        "official_checksum_verified",
+        "license_status",
+        "selection_seed",
+        "ranking_formula",
+        "candidate_grid_policy",
+        "operational_ceilings",
+        "strict_cohort_count",
+        "strict_cohort_empty",
+        "assumption_conditional_cohort_count",
+        "excluded_count",
+        "reserves_frozen_count",
+        "no_future_observation_for_eligibility"
+      ],
+      "properties": {
+        "schema_version": { "const": "rton.empirical_prep.eligibility.v1" },
+        "policy_version": { "const": "rton.eligibility.policy.v1" },
+        "match_id": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "enum": ["metrica", "idsse"] },
+        "match_fingerprint_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "official_checksum_verified": { "type": "boolean" },
+        "license_status": { "type": "string", "minLength": 1 },
+        "selection_seed": { "const": 3504 },
+        "ranking_formula": { "const": "SHA256(seed|match_id|period|source_frame_id)" },
+        "candidate_grid_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "anchor_stride_s",
+            "anchor_tolerance_s",
+            "prior_context_s",
+            "kinematics_window_s",
+            "kinematics_min_samples",
+            "kinematics_nominal_samples",
+            "max_gap_s",
+            "gross_step_speed_mps",
+            "max_ground_ball_z_m",
+            "require_stable_observed_11v11"
+          ],
+          "properties": {
+            "anchor_stride_s": { "type": "number", "exclusiveMinimum": 0.0 },
+            "anchor_tolerance_s": { "type": "number", "exclusiveMinimum": 0.0 },
+            "prior_context_s": { "type": "number", "exclusiveMinimum": 0.0 },
+            "kinematics_window_s": { "const": 0.28 },
+            "kinematics_min_samples": { "const": 5 },
+            "kinematics_nominal_samples": { "const": 8 },
+            "max_gap_s": { "const": 0.25 },
+            "gross_step_speed_mps": { "const": 15.0 },
+            "max_ground_ball_z_m": { "const": 0.3 },
+            "require_stable_observed_11v11": { "const": true }
+          }
+        },
+        "operational_ceilings": { "$ref": "#/$defs/OperationalCeilings" },
+        "strict_cohort_count": { "type": "integer", "minimum": 0 },
+        "strict_cohort_empty": { "type": "boolean" },
+        "assumption_conditional_cohort_count": { "type": "integer", "minimum": 0 },
+        "excluded_count": { "type": "integer", "minimum": 0 },
+        "reserves_frozen_count": { "type": "integer", "minimum": 0 },
+        "no_future_observation_for_eligibility": { "const": true }
+      }
+    },
+    "ContextState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pitch_status",
+        "pitch_dimensions_m",
+        "attack_direction_status",
+        "roster_membership_status",
+        "on_pitch_provenance",
+        "visible_home_count",
+        "visible_away_count",
+        "actual_active_count_confirmed",
+        "prefix_identity_stable",
+        "substitution_or_overlap_flag",
+        "ball_xy_valid",
+        "ball_z_status",
+        "ball_z_m",
+        "ball_in_play_status"
+      ],
+      "properties": {
+        "pitch_status": { "type": "string", "enum": ["provider_documented", "manual", "assumed"] },
+        "pitch_dimensions_m": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "exclusiveMinimum": 0.0 },
+            { "type": "number", "exclusiveMinimum": 0.0 }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "attack_direction_status": { "type": "string", "enum": ["provider_documented", "user_confirmed", "unknown"] },
+        "roster_membership_status": { "type": "string", "enum": ["provider_documented", "unknown"] },
+        "on_pitch_provenance": {
+          "type": "string",
+          "enum": ["provider_documented_active_set", "unknown_assumed_from_stable_observed_22_prefix", "unresolved"]
+        },
+        "visible_home_count": { "type": ["integer", "null"], "minimum": 0 },
+        "visible_away_count": { "type": ["integer", "null"], "minimum": 0 },
+        "actual_active_count_confirmed": { "type": "boolean" },
+        "prefix_identity_stable": { "type": "boolean" },
+        "substitution_or_overlap_flag": { "type": "boolean" },
+        "ball_xy_valid": { "type": "boolean" },
+        "ball_z_status": { "type": "string", "enum": ["ground_confirmed", "airborne_excluded", "unknown"] },
+        "ball_z_m": { "type": ["number", "null"] },
+        "ball_in_play_status": { "type": "string", "enum": ["active", "inactive", "unknown"] }
+      }
+    },
+    "HypotheticalHolderEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_code",
+        "candidate_player_id",
+        "candidate_team_id",
+        "distance_to_ball_m",
+        "margin_to_second_m",
+        "prefix_proximal_frames",
+        "assumption_status",
+        "leakage_free"
+      ],
+      "properties": {
+        "evidence_code": {
+          "type": "string",
+          "enum": [
+            "HOLDER_PROXIMAL_PREFIX_EVIDENCE",
+            "HOLDER_AMBIGUOUS_CONTESTED",
+            "HOLDER_NO_EVIDENCE_FREE_BALL",
+            "HOLDER_BALL_MISSING"
+          ]
+        },
+        "candidate_player_id": { "type": ["string", "null"] },
+        "candidate_team_id": { "type": ["string", "null"], "enum": ["home", "away", null] },
+        "distance_to_ball_m": { "type": ["number", "null"], "minimum": 0.0 },
+        "margin_to_second_m": { "type": ["number", "null"], "minimum": 0.0 },
+        "prefix_proximal_frames": { "type": "integer", "minimum": 0 },
+        "assumption_status": {
+          "type": "string",
+          "enum": [
+            "authoritative_control_absent_hypothetical_only",
+            "no_holder_evidence"
+          ]
+        },
+        "leakage_free": { "const": true }
+      }
+    },
+    "PrefixQualityFlags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diagnostic_only",
+        "certified_trajectory",
+        "prefix_complete",
+        "prefix_quality_ok",
+        "prefix_frame_count",
+        "prefix_start_timestamp_s",
+        "prefix_max_gap_s",
+        "kinematics_window_samples",
+        "max_observed_speed_mps",
+        "gross_step_flagged",
+        "silent_opponent_drop_occurred",
+        "quality_reason_codes"
+      ],
+      "properties": {
+        "diagnostic_only": { "const": true },
+        "certified_trajectory": { "const": false },
+        "prefix_complete": { "type": "boolean" },
+        "prefix_quality_ok": { "type": "boolean" },
+        "prefix_frame_count": { "type": "integer", "minimum": 0 },
+        "prefix_start_timestamp_s": { "type": ["number", "null"], "minimum": 0.0 },
+        "prefix_max_gap_s": { "type": ["number", "null"], "minimum": 0.0 },
+        "kinematics_window_samples": { "type": "integer", "minimum": 0 },
+        "max_observed_speed_mps": { "type": ["number", "null"], "minimum": 0.0 },
+        "gross_step_flagged": { "type": "boolean" },
+        "silent_opponent_drop_occurred": { "const": false },
+        "quality_reason_codes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "HorizonOutcomeAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "step_offset",
+        "actual_dt_s",
+        "period_truncated",
+        "future_gap_detected",
+        "paired_complete_roster",
+        "paired_valid_ball",
+        "reason_code"
+      ],
+      "properties": {
+        "available": { "type": "boolean" },
+        "step_offset": { "type": "integer", "minimum": 1 },
+        "actual_dt_s": { "type": ["number", "null"], "minimum": 0.0 },
+        "period_truncated": { "type": "boolean" },
+        "future_gap_detected": { "type": "boolean" },
+        "paired_complete_roster": { "type": "boolean" },
+        "paired_valid_ball": { "type": "boolean" },
+        "reason_code": { "$ref": "#/$defs/ReasonCode" }
+      }
+    },
+    "EligibilityLedgerRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "match_id",
+        "provider",
+        "match_fingerprint_sha256",
+        "period",
+        "nominal_step",
+        "nominal_time_s",
+        "anchor_found",
+        "anchor_source_frame_id",
+        "anchor_timestamp_s",
+        "anchor_snap_delta_s",
+        "prefix_cutoff_timestamp_s",
+        "future_information_used_for_eligibility",
+        "context",
+        "holder_evidence",
+        "prefix_quality",
+        "online_eligible",
+        "cohort_assignment",
+        "conditional_tier",
+        "reason_codes",
+        "selection_seed",
+        "selection_hash_input",
+        "selection_rank_sha256",
+        "cohort_rank",
+        "selection_role",
+        "horizon_check_stage",
+        "horizon_availability"
+      ],
+      "properties": {
+        "schema_version": { "const": "rton.empirical_prep.eligibility.v1" },
+        "match_id": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "enum": ["metrica", "idsse"] },
+        "match_fingerprint_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "period": { "type": "integer", "minimum": 1 },
+        "nominal_step": { "type": "integer", "minimum": 0 },
+        "nominal_time_s": { "type": "number", "minimum": 0.0 },
+        "anchor_found": { "type": "boolean" },
+        "anchor_source_frame_id": { "type": ["integer", "null"], "minimum": 0 },
+        "anchor_timestamp_s": { "type": ["number", "null"], "minimum": 0.0 },
+        "anchor_snap_delta_s": { "type": ["number", "null"], "minimum": 0.0 },
+        "prefix_cutoff_timestamp_s": { "type": ["number", "null"], "minimum": 0.0 },
+        "future_information_used_for_eligibility": { "const": false },
+        "context": { "$ref": "#/$defs/ContextState" },
+        "holder_evidence": { "$ref": "#/$defs/HypotheticalHolderEvidence" },
+        "prefix_quality": { "$ref": "#/$defs/PrefixQualityFlags" },
+        "online_eligible": { "type": "boolean" },
+        "cohort_assignment": { "$ref": "#/$defs/CohortClass" },
+        "conditional_tier": { "$ref": "#/$defs/ConditionalTier" },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ReasonCode" }
+        },
+        "selection_seed": { "const": 3504 },
+        "selection_hash_input": { "type": ["string", "null"] },
+        "selection_rank_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "cohort_rank": { "type": ["integer", "null"], "minimum": 1 },
+        "selection_role": { "$ref": "#/$defs/SelectionRole" },
+        "horizon_check_stage": {
+          "type": "string",
+          "enum": ["not_evaluated_online", "offline_posthoc_checked"]
+        },
+        "horizon_availability": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["0.4s", "1.0s", "2.0s"],
+          "properties": {
+            "0.4s": { "$ref": "#/$defs/HorizonOutcomeAvailability" },
+            "1.0s": { "$ref": "#/$defs/HorizonOutcomeAvailability" },
+            "2.0s": { "$ref": "#/$defs/HorizonOutcomeAvailability" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "online_eligible": { "const": false } }
+          },
+          "then": {
+            "properties": {
+              "cohort_assignment": { "const": "excluded_ineligible" },
+              "cohort_rank": { "const": null },
+              "selection_role": { "const": "excluded" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "horizon_check_stage": { "const": "not_evaluated_online" } }
+          },
+          "then": {
+            "properties": {
+              "horizon_availability": { "const": null }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

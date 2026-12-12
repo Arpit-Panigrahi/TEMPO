@@ -1,0 +1,155 @@
+{
+  "benchmark_exit_file": {
+    "encoding": "utf-8-sig",
+    "exit": 0,
+    "leading_hex": "300d0a",
+    "nul_byte_count": 0,
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "benchmark_log": {
+    "encoding": "utf-16",
+    "leading_hex": "fffe72006500610063006800",
+    "nul_byte_count": 194,
+    "sha256": "4ddba3886198aca2b78bf7c007b8cc090c0c1b05af2366c7f24db5b06a03903c",
+    "summary_lines": [
+      "reachable EVALUATED_SYNTHETIC_SCENARIO_ONLY 27.764615299995057",
+      "dense_far EVALUATED_SYNTHETIC_SCENARIO_ONLY 47.532718600006774",
+      "dense_close EVALUATED_SYNTHETIC_SCENARIO_ONLY 48.378124499926344"
+    ]
+  },
+  "blockers": [
+    "Final targeted runtime tests failed"
+  ],
+  "classification": "FALSE_TEST_SUMMARY_BLOCKER",
+  "collection": {
+    "encoding": "utf-16",
+    "leading_hex": "fffe760033002f0072007400",
+    "nodeids": [
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_ack_binds_exact_frame",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[bad_status]",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[bool]",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[duplicate_key]",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[float]",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_bad_second_event_has_no_phantom_progress[order]",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_crash_before_persistence_leaves_no_ack_or_progress",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_duplicate_acks_cannot_advance_next_frame",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_exact_cap_events_are_retained_without_computation[caps0]",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_exact_cap_events_are_retained_without_computation[caps1]",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_exact_cap_events_are_retained_without_computation[caps2]",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_failed_batch_leaves_mapper_unchanged",
+      "v3/rton/empirical/phase1_043/runtime/test_batch_043.py::test_lost_ack_after_persistence_and_torn_tail",
+      "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_real_source_blocked_before_worker_or_artifact",
+      "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_safe_os_memory_cap",
+      "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[1-None-1-0-0]",
+      "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[2-None-2-0-1]",
+      "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[5-None-5-2-2]",
+      "v3/rton/empirical/phase1_043/runtime/test_windows_043.py::test_windows_watchdog_exact_replay[None-2-1-0-0]"
+    ],
+    "nul_byte_count": 2085,
+    "sha256": "47f4da343c1a1f0046b15084ea5aedb9a0070fb88b948661024e4c8f7c51126b",
+    "summary": "19 tests collected in 1.00s"
+  },
+  "collection_exit_file": {
+    "encoding": "utf-8-sig",
+    "exit": 0,
+    "leading_hex": "300d0a",
+    "nul_byte_count": 0,
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "decoded_summary": "19 passed in 35.33s",
+  "marker_sha256": "0fa04e80ab0bf2d559d093c26d5835070bfab5989cb68d5293d756f3d94dbabf",
+  "other_finalizer_checks": {
+    "original_timeout_reproduction": {
+      "path": "_evidence_042_reproduction/old_dense_far/report.json",
+      "stage5_seconds_at_1_1": 42.150614799931645,
+      "timeout": true,
+      "wall_s": 60.03973479999695
+    },
+    "scoped_preservation": {
+      "changed": [],
+      "scope_files": 416
+    },
+    "sealed_benchmark": {
+      "dense_close": {
+        "anchor_s": 48.372895700042136,
+        "baseline_pairs": 1512,
+        "blocks": 2655,
+        "checkpoint_frames": 281,
+        "digest_fields": 12,
+        "job_active_processes_after": 0,
+        "job_peak_commit_bytes": 170512384,
+        "joint_pairs": 1512,
+        "matching_digests": 12,
+        "pass": true,
+        "path": "_evidence_bench_043_sealed/dense_close/report.json",
+        "reference": "optimized_components_no_tm",
+        "retained": [
+          40,
+          64,
+          64
+        ],
+        "stage5_seconds_at_1_1": 14.475453700055368,
+        "wall_s": 48.378124499926344
+      },
+      "dense_far": {
+        "anchor_s": 47.52688819996547,
+        "baseline_pairs": 1512,
+        "blocks": 2664,
+        "checkpoint_frames": 292,
+        "digest_fields": 12,
+        "job_active_processes_after": 0,
+        "job_peak_commit_bytes": 171020288,
+        "joint_pairs": 1512,
+        "matching_digests": 12,
+        "pass": true,
+        "path": "_evidence_bench_043_sealed/dense_far/report.json",
+        "reference": "baseline_no_tm",
+        "retained": [
+          40,
+          64,
+          64
+        ],
+        "stage5_seconds_at_1_1": 14.87136610003654,
+        "wall_s": 47.532718600006774
+      },
+      "reachable": {
+        "anchor_s": 27.761217499966733,
+        "baseline_pairs": 1161,
+        "blocks": 2160,
+        "checkpoint_frames": 190,
+        "digest_fields": 12,
+        "job_active_processes_after": 0,
+        "job_peak_commit_bytes": 142168064,
+        "joint_pairs": 1161,
+        "matching_digests": 12,
+        "pass": true,
+        "path": "_evidence_bench_043_sealed/reachable/report.json",
+        "reference": "baseline_no_tm",
+        "retained": [
+          1,
+          64,
+          64
+        ],
+        "stage5_seconds_at_1_1": 7.637095300015062,
+        "wall_s": 27.764615299995057
+      }
+    }
+  },
+  "pass": true,
+  "reason": "The sealed parser searched undecoded UTF-16LE PowerShell output. NUL separators prevented a literal 19 passed match and its node ID extraction.",
+  "reviewer_attestation": "R13-C independent Codex GPT-6.2 Sol evidence review",
+  "sealed_status": "PARTIAL",
+  "test_exit_file": {
+    "encoding": "utf-8-sig",
+    "exit": 0,
+    "leading_hex": "300d0a",
+    "nul_byte_count": 0,
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "test_log": {
+    "encoding": "utf-16",
+    "leading_hex": "fffe2e002e002e002e002e00",
+    "nul_byte_count": 102,
+    "sha256": "c0984b6b76c105a28b96cd0d8dcfdf4faf058fe334a546b9b5166daf39e4d351"
+  }
+}

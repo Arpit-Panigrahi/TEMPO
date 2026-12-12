@@ -1,0 +1,80 @@
+{
+  "ticket": "V2-002A",
+  "recorded_at_utc": "2026-12-02T19:23:30.507479+00:00",
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "git_dirty": true,
+  "blueprint_sha256": "9e8af02165c87de8859792a3ab5ab3a4bc251faab1f0a20eb36fd932580800c0",
+  "available_matches": [
+    "metrica_game_1",
+    "DFL-MAT-J03WMX"
+  ],
+  "pitch_assumptions": {
+    "metrica_game_1": {
+      "dims_m": [
+        105.0,
+        68.0
+      ],
+      "status": "assumed",
+      "source": "caller supplied dimensions; physical dimensions unverified"
+    },
+    "DFL-MAT-J03WMX": {
+      "dims_m": [
+        105.0,
+        68.0
+      ],
+      "status": "provider_documented",
+      "source": "DFL_02_01_matchinformation Environment/@PitchX,@PitchY"
+    }
+  },
+  "dataset_attribution_and_license": {
+    "idsse_license": "CC BY 4.0",
+    "idsse_attribution": "Deutsche Fu\u00dfball Liga (DFL) / Sportec Solutions AG (TRACAB Gen5 optical tracking + official DFL match/event data)",
+    "idsse_acquisition_status": "1 of 7 local owner-supplied; official Figshare checksums unverified",
+    "metrica_rights_status": "unknown_local_evidence_absent"
+  },
+  "raw_hashes_before": {
+    "metrica_home_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+      "size_bytes": 32782961,
+      "sha256": "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364"
+    },
+    "metrica_away_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+      "size_bytes": 32782073,
+      "sha256": "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618"
+    },
+    "metrica_events_csv": {
+      "path": "data/metrica/Sample_Game_1_RawEventsData.csv",
+      "size_bytes": 139446,
+      "sha256": "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05"
+    },
+    "idsse_matchinfo_xml": {
+      "path": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 11930,
+      "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9"
+    },
+    "idsse_events_xml": {
+      "path": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 776578,
+      "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00"
+    },
+    "idsse_positions_xml": {
+      "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 418524833,
+      "sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49"
+    }
+  },
+  "parity_spot_checks": {
+    "metrica_game_1": {
+      "keys_checked": 5,
+      "max_coord_err_m": 1.4210854715202004e-14,
+      "status": "PASS"
+    },
+    "DFL-MAT-J03WMX": {
+      "keys_checked": 5,
+      "max_coord_err_m": 0.0,
+      "max_clock_err_s": 0.0,
+      "status": "PASS"
+    }
+  }
+}

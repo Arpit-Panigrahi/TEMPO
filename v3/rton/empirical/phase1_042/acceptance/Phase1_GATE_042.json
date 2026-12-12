@@ -1,0 +1,185 @@
+{
+  "schema_version": "rton.empirical.phase1_042.gate.v1",
+  "phase": "TEMPO V3 Phase 1 (R12 / 042) Independent Final Engineering Acceptance",
+  "verdict": "NO-GO",
+  "real_data_status": "BLOCKED_EVALUATION",
+  "scope": "Independent synthetic verification exclusively under v3/rton/empirical/phase1_042/acceptance/**; zero edits outside owned acceptance directory; zero real tracking data access.",
+  "git_reconciliation": {
+    "expected_handoff_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+    "observed_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+    "head_matches_handoff": false,
+    "is_direct_descendant_of_handoff": true,
+    "commit_subject": "chore: commit TEMPO V2/V3 updates, R11 Phase 1 modules, and acceptance deliverables",
+    "commit_timestamp": "2026-12-10 11:46:45 +0530",
+    "diff_analysis": {
+      "v2_and_v3_modified_vs_handoff": 0,
+      "v2_and_v3_added_in_commit": "Commits previously uncommitted V2/V3/R07-R11 working-tree additions on top of 45337adf.",
+      "modified_files_vs_handoff": [
+        ".gitignore",
+        "DESIGN.md",
+        "FRONTEND_REPORT.md",
+        "PRODUCT.md",
+        "README.md",
+        "TEMPO_COMPLETE_STATE_AND_ROADMAP.md",
+        "app/*",
+        "pyproject.toml",
+        "requirements.txt",
+        "run_studio.py",
+        "scripts/analyze_real_goal.py",
+        "src/tempo/*",
+        "tests/test_metrica_pipeline.py",
+        "tests/test_security_audit.py"
+      ],
+      "gitignore_hash_expected_037": "903a92f3820f9e39a7c7a119bef6bb4e1bdd63a923ba9c8a4ae0b5699dbeeab3",
+      "gitignore_hash_actual": "c00ad79149cfaebc819b9634ef6e04f3303f4e0ed7400a94e091c893a3eadc05",
+      "post_041_inventory_vs_disk": {
+        "total_checked": 6088,
+        "matched": 6087,
+        "mismatched": [".gitignore"],
+        "missing": []
+      }
+    },
+    "requires_owner_rebaselining_approval": true
+  },
+  "upstream_r12a_candidate": {
+    "marker_path": "v3/rton/empirical/phase1_042/runtime/READY_042.json",
+    "marker_sha256": "f553bfb5e14a6d891b05619ef47473f79ecce01761a9e312f278728fa8d1c907",
+    "status": "PARTIAL",
+    "declared_files_checked": 227,
+    "declared_files_mismatches": 0,
+    "declared_files_missing": 0,
+    "additional_internal_worker_scratch_created_during_acceptance": [
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_0a7e7_1i/acknowledged_events.jsonl",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_0a7e7_1i/horizon_1_1.json",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_4n0mta9x/acknowledged_events.jsonl",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_9p_j8kap/acknowledged_events.jsonl",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run__iwrc0p_/acknowledged_events.jsonl",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_b4oq7j75/acknowledged_events.jsonl",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_fi1oajjl/acknowledged_events.jsonl",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_gnw4eena/acknowledged_events.jsonl",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_s81udw2x/acknowledged_events.jsonl",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_tqnkmnqj/acknowledged_events.jsonl",
+      "v3/rton/empirical/phase1_042/runtime/_worker_scratch/run_z9k2ugbq/acknowledged_events.jsonl"
+    ]
+  },
+  "gates": {
+    "old_041_red_reproduction": {
+      "status": "PASS",
+      "details": "Reproduced BLK-041-1 on minimal fixture: 47 events emitted by optimized_041, 0 translated by _worker_041._eval_emit; live interrupted run_anchor_041 at 5.020s yielded certified_pairs_checked=0, baseline_blocks_attempted=0, evaluation_state='GENERATED_UNEVALUATED'.",
+      "evidence": [
+        "v3/rton/empirical/phase1_042/acceptance/evidence/old_041_checkpoint_red.json",
+        "v3/rton/empirical/phase1_042/acceptance/evidence/old_041_checkpoint_red.txt"
+      ]
+    },
+    "checkpoint_partial_ledger_and_bounds_closure": {
+      "status": "PASS",
+      "details": "Closes BLK-041-1. 5/5 non-dense tests pass in pytest_acceptance_042_r4 (test_dense failed on 60s walltime). Independently verified EventMapper + fsynced durable CheckpointLedger + stdin ack protocol: real unhooked Windows watchdog kill mid-Stage-5 on 11v11 H=1/1 preserves nonzero pairs & blocks matching frozen evaluate_network/compare_production; block-before-pair interruption (pause_after_ack=2) preserves 1 block with 0 pairs & UNKNOWN unfinished pair; exhaustive multi-plan group, duplicate endpoint, 1/2-pass partition, early/mid/late cutoffs, and pair/block cap cases satisfy exact containment lower <= full <= upper; tampered/duplicate/out-of-order IPC fails closed.",
+      "evidence": [
+        "v3/rton/empirical/phase1_042/acceptance/evidence/pytest_acceptance_042_r4.txt",
+        "v3/rton/empirical/phase1_042/acceptance/evidence/pytest_acceptance_042_r4.exit"
+      ]
+    },
+    "default_tracing_off_safety_and_os_memory": {
+      "status": "PASS",
+      "details": "Default diagnostic_tracemalloc=False emits tracemalloc_peak_bytes=null while retaining Win32 Job Object 2 GiB cap and non-null job_peak_memory_bytes; opt-in diagnostic_tracemalloc=True reports integer tracemalloc_peak_bytes > 0; 96 MiB cap vs 80 MiB alloc triggers MEMORY_CAP_EXCEEDED with 0 active processes; real-source requests block with worker_spawned=false and 0 file opens.",
+      "evidence": "v3/rton/empirical/phase1_042/acceptance/evidence/pytest_acceptance_042_r4.txt"
+    },
+    "semantic_parity_components_and_completed_horizons": {
+      "status": "PASS",
+      "details": "Exact 12/12 canonical SHA-256 digest parity (plans, exclusion_stream, joint, baseline) verified between baseline_no_tm and optimized_components_no_tm across H=2/5, 1/1, 2/1 on both reachable (1/64/64) and dense_far (40/64/64) workloads; integrated run_anchor_042 matched 100% on completed horizons H=2/5 and H=1/1 before H=2/1 hit the 60s cap.",
+      "evidence": "v3/rton/empirical/phase1_042/acceptance/evidence/benchmark_report_042.json"
+    },
+    "representative_and_dense_3horizon_60s_budget": {
+      "status": "FAIL",
+      "severity": "CRITICAL_BLOCKER",
+      "details": "On uncontended current hardware, uninstrumented optimized A+B components complete all 3 horizons well under 60.0s (reachable 17.182s vs 83.922s baseline; dense_far 31.718s vs 185.845s baseline; dense_close 32.230s). However, integrated run_anchor_042 (default tracemalloc OFF) breaches the 60.0s single-anchor cap on ALL THREE workloads (reachable 60.329s INCOMPLETE_RESOURCE_CAP mid-H=2/1 at 358/576 pairs; dense_far 60.387s INCOMPLETE_RESOURCE_CAP mid-H=2/1 at 17/576 pairs; dense_close 60.428s INCOMPLETE_RESOURCE_CAP before H=2/1 Stage 3). Root cause: synchronous per-event copy.deepcopy(self) in EventMapper.accept() on both worker and parent, double canonical JSON serialization, synchronous os.fsync() per block/pair event (3,321-4,182 events), and stop-and-wait stdin/stdout ack round-trips add ~28s-43s+ pure checkpointing overhead (e.g., reachable H=1/1 Stage 5 jumps from 3.447s to 27.112s, 7.86x slowdown).",
+      "metrics": {
+        "reachable_1_64_64": {
+          "pairs_per_method": 1161,
+          "blocks_baseline": 2160,
+          "baseline_no_tm_s": 83.92204189999029,
+          "optimized_components_no_tm_s": 17.181551299989223,
+          "integrated_run_anchor_042_s": 60.32898600003682,
+          "integrated_status": "INCOMPLETE_RESOURCE_CAP",
+          "integrated_job_peak_bytes": 114823168
+        },
+        "dense_far_40_64_64": {
+          "structural_max_h2_5_explanation": "At H=2/5 (0.4s), 1/20s grid gives n=8 ticks and min_dwell=1/5s (4 ticks). 1-pass requires 8-i>=4 -> i in {1,2,3,4} across 10 teammates = 40 max; 2-pass requires i>=1, j>=i+4>=5, k>=j+1>=6 > 4 (0 possible).",
+          "pairs_per_method_target": 1512,
+          "blocks_baseline_target": 2664,
+          "baseline_no_tm_s": 185.84534910006914,
+          "optimized_components_no_tm_s": 31.71781900001224,
+          "integrated_run_anchor_042_s": 60.38731340004597,
+          "integrated_status": "INCOMPLETE_RESOURCE_CAP",
+          "integrated_job_peak_bytes": 170176512
+        },
+        "dense_close_40_64_64": {
+          "optimized_components_no_tm_s": 32.229603499989025,
+          "integrated_run_anchor_042_s": 60.42772000003606,
+          "integrated_status": "INCOMPLETE_RESOURCE_CAP",
+          "integrated_job_peak_bytes": 163352576
+        }
+      },
+      "evidence": [
+        "v3/rton/empirical/phase1_042/acceptance/evidence/benchmark_report_042.json",
+        "v3/rton/empirical/phase1_042/acceptance/evidence/benchmark_cli_042.txt",
+        "v3/rton/empirical/phase1_042/acceptance/evidence/pytest_acceptance_042_r4.txt"
+      ]
+    },
+    "coverage_80pct_mandatory_rule": {
+      "status": "FAIL",
+      "severity": "HIGH_BLOCKER",
+      "details": "External coverage/pytest-cov packages are absent (installs prohibited). Read-only stdlib trace + dis.findlinestarts measured 69.86% (825/1181 executable lines) across the 4 in-process core modules (events_042.py 86.67%, ledger_042.py 98.39%, orchestrator_042.py 64.21%, watchdog_042.py 69.00%) and 38.37% (825/2150) across all 7 runtime modules (spawned child _worker_042.py 533 lines and CLI run_042.py 225 lines not instrumented by parent stdlib trace). Does not satisfy mandatory >=80% coverage rule.",
+      "evidence": [
+        "v3/rton/empirical/phase1_042/acceptance/evidence/coverage_report_042.json",
+        "v3/rton/empirical/phase1_042/acceptance/evidence/coverage_cli_042.txt"
+      ]
+    },
+    "preservation_and_prior_manifests": {
+      "status": "FAIL",
+      "severity": "GOVERNANCE_BASELINE_DRIFT",
+      "details": "Bounded pre/post audits (<2 GiB/pass, 0 skipped, 6327 post files) show pre_vs_post 6088/6088 matched, historical 5451/5451, oracle 6/6, R10-C 28/28 deps & 14/14 owned files, R11 A/B/C markers 9/9 + 9/9 + 32/32 + 28/28 matched, and R12-A marker 227/227 matched (status PARTIAL). However, .gitignore changed in commit 0d60361e (903a92f3 -> c00ad791), causing protected 273/274 (run_acceptance --check-preservation --oracle-only exit=1), prior_final_037_v2_pre_5776 5775/5776, and latest 464/465, and observed HEAD differs from handoff HEAD 45337adf.",
+      "evidence": [
+        "v3/rton/empirical/phase1_042/acceptance/evidence/pre_preservation_042.json",
+        "v3/rton/empirical/phase1_042/acceptance/evidence/post_preservation_042.json"
+      ]
+    },
+    "real_data_authorization": {
+      "status": "BLOCKED",
+      "state": "BLOCKED_EVALUATION",
+      "details": "Real tracking data remains unopened and unauthorized. Engineering gates do not grant real-data authorization."
+    }
+  },
+  "remaining_blockers": [
+    {
+      "id": "BLK-042-1",
+      "severity": "CRITICAL",
+      "category": "Performance / Checkpoint Overhead",
+      "summary": "run_anchor_042 breaches the 60.0s per-anchor cap (INCOMPLETE_RESOURCE_CAP at 60.329s reachable, 60.387s dense_far, 60.428s dense_close) despite optimized A+B components completing in 17.182s / 31.718s / 32.230s, due to per-event copy.deepcopy(self), double canonical JSON serialization, synchronous os.fsync() per event, and stop-and-wait stdin/stdout acks across 3,321-4,182 events."
+    },
+    {
+      "id": "BLK-042-2",
+      "severity": "HIGH",
+      "category": "Coverage Tooling & Threshold",
+      "summary": "AGENTS.md mandatory >=80% coverage is not satisfied: coverage/pytest-cov absent and stdlib trace measures 69.86% (825/1181) across 4 in-process modules and 38.37% (825/2150) across all 7 runtime modules (subprocess _worker_042.py unmeasured)."
+    },
+    {
+      "id": "BLK-042-3",
+      "severity": "GOVERNANCE",
+      "category": "Baseline HEAD & Marker Status",
+      "summary": "R12-A READY_042.json status is PARTIAL (not READY), observed git HEAD 0d60361e differs from handoff HEAD 45337adf, and .gitignore drift causes run_acceptance --check-preservation --oracle-only to exit 1 (273/274 protected)."
+    },
+    {
+      "id": "BLK-042-4",
+      "severity": "GOVERNANCE",
+      "category": "Real Tracking Data",
+      "summary": "Real-data authorization remains BLOCKED_EVALUATION."
+    }
+  ],
+  "user_run_commands": {
+    "acceptance_pytest": "python -B -m pytest v3/rton/empirical/phase1_042/acceptance/test_acceptance_042.py -vv -p no:cacheprovider --basetemp=v3/rton/empirical/phase1_042/acceptance/_tmp_user_run",
+    "benchmark": "python -B -m v3.rton.empirical.phase1_042.acceptance.benchmark_042",
+    "coverage": "python -B -m v3.rton.empirical.phase1_042.acceptance.measure_coverage_042",
+    "preservation_post": "python -B -m v3.rton.empirical.phase1_042.acceptance.audit_042 --phase post"
+  }
+}

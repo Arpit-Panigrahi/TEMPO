@@ -1,0 +1,285 @@
+{
+  "plans": {
+    "p_latent_incompat": {
+      "worlds": [
+        {
+          "world_key": [
+            "id",
+            "World_L"
+          ],
+          "blocks": [
+            {
+              "status": "VALID",
+              "reason": "conjunction of closed-interval checks",
+              "evidence": {
+                "checks": [
+                  {
+                    "status": "VALID",
+                    "reason": "Exact control interval clear within toy model",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "0",
+                          "distance_squared": "225",
+                          "contact": false
+                        }
+                      }
+                    },
+                    "kind": "control"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "Exact flight interval clear within toy model",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "2",
+                          "distance_squared": "25",
+                          "contact": false
+                        }
+                      },
+                      "relative_speed_squared": "100"
+                    },
+                    "kind": "flight"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "Exact control interval clear within toy model",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "2",
+                          "distance_squared": "25",
+                          "contact": false
+                        }
+                      }
+                    },
+                    "kind": "control"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "flight"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "control"
+                  }
+                ]
+              }
+            },
+            {
+              "status": "INVALID",
+              "reason": "conjunction of closed-interval checks",
+              "evidence": {
+                "checks": [
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "control"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "flight"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "control"
+                  },
+                  {
+                    "status": "INVALID",
+                    "reason": "Opponent contact during closed flight interval",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "7/2",
+                          "distance_squared": "0",
+                          "contact": true
+                        }
+                      },
+                      "relative_speed_squared": "100"
+                    },
+                    "kind": "flight"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "Exact control interval clear within toy model",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "4",
+                          "distance_squared": "25",
+                          "contact": false
+                        }
+                      }
+                    },
+                    "kind": "control"
+                  }
+                ]
+              }
+            }
+          ],
+          "joint": "INVALID"
+        },
+        {
+          "world_key": [
+            "id",
+            "World_R"
+          ],
+          "blocks": [
+            {
+              "status": "INVALID",
+              "reason": "conjunction of closed-interval checks",
+              "evidence": {
+                "checks": [
+                  {
+                    "status": "VALID",
+                    "reason": "Exact control interval clear within toy model",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "0",
+                          "distance_squared": "25",
+                          "contact": false
+                        }
+                      }
+                    },
+                    "kind": "control"
+                  },
+                  {
+                    "status": "INVALID",
+                    "reason": "Opponent contact during closed flight interval",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "3/2",
+                          "distance_squared": "0",
+                          "contact": true
+                        }
+                      },
+                      "relative_speed_squared": "100"
+                    },
+                    "kind": "flight"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "Exact control interval clear within toy model",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "2",
+                          "distance_squared": "25",
+                          "contact": false
+                        }
+                      }
+                    },
+                    "kind": "control"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "flight"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "control"
+                  }
+                ]
+              }
+            },
+            {
+              "status": "VALID",
+              "reason": "conjunction of closed-interval checks",
+              "evidence": {
+                "checks": [
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "control"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "flight"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "outside this block",
+                    "evidence": {},
+                    "kind": "control"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "Exact flight interval clear within toy model",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "3",
+                          "distance_squared": "25",
+                          "contact": false
+                        }
+                      },
+                      "relative_speed_squared": "100"
+                    },
+                    "kind": "flight"
+                  },
+                  {
+                    "status": "VALID",
+                    "reason": "Exact control interval clear within toy model",
+                    "evidence": {
+                      "opponents": {
+                        "b1": {
+                          "time": "4",
+                          "distance_squared": "225",
+                          "contact": false
+                        }
+                      }
+                    },
+                    "kind": "control"
+                  }
+                ]
+              }
+            }
+          ],
+          "joint": "INVALID"
+        }
+      ],
+      "joint_E": "INVALID",
+      "relaxed_E": "VALID",
+      "block_E": [
+        "VALID",
+        "VALID"
+      ],
+      "joint_witnesses": [],
+      "block_witnesses": [
+        [
+          [
+            "id",
+            "World_L"
+          ]
+        ],
+        [
+          [
+            "id",
+            "World_R"
+          ]
+        ]
+      ]
+    }
+  },
+  "pairs_attempted": 2,
+  "blocks_attempted": 4
+}

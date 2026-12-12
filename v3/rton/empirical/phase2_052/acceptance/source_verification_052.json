@@ -1,0 +1,154 @@
+{
+  "D_event_opens": 0,
+  "D_future_reads": 0,
+  "D_prefix_reads": 0,
+  "D_rank_reads": 0,
+  "D_raw_opens": 0,
+  "derived_index_manifest": null,
+  "files_verified": 37,
+  "fixture_coverage": {
+    "covered": 440,
+    "executable": 509,
+    "files": {
+      "diagnostic_052.py": {
+        "covered": 68,
+        "executable": 73,
+        "missing": [
+          26,
+          39,
+          75,
+          81,
+          83
+        ]
+      },
+      "index_052.py": {
+        "covered": 126,
+        "executable": 154,
+        "missing": [
+          48,
+          65,
+          75,
+          82,
+          85,
+          93,
+          109,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          132,
+          147,
+          192,
+          194,
+          195,
+          196,
+          197
+        ]
+      },
+      "launch_052.py": {
+        "covered": 138,
+        "executable": 164,
+        "missing": [
+          41,
+          48,
+          52,
+          54,
+          61,
+          73,
+          74,
+          75,
+          76,
+          77,
+          103,
+          105,
+          112,
+          125,
+          126,
+          127,
+          142,
+          167,
+          168,
+          182,
+          183,
+          184,
+          185,
+          187,
+          188,
+          197
+        ]
+      },
+      "positions_052.py": {
+        "covered": 108,
+        "executable": 118,
+        "missing": [
+          69,
+          71,
+          77,
+          86,
+          95,
+          97,
+          99,
+          111,
+          117,
+          123
+        ]
+      }
+    },
+    "percent": 86.44400785854617
+  },
+  "fixture_tests": {
+    "direct": 32,
+    "traced": 32
+  },
+  "full_local_sha_verified": false,
+  "grammar_review": "The exact observed element and attributes reach the Type role check. The accepted labels were fixture hypotheses from retained naming. The actual label was not retained, so its meaning and all subsequent actual semantics are unverified. The rejection does not establish an event payload.",
+  "job": {
+    "exit": 1,
+    "job": {
+      "active_processes": 0,
+      "peak_job_memory_bytes": 770871296,
+      "peak_process_memory_bytes": 769646592,
+      "total_processes": 2,
+      "total_terminated_processes": 0
+    },
+    "memory_limit_bytes": 2147483648,
+    "timed_out": false,
+    "wall_seconds": 2.4847500999458134
+  },
+  "marker_sha256": "bc1eb3ad76357fb1d6274260ad47b28f9231866ebe96df13cfb4c6d1ca5048bb",
+  "partial_database_hash_only_bytes": 12288,
+  "publisher_checksum_verified": false,
+  "retries": 0,
+  "scan": {
+    "event_opens": 0,
+    "metadata_opens": 0,
+    "parser_offset": 332,
+    "policy_sha256": "9ceab64930e7be0c931e9dad2e9aa572672e41c62629f32fdede4680401b6aed",
+    "reason": "TRACKING_PAYLOAD_ROLE",
+    "source_bytes": 65536,
+    "source_opens": 1,
+    "source_reads": 1,
+    "status": "BLOCKED",
+    "stream_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822"
+  },
+  "status": "PASS_SEAL_BLOCKED_RELEASE",
+  "test_exits": {
+    "direct_final.exit": 0,
+    "green_diagnostic.exit": 0,
+    "green_index.exit": 0,
+    "red_diagnostic.exit": 4,
+    "red_diagnostic_v2.exit": 2,
+    "red_index.exit": 2,
+    "trace_final.exit": 0
+  }
+}

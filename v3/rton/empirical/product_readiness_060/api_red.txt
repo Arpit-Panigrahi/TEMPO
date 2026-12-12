@@ -1,0 +1,25 @@
+F.F                                                                      [100%]
+================================== FAILURES ===================================
+_________________ test_episode_http_parity_and_encoder_bypass _________________
+tests\test_workstation_060.py:47: in test_episode_http_parity_and_encoder_bypass
+    assert conversions == episode_ids
+E   AssertionError: assert ['ep_01_goal_...oal_player10'] == ['ep_01_goal_...oal_player10']
+E     
+E     At index 1 diff: 'ep_01_goal_player21' != 'ep_02_goal_player10'
+E     Left contains 2 more items, first extra item: 'ep_02_goal_player10'
+E     Use -v to get more diff
+___________ test_horizon_is_authoritative_through_scenario_and_xml ____________
+tests\test_workstation_060.py:105: in test_horizon_is_authoritative_through_scenario_and_xml
+    assert labels["Scenario Horizon"] == "20 frames"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'Scenario Horizon'
+============================== warnings summary ===============================
+..\..\AppData\Roaming\Python\Python314\site-packages\fastapi\testclient.py:1
+  C:\Users\arpit\AppData\Roaming\Python\Python314\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_workstation_060.py::test_episode_http_parity_and_encoder_bypass
+FAILED tests/test_workstation_060.py::test_horizon_is_authoritative_through_scenario_and_xml
+2 failed, 1 passed, 1 warning in 6.34s

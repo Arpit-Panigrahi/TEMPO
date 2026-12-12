@@ -1,0 +1,14 @@
+{
+  "api": {
+    "policy": "DIAGNOSTIC_INDEX_POLICY_052.json"
+  },
+  "files_sha256": {
+    "DIAGNOSTIC_INDEX_POLICY_052.json": "9ceab64930e7be0c931e9dad2e9aa572672e41c62629f32fdede4680401b6aed"
+  },
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "no_policy_writes_after_marker": true,
+  "phase1_formal_status": "PASS",
+  "real_pilot_status": "BLOCKED",
+  "schema_version": "rton.empirical.early_policy_ready.v052",
+  "status": "READY"
+}

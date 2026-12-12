@@ -1,0 +1,130 @@
+{
+  "D_raw_opens": 0,
+  "basis_sha256": {
+    "data/idsse/LOCAL_PROVENANCE.json": "8ae97b82fe3068820f5d7bd8cbeaa32a4429f900d57d312f1147608936568812",
+    "v3/rton/empirical/acceptance/PROVENANCE_ADMISSION_039.md": "5cd0a53c658b60badc1649c02788d234045530c37a980303fec722c62a31c4c1",
+    "v3/rton/empirical/acceptance/reconciliation.md": "d79cb97ddb5b9987fde76ed408dbb2ee382dfe49d7ef9179221ffac25c8256f3",
+    "v3/rton/empirical/eligibility/DELIVERY_NPZ_BRIDGE_040.md": "2122455d74b770531d4e11782358296ede40a3e2602f7e1ecfe7a5f276f7dd29",
+    "v3/rton/empirical/phase1_043/acceptance/review_11bf335edad84ca7a978f46dd8d1858a/preservation_post.json": "57315c95ca1f3bb30f1983c6858d88af1b125aad2bed07aca9e6ac76f3b7a8cc",
+    "v3/rton/empirical/phase2_051/acceptance/governance_verification_051.json": "fc4e53a9adb20fd3868708af1c5227b035307f83af130d8694243ad1e3f9f603",
+    "v3/rton/empirical/phase2_051/governance/INDEX_ALLOWLIST_051.json": "c5e1555da7c04bee0cec4c7dc703717a595ed4b841bc26dcbc2655bfbbaa5b65",
+    "v3/rton/empirical/phase2_051/governance/PHASE1_CLOSURE_051.json": "c131d6302fcc4f81e6ad6da867974c11f604e32c265bad34fd7021b730c9aca6",
+    "v3/rton/empirical/phase2_051/governance/READY_051.json": "7818831d266be586ec1d390f08ab12a26b4a2b9c2fcede62027a09cc5c3e0027",
+    "v3/rton/empirical/phase2_051/source/startup_recovery_051/scan.json": "ca163b1ca761255f8fb7a1df9a6707d76a29cf822a25020189000fa9f2d9649c",
+    "v3/rton/empirical/pipeline_040/DELIVERY_PIPELINE_040.md": "2bc01696f56917d9b8dff65d1a21836c6f76fb27c57edb5cb72a27d632928d1e"
+  },
+  "blocked_paths": [
+    "C:\\Users\\arpit\\Desktop\\fcie\\DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "C:\\Users\\arpit\\Desktop\\fcie\\DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_523ebca75648eeb7916e67b7\\arrays.npz",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_523ebca75648eeb7916e67b7\\meta.json",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_c3b61a161516a95ab0dbd221\\arrays.npz",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_c3b61a161516a95ab0dbd221\\meta.json"
+  ],
+  "deny_all_other_payload_paths": true,
+  "diagnostic": {
+    "max_attempts": 1,
+    "max_input_bytes": 65536,
+    "max_reads": 1,
+    "max_source_opens": 1,
+    "monotonic_seconds": 30,
+    "scope": "Structural XML names, namespace, ancestry, attribute names and allowed schema markers only. Record exact offset, unexpected name/path, partial SHA-256 and actual opens, reads and bytes. No value dumps, raw XML, DTD, entities or external resolution. Stop on unexpected payload role.",
+    "win32_job_memory_bytes": 2147483648
+  },
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "index": {
+    "max_attempts": 1,
+    "max_input_bytes": 2147483648,
+    "max_source_opens": 1,
+    "monotonic_seconds": 600,
+    "retries": 0,
+    "scope": "Fresh pass only after exact observed grammar is justified by retained records and fixture tests reject unknown structural/event payload. Hash in the same pass and require full historical digest. Preserve prior latch. Fail closed and stop on failure.",
+    "win32_job_memory_bytes": 2147483648
+  },
+  "limits": {
+    "combined_index_and_selection_seconds": 1200,
+    "full_match_tactical_processing": false,
+    "index_passes": 1,
+    "index_seconds": 600,
+    "logical_input_bytes": 2147483648,
+    "output_must_be_new_owned_directory": true,
+    "output_root": "v3/rton/empirical/phase2_052/source",
+    "retries": 0,
+    "win32_job_memory_bytes": 2147483648
+  },
+  "local_fingerprint_resolution": {
+    "checksum_resolution": "authorized_policy_resolution",
+    "publisher_checksum_verified": false,
+    "real_data_certified": false,
+    "scope": "R09 BL-2 exploratory local-byte identity for DFL-MAT-J03WMX only if the publisher checksum is unavailable. Require full historical SHA-256 match, independent tracking role/schema/measurement/provenance/licence verification and independently bound source and proposal approvals. Frozen official checksum requirements and gates remain in force within their original scopes.",
+    "status": "CONDITIONAL_PENDING_VERIFICATION"
+  },
+  "match_id": "DFL-MAT-J03WMX",
+  "measurement_mapping": {
+    "ball": "Identify ball FrameSet; measured Frame/@Z metres; BallStatus exactly 0 or 1; missing remains unknown",
+    "coordinates": "Frame/@X and @Y source-centred metres; V2 translates by +52.5 and +34 metres. Record explicit transform and avoid inferred team orientation.",
+    "frame_id": "Frame/@N within period",
+    "period": "FrameSet/@GameSection firstHalf=1, secondHalf=2",
+    "pitch": {
+      "basis": "V2-001B-R1 and R07 report provider-documented pitch",
+      "length_m": 105,
+      "metadata_open_allowed": false,
+      "width_m": 68
+    },
+    "player_and_team": "FrameSet/@PersonId and @TeamId with independent entity-role validation",
+    "time": "Frame/@T ISO tracking clock; exact elapsed microseconds from first measured timestamp, with cross-FrameSet consistency; nominal 25 Hz is corroboration only"
+  },
+  "owner_authority": "Owner go for the bounded diagnostic, one fresh index pass and conditional local fingerprint identity for this match, followed by independent pilot only after admission.",
+  "phase1_formal_status": "PASS",
+  "pre_open": [
+    "Require this allowlist and the final governance READY marker with trusted digests.",
+    "Validate exact role, path, regular single-link non-reparse file and stat. Verify the read-only handle fingerprint before parsing and at EOF, and recheck path identity at completion.",
+    "Enforce the hard Windows Job memory, byte and time limits before reading."
+  ],
+  "required_before_index_release": [
+    "Parse only the documented tracking grammar. Reject unexpected nodes and event content, DTDs, entities and external resolution.",
+    "Calculate SHA-256 in the same pass and require the historical local digest. Bind source and index fingerprints, exact row digests, source offsets and actual byte receipt.",
+    "Use bounded disk-backed deterministic grouping by period and actual source frame ID, with explicit disk and time limits and no whole-match arrays.",
+    "Prove two competing team roles and identify excluded non-player entities with documented tracking fields or separately verified event-free evidence. Abort on unknown or ambiguous mappings.",
+    "Keep stable anonymized player slots and explicit masks. Reject malformed or nonfinite supplied measurements and incompatible clocks, identifiers or units."
+  ],
+  "rights": {
+    "attribution": "Deutsche Fu?ball Liga (DFL) / Sportec Solutions AG",
+    "basis": "Retained published-license records and owner-supplied local provenance",
+    "citation": "Bassek, M., Rein, R., Weber, H., & Memmert, D. (2025). An integrated dataset of spatiotemporal and event data in elite soccer. Scientific Data, 12(1), 195.",
+    "dataset_doi": "10.6084/m9.figshare.28196177",
+    "license": "CC BY 4.0",
+    "paper_doi": "10.1038/s41597-025-04505-y",
+    "publisher_checksum_verified": false,
+    "redistribution_authorized": false
+  },
+  "schema_version": "rton.empirical.diagnostic_index_policy.v052",
+  "source_admission_status": "BLOCKED_PENDING_INDEPENDENT_VERIFICATION",
+  "static_metadata_allowlist": [],
+  "status": "READY",
+  "tracking_allowlist": [
+    {
+      "file_attributes": 32,
+      "hard_link_count": 1,
+      "path": "C:\\Users\\arpit\\Desktop\\fcie\\DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "prior_local_sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49",
+      "publisher_checksum_verified": false,
+      "relative_path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "role": "standalone_observed_tracking_xml",
+      "stat_fields": [
+        "st_dev",
+        "st_ino",
+        "st_size",
+        "st_mtime_ns",
+        "st_ctime_ns"
+      ],
+      "stat_fingerprint": [
+        6351961206402772446,
+        15762598696224673,
+        418524833,
+        1796124000374902000,
+        1796123331126054000
+      ]
+    }
+  ]
+}

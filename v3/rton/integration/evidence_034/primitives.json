@@ -1,0 +1,65 @@
+{
+  "passed": 15,
+  "cases": [
+    {
+      "case": "flight.c1_1_6",
+      "status": "INVALID"
+    },
+    {
+      "case": "flight.c2_65_48",
+      "status": "INVALID"
+    },
+    {
+      "case": "flight.tangent_blocked",
+      "status": "INVALID"
+    },
+    {
+      "case": "flight.endpoint_end_blocked",
+      "status": "INVALID"
+    },
+    {
+      "case": "flight.endpoint_start_blocked",
+      "status": "INVALID"
+    },
+    {
+      "case": "flight.zero_rel_vel_blocked",
+      "status": "INVALID"
+    },
+    {
+      "case": "flight.zero_rel_vel_clear",
+      "status": "VALID"
+    },
+    {
+      "case": "flight.near_boundary_clear",
+      "status": "VALID"
+    },
+    {
+      "case": "flight.near_boundary_speed_exact",
+      "status": "VALID"
+    },
+    {
+      "case": "flight.near_boundary_speed_over",
+      "status": "INVALID"
+    },
+    {
+      "case": "control.zero_duration_blocked",
+      "status": "INVALID"
+    },
+    {
+      "case": "control.zero_duration_clear",
+      "status": "VALID"
+    },
+    {
+      "case": "control.held_ball_drifts",
+      "status": "INVALID"
+    },
+    {
+      "case": "flight_rejects_float",
+      "status": "ValueError"
+    },
+    {
+      "case": "control_rejects_float",
+      "status": "ValueError"
+    }
+  ]
+}

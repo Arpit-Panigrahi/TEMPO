@@ -1,0 +1,4250 @@
+{
+  "ledger": {
+    "anchor_key": "synth_toy|1|100",
+    "cap_omissions": 413,
+    "considered": 4600,
+    "duplicate_aliases": [],
+    "duplicates": 0,
+    "eligible": 477,
+    "enumeration": "exhaustive ordered distinct-adjacent focal actors and strictly ordered 1/20 s grid timings",
+    "excluded_count": 4123,
+    "exclusion_log_contract": "Compact bounded ledger: counts + up to 3 exact rational inequality witnesses per exclusion reason + deterministic SHA-256 stream digest over compact canonical JSON lines ({chain,reason,times,witness}); full per-tuple stream available via optional exclusion_sink without unbounded in-memory materialization.",
+    "exclusion_stream_digest_sha256": "5ae84f6dc1bd7329a5cf960da99ac9693d869e361955ef62bb8146e6aad4fea5",
+    "exclusion_witness_cap_per_reason": 3,
+    "exclusion_witnesses": {
+      "CAPTURE_SPEED": [
+        {
+          "chain": [
+            "A",
+            "C"
+          ],
+          "reason": "CAPTURE_SPEED",
+          "times": [
+            [
+              "0/1",
+              "3/20"
+            ]
+          ],
+          "witness": {
+            "limit_sq": "144/1",
+            "pass_index": 0,
+            "passer": "A",
+            "predicate": "relative_speed_sq <= 144/1",
+            "receive": "3/20",
+            "receiver": "C",
+            "relation": ">",
+            "relative_speed_sq": "1600/9",
+            "release": "0/1"
+          }
+        },
+        {
+          "chain": [
+            "A",
+            "C",
+            "A"
+          ],
+          "reason": "CAPTURE_SPEED",
+          "times": [
+            [
+              "0/1",
+              "3/20"
+            ],
+            [
+              "7/20",
+              "2/5"
+            ]
+          ],
+          "witness": {
+            "limit_sq": "144/1",
+            "pass_index": 0,
+            "passer": "A",
+            "predicate": "relative_speed_sq <= 144/1",
+            "receive": "3/20",
+            "receiver": "C",
+            "relation": ">",
+            "relative_speed_sq": "1600/9",
+            "release": "0/1"
+          }
+        },
+        {
+          "chain": [
+            "A",
+            "C",
+            "A"
+          ],
+          "reason": "CAPTURE_SPEED",
+          "times": [
+            [
+              "0/1",
+              "3/20"
+            ],
+            [
+              "7/20",
+              "9/20"
+            ]
+          ],
+          "witness": {
+            "limit_sq": "144/1",
+            "pass_index": 0,
+            "passer": "A",
+            "predicate": "relative_speed_sq <= 144/1",
+            "receive": "3/20",
+            "receiver": "C",
+            "relation": ">",
+            "relative_speed_sq": "1600/9",
+            "release": "0/1"
+          }
+        }
+      ],
+      "FINAL_DWELL": [
+        {
+          "chain": [
+            "A",
+            "B",
+            "A"
+          ],
+          "reason": "FINAL_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "17/20"
+            ]
+          ],
+          "witness": {
+            "h": "1/1",
+            "lhs": "3/20",
+            "predicate": "h - u_last >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "u_last": "17/20"
+          }
+        },
+        {
+          "chain": [
+            "A",
+            "B",
+            "A"
+          ],
+          "reason": "FINAL_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "9/10"
+            ]
+          ],
+          "witness": {
+            "h": "1/1",
+            "lhs": "1/10",
+            "predicate": "h - u_last >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "u_last": "9/10"
+          }
+        },
+        {
+          "chain": [
+            "A",
+            "B",
+            "A"
+          ],
+          "reason": "FINAL_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "19/20"
+            ]
+          ],
+          "witness": {
+            "h": "1/1",
+            "lhs": "1/20",
+            "predicate": "h - u_last >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "u_last": "19/20"
+          }
+        }
+      ],
+      "GENERATOR_SPEED": [
+        {
+          "chain": [
+            "A",
+            "B"
+          ],
+          "reason": "GENERATOR_SPEED",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ]
+          ],
+          "witness": {
+            "flight_speed_sq": "400/1",
+            "limit_sq": "225/1",
+            "pass_index": 0,
+            "passer": "A",
+            "predicate": "flight_speed_sq <= 225/1",
+            "receive": "1/20",
+            "receiver": "B",
+            "relation": ">",
+            "release": "0/1"
+          }
+        },
+        {
+          "chain": [
+            "A",
+            "B",
+            "A"
+          ],
+          "reason": "GENERATOR_SPEED",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/4",
+              "3/10"
+            ]
+          ],
+          "witness": {
+            "flight_speed_sq": "400/1",
+            "limit_sq": "225/1",
+            "pass_index": 0,
+            "passer": "A",
+            "predicate": "flight_speed_sq <= 225/1",
+            "receive": "1/20",
+            "receiver": "B",
+            "relation": ">",
+            "release": "0/1"
+          }
+        },
+        {
+          "chain": [
+            "A",
+            "B",
+            "A"
+          ],
+          "reason": "GENERATOR_SPEED",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/4",
+              "7/20"
+            ]
+          ],
+          "witness": {
+            "flight_speed_sq": "400/1",
+            "limit_sq": "225/1",
+            "pass_index": 0,
+            "passer": "A",
+            "predicate": "flight_speed_sq <= 225/1",
+            "receive": "1/20",
+            "receiver": "B",
+            "relation": ">",
+            "release": "0/1"
+          }
+        }
+      ],
+      "MID_DWELL": [
+        {
+          "chain": [
+            "A",
+            "B",
+            "A"
+          ],
+          "reason": "MID_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "3/20"
+            ]
+          ],
+          "witness": {
+            "lhs": "1/20",
+            "predicate": "t2 - u1 >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "t2": "1/10",
+            "u1": "1/20"
+          }
+        },
+        {
+          "chain": [
+            "A",
+            "B",
+            "A"
+          ],
+          "reason": "MID_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "1/5"
+            ]
+          ],
+          "witness": {
+            "lhs": "1/20",
+            "predicate": "t2 - u1 >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "t2": "1/10",
+            "u1": "1/20"
+          }
+        },
+        {
+          "chain": [
+            "A",
+            "B",
+            "A"
+          ],
+          "reason": "MID_DWELL",
+          "times": [
+            [
+              "0/1",
+              "1/20"
+            ],
+            [
+              "1/10",
+              "1/4"
+            ]
+          ],
+          "witness": {
+            "lhs": "1/20",
+            "predicate": "t2 - u1 >= min_dwell",
+            "relation": "<",
+            "rhs": "1/5",
+            "t2": "1/10",
+            "u1": "1/20"
+          }
+        }
+      ]
+    },
+    "exclusions": {
+      "CAPTURE_SPEED": 112,
+      "FINAL_DWELL": 2328,
+      "GENERATOR_SPEED": 587,
+      "MID_DWELL": 1096
+    },
+    "groups": {
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"1/10\",\"1\",\"0\"]],\"single_affine\":true,\"velocity\":[\"10\",\"0\"]},\"passer\":\"A\",\"receive\":\"1/10\",\"receiver\":\"B\",\"reception_point\":[\"1\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 2,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1/10",
+                "1",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "10",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "reception_point": [
+            "1",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "524587983c724298a96dd7dc5e295dbb436bbf72b6d1cdb3fc65e70807d858c9",
+          "a5cef23cdfeb39226ae7a81df456ffd8613c99ed00df82b1d545bd2f737d151d",
+          "5fab602f5b2dedf6f528f30e1a57bebada077360908cfc6c78a7f8e16323d14c",
+          "8376ca0a19bc113598332c521232d21eb721eb28bbfbcbe1e0bbae4ab2de911f",
+          "00928e4bea665c50eef43390f5f2c7b43ae2ffd0290dc5c5f47a53941bfa9f04",
+          "a2b740c6e9d2e3153f2982c441603e875456a884cf9b16160ccf4f1fb69c66a2",
+          "50144afd5a81d057a384f6048262983c8801c939d8f5d8af070c0b2c9746ea22",
+          "860750813ccf6d5b76d5d03b5223298d329dd1e9d8ad74d29bac9e1f683ab323",
+          "4dcbf37ad7ed49e9a44d5887def0efb113d3796aa9392e82d76d31118c73d825",
+          "7d1abc40d39c62f97985cf66b641d723ae32915acea43d41e7bc9a7ce72abb5a"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ],
+          [
+            "2/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "524587983c724298a96dd7dc5e295dbb436bbf72b6d1cdb3fc65e70807d858c9",
+          "a5cef23cdfeb39226ae7a81df456ffd8613c99ed00df82b1d545bd2f737d151d",
+          "5fab602f5b2dedf6f528f30e1a57bebada077360908cfc6c78a7f8e16323d14c",
+          "8376ca0a19bc113598332c521232d21eb721eb28bbfbcbe1e0bbae4ab2de911f",
+          "00928e4bea665c50eef43390f5f2c7b43ae2ffd0290dc5c5f47a53941bfa9f04",
+          "a2b740c6e9d2e3153f2982c441603e875456a884cf9b16160ccf4f1fb69c66a2",
+          "50144afd5a81d057a384f6048262983c8801c939d8f5d8af070c0b2c9746ea22",
+          "860750813ccf6d5b76d5d03b5223298d329dd1e9d8ad74d29bac9e1f683ab323",
+          "4dcbf37ad7ed49e9a44d5887def0efb113d3796aa9392e82d76d31118c73d825",
+          "7d1abc40d39c62f97985cf66b641d723ae32915acea43d41e7bc9a7ce72abb5a"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"1/4\",\"1\",\"0\"]],\"single_affine\":true,\"velocity\":[\"4\",\"0\"]},\"passer\":\"A\",\"receive\":\"1/4\",\"receiver\":\"B\",\"reception_point\":[\"1\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 2,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1/4",
+                "1",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "4",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "B",
+          "reception_point": [
+            "1",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "c7df73a563d6c79f40c7a41e75efb06d4c291e1926ebea934e4ec720a23de5d8",
+          "3b14b0e396935e359261e9aabeb1e1bcfc89845ef42a4889b60577353bc7ce61",
+          "fe1f79937b9b0f2d4d578530274b0e8deaa1b1a637cc274eba16bf6c6e8e9118",
+          "7fef40648fa14ab860540152934d74a2d953556396876401142a224b753dac6a"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ],
+          [
+            "2/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "c7df73a563d6c79f40c7a41e75efb06d4c291e1926ebea934e4ec720a23de5d8",
+          "3b14b0e396935e359261e9aabeb1e1bcfc89845ef42a4889b60577353bc7ce61",
+          "fe1f79937b9b0f2d4d578530274b0e8deaa1b1a637cc274eba16bf6c6e8e9118",
+          "7fef40648fa14ab860540152934d74a2d953556396876401142a224b753dac6a"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"1/4\",\"2\",\"0\"]],\"single_affine\":true,\"velocity\":[\"8\",\"0\"]},\"passer\":\"A\",\"receive\":\"1/4\",\"receiver\":\"C\",\"reception_point\":[\"2\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 2,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1/4",
+                "2",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "8",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "C",
+          "reception_point": [
+            "2",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "754e682d510ddf5ee3b7018e3607969f1603643430121d91f1f65fdc8d97535c",
+          "be4f10001853c4ccbe600d89d3534980e376669a539f65f858b8a3e268b799bc",
+          "f885ef38247645c92095896660bb59b0e0bdb57668331df816a1aa3eb988189e",
+          "97deea4ce41f66189ecf60d077e38c1530fdd5ad8cb23315fd9b90dfaf2bae65",
+          "127ca5784b98ac93958aa2bfccd18d2b7a0c9ab23b6cf3537a80c799ab54e8f7",
+          "59cfb29b256168cf36fad7e87965912c7c666f00865d573ab238f128b35da419",
+          "9b986cf144644eb1916446b690ffc16008cb6056f82c5407f01688f848475a0c",
+          "e4f135283f7b3842268f012fffa6ffdab1ef20307e80fae0016d52e4d86da89f"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ],
+          [
+            "1/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "754e682d510ddf5ee3b7018e3607969f1603643430121d91f1f65fdc8d97535c",
+          "be4f10001853c4ccbe600d89d3534980e376669a539f65f858b8a3e268b799bc",
+          "f885ef38247645c92095896660bb59b0e0bdb57668331df816a1aa3eb988189e",
+          "97deea4ce41f66189ecf60d077e38c1530fdd5ad8cb23315fd9b90dfaf2bae65",
+          "127ca5784b98ac93958aa2bfccd18d2b7a0c9ab23b6cf3537a80c799ab54e8f7",
+          "59cfb29b256168cf36fad7e87965912c7c666f00865d573ab238f128b35da419",
+          "9b986cf144644eb1916446b690ffc16008cb6056f82c5407f01688f848475a0c",
+          "e4f135283f7b3842268f012fffa6ffdab1ef20307e80fae0016d52e4d86da89f"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"1/5\",\"1\",\"0\"]],\"single_affine\":true,\"velocity\":[\"5\",\"0\"]},\"passer\":\"A\",\"receive\":\"1/5\",\"receiver\":\"B\",\"reception_point\":[\"1\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 2,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1/5",
+                "1",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "5",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "B",
+          "reception_point": [
+            "1",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "28ed9fef9556551ff438a7edc9c052b55eb5f4d38a64cccaefda52071a820413",
+          "48e6b574bae3e84f3993e8b8f0f34b5bfb62848f17bcc4a3b1764ba41bb22ca0",
+          "2f10bcdecc44b6b4c70c48dd2ddb30c2b37e3366fc00efda67b86c078fa6f5af",
+          "d5d50975f38d084f8ac863f2afb2109a0dd7734c1699069e4fa4701d209e0fd2",
+          "3e7b693316ae9ef00ef99f0e87cca959625d6d464c2397108f0174ab5a87a1a9",
+          "41d2681e43028a663d868533f5454a9c6611dd9bea8ca5622c31fec1a6ab0d9a",
+          "5753c94df5233a4d7b2829eb2b7696c0e2ead6557296053fd853286e47ea1be0",
+          "6219d3b997b34c51bbf42e593748f930dd1895004fb771e1ad585800dbc92931"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ],
+          [
+            "2/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "28ed9fef9556551ff438a7edc9c052b55eb5f4d38a64cccaefda52071a820413",
+          "48e6b574bae3e84f3993e8b8f0f34b5bfb62848f17bcc4a3b1764ba41bb22ca0",
+          "2f10bcdecc44b6b4c70c48dd2ddb30c2b37e3366fc00efda67b86c078fa6f5af",
+          "d5d50975f38d084f8ac863f2afb2109a0dd7734c1699069e4fa4701d209e0fd2",
+          "3e7b693316ae9ef00ef99f0e87cca959625d6d464c2397108f0174ab5a87a1a9",
+          "41d2681e43028a663d868533f5454a9c6611dd9bea8ca5622c31fec1a6ab0d9a",
+          "5753c94df5233a4d7b2829eb2b7696c0e2ead6557296053fd853286e47ea1be0",
+          "6219d3b997b34c51bbf42e593748f930dd1895004fb771e1ad585800dbc92931"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"1/5\",\"2\",\"0\"]],\"single_affine\":true,\"velocity\":[\"10\",\"0\"]},\"passer\":\"A\",\"receive\":\"1/5\",\"receiver\":\"C\",\"reception_point\":[\"2\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 2,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1/5",
+                "2",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "10",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "C",
+          "reception_point": [
+            "2",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "deb0c3b17422114ae7899c785faf3bdeb23685347a42ebf919d40d8d1a4ec402",
+          "c3d6844f5b9198ee3a65e65f7e40a6b7b28cdfc36eb3279ca4783a887993fe75",
+          "0d7c5b9d13bd41cd88031cfe93457cd3310b20e5b683f048288d812e14dad4ac",
+          "1c00147508cfefe2bfb119b9461ba20ddee7412b3ab5c7c9ac965a43a6a07b53",
+          "339a99081a4bf8832f6889e6d650025e45efd3cd6b295e4d8ed102c3743f72b0",
+          "35538fda10f4827add30de647306b987057b0e482bed7596e2b331239be68fa4"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ],
+          [
+            "1/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "deb0c3b17422114ae7899c785faf3bdeb23685347a42ebf919d40d8d1a4ec402",
+          "c3d6844f5b9198ee3a65e65f7e40a6b7b28cdfc36eb3279ca4783a887993fe75",
+          "0d7c5b9d13bd41cd88031cfe93457cd3310b20e5b683f048288d812e14dad4ac",
+          "1c00147508cfefe2bfb119b9461ba20ddee7412b3ab5c7c9ac965a43a6a07b53",
+          "339a99081a4bf8832f6889e6d650025e45efd3cd6b295e4d8ed102c3743f72b0",
+          "35538fda10f4827add30de647306b987057b0e482bed7596e2b331239be68fa4"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"2/5\",\"1\",\"0\"]],\"single_affine\":true,\"velocity\":[\"5/2\",\"0\"]},\"passer\":\"A\",\"receive\":\"2/5\",\"receiver\":\"B\",\"reception_point\":[\"1\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 1,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "2/5",
+                "1",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "5/2",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "2/5",
+          "receiver": "B",
+          "reception_point": [
+            "1",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "9bc0c11394c2e102e67a02664123e8595c1dfc573d9fc9995e0d305d3f473ea8",
+          "504b6f08d12cebed0dabba787b9dfa74b2ff560b77c641d76496d240776e2efd",
+          "773880027071b9d17bafa4cc71ee45b5b414f2e8dd02aeee0830e46cc7429e52"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "9bc0c11394c2e102e67a02664123e8595c1dfc573d9fc9995e0d305d3f473ea8",
+          "504b6f08d12cebed0dabba787b9dfa74b2ff560b77c641d76496d240776e2efd",
+          "773880027071b9d17bafa4cc71ee45b5b414f2e8dd02aeee0830e46cc7429e52"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"3/10\",\"1\",\"0\"]],\"single_affine\":true,\"velocity\":[\"10/3\",\"0\"]},\"passer\":\"A\",\"receive\":\"3/10\",\"receiver\":\"B\",\"reception_point\":[\"1\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 1,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "3/10",
+                "1",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "10/3",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "3/10",
+          "receiver": "B",
+          "reception_point": [
+            "1",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "ac5a8bf4ad2ba386fd639b02aed0c45e390b803d8ca3e2ea85a33a35aa7cf124",
+          "7db610d1b7a7411c82c3c0ccb656c6fb5d328d9a401afed3069f52d472807665",
+          "befcc5050518ee39d82cfcb75389255ca6b96ebed2cb849ad941e8f5e0ce98a9",
+          "2e5488b20b140289b48bb1bf7d0dc370fa510b9dea9a76c8bbf13698b2c99dd1",
+          "b002e9863269742823eb95a63a1d9a40622083a1e7f1580f1f0438628a315bf0"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "ac5a8bf4ad2ba386fd639b02aed0c45e390b803d8ca3e2ea85a33a35aa7cf124",
+          "7db610d1b7a7411c82c3c0ccb656c6fb5d328d9a401afed3069f52d472807665",
+          "befcc5050518ee39d82cfcb75389255ca6b96ebed2cb849ad941e8f5e0ce98a9",
+          "2e5488b20b140289b48bb1bf7d0dc370fa510b9dea9a76c8bbf13698b2c99dd1",
+          "b002e9863269742823eb95a63a1d9a40622083a1e7f1580f1f0438628a315bf0"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"3/10\",\"2\",\"0\"]],\"single_affine\":true,\"velocity\":[\"20/3\",\"0\"]},\"passer\":\"A\",\"receive\":\"3/10\",\"receiver\":\"C\",\"reception_point\":[\"2\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 1,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "3/10",
+                "2",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "20/3",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "3/10",
+          "receiver": "C",
+          "reception_point": [
+            "2",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "9909f865bfe616425e7b26465d97f2dbd3e3e6a5f97751190fd1bdd9b53a44b2",
+          "fe57c027bf4665e82e353e7b6a0c384b5fdffed552313d12b80b8b516a200b4e"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "9909f865bfe616425e7b26465d97f2dbd3e3e6a5f97751190fd1bdd9b53a44b2",
+          "fe57c027bf4665e82e353e7b6a0c384b5fdffed552313d12b80b8b516a200b4e"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"3/20\",\"1\",\"0\"]],\"single_affine\":true,\"velocity\":[\"20/3\",\"0\"]},\"passer\":\"A\",\"receive\":\"3/20\",\"receiver\":\"B\",\"reception_point\":[\"1\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 2,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "3/20",
+                "1",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "20/3",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "3/20",
+          "receiver": "B",
+          "reception_point": [
+            "1",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "b323c78243653c20cfb7ac8f1cab3a66d2e5ac0036832f310c84da32d2b0f9f9",
+          "54360c6d283cd0170217d7bc0cae1c827f1d3fdffe99228da4a510c178b4883b",
+          "cd1ae2984e6d7c68266b31f46086c1f1409516a07a577f6ef11ccf03b2894427",
+          "e80c20ae6cc6deebe7b3310bc0760ae4560d6f61fd10fbb8cd01456415a4c7e6",
+          "84291d6674828ff5d0cd30ef6c84c4f87ff0fe73ceb03b44852bcf53ce64adcb",
+          "7e29750f53a67b4e850ee7f2303bc139e515cc6e8d5a835cea7741f4eeee6dae",
+          "f622650a07420d20e1f972428ee0524124b14133bb87a334e4f80d2a1af0cfbb",
+          "ace2a19457b0da64aaa7005ae9f210a34b07414c914a4a4435bf256f2ea62e6e"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ],
+          [
+            "2/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "b323c78243653c20cfb7ac8f1cab3a66d2e5ac0036832f310c84da32d2b0f9f9",
+          "54360c6d283cd0170217d7bc0cae1c827f1d3fdffe99228da4a510c178b4883b",
+          "cd1ae2984e6d7c68266b31f46086c1f1409516a07a577f6ef11ccf03b2894427",
+          "e80c20ae6cc6deebe7b3310bc0760ae4560d6f61fd10fbb8cd01456415a4c7e6",
+          "84291d6674828ff5d0cd30ef6c84c4f87ff0fe73ceb03b44852bcf53ce64adcb",
+          "7e29750f53a67b4e850ee7f2303bc139e515cc6e8d5a835cea7741f4eeee6dae",
+          "f622650a07420d20e1f972428ee0524124b14133bb87a334e4f80d2a1af0cfbb",
+          "ace2a19457b0da64aaa7005ae9f210a34b07414c914a4a4435bf256f2ea62e6e"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"3/4\",\"1\",\"0\"]],\"single_affine\":true,\"velocity\":[\"4/3\",\"0\"]},\"passer\":\"A\",\"receive\":\"3/4\",\"receiver\":\"B\",\"reception_point\":[\"1\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 0,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "3/4",
+                "1",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "4/3",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "3/4",
+          "receiver": "B",
+          "reception_point": [
+            "1",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [
+          "0e9d1d7a8230b604eb7a2cb8551e94997fb41eb9ae944b55f74e8878028921ec"
+        ],
+        "plan_ids": [
+          "0e9d1d7a8230b604eb7a2cb8551e94997fb41eb9ae944b55f74e8878028921ec"
+        ],
+        "terminal_coordinates": [],
+        "two_pass_plan_ids": []
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"7/20\",\"1\",\"0\"]],\"single_affine\":true,\"velocity\":[\"20/7\",\"0\"]},\"passer\":\"A\",\"receive\":\"7/20\",\"receiver\":\"B\",\"reception_point\":[\"1\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 1,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "7/20",
+                "1",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "20/7",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "7/20",
+          "receiver": "B",
+          "reception_point": [
+            "1",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "6df6ce8114136e22d11e2824117886d1a70cc0a88375b061a843d70a80d52b66",
+          "08f74cdcdc8920c61d13e634e610b2ebb026679a38d3f093b4d453da9d2ff131",
+          "63251262839cc8003e9be8dccb9f7b65df3d82143788e0d8cd60b086b672e93f"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "6df6ce8114136e22d11e2824117886d1a70cc0a88375b061a843d70a80d52b66",
+          "08f74cdcdc8920c61d13e634e610b2ebb026679a38d3f093b4d453da9d2ff131",
+          "63251262839cc8003e9be8dccb9f7b65df3d82143788e0d8cd60b086b672e93f"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"7/20\",\"2\",\"0\"]],\"single_affine\":true,\"velocity\":[\"40/7\",\"0\"]},\"passer\":\"A\",\"receive\":\"7/20\",\"receiver\":\"C\",\"reception_point\":[\"2\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 2,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "7/20",
+                "2",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "40/7",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "7/20",
+          "receiver": "C",
+          "reception_point": [
+            "2",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [],
+        "plan_ids": [
+          "3b908e19a3d8b69316e40651c3a7ec46715050fac925276efdda27362f5a4c83",
+          "9c292273109310710723dd9dfea9307d75bd6f6f14ebf5e4e887ab5487200943",
+          "5d85807ffbd7d74239c64a607b21bfcf765a9d2639ea20b0dbbc506942c32223"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ],
+          [
+            "1/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "3b908e19a3d8b69316e40651c3a7ec46715050fac925276efdda27362f5a4c83",
+          "9c292273109310710723dd9dfea9307d75bd6f6f14ebf5e4e887ab5487200943",
+          "5d85807ffbd7d74239c64a607b21bfcf765a9d2639ea20b0dbbc506942c32223"
+        ]
+      },
+      "{\"flight_law\":{\"knots\":[[\"0\",\"0\",\"0\"],[\"9/20\",\"1\",\"0\"]],\"single_affine\":true,\"velocity\":[\"20/9\",\"0\"]},\"passer\":\"A\",\"receive\":\"9/20\",\"receiver\":\"B\",\"reception_point\":[\"1\",\"0\"],\"release\":\"0\",\"release_point\":[\"0\",\"0\"]}": {
+        "distinct_terminal_coordinate_count": 1,
+        "first_action_key": {
+          "flight_law": {
+            "knots": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "9/20",
+                "1",
+                "0"
+              ]
+            ],
+            "single_affine": true,
+            "velocity": [
+              "20/9",
+              "0"
+            ]
+          },
+          "passer": "A",
+          "receive": "9/20",
+          "receiver": "B",
+          "reception_point": [
+            "1",
+            "0"
+          ],
+          "release": "0",
+          "release_point": [
+            "0",
+            "0"
+          ]
+        },
+        "one_pass_plan_ids": [
+          "2134b789a3c9b6ec2c05a4e2b0be20b7df269a0e49151b9b5566d77032339f04"
+        ],
+        "plan_ids": [
+          "674876b5a449bb0f483c46c1f99ac23a7e97e3d6e054286753080e1f6f0304c8",
+          "2134b789a3c9b6ec2c05a4e2b0be20b7df269a0e49151b9b5566d77032339f04",
+          "7ef02fec1ed7b90eb0908c474fd20b0737acf848e86c33f1c7b23b5b2761d2c9"
+        ],
+        "terminal_coordinates": [
+          [
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "two_pass_plan_ids": [
+          "674876b5a449bb0f483c46c1f99ac23a7e97e3d6e054286753080e1f6f0304c8",
+          "7ef02fec1ed7b90eb0908c474fd20b0737acf848e86c33f1c7b23b5b2761d2c9"
+        ]
+      }
+    },
+    "horizon_s": "1/1",
+    "retained_count": 64
+  },
+  "plans": [
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "524587983c724298a96dd7dc5e295dbb436bbf72b6d1cdb3fc65e70807d858c9",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "9/20",
+          "receiver": "C",
+          "release": "3/10"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "9bc0c11394c2e102e67a02664123e8595c1dfc573d9fc9995e0d305d3f473ea8",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "2/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "7/10",
+          "receiver": "A",
+          "release": "3/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "7/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "3b908e19a3d8b69316e40651c3a7ec46715050fac925276efdda27362f5a4c83",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "7/20",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "3/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "c7df73a563d6c79f40c7a41e75efb06d4c291e1926ebea934e4ec720a23de5d8",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "11/20",
+          "receiver": "C",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "a5cef23cdfeb39226ae7a81df456ffd8613c99ed00df82b1d545bd2f737d151d",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/4",
+          "receiver": "C",
+          "release": "3/10"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "754e682d510ddf5ee3b7018e3607969f1603643430121d91f1f65fdc8d97535c",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "11/20",
+          "receiver": "B",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "5fab602f5b2dedf6f528f30e1a57bebada077360908cfc6c78a7f8e16323d14c",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "11/20",
+          "receiver": "A",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/10",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "9909f865bfe616425e7b26465d97f2dbd3e3e6a5f97751190fd1bdd9b53a44b2",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/10",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "3/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "be4f10001853c4ccbe600d89d3534980e376669a539f65f858b8a3e268b799bc",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "3/4",
+          "receiver": "B",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "f885ef38247645c92095896660bb59b0e0bdb57668331df816a1aa3eb988189e",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "7/10",
+          "receiver": "B",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "674876b5a449bb0f483c46c1f99ac23a7e97e3d6e054286753080e1f6f0304c8",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "9/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "13/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "504b6f08d12cebed0dabba787b9dfa74b2ff560b77c641d76496d240776e2efd",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "2/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "7/10"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "773880027071b9d17bafa4cc71ee45b5b414f2e8dd02aeee0830e46cc7429e52",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "2/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "3/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "ac5a8bf4ad2ba386fd639b02aed0c45e390b803d8ca3e2ea85a33a35aa7cf124",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/4",
+          "receiver": "A",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "7db610d1b7a7411c82c3c0ccb656c6fb5d328d9a401afed3069f52d472807665",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "7/10",
+          "receiver": "A",
+          "release": "11/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "befcc5050518ee39d82cfcb75389255ca6b96ebed2cb849ad941e8f5e0ce98a9",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "7/10",
+          "receiver": "A",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "b323c78243653c20cfb7ac8f1cab3a66d2e5ac0036832f310c84da32d2b0f9f9",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "7/10",
+          "receiver": "A",
+          "release": "3/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "7/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "9c292273109310710723dd9dfea9307d75bd6f6f14ebf5e4e887ab5487200943",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "7/20",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "4/5",
+          "receiver": "B",
+          "release": "13/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "2e5488b20b140289b48bb1bf7d0dc370fa510b9dea9a76c8bbf13698b2c99dd1",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "11/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "3b14b0e396935e359261e9aabeb1e1bcfc89845ef42a4889b60577353bc7ce61",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "C",
+          "release": "3/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "28ed9fef9556551ff438a7edc9c052b55eb5f4d38a64cccaefda52071a820413",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "13/20",
+          "receiver": "A",
+          "release": "2/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "0e9d1d7a8230b604eb7a2cb8551e94997fb41eb9ae944b55f74e8878028921ec",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/4",
+          "receiver": "B",
+          "release": "0/1"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "54360c6d283cd0170217d7bc0cae1c827f1d3fdffe99228da4a510c178b4883b",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "C",
+          "release": "7/10"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "8376ca0a19bc113598332c521232d21eb721eb28bbfbcbe1e0bbae4ab2de911f",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/5",
+          "receiver": "C",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "7/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "6df6ce8114136e22d11e2824117886d1a70cc0a88375b061a843d70a80d52b66",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "7/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/4",
+          "receiver": "A",
+          "release": "13/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "97deea4ce41f66189ecf60d077e38c1530fdd5ad8cb23315fd9b90dfaf2bae65",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "3/4",
+          "receiver": "A",
+          "release": "11/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "deb0c3b17422114ae7899c785faf3bdeb23685347a42ebf919d40d8d1a4ec402",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "4/5",
+          "receiver": "B",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "48e6b574bae3e84f3993e8b8f0f34b5bfb62848f17bcc4a3b1764ba41bb22ca0",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/5",
+          "receiver": "A",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "2f10bcdecc44b6b4c70c48dd2ddb30c2b37e3366fc00efda67b86c078fa6f5af",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "13/20",
+          "receiver": "A",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "cd1ae2984e6d7c68266b31f46086c1f1409516a07a577f6ef11ccf03b2894427",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/4",
+          "receiver": "A",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "00928e4bea665c50eef43390f5f2c7b43ae2ffd0290dc5c5f47a53941bfa9f04",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "13/20",
+          "receiver": "C",
+          "release": "11/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "e80c20ae6cc6deebe7b3310bc0760ae4560d6f61fd10fbb8cd01456415a4c7e6",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "7/10",
+          "receiver": "C",
+          "release": "3/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "a2b740c6e9d2e3153f2982c441603e875456a884cf9b16160ccf4f1fb69c66a2",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "7/10",
+          "receiver": "C",
+          "release": "2/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "7/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "5d85807ffbd7d74239c64a607b21bfcf765a9d2639ea20b0dbbc506942c32223",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "7/20",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "13/20",
+          "receiver": "B",
+          "release": "11/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "84291d6674828ff5d0cd30ef6c84c4f87ff0fe73ceb03b44852bcf53ce64adcb",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "11/20",
+          "receiver": "C",
+          "release": "2/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "7e29750f53a67b4e850ee7f2303bc139e515cc6e8d5a835cea7741f4eeee6dae",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "1/2",
+          "receiver": "C",
+          "release": "2/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "7/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "08f74cdcdc8920c61d13e634e610b2ebb026679a38d3f093b4d453da9d2ff131",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "7/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "13/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "d5d50975f38d084f8ac863f2afb2109a0dd7734c1699069e4fa4701d209e0fd2",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "13/20",
+          "receiver": "C",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "fe1f79937b9b0f2d4d578530274b0e8deaa1b1a637cc274eba16bf6c6e8e9118",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "7/10",
+          "receiver": "A",
+          "release": "11/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "50144afd5a81d057a384f6048262983c8801c939d8f5d8af070c0b2c9746ea22",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "C",
+          "release": "7/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "3e7b693316ae9ef00ef99f0e87cca959625d6d464c2397108f0174ab5a87a1a9",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/4",
+          "receiver": "C",
+          "release": "13/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "f622650a07420d20e1f972428ee0524124b14133bb87a334e4f80d2a1af0cfbb",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/5",
+          "receiver": "A",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "7/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "63251262839cc8003e9be8dccb9f7b65df3d82143788e0d8cd60b086b672e93f",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "7/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/4",
+          "receiver": "A",
+          "release": "3/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "127ca5784b98ac93958aa2bfccd18d2b7a0c9ab23b6cf3537a80c799ab54e8f7",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "7/10",
+          "receiver": "B",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "c3d6844f5b9198ee3a65e65f7e40a6b7b28cdfc36eb3279ca4783a887993fe75",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "3/5",
+          "receiver": "B",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "59cfb29b256168cf36fad7e87965912c7c666f00865d573ab238f128b35da419",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "13/20",
+          "receiver": "B",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "860750813ccf6d5b76d5d03b5223298d329dd1e9d8ad74d29bac9e1f683ab323",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/5",
+          "receiver": "A",
+          "release": "2/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "7fef40648fa14ab860540152934d74a2d953556396876401142a224b753dac6a",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "11/20",
+          "receiver": "A",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "4dcbf37ad7ed49e9a44d5887def0efb113d3796aa9392e82d76d31118c73d825",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "7/10",
+          "receiver": "A",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "2134b789a3c9b6ec2c05a4e2b0be20b7df269a0e49151b9b5566d77032339f04",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "9/20",
+          "receiver": "B",
+          "release": "0/1"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "7ef02fec1ed7b90eb0908c474fd20b0737acf848e86c33f1c7b23b5b2761d2c9",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "9/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/4",
+          "receiver": "A",
+          "release": "13/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "9/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "9b986cf144644eb1916446b690ffc16008cb6056f82c5407f01688f848475a0c",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "13/20",
+          "receiver": "A",
+          "release": "9/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "ace2a19457b0da64aaa7005ae9f210a34b07414c914a4a4435bf256f2ea62e6e",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/20",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "11/20",
+          "receiver": "A",
+          "release": "7/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "3/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "0d7c5b9d13bd41cd88031cfe93457cd3310b20e5b683f048288d812e14dad4ac",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "3/5",
+          "receiver": "B",
+          "release": "2/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "e4f135283f7b3842268f012fffa6ffdab1ef20307e80fae0016d52e4d86da89f",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/4",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "11/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "1c00147508cfefe2bfb119b9461ba20ddee7412b3ab5c7c9ac965a43a6a07b53",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "b002e9863269742823eb95a63a1d9a40622083a1e7f1580f1f0438628a315bf0",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "13/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "41d2681e43028a663d868533f5454a9c6611dd9bea8ca5622c31fec1a6ab0d9a",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "C",
+          "release": "7/10"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "339a99081a4bf8832f6889e6d650025e45efd3cd6b295e4d8ed102c3743f72b0",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "7/10",
+          "receiver": "A",
+          "release": "2/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "2/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "5753c94df5233a4d7b2829eb2b7696c0e2ead6557296053fd853286e47ea1be0",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "3/4",
+          "receiver": "A",
+          "release": "2/5"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "1/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "35538fda10f4827add30de647306b987057b0e482bed7596e2b331239be68fa4",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "4/5",
+          "receiver": "B",
+          "release": "11/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "3/10",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/2",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "3/4",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "fe57c027bf4665e82e353e7b6a0c384b5fdffed552313d12b80b8b516a200b4e",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "3/10",
+          "receiver": "C",
+          "release": "0/1"
+        },
+        {
+          "passer": "C",
+          "receive": "3/4",
+          "receiver": "A",
+          "release": "1/2"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/5",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "11/20",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "13/20",
+          "2/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "2/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "6219d3b997b34c51bbf42e593748f930dd1895004fb771e1ad585800dbc92931",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/5",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "13/20",
+          "receiver": "C",
+          "release": "11/20"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    },
+    {
+      "ball_path": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "7/10",
+          "1/1",
+          "0/1"
+        ],
+        [
+          "4/5",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+      "horizon_s": "1/1",
+      "id": "7d1abc40d39c62f97985cf66b641d723ae32915acea43d41e7bc9a7ce72abb5a",
+      "initial_holder": "A",
+      "passes": [
+        {
+          "passer": "A",
+          "receive": "1/10",
+          "receiver": "B",
+          "release": "0/1"
+        },
+        {
+          "passer": "B",
+          "receive": "4/5",
+          "receiver": "A",
+          "release": "7/10"
+        }
+      ],
+      "regime": "exact_rational_cv",
+      "schema_version": "rton.empirical.candidate_plan.v1"
+    }
+  ],
+  "provenance": {
+    "admission_review": "pending",
+    "anchor_key": "synth_toy|1|100",
+    "config_digest_sha256": "48c494820f7f73ea37363f3e8562d1d1ace3435efd12c5d4c43932f883757276",
+    "derived_from_real_match": false,
+    "estimator_regime": "exact_rational_cv",
+    "evaluation_performed": false,
+    "events_exposed": false,
+    "future_information_used": false,
+    "horizon_s": "1/1",
+    "inferred_from_measurements": true,
+    "measurement_exact": false,
+    "plans_digest_sha256": "69be32055c6658af047975331b7f2171171459c99d278e2a6ab41c0e2fe8246f",
+    "proposal_origin": "prefix_measurement_derived",
+    "proposed_trajectories_are_actual_observations": false,
+    "ranking_seed": "3504",
+    "real_data_certified": false,
+    "schema_version": "rton.empirical.candidate_bundle.v1",
+    "source_kind": "synthetic_fixture",
+    "source_prefix_digest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "spec_version": "measurement-scenario.0.1",
+    "world_bundle_digest_sha256": "603b4c191e423f48a50da12cb8279565a14123019fd5723992864575262d7f95"
+  },
+  "reason_codes": [],
+  "schema_version": "rton.empirical.candidate_bundle.v1",
+  "status": "PROPOSALS_READY"
+}

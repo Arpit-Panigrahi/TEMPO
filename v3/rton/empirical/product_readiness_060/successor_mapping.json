@@ -1,0 +1,69 @@
+{
+  "head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "historical_code_protocol_count": 91,
+  "historical_code_protocol_missing": [],
+  "historical_code_protocol_mismatches": [],
+  "phase_058_sha256": {
+    "Phase2_GATE_058.json": "8c139042a25162c28eaf03767da807b513ca99f73e18e1ff8b751a5bf45a37e8",
+    "READY_058.json": "9c1b296df8f69135df55ff94b93239bada7d3350dd46cd7a7c04f8dcc74bce74",
+    "DELIVERY_PHASE2_058.md": "7587669ac1db11520955c9165ba034642b54aed79852fcb19e49f83f3c603f66",
+    "LEAD_PROGRESS_058.md": "d148b7fd2f224b972b56d6bbe3b0bb591aed38b1eb755705ace420c8b0f98b7d"
+  },
+  "retained_057_receipts_sha256": {
+    "phase2_057/acceptance/INDEX_RELEASE_057.json": "f63b1daf66b447674b277bbefe914c19696ab07340f46a26dd04dd57c332ce7e",
+    "phase2_057/source/READY_057.json": "b32889bbfb8ccb8be4c7fef5391b7ddae87f388759eebd6ed0f3366d4cb2837e"
+  },
+  "tracked_successors_and_archives": {
+    "app/server.py": {
+      "sha256": "a2765fcb07b645d7c1ff535f4a8b814f37d13941f9d5f6de93a44a4d78437ee7",
+      "archive": "original/app/server.py",
+      "live_sha256": "a2765fcb07b645d7c1ff535f4a8b814f37d13941f9d5f6de93a44a4d78437ee7",
+      "live_path_replaced": false
+    },
+    "app/static/warroom.html": {
+      "sha256": "86bbe0722cdb165e7c81333cba521787da141731aafa5a19e9a2dad95181347a",
+      "archive": "original/app/static/warroom.html",
+      "live_sha256": "3d7f19dbde97b23c000c018c5c96fb6b4009731c5a072506791975a72f00bec4",
+      "live_path_replaced": true
+    },
+    "app/static/coach.html": {
+      "sha256": "826b96f93a34725fbad9679c08a5e888eaf26467b74b5da3ac210f9fa44870a4",
+      "archive": "original/app/static/coach.html",
+      "live_sha256": "4057eb8d2859de1deda9f469fd7ab78fc64c670ba8943240b42457e040ad00f6",
+      "live_path_replaced": true
+    },
+    "app/static/replay_adapter.js": {
+      "sha256": "1a6e5f7c5b83a36afa6233b71a2b41fc096b2cfea5ccb5e55c9a9397fa857969",
+      "archive": "original/app/static/replay_adapter.js",
+      "live_sha256": "a747d82b4e9de25c7069f8a10f0e8c19d83031331e621c3d4d95266abba7daf2",
+      "live_path_replaced": true
+    },
+    "app/static/scenario_client.js": {
+      "sha256": "645b72e8ab58f48dbba960f1860cdae1b717a1625742de6a6601c403a94b498d",
+      "archive": "original/app/static/scenario_client.js",
+      "live_sha256": "af2ff5e18c1f2baa2442a1c94d9ca16afe57cf19dce0f37425ae1014108b8d43",
+      "live_path_replaced": true
+    },
+    "app/static/matches.js": {
+      "sha256": "f9340aeccee819971b1861ebd1ec18b3647d8a7a9982cd24ae554912c0acdf4f",
+      "archive": "original/app/static/matches.js",
+      "live_sha256": "3f3cac4caeeff60302d9fa4216d5475b63a6ac6779bd580f4bb0eea583843d36",
+      "live_path_replaced": true
+    },
+    "app/static/replay.html": {
+      "sha256": "bc4f20d093cb04c150cc60f0506bbdf05d6a357a28a35ae8fa80ab1fb175e71f",
+      "archive": "original/app/static/replay.html",
+      "live_sha256": "b9edfb9a1dfd8de203ba08165573152b4d6d75fc204e7f0ab1766e5a32d4eb2f",
+      "live_path_replaced": true
+    }
+  },
+  "additive_backend": {
+    "path": "v3/rton/empirical/product_readiness_060/workstation_app.py",
+    "sha256": "20f0475c28ad66896472455f7f1cdc4e167ef79378c8840bd90c019bd542013e",
+    "extends_pinned_path": "app/server.py"
+  },
+  "additive_integration_test": {
+    "path": "tests/test_workstation_060.py",
+    "sha256": "7c12c343f216722cdfab0f78fce2f8ddc4132db44b62510f54d15efa5e47ab64"
+  }
+}

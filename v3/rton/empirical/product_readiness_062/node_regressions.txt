@@ -1,0 +1,157 @@
+﻿TAP version 13
+# Subtest: Coach keeps the newest episode and scenario after out-of-order loads
+ok 1 - Coach keeps the newest episode and scenario after out-of-order loads
+  ---
+  duration_ms: 9.5349
+  type: 'test'
+  ...
+# Subtest: Coach disables questions while loading and discards stale query failures
+ok 2 - Coach disables questions while loading and discards stale query failures
+  ---
+  duration_ms: 2.9699
+  type: 'test'
+  ...
+# Subtest: Coach keeps its current failure visible and retries the selected context
+ok 3 - Coach keeps its current failure visible and retries the selected context
+  ---
+  duration_ms: 5.3207
+  type: 'test'
+  ...
+# Subtest: Coach marks an unavailable scenario and keeps the valid episode queryable
+ok 4 - Coach marks an unavailable scenario and keeps the valid episode queryable
+  ---
+  duration_ms: 2.6577
+  type: 'test'
+  ...
+# Subtest: Replay announces its empty catalog and keeps unavailable transport disabled
+ok 5 - Replay announces its empty catalog and keeps unavailable transport disabled
+  ---
+  duration_ms: 3.1742
+  type: 'test'
+  ...
+# Subtest: Replay recovers from catalog and episode failures and restores transport
+ok 6 - Replay recovers from catalog and episode failures and restores transport
+  ---
+  duration_ms: 4.3149
+  type: 'test'
+  ...
+# Subtest: Replay hides a partially rendered episode, surfaces the error and allows retry
+ok 7 - Replay hides a partially rendered episode, surfaces the error and allows retry
+  ---
+  duration_ms: 2.5269
+  type: 'test'
+  ...
+# Subtest: Replay renderer rejects a deferred drawing failure and clears progress
+ok 8 - Replay renderer rejects a deferred drawing failure and clears progress
+  ---
+  duration_ms: 40.8478
+  type: 'test'
+  ...
+# Subtest: Replay shortcut handlers step both ways and leave focused controls to the browser
+ok 9 - Replay shortcut handlers step both ways and leave focused controls to the browser
+  ---
+  duration_ms: 1.8566
+  type: 'test'
+  ...
+# Subtest: latest episode wins across out-of-order success and error
+ok 10 - latest episode wins across out-of-order success and error
+  ---
+  duration_ms: 9.6622
+  type: 'test'
+  ...
+# Subtest: switching episodes cancels the older scenario without persisting or redirecting
+ok 11 - switching episodes cancels the older scenario without persisting or redirecting
+  ---
+  duration_ms: 2.3946
+  type: 'test'
+  ...
+# Subtest: canonical horizon, signed delta, reachability and scenario label survive handoff
+ok 12 - canonical horizon, signed delta, reachability and scenario label survive handoff
+  ---
+  duration_ms: 4.2071
+  type: 'test'
+  ...
+# Subtest: late rejection leaves a useful error and keeps actions disabled until a new episode loads
+ok 13 - late rejection leaves a useful error and keeps actions disabled until a new episode loads
+  ---
+  duration_ms: 1.8164
+  type: 'test'
+  ...
+# Subtest: empty catalog disables unavailable controls and announces the empty state
+ok 14 - empty catalog disables unavailable controls and announces the empty state
+  ---
+  duration_ms: 1.3539
+  type: 'test'
+  ...
+# Subtest: catalog selects the requested moment and a wrong episode response stays unavailable
+ok 15 - catalog selects the requested moment and a wrong episode response stays unavailable
+  ---
+  duration_ms: 3.5297
+  type: 'test'
+  ...
+# Subtest: invalid horizon and wrong scenario provenance leave evaluation recoverable
+ok 16 - invalid horizon and wrong scenario provenance leave evaluation recoverable
+  ---
+  duration_ms: 2.4734
+  type: 'test'
+  ...
+# Subtest: scenario client preserves frame callers and bounds a seconds selection to the real episode
+ok 17 - scenario client preserves frame callers and bounds a seconds selection to the real episode
+  ---
+  duration_ms: 0.6761
+  type: 'test'
+  ...
+# Subtest: scenario descriptions preserve the distinction between observed, illustration and simulation
+ok 18 - scenario descriptions preserve the distinction between observed, illustration and simulation
+  ---
+  duration_ms: 0.309
+  type: 'test'
+  ...
+# Subtest: SkillCornerReplayCore provides shared coordinate transform, pitch rendering, Voronoi, and canonical adapter
+ok 19 - SkillCornerReplayCore provides shared coordinate transform, pitch rendering, Voronoi, and canonical adapter
+  ---
+  duration_ms: 3.3522
+  type: 'test'
+  ...
+# Subtest: TempoPitchReplay uses SkillCornerReplayCore, supports activeScenario coords, and resets cross-episode state
+ok 20 - TempoPitchReplay uses SkillCornerReplayCore, supports activeScenario coords, and resets cross-episode state
+  ---
+  duration_ms: 6.0526
+  type: 'test'
+  ...
+# Init workstation failed: Error: HTTP 503
+#     at initWorkstation (evalmachine.<anonymous>:1473:26)
+# Subtest: Match Center integration removes floating experimental banner, integrates SkillCorner transport, and prevents double loops
+ok 21 - Match Center integration removes floating experimental banner, integrates SkillCorner transport, and prevents double loops
+  ---
+  duration_ms: 25.7856
+  type: 'test'
+  ...
+# Subtest: Match Center empty catalog and 503 failure recover cleanly via matchesRetryBtn
+ok 22 - Match Center empty catalog and 503 failure recover cleanly via matchesRetryBtn
+  ---
+  duration_ms: 11.8038
+  type: 'test'
+  ...
+# Subtest: SkillCornerReplayCore derives data-driven FPS without inventing missing samples or ball data
+ok 23 - SkillCornerReplayCore derives data-driven FPS without inventing missing samples or ball data
+  ---
+  duration_ms: 0.392
+  type: 'test'
+  ...
+# Subtest: SkillCornerReplayCore drawing primitives, Voronoi space-control, and TempoPitchReplay draw cycle execute cleanly
+ok 24 - SkillCornerReplayCore drawing primitives, Voronoi space-control, and TempoPitchReplay draw cycle execute cleanly
+  ---
+  duration_ms: 7.083
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156.2061
+Dossier retains the API scenario identity and horizon.

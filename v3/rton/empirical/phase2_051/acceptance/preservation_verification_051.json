@@ -1,0 +1,15 @@
+﻿{
+  "status": "PASS",
+  "head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "protected_code_protocol_hashes": 91,
+  "old_acceptance_seal": {
+    "status": "PASS",
+    "marker_status": "READY",
+    "marker_sha256": "52c81d8d3ac34ef66567f26f475bf1474531f2e13c7ff541c00b8859a500acba",
+    "files_checked": 50,
+    "mismatches": [],
+    "stable": true
+  },
+  "tracked_differences": 0,
+  "historical_payloads_opened": 0
+}

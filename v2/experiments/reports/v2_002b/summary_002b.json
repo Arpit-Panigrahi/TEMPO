@@ -1,0 +1,897 @@
+{
+  "experiment_id": "V2_002B_001",
+  "ticket": "V2-002B",
+  "output_class": "ASSUMPTION_CONDITIONAL",
+  "claim_status": "exploratory",
+  "raw_hashes_unchanged_after_run": true,
+  "v2_002a_artifacts_unchanged": true,
+  "runtime_s": 299.994,
+  "peak_memory_bytes": 545783808,
+  "per_match": {
+    "metrica_game_1": {
+      "match_id": "metrica_game_1",
+      "provider": "metrica",
+      "runtime_s": 4.521,
+      "grid_spec": {
+        "step_m": 5.0,
+        "nx": 22,
+        "ny": 15,
+        "total_grid_points": 330
+      },
+      "scalar_oracle_parity_check": {
+        "anchor_index": 4500,
+        "max_abs_err_s": 3.552713678800501e-15,
+        "status": "PASS"
+      },
+      "all_tracking_eligible": {
+        "velocity_aware": {
+          "candidate_anchors_002a_eligible": 617,
+          "evaluated_valid_count": 617,
+          "unavailable_count": 0,
+          "unavailable_reason_counts": {},
+          "velocity_missing_slot_sum": {
+            "home": 0,
+            "away": 0
+          },
+          "over_vmax_excluded_slot_sum": {
+            "home": 359,
+            "away": 378
+          },
+          "eligible_player_count": {
+            "home": {
+              "count": 617,
+              "median": 11.0,
+              "q25": 10.0,
+              "q75": 11.0,
+              "iqr": 1.0,
+              "min": 4.0,
+              "max": 11.0
+            },
+            "away": {
+              "count": 617,
+              "median": 11.0,
+              "q25": 10.0,
+              "q75": 11.0,
+              "iqr": 1.0,
+              "min": 4.0,
+              "max": 11.0
+            }
+          },
+          "ball_margin_s": {
+            "count": 617,
+            "median": -0.0381,
+            "q25": -0.7624,
+            "q75": 0.6362,
+            "iqr": 1.3986,
+            "min": -5.7851,
+            "max": 9.6217
+          },
+          "grid_home_earlier_fraction": {
+            "count": 617,
+            "median": 0.4879,
+            "q25": 0.3394,
+            "q75": 0.6242,
+            "iqr": 0.2848,
+            "min": 0.1333,
+            "max": 0.8848
+          },
+          "grid_away_earlier_fraction": {
+            "count": 617,
+            "median": 0.5091,
+            "q25": 0.3758,
+            "q75": 0.6576,
+            "iqr": 0.2818,
+            "min": 0.1152,
+            "max": 0.8667
+          }
+        },
+        "position_only": {
+          "candidate_anchors_002a_eligible": 617,
+          "evaluated_valid_count": 617,
+          "unavailable_count": 0,
+          "unavailable_reason_counts": {},
+          "velocity_missing_slot_sum": {
+            "home": 0,
+            "away": 0
+          },
+          "over_vmax_excluded_slot_sum": {
+            "home": 0,
+            "away": 0
+          },
+          "eligible_player_count": {
+            "home": {
+              "count": 617,
+              "median": 11.0,
+              "q25": 11.0,
+              "q75": 11.0,
+              "iqr": 0.0,
+              "min": 11.0,
+              "max": 11.0
+            },
+            "away": {
+              "count": 617,
+              "median": 11.0,
+              "q25": 11.0,
+              "q75": 11.0,
+              "iqr": 0.0,
+              "min": 11.0,
+              "max": 11.0
+            }
+          },
+          "ball_margin_s": {
+            "count": 617,
+            "median": 0.0098,
+            "q25": -0.6712,
+            "q75": 0.827,
+            "iqr": 1.4983,
+            "min": -4.6966,
+            "max": 9.6325
+          },
+          "grid_home_earlier_fraction": {
+            "count": 617,
+            "median": 0.497,
+            "q25": 0.3424,
+            "q75": 0.6333,
+            "iqr": 0.2909,
+            "min": 0.1394,
+            "max": 0.9061
+          },
+          "grid_away_earlier_fraction": {
+            "count": 617,
+            "median": 0.503,
+            "q25": 0.3667,
+            "q75": 0.6545,
+            "iqr": 0.2879,
+            "min": 0.0939,
+            "max": 0.8606
+          }
+        }
+      },
+      "active_ball_only": null,
+      "pilot_parameter_sensitivity": [
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.3,
+          "v_max_mps": 4.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 15,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.1333,
+            "q25": -0.9184,
+            "q75": 0.9368,
+            "iqr": 1.8552,
+            "min": -1.4373,
+            "max": 4.9658
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4258,
+            "q25": 0.2689,
+            "q75": 0.6045,
+            "iqr": 0.3356,
+            "min": 0.1455,
+            "max": 0.8
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.3,
+          "v_max_mps": 5.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 5,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.1066,
+            "q25": -0.8023,
+            "q75": 0.7494,
+            "iqr": 1.5517,
+            "min": -1.1498,
+            "max": 3.9726
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4136,
+            "q25": 0.2674,
+            "q75": 0.5955,
+            "iqr": 0.328,
+            "min": 0.1455,
+            "max": 0.8303
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.3,
+          "v_max_mps": 7.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 0,
+          "ball_margin_s": {
+            "count": 12,
+            "median": 0.1013,
+            "q25": -0.242,
+            "q75": 0.5353,
+            "iqr": 0.7773,
+            "min": -0.8213,
+            "max": 2.8376
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4106,
+            "q25": 0.2735,
+            "q75": 0.6023,
+            "iqr": 0.3288,
+            "min": 0.1455,
+            "max": 0.8303
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.7,
+          "v_max_mps": 4.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 15,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.0497,
+            "q25": -0.8616,
+            "q75": 0.8645,
+            "iqr": 1.7261,
+            "min": -1.4426,
+            "max": 4.8307
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4394,
+            "q25": 0.2886,
+            "q75": 0.6114,
+            "iqr": 0.3227,
+            "min": 0.1515,
+            "max": 0.7879
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.7,
+          "v_max_mps": 5.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 5,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.0397,
+            "q25": -0.7347,
+            "q75": 0.6916,
+            "iqr": 1.4263,
+            "min": -1.1541,
+            "max": 3.8645
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4242,
+            "q25": 0.2871,
+            "q75": 0.6,
+            "iqr": 0.3129,
+            "min": 0.1515,
+            "max": 0.8121
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.7,
+          "v_max_mps": 7.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 0,
+          "ball_margin_s": {
+            "count": 12,
+            "median": 0.1562,
+            "q25": -0.2726,
+            "q75": 0.6143,
+            "iqr": 0.8869,
+            "min": -0.8243,
+            "max": 2.7604
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4197,
+            "q25": 0.2924,
+            "q75": 0.6091,
+            "iqr": 0.3167,
+            "min": 0.1515,
+            "max": 0.8121
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 1.0,
+          "v_max_mps": 4.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 15,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.0022,
+            "q25": -0.8182,
+            "q75": 0.6222,
+            "iqr": 1.4404,
+            "min": -1.4469,
+            "max": 4.7313
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4515,
+            "q25": 0.2818,
+            "q75": 0.6235,
+            "iqr": 0.3417,
+            "min": 0.1606,
+            "max": 0.7879
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 1.0,
+          "v_max_mps": 5.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 5,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.0018,
+            "q25": -0.681,
+            "q75": 0.4978,
+            "iqr": 1.1788,
+            "min": -1.1575,
+            "max": 3.785
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4303,
+            "q25": 0.2818,
+            "q75": 0.6167,
+            "iqr": 0.3348,
+            "min": 0.1606,
+            "max": 0.8061
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 1.0,
+          "v_max_mps": 7.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 0,
+          "ball_margin_s": {
+            "count": 12,
+            "median": 0.2402,
+            "q25": -0.2568,
+            "q75": 0.562,
+            "iqr": 0.8188,
+            "min": -0.8268,
+            "max": 2.7036
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4303,
+            "q25": 0.2818,
+            "q75": 0.6235,
+            "iqr": 0.3417,
+            "min": 0.1606,
+            "max": 0.8061
+          }
+        }
+      ],
+      "artifacts": {
+        "arrival_anchors": "v2/experiments/reports/v2_002b/metrica_arrival_anchors.jsonl",
+        "pilot_grids_npz": "v2/experiments/reports/v2_002b/metrica_pilot_grids.npz"
+      }
+    },
+    "DFL-MAT-J03WMX": {
+      "match_id": "DFL-MAT-J03WMX",
+      "provider": "idsse",
+      "runtime_s": 8.555,
+      "grid_spec": {
+        "step_m": 5.0,
+        "nx": 22,
+        "ny": 15,
+        "total_grid_points": 330
+      },
+      "scalar_oracle_parity_check": {
+        "anchor_index": 19500,
+        "max_abs_err_s": 2.6645352591003757e-15,
+        "status": "PASS"
+      },
+      "all_tracking_eligible": {
+        "velocity_aware": {
+          "candidate_anchors_002a_eligible": 1167,
+          "evaluated_valid_count": 1167,
+          "unavailable_count": 0,
+          "unavailable_reason_counts": {},
+          "velocity_missing_slot_sum": {
+            "home": 0,
+            "away": 0
+          },
+          "over_vmax_excluded_slot_sum": {
+            "home": 484,
+            "away": 454
+          },
+          "eligible_player_count": {
+            "home": {
+              "count": 1167,
+              "median": 11.0,
+              "q25": 11.0,
+              "q75": 11.0,
+              "iqr": 0.0,
+              "min": 3.0,
+              "max": 11.0
+            },
+            "away": {
+              "count": 1167,
+              "median": 11.0,
+              "q25": 11.0,
+              "q75": 11.0,
+              "iqr": 0.0,
+              "min": 4.0,
+              "max": 11.0
+            }
+          },
+          "ball_margin_s": {
+            "count": 1167,
+            "median": 0.0549,
+            "q25": -0.7068,
+            "q75": 0.9144,
+            "iqr": 1.6212,
+            "min": -8.8951,
+            "max": 10.1908
+          },
+          "grid_home_earlier_fraction": {
+            "count": 1167,
+            "median": 0.4879,
+            "q25": 0.3697,
+            "q75": 0.6182,
+            "iqr": 0.2485,
+            "min": 0.0515,
+            "max": 0.9697
+          },
+          "grid_away_earlier_fraction": {
+            "count": 1167,
+            "median": 0.5121,
+            "q25": 0.3818,
+            "q75": 0.6303,
+            "iqr": 0.2485,
+            "min": 0.0303,
+            "max": 0.9485
+          }
+        },
+        "position_only": {
+          "candidate_anchors_002a_eligible": 1167,
+          "evaluated_valid_count": 1167,
+          "unavailable_count": 0,
+          "unavailable_reason_counts": {},
+          "velocity_missing_slot_sum": {
+            "home": 0,
+            "away": 0
+          },
+          "over_vmax_excluded_slot_sum": {
+            "home": 0,
+            "away": 0
+          },
+          "eligible_player_count": {
+            "home": {
+              "count": 1167,
+              "median": 11.0,
+              "q25": 11.0,
+              "q75": 11.0,
+              "iqr": 0.0,
+              "min": 11.0,
+              "max": 11.0
+            },
+            "away": {
+              "count": 1167,
+              "median": 11.0,
+              "q25": 11.0,
+              "q75": 11.0,
+              "iqr": 0.0,
+              "min": 11.0,
+              "max": 11.0
+            }
+          },
+          "ball_margin_s": {
+            "count": 1167,
+            "median": 0.0014,
+            "q25": -0.6857,
+            "q75": 0.781,
+            "iqr": 1.4667,
+            "min": -8.6727,
+            "max": 10.2453
+          },
+          "grid_home_earlier_fraction": {
+            "count": 1167,
+            "median": 0.4879,
+            "q25": 0.3667,
+            "q75": 0.6182,
+            "iqr": 0.2515,
+            "min": 0.0545,
+            "max": 0.9606
+          },
+          "grid_away_earlier_fraction": {
+            "count": 1167,
+            "median": 0.5121,
+            "q25": 0.3818,
+            "q75": 0.6333,
+            "iqr": 0.2515,
+            "min": 0.0394,
+            "max": 0.9455
+          }
+        }
+      },
+      "active_ball_only": {
+        "velocity_aware": {
+          "candidate_anchors_002a_eligible": 690,
+          "evaluated_valid_count": 690,
+          "unavailable_count": 0,
+          "unavailable_reason_counts": {},
+          "velocity_missing_slot_sum": {
+            "home": 0,
+            "away": 0
+          },
+          "over_vmax_excluded_slot_sum": {
+            "home": 464,
+            "away": 435
+          },
+          "eligible_player_count": {
+            "home": {
+              "count": 690,
+              "median": 11.0,
+              "q25": 10.0,
+              "q75": 11.0,
+              "iqr": 1.0,
+              "min": 3.0,
+              "max": 11.0
+            },
+            "away": {
+              "count": 690,
+              "median": 11.0,
+              "q25": 10.0,
+              "q75": 11.0,
+              "iqr": 1.0,
+              "min": 4.0,
+              "max": 11.0
+            }
+          },
+          "ball_margin_s": {
+            "count": 690,
+            "median": -0.0276,
+            "q25": -0.716,
+            "q75": 0.5581,
+            "iqr": 1.274,
+            "min": -5.4207,
+            "max": 4.9961
+          },
+          "grid_home_earlier_fraction": {
+            "count": 690,
+            "median": 0.4636,
+            "q25": 0.3667,
+            "q75": 0.5758,
+            "iqr": 0.2091,
+            "min": 0.0879,
+            "max": 0.9545
+          },
+          "grid_away_earlier_fraction": {
+            "count": 690,
+            "median": 0.5364,
+            "q25": 0.4242,
+            "q75": 0.6333,
+            "iqr": 0.2091,
+            "min": 0.0455,
+            "max": 0.9121
+          }
+        },
+        "position_only": {
+          "candidate_anchors_002a_eligible": 690,
+          "evaluated_valid_count": 690,
+          "unavailable_count": 0,
+          "unavailable_reason_counts": {},
+          "velocity_missing_slot_sum": {
+            "home": 0,
+            "away": 0
+          },
+          "over_vmax_excluded_slot_sum": {
+            "home": 0,
+            "away": 0
+          },
+          "eligible_player_count": {
+            "home": {
+              "count": 690,
+              "median": 11.0,
+              "q25": 11.0,
+              "q75": 11.0,
+              "iqr": 0.0,
+              "min": 11.0,
+              "max": 11.0
+            },
+            "away": {
+              "count": 690,
+              "median": 11.0,
+              "q25": 11.0,
+              "q75": 11.0,
+              "iqr": 0.0,
+              "min": 11.0,
+              "max": 11.0
+            }
+          },
+          "ball_margin_s": {
+            "count": 690,
+            "median": -0.1084,
+            "q25": -0.6881,
+            "q75": 0.5201,
+            "iqr": 1.2082,
+            "min": -5.474,
+            "max": 5.1686
+          },
+          "grid_home_earlier_fraction": {
+            "count": 690,
+            "median": 0.4697,
+            "q25": 0.3636,
+            "q75": 0.5841,
+            "iqr": 0.2205,
+            "min": 0.0697,
+            "max": 0.9485
+          },
+          "grid_away_earlier_fraction": {
+            "count": 690,
+            "median": 0.5303,
+            "q25": 0.4159,
+            "q75": 0.6364,
+            "iqr": 0.2205,
+            "min": 0.0515,
+            "max": 0.9303
+          }
+        }
+      },
+      "pilot_parameter_sensitivity": [
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.3,
+          "v_max_mps": 4.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 33,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.1862,
+            "q25": -0.7298,
+            "q75": 0.2908,
+            "iqr": 1.0206,
+            "min": -4.201,
+            "max": 6.6453
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.3955,
+            "q25": 0.322,
+            "q75": 0.4485,
+            "iqr": 0.1265,
+            "min": 0.0909,
+            "max": 0.5909
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.3,
+          "v_max_mps": 5.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 11,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.1489,
+            "q25": -1.8327,
+            "q75": 0.2326,
+            "iqr": 2.0653,
+            "min": -3.3608,
+            "max": 3.7985
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.3894,
+            "q25": 0.3258,
+            "q75": 0.4879,
+            "iqr": 0.1621,
+            "min": 0.0909,
+            "max": 0.5909
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.3,
+          "v_max_mps": 7.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 1,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.0567,
+            "q25": -0.4207,
+            "q75": 0.4418,
+            "iqr": 0.8625,
+            "min": -1.2052,
+            "max": 2.7132
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4136,
+            "q25": 0.3258,
+            "q75": 0.4652,
+            "iqr": 0.1394,
+            "min": 0.0909,
+            "max": 0.5909
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.7,
+          "v_max_mps": 4.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 33,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.0619,
+            "q25": -0.8635,
+            "q75": 0.5265,
+            "iqr": 1.39,
+            "min": -3.922,
+            "max": 6.5982
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4061,
+            "q25": 0.3189,
+            "q75": 0.4538,
+            "iqr": 0.1348,
+            "min": 0.0939,
+            "max": 0.5909
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.7,
+          "v_max_mps": 5.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 11,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.0495,
+            "q25": -1.2442,
+            "q75": 0.4212,
+            "iqr": 1.6654,
+            "min": -3.1376,
+            "max": 3.6948
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.397,
+            "q25": 0.3121,
+            "q75": 0.4909,
+            "iqr": 0.1788,
+            "min": 0.0939,
+            "max": 0.597
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 0.7,
+          "v_max_mps": 7.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 1,
+          "ball_margin_s": {
+            "count": 12,
+            "median": 0.0002,
+            "q25": -0.2732,
+            "q75": 0.4743,
+            "iqr": 0.7475,
+            "min": -0.816,
+            "max": 2.6391
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4061,
+            "q25": 0.3439,
+            "q75": 0.4727,
+            "iqr": 0.1288,
+            "min": 0.0939,
+            "max": 0.597
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 1.0,
+          "v_max_mps": 4.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 33,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.063,
+            "q25": -0.9997,
+            "q75": 0.6314,
+            "iqr": 1.6311,
+            "min": -3.7206,
+            "max": 6.4138
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.3909,
+            "q25": 0.3197,
+            "q75": 0.45,
+            "iqr": 0.1303,
+            "min": 0.0697,
+            "max": 0.5909
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 1.0,
+          "v_max_mps": 5.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 11,
+          "ball_margin_s": {
+            "count": 12,
+            "median": -0.0504,
+            "q25": -0.8357,
+            "q75": 0.5051,
+            "iqr": 1.3408,
+            "min": -2.9765,
+            "max": 3.5134
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4015,
+            "q25": 0.3144,
+            "q75": 0.4742,
+            "iqr": 0.1598,
+            "min": 0.0697,
+            "max": 0.6
+          }
+        },
+        {
+          "velocity_mode": "velocity_aware",
+          "tau_s": 1.0,
+          "v_max_mps": 7.0,
+          "pilot_anchors": 12,
+          "valid_anchors": 12,
+          "over_vmax_exclusions_sum": 1,
+          "ball_margin_s": {
+            "count": 12,
+            "median": 0.0466,
+            "q25": -0.1957,
+            "q75": 0.4152,
+            "iqr": 0.611,
+            "min": -0.6271,
+            "max": 2.5096
+          },
+          "home_earlier_grid_fraction": {
+            "count": 12,
+            "median": 0.4061,
+            "q25": 0.3417,
+            "q75": 0.4561,
+            "iqr": 0.1144,
+            "min": 0.0697,
+            "max": 0.6
+          }
+        }
+      ],
+      "artifacts": {
+        "arrival_anchors": "v2/experiments/reports/v2_002b/idsse_arrival_anchors.jsonl",
+        "pilot_grids_npz": "v2/experiments/reports/v2_002b/idsse_pilot_grids.npz"
+      }
+    }
+  }
+}

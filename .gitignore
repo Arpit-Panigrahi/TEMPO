@@ -50,3 +50,52 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# AI & Agent Caches
+.gemini/
+.claude/
+.agent/
+
+# Secrets, Environment Files & Keys (Zero Leakage)
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.cert
+*.crt
+
+# Raw match XMLs & large >100 MiB NPZ data caches
+DFL_*_DFL-MAT-J03WMX.xml
+v2/experiments/reports/v2_001c/cache/
+v2/experiments/reports/v2_001e_r1/cache/
+v2/runtime/cache/
+
+# Pytest temporary basetemp scratch directories
+**/_tmp_*/
+v2/experiments/reports/v2_001b/rton_phase1_041_v2_regression/
+
+# Local snapshot data artifacts
+*.npz
+*.sqlite
+/v3/rton/empirical/phase1_042/runtime/dense_unique_holder_042/report.json
+
+
+# Local agent and experiment artifacts
+**/_worker_scratch/
+/v2/experiments/**/tmp/
+/v2/experiments/**/final_tmp/
+/v3/rton/**/tmp/
+/v3/rton/**/final_tmp/
+*.sqlite3
+*.db
+/v3/rton/empirical/phase2_058/acceptance/pilot_run_058/02a5e160db9ccb580a453d92ca84ef11c0088a14d4caec6af23b31128f8c6f35/tactics.journal
+/v3/rton/empirical/phase2_058/acceptance/pilot_run_058/05aced2355c60a48b79396cfbeb710abad08d984a334260863f5e919d2b404c8/tactics.journal
+/v3/rton/empirical/phase2_058/acceptance/pilot_run_058/075374309ac13e7b61c3ed1aed24894eac7cf8c1bc04533b14b2ad7750c76a96/tactics.journal
+
+/.agents/
+/.agent/
+/.claude/
+/.gemini/
+/.impeccable/

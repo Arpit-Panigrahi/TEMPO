@@ -1,0 +1,38 @@
+{
+  "schema_version": "rton.empirical.model_ready.v050",
+  "status": "READY",
+  "readiness_scope": "synthetic_verified_model_and_conditional_admission_preparation",
+  "real_pilot_status": "BLOCKED",
+  "real_blocker": "Independent source and measurement-provenance admission pending; zero real payload reads",
+  "formal_phase1_status": "NO_GO_PENDING_OWNER_PRESERVATION_APPROVAL",
+  "observed_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "module": "v3.rton.empirical.phase2_050.model.model_050",
+  "api": [
+    "validate_prefix(prefix, source) -> ValidatedPrefix",
+    "build_bundle(validated, horizon_s, *, max_candidates=64, checkpoint=None) -> ProposalBundle",
+    "approval_payload(bundle, *, expires_at, issued_at, max_pair_checks=576, max_block_checks=1152) -> str",
+    "evaluate(bundle, approval_json, *, trusted_approval_sha256, now, checkpoint=None, emit=None) -> dict"
+  ],
+  "tests": {
+    "red_collection_exit": 1,
+    "direct_exit": 0,
+    "direct_passed": 23,
+    "direct_elapsed_s": 61.99,
+    "traced_pytest_exit": 0,
+    "trace_runner_exit": 0
+  },
+  "line_coverage_percent": 94.37609841827768,
+  "coverage_scope": [
+    "model_050.py",
+    "enumeration_050.py"
+  ],
+  "sha256": {
+    "coverage_050.json": "0b4835f750315d62bc36526638b915bbad2f5811d5efba1f79e38cd1fa6d4b0e",
+    "DELIVERY_MODEL_050.md": "07dcf9f3614c0a3e6f25d5b00ffaeb601a68c5b45f82af4adb2fbbe49c2421e8",
+    "enumeration_050.py": "4d39ddc6c09e434790064eadff5aeafe14d4c15f7d551b3242875527cb1c5be3",
+    "model_050.py": "b9b3ab5a07e1ad5ea691e0b40ca7f350eaa8349295d6208188a43d60172cdbfb",
+    "MODEL_CONTRACT_050.md": "78eda1d4fc69b195c2a9720a7f777a2b9ee79c00bf38869e6980282080b25cc9",
+    "test_model_050.py": "e57c90c0205a7384b82e688ecc2d74859ea77c2d0499ec345d7463279518c024",
+    "verify_050.py": "ae6bc8b81c4e4a1bfa78dfe38393182fdbda3fc0df635379959717d9240dadbb"
+  }
+}

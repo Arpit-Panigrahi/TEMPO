@@ -1,0 +1,27 @@
+# TEMPO Lead Progress Record — R21/058
+
+- **Active Phase:** `R21/058 Phase 2 PASS — Stopped at Phase 4/5 Genuine Owner Decision Boundary`
+- **Lead Model:** Antigravity (`gemini-4-hydrogen`, high)
+- **Git HEAD:** `0d60361e9eec379898cbb2bb67270901d7c1c41c` (0 historical code/protocol mismatches across 91 checked files; `phase1_gate_sha256: d46dd08acf58a5ecab3a458901f3d1c9186445a19ee6101245623df21f6c6ab4`; all `phase2_057` seals untouched).
+
+## Task & Review Ledger
+
+1. `8e5370ef-3876-4efb-a0e4-f2d2383797f2` (`antigravity` / `gemini-4-hydrogen`, implementation): Implemented `v3/rton/empirical/phase2_058/runtime/{__init__.py, approval_058.py, responder_058.py, test_handshake_058.py}` diagnosing and fixing the Windows `[Errno 13] Permission denied` exchange open/replace race while reusing `proposal_051.approve_request` without ACL/permission changes.
+2. `4d25875b-38d2-4be7-afeb-d67d5694e2f8` (`antigravity` / `gemini-4-hydrogen`, implementation): Implemented `v3/rton/empirical/phase2_058/pilot/{__init__.py, admission_058.py, worker_058.py, runner_058.py, cli_058.py, test_pilot_058.py}` for the 9-rank additive continuation preserving R20 rank 0 (`000edf7f...`) intact.
+3. `27838f2f-7e7f-4c11-8a41-a61e8c544865` (`codex` / `gpt-6.2-sol`, independent code/protocol review): Flagged 2 HIGH (`runner_058` independent R20 pins + checkpoint/forecast matching, `responder_058` `replace` retry & read error isolation), 3 MEDIUM (budget exhaustion unstarted tail, `worker_058` selection rejection, `approval_058` post-read checkpoint), and 1 LOW (`test_pilot_058` real `worker_058` posthoc test). All remediated before live continuation.
+4. `verify_058.py` (`task-213`): **22 / 22 targeted tests passed (`exit 0`)**, **727 / 786 lines (92.49%)** combined parent + Win32 Job child line coverage (`approval_058.py` 100.0%, `responder_058.py` 94.81%, `admission_058.py` 90.48%, `cli_058.py` 97.83%, `runner_058.py` 91.72%, `worker_058.py` 86.57%).
+5. `run_pilot_058.py` (`task-228`): Sealed `CONTINUATION_PROTOCOL_058.json` (`960d9a2c...`), `SOURCE_ADMISSION_058.json`, `ACCESS_TACTICS_058.json`, and executed live D responder + C tactics continuation (`cli_exit=0`, `responder_exit=0`, `ONLINE_SEALED`, `online_sha256: 21f3b3ca...`). **9 / 10** primaries completed all 3 horizons (`9 / 10` nonempty-complete per `runner_051` semantics; per-horizon nonempty counts `2/5: 0/9`, `1/1: 2/9`, `2/1: 9/9`; `27 / 27` approvals, `0` rejections, `0` retries, `0` reserve promotions, `109.180 s` continuation + `1.811 s` R20 rank 0).
+6. `run_posthoc_058.py`: `POSTHOC_SEALED` (`cli_exit=0`, `posthoc_sha256: da684b67...`, `30 / 30` windows, `0` missing time/player slots, `3.924 s` wall time).
+7. `301b1890-501c-442f-8e5f-8fdebc4377e0` (`codex` / `gpt-6.2-sol`, independent gate audit): Verified all 27 evidence hashes, 10 code hashes, 8 prior R20 hashes, rank-0 preservation, metric reconciliation, and log sanitization; noted `complete_nonempty_three_horizon_primaries=9` uses `runner_051` (`any` horizon nonempty) while per-horizon counts are `2/5: 0/9`, `1/1: 2/9`, `2/1: 9/9`. Clarified in `DELIVERY_PHASE2_058.md` and re-sealed `Phase2_GATE_058.json` (`8c139042...`) + `READY_058.json` (`9c1b296d...`).
+
+## Phase 3–5 Sequential Gate Assessment
+
+- **Phase 3 (Tactical Intelligence — `src/tempo/{analytics,tactical,causal,sim}`, `docs/{SPATIAL_ENGINE,TACTICAL_STATE,DOMINO_PROSPECTIVE,SCENARIO_API,PHYSICS_SIMULATION,MULTI_AGENT_SIM}_CONTRACT.md`):**
+  - Existing CPU/Metrica/synthetic engineering contracts and test suites (`test_spatial_engine.py`, `test_tactical_state.py`, `test_tactical_graph.py`, `test_prospective_domino.py`, `test_scenario_api.py`, `test_physics_sim.py`, `test_multi_agent_sim.py`) **PASS** cleanly.
+  - **RTON Scope Limit:** No separate RTON `phase3_*` spec exists in `v3/rton/`; extending tactical intelligence onto `DFL-MAT-J03WMX` events/metadata or additional matches requires explicit new owner source/data authorization.
+- **Phase 4 (Industrial Workstation — `app/`, `docs/{WORKSTATION_ACCEPTANCE,FRONTEND_ACCEPTANCE,PITCH_REPLAY_ACCEPTANCE}.md`):**
+  - Existing engineering/integration suites (`test_frontend_industrial.py`, `test_pitch_replay.py`, `test_skillcorner_replay.py`, and standalone `test_workstation_integration.py` `4 passed` in `47.29s`) **PASS** locally on CPU.
+  - **Genuine Owner Decision Required:** `docs/PITCH_REPLAY_ACCEPTANCE.md` records `Status: Run 11 rejected by owner; historical test evidence below is not visual acceptance. Additive SkillCorner preview pending owner approval.` Also `playwright` (`U6`) is absent offline. Owner visual acceptance of `/matches` vs `/replay` is required before claiming Phase 4 final visual acceptance.
+- **Phase 5 (Scientific Benchmarking — `src/tempo/eval/`, `src/tempo/sim/trajectory_benchmark.py`, `docs/{PREDICTIVE_EVAL_CONTRACT,RESEARCH_GAP_AND_METHODS}.md`):**
+  - Engineering harness & synthetic benchmark suites (`test_predictive_eval.py`, `test_research_benchmarks.py`) **PASS**.
+  - **Genuine Data / Owner Decision Required:** Empirical calibration (`shot_probability`, `conditional_xg`, empirical Domino precision/recall, multi-match cluster bootstrap CIs) remains formally **`BLOCKED_SINGLE_EMPIRICAL_MATCH`** (`unavailable_insufficient_independent_labels`) until the owner supplies `>= 10` licensed tracking+event matches and independent expert tactical annotations (`>= 3` analysts, Krippendorff's `alpha >= 0.75`).

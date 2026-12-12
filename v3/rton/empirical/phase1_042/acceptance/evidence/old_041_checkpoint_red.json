@@ -1,0 +1,35 @@
+{
+  "contract_emitted_count": 47,
+  "contract_translated_by_041_worker_count": 0,
+  "live_evaluation_state": "GENERATED_UNEVALUATED",
+  "live_horizon_status": "INCOMPLETE_RESOURCE_CAP",
+  "live_matrix_parity": {
+    "baseline_blocks_attempted": 0,
+    "baseline_blocks_unfinished": 999,
+    "baseline_pairs_attempted": 0,
+    "certified_capped_pairs": 576,
+    "certified_pairs_checked": 0,
+    "certified_pairs_unfinished": 576,
+    "expected_relaxed_blocks": 999,
+    "expected_scheduled_pairs": 576,
+    "plan_count": 64,
+    "plan_ids_identical_and_ordered": true,
+    "world_count": 9,
+    "world_ids_identical_and_ordered": true
+  },
+  "live_observed_resources": {
+    "anchor_walltime_s": 5.020482299965806,
+    "cap_reason": "PER_ANCHOR_WALLTIME_CAP_EXCEEDED",
+    "job_active_processes_at_exit": 0,
+    "terminated_by_watchdog": true
+  },
+  "live_plan_universe_complete": true,
+  "live_run_status": "INCOMPLETE_RESOURCE_CAP",
+  "live_stage_timings_s": {
+    "stage2_worlds_and_translation": 0.07549230009317398,
+    "stage3_candidates": 1.613064800039865,
+    "stage4_admission": 0.11948979995213449
+  },
+  "red_confirmed": true,
+  "reproduced_old_041_red": true
+}

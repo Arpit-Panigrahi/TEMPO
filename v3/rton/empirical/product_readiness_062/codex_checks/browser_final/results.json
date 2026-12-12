@@ -1,0 +1,54 @@
+{
+  "mode": "after",
+  "browser": "Chrome/158.0.8127.108",
+  "scenario_id": "scn_19266319fe615d812f4640f1",
+  "horizon_frames": 50,
+  "matches_state": {
+    "hasUpstreamLink": false,
+    "usesSharedEngine": true,
+    "episodeId": "ep_02_goal_player10",
+    "frame": 129,
+    "scenarioId": "scn_19266319fe615d812f4640f1",
+    "horizonFrames": 50,
+    "clockText": "00:18.0",
+    "hudClockText": "00:18.0",
+    "hudMetaText": "Period 2 \u00b7 Frame 449",
+    "frameLabel": "Frame 129 / 281",
+    "sportscodeHref": "/api/export/sportscode/ep_02_goal_player10?scenario_id=scn_19266319fe615d812f4640f1",
+    "focusedReplayHref": "/replay?episode=ep_02_goal_player10&frame=129"
+  },
+  "matches_attacking_teams": [
+    "Away",
+    "Home"
+  ],
+  "replay_attacking_teams": [
+    "Away",
+    "Home"
+  ],
+  "narrow_layout": {
+    "warroom": {
+      "viewport": 390,
+      "scroll_width": 383,
+      "selector_visible": true
+    },
+    "coach": {
+      "viewport": 390,
+      "scroll_width": 383,
+      "selector_visible": true
+    },
+    "matches": {
+      "viewport": 390,
+      "scroll_width": 383,
+      "selector_visible": true
+    },
+    "replay": {
+      "viewport": 390,
+      "scroll_width": 390,
+      "selector_visible": true
+    }
+  },
+  "matches_empty_and_retry": true,
+  "replay_empty_and_retry": true,
+  "runtime_exceptions": [],
+  "external_requests": []
+}

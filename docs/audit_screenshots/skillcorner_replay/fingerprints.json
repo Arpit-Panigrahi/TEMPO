@@ -1,0 +1,17 @@
+{
+  "tempo_pitch_replay.js": {
+    "local_sha256": "0456d0df7563fd30640c0c86b6aa812a1e4a32297b021a06202b0bbe96c12fb0",
+    "served_sha256": "0456d0df7563fd30640c0c86b6aa812a1e4a32297b021a06202b0bbe96c12fb0",
+    "match": true
+  },
+  "replay.html": {
+    "local_sha256": "bc4f20d093cb04c150cc60f0506bbdf05d6a357a28a35ae8fa80ab1fb175e71f",
+    "served_sha256": "bc4f20d093cb04c150cc60f0506bbdf05d6a357a28a35ae8fa80ab1fb175e71f",
+    "match": true
+  },
+  "replay_adapter.js": {
+    "local_sha256": "1a6e5f7c5b83a36afa6233b71a2b41fc096b2cfea5ccb5e55c9a9397fa857969",
+    "served_sha256": "1a6e5f7c5b83a36afa6233b71a2b41fc096b2cfea5ccb5e55c9a9397fa857969",
+    "match": true
+  }
+}

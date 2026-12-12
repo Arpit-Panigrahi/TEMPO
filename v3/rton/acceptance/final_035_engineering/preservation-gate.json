@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Python314\\python.exe",
+    "-B",
+    "-m",
+    "v3.rton.acceptance.run_acceptance",
+    "--check-preservation",
+    "--oracle-only"
+  ],
+  "exit": 0,
+  "seconds": 0.9554110000026412,
+  "stdout": "{\n  \"reports\": [\n    {\n      \"gate\": \"ORACLE_VALIDITY_GATE\",\n      \"status\": \"PASS\",\n      \"oracle_selfcheck_primitives\": 15,\n      \"oracle_selfcheck_engine\": 37,\n      \"analytic_edge_cases\": 5,\n      \"adversarial_network_cases\": 2,\n      \"seeded_cases\": 32\n    },\n    {\n      \"gate\": \"PRESERVATION_GATE\",\n      \"status\": \"PASS\",\n      \"oracle_checked\": 6,\n      \"oracle_drift\": [],\n      \"protected_checked\": 274,\n      \"protected_drift\": [],\n      \"protected_missing\": []\n    }\n  ]\n}\n",
+  "stderr": ""
+}

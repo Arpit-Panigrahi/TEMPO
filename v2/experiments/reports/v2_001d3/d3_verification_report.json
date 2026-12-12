@@ -1,0 +1,631 @@
+{
+  "api_pid": 60500,
+  "base_url": "http://127.0.0.1:63234",
+  "browser_version": "Chrome/158.0.8127.37",
+  "fold_and_resize_after": {
+    "fold_1920x1080": {
+      "innerW": 1920,
+      "innerH": 1080,
+      "scrollW": 1905,
+      "eventsTop": 475.609375,
+      "eventsVisibleAboveFold": true,
+      "pitchRatioW": 0.5663736979166667,
+      "pitchRatioH": 0.6521122685185186
+    },
+    "fold_1440x900": {
+      "innerW": 1440,
+      "innerH": 900,
+      "scrollW": 1425,
+      "eventsTop": 550.796875,
+      "eventsVisibleAboveFold": true,
+      "pitchRatioW": 0.56787109375,
+      "pitchRatioH": 0.5886805555555555
+    },
+    "resize_trace": [
+      {
+        "step": "1280x720",
+        "scrollW": 1265,
+        "innerW": 1280,
+        "frameClientW": 719,
+        "canvasRectW": 718.53125,
+        "canvasBackingW": 719,
+        "clippedInsideFrame": false,
+        "selectFitsTopbar": true,
+        "flipPreserved": true
+      },
+      {
+        "step": "820x1180",
+        "scrollW": 820,
+        "innerW": 820,
+        "frameClientW": 752,
+        "canvasRectW": 752,
+        "canvasBackingW": 752,
+        "clippedInsideFrame": false,
+        "selectFitsTopbar": true,
+        "flipPreserved": true
+      },
+      {
+        "step": "640x720",
+        "scrollW": 640,
+        "innerW": 640,
+        "frameClientW": 588,
+        "canvasRectW": 588,
+        "canvasBackingW": 588,
+        "clippedInsideFrame": false,
+        "selectFitsTopbar": true,
+        "flipPreserved": true
+      },
+      {
+        "step": "640x720_dpr2",
+        "scrollW": 640,
+        "innerW": 640,
+        "frameClientW": 588,
+        "canvasRectW": 588,
+        "canvasBackingW": 588,
+        "clippedInsideFrame": false,
+        "selectFitsTopbar": true,
+        "flipPreserved": true
+      },
+      {
+        "step": "1280x720_restore",
+        "scrollW": 1265,
+        "innerW": 1280,
+        "frameClientW": 719,
+        "canvasRectW": 718.53125,
+        "canvasBackingW": 719,
+        "clippedInsideFrame": false,
+        "selectFitsTopbar": true,
+        "flipPreserved": true
+      },
+      {
+        "step": "320x720",
+        "scrollW": 320,
+        "innerW": 320,
+        "frameClientW": 268,
+        "canvasRectW": 268,
+        "canvasBackingW": 268,
+        "clippedInsideFrame": false,
+        "selectFitsTopbar": true,
+        "flipPreserved": true
+      },
+      {
+        "step": "1280x720_pageScale2x",
+        "scrollW": 1265,
+        "innerW": 1280,
+        "canvasW": 718.53125,
+        "frameW": 719
+      }
+    ]
+  },
+  "cache_and_marker_fixes": {
+    "bufferStats": {
+      "generation": 3,
+      "activeMatchId": "metrica_game_1",
+      "activePeriod": 2,
+      "chunkCount": 5,
+      "frameCount": 1000,
+      "inFlightCount": 0
+    },
+    "marker_tick_count_with_selected": 1
+  },
+  "golden_coordinate_parity": {
+    "metrica_game_1": {
+      "frames_verified": 10,
+      "exact_toFixed2_matches": 10,
+      "flip180_checked": 2,
+      "samples": [
+        {
+          "index": 0,
+          "period": 1,
+          "flip180": true,
+          "target_pid": "metrica:metrica_game_1:home:Player11",
+          "expected_xy": [
+            0.0861,
+            35.19816
+          ],
+          "expected_px": [
+            768.5,
+            273.22
+          ],
+          "ui_selected_pos": "0.09 m, 35.20 m"
+        },
+        {
+          "index": 100,
+          "period": 1,
+          "flip180": false,
+          "target_pid": "metrica:metrica_game_1:home:Player11",
+          "expected_xy": [
+            0.7434000000000001,
+            35.19884
+          ],
+          "expected_px": [
+            54.01,
+            256.78
+          ],
+          "ui_selected_pos": "0.74 m, 35.20 m"
+        },
+        {
+          "index": 616,
+          "period": 1,
+          "flip180": false,
+          "target_pid": "metrica:metrica_game_1:home:Player11",
+          "expected_xy": [
+            10.61865,
+            34.7684
+          ],
+          "expected_px": [
+            121.74,
+            259.73
+          ],
+          "ui_selected_pos": "10.62 m, 34.77 m"
+        },
+        {
+          "index": 1000,
+          "period": 1,
+          "flip180": false,
+          "target_pid": "metrica:metrica_game_1:home:Player11",
+          "expected_xy": [
+            4.8877500000000005,
+            33.99796
+          ],
+          "expected_px": [
+            82.44,
+            265.01
+          ],
+          "ui_selected_pos": "4.89 m, 34.00 m"
+        }
+      ]
+    },
+    "DFL-MAT-J03WMX": {
+      "frames_verified": 10,
+      "exact_toFixed2_matches": 10,
+      "flip180_checked": 2,
+      "samples": [
+        {
+          "index": 0,
+          "period": 1,
+          "flip180": true,
+          "target_pid": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "expected_xy": [
+            59.4,
+            39.12
+          ],
+          "expected_px": [
+            361.67,
+            300.12
+          ],
+          "ui_selected_pos": "59.40 m, 39.12 m"
+        },
+        {
+          "index": 61,
+          "period": 1,
+          "flip180": false,
+          "target_pid": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "expected_xy": [
+            56.16,
+            39.65
+          ],
+          "expected_px": [
+            434.1,
+            226.25
+          ],
+          "ui_selected_pos": "56.16 m, 39.65 m"
+        },
+        {
+          "index": 1008,
+          "period": 1,
+          "flip180": false,
+          "target_pid": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "expected_xy": [
+            45.82,
+            39.19
+          ],
+          "expected_px": [
+            363.18,
+            229.4
+          ],
+          "ui_selected_pos": "45.82 m, 39.19 m"
+        },
+        {
+          "index": 5000,
+          "period": 1,
+          "flip180": false,
+          "target_pid": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "expected_xy": [
+            42.92,
+            3.1099999999999994
+          ],
+          "expected_px": [
+            343.29,
+            476.87
+          ],
+          "ui_selected_pos": "42.92 m, 3.11 m"
+        }
+      ]
+    }
+  },
+  "accessibility_audit": {
+    "ax_named_role_counts": {
+      "link": 1,
+      "region": 4,
+      "combobox": 3,
+      "button": 9,
+      "slider": 1,
+      "searchbox": 1
+    },
+    "ax_sample_names": {
+      "link": [
+        "Skip to match replay workspace"
+      ],
+      "region": [
+        "Match pitch replay",
+        "Selected Player",
+        "Match & Ball Facts",
+        "Match events"
+      ],
+      "combobox": [
+        "Select match",
+        "Playback speed",
+        "Event type"
+      ],
+      "button": [
+        "First half",
+        "Second half",
+        "Previous frame",
+        "Play",
+        "Next frame",
+        "Flip view 180\u00b0"
+      ],
+      "slider": [
+        "Half playback position"
+      ],
+      "searchbox": [
+        "Find an event"
+      ]
+    },
+    "bodyFontPx": 17,
+    "clockFontPx": 26,
+    "smallTargets": [],
+    "contrast_ratios": {
+      "body_text": 15.11,
+      "play_btn": 8.5,
+      "orientation_badge": 13.59,
+      "half2_active": 8.5,
+      "events_summary": 16.61,
+      "selected_event_item": null
+    },
+    "skipLinkHref": "#mainWorkspace",
+    "hasAriaLiveRegion": true
+  },
+  "boundary_speed_stress": {
+    "p1_end_next_frame_stays_p1": "80707 (canonical #70707)",
+    "direct_jump_409_check": {
+      "event_id": "18226500000006",
+      "status": 409,
+      "detail": null
+    },
+    "unavailable_event_kept_frame": "10624 (canonical #624)",
+    "unavailable_event_note": "No matching tracking frame (outside recording clock)",
+    "interactive_stress_wall_s": 3.158,
+    "interactive_stress_buffer": {
+      "generation": 9,
+      "activeMatchId": "DFL-MAT-J03WMX",
+      "activePeriod": 1,
+      "chunkCount": 5,
+      "frameCount": 1000,
+      "inFlightCount": 0
+    },
+    "speed_runs": {
+      "0.5x": {
+        "wall_s": 10.01,
+        "frames_advanced": 124,
+        "expected_nominal": 125,
+        "skipped_steps": 0,
+        "buffering_pauses": 0
+      },
+      "2x": {
+        "wall_s": 10.018,
+        "frames_advanced": 500,
+        "expected_nominal": 501,
+        "skipped_steps": 0,
+        "buffering_pauses": 0
+      }
+    }
+  },
+  "endurance_600s_idsse": {
+    "match_id": "DFL-MAT-J03WMX",
+    "period": 1,
+    "wall_elapsed_s": 600.018,
+    "expected_nominal_frames": 15000,
+    "tolerance_frames": 25,
+    "start_index": 0,
+    "end_index": 14999,
+    "end_clock": "09:59.96",
+    "end_frame": "24999 (canonical #14999)",
+    "renders_delta": 14983,
+    "duplicate_renders_delta": 0,
+    "skipped_steps_delta": 16,
+    "buffering_pauses_delta": 0,
+    "chunk_requests_count": 75,
+    "event_requests_during_playback": 0,
+    "buffer_stats_end": {
+      "generation": 9,
+      "activeMatchId": "DFL-MAT-J03WMX",
+      "activePeriod": 1,
+      "chunkCount": 5,
+      "frameCount": 1000,
+      "inFlightCount": 0
+    },
+    "perf_start": {
+      "Nodes": 1417,
+      "LayoutCount": 2430,
+      "JSHeapUsedSize": 8292732,
+      "JSHeapTotalSize": 11534336
+    },
+    "minute_samples": [
+      {
+        "minute": 1,
+        "wall_s": 60.003,
+        "index": 1499,
+        "playing_renders": 1499,
+        "duplicates": 0,
+        "skipped": 0,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 1512,
+          "LayoutCount": 3931,
+          "JSHeapUsedSize": 6399776,
+          "JSHeapTotalSize": 7340032
+        }
+      },
+      {
+        "minute": 2,
+        "wall_s": 120.01,
+        "index": 2999,
+        "playing_renders": 2999,
+        "duplicates": 0,
+        "skipped": 0,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 1872,
+          "LayoutCount": 5432,
+          "JSHeapUsedSize": 6551840,
+          "JSHeapTotalSize": 9961472
+        }
+      },
+      {
+        "minute": 3,
+        "wall_s": 180.012,
+        "index": 4499,
+        "playing_renders": 4499,
+        "duplicates": 0,
+        "skipped": 0,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 1572,
+          "LayoutCount": 6932,
+          "JSHeapUsedSize": 6399060,
+          "JSHeapTotalSize": 7602176
+        }
+      },
+      {
+        "minute": 4,
+        "wall_s": 240.007,
+        "index": 5999,
+        "playing_renders": 5999,
+        "duplicates": 0,
+        "skipped": 0,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 2152,
+          "LayoutCount": 8432,
+          "JSHeapUsedSize": 6578884,
+          "JSHeapTotalSize": 9175040
+        }
+      },
+      {
+        "minute": 5,
+        "wall_s": 300.01,
+        "index": 7499,
+        "playing_renders": 7496,
+        "duplicates": 0,
+        "skipped": 3,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 2192,
+          "LayoutCount": 9929,
+          "JSHeapUsedSize": 6577152,
+          "JSHeapTotalSize": 7864320
+        }
+      },
+      {
+        "minute": 6,
+        "wall_s": 360.008,
+        "index": 9000,
+        "playing_renders": 8997,
+        "duplicates": 0,
+        "skipped": 3,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 2652,
+          "LayoutCount": 11429,
+          "JSHeapUsedSize": 6774512,
+          "JSHeapTotalSize": 8912896
+        }
+      },
+      {
+        "minute": 7,
+        "wall_s": 420.0,
+        "index": 10499,
+        "playing_renders": 10488,
+        "duplicates": 0,
+        "skipped": 11,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 2452,
+          "LayoutCount": 12921,
+          "JSHeapUsedSize": 6692904,
+          "JSHeapTotalSize": 8388608
+        }
+      },
+      {
+        "minute": 8,
+        "wall_s": 480.011,
+        "index": 11999,
+        "playing_renders": 11983,
+        "duplicates": 0,
+        "skipped": 16,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 2692,
+          "LayoutCount": 14415,
+          "JSHeapUsedSize": 6780488,
+          "JSHeapTotalSize": 8912896
+        }
+      },
+      {
+        "minute": 9,
+        "wall_s": 540.008,
+        "index": 13499,
+        "playing_renders": 13483,
+        "duplicates": 0,
+        "skipped": 16,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 2812,
+          "LayoutCount": 15915,
+          "JSHeapUsedSize": 6814012,
+          "JSHeapTotalSize": 7864320
+        }
+      },
+      {
+        "minute": 10,
+        "wall_s": 600.005,
+        "index": 14999,
+        "playing_renders": 14983,
+        "duplicates": 0,
+        "skipped": 16,
+        "buffering": 0,
+        "bufferStats": {
+          "generation": 9,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "perf": {
+          "Nodes": 2692,
+          "LayoutCount": 17415,
+          "JSHeapUsedSize": 7594064,
+          "JSHeapTotalSize": 9961472
+        }
+      }
+    ]
+  },
+  "metrica_60s_check": {
+    "wall_elapsed_s": 60.511,
+    "renders_delta": 1512,
+    "duplicate_renders_delta": 0,
+    "skipped_steps_delta": 0,
+    "buffering_pauses_delta": 0,
+    "end_index": 1512,
+    "buffer_stats": {
+      "generation": 6,
+      "activeMatchId": "metrica_game_1",
+      "activePeriod": 1,
+      "chunkCount": 5,
+      "frameCount": 1000,
+      "inFlightCount": 0
+    }
+  },
+  "screenshots": [
+    "v2\\experiments\\reports\\v2_001d3\\screenshots\\after_1920x1080_events_beside_pitch.png",
+    "v2\\experiments\\reports\\v2_001d3\\screenshots\\after_820x1180_tablet.png",
+    "v2\\experiments\\reports\\v2_001d3\\screenshots\\after_640x720_no_clip.png",
+    "v2\\experiments\\reports\\v2_001d3\\screenshots\\after_320x720_reflow.png",
+    "v2\\experiments\\reports\\v2_001d3\\screenshots\\after_1440x900_selected_event_and_player.png",
+    "v2\\experiments\\reports\\v2_001d3\\screenshots\\after_metrica_missing_ball_616.png",
+    "v2\\experiments\\reports\\v2_001d3\\screenshots\\after_1440x900_unavailable_event.png",
+    "v2\\experiments\\reports\\v2_001d3\\screenshots\\after_1280x720_idsse.png"
+  ],
+  "network_summary": {
+    "total_requests": 148,
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "console_errors": [],
+  "runtime_exceptions": []
+}

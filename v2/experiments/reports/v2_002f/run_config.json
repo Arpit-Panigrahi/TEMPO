@@ -1,0 +1,77 @@
+{
+  "experiment_id": "V2_002F_001",
+  "ticket": "V2-002F",
+  "claim_status": "exploratory",
+  "config": {
+    "model_version": "v2-002f.temporal.1",
+    "output_class": "DESCRIPTIVE",
+    "horizons_s": [
+      0.4,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "horizon_tolerance_s": 0.04,
+    "max_frame_gap_s": 0.25,
+    "prefix_sample_step_s": 0.2,
+    "min_prefix_coverage": 0.9,
+    "min_matched_players_for_shape": 3,
+    "reachability_config": {
+      "model_version": "v2-002d.reachability.1",
+      "output_class": "ASSUMPTION_CONDITIONAL",
+      "tau_s": 0.3,
+      "accel_mps2": 3.0,
+      "nominal_vmax_mps": 7.0,
+      "velocity_mode": "velocity_aware",
+      "grid_step_m": 5.0,
+      "fast_player_policy": "retain_all_valid_with_effective_ceiling_max_vmax_s0_and_flag",
+      "parameter_provenance": "illustrative_uncalibrated_assumptions_not_fitted"
+    },
+    "graph_config": {
+      "model_version": "v2-002e.relations.1",
+      "output_class": "DESCRIPTIVE",
+      "k_same_team": 2,
+      "k_opposing_team": 2,
+      "k_ball": 3,
+      "lookback_s": 1.0,
+      "lookback_tolerance_s": 0.08,
+      "max_frame_gap_s": 0.25,
+      "empty_union_jaccard_policy": "none_when_both_empty",
+      "adjacency_method": "deterministic_knn_and_mutual_nearest_opponent_no_delaunay_required"
+    },
+    "lookback_policy": "strict_same_period_past_only_nearest_within_tolerance_no_gap_bridging"
+  },
+  "blueprint_sha256": "9e8af02165c87de8859792a3ab5ab3a4bc251faab1f0a20eb36fd932580800c0",
+  "dataset_manifest": {
+    "metrica_home_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+      "size_bytes": 32782961,
+      "sha256": "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364"
+    },
+    "metrica_away_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+      "size_bytes": 32782073,
+      "sha256": "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618"
+    },
+    "metrica_events_csv": {
+      "path": "data/metrica/Sample_Game_1_RawEventsData.csv",
+      "size_bytes": 139446,
+      "sha256": "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05"
+    },
+    "idsse_matchinfo_xml": {
+      "path": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 11930,
+      "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9"
+    },
+    "idsse_events_xml": {
+      "path": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 776578,
+      "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00"
+    },
+    "idsse_positions_xml": {
+      "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 418524833,
+      "sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49"
+    }
+  }
+}

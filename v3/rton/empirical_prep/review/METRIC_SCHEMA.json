@@ -1,0 +1,171 @@
+{
+  "schema_version": "rton.empirical_prep.metric_schema.v1",
+  "status": "PREPARATORY_DRAFT",
+  "statistical_inference_policy": {
+    "reused_matches": ["metrica_game_1", "DFL-MAT-J03WMX"],
+    "inferential_tests_allowed": false,
+    "p_values_allowed": false,
+    "asymptotic_ci_allowed": false,
+    "treat_plan_world_slots_as_independent": false,
+    "slot_clustering_hierarchy": "plan_world_horizon_slot -> anchor -> period -> match_id",
+    "uncertainty_reporting": "descriptive_only (count, median, q25, q75, iqr, min, max) computed at anchor-level within each (match_id, horizon_s, cohort) stratum"
+  },
+  "evaluation_layers": {
+    "L1_engineering_verification": {
+      "claim_class": "ENGINEERING_ONLY",
+      "metrics": [
+        {
+          "name": "determinism_byte_exact_repeat",
+          "numerator": "identical_sha256_runs",
+          "denominator": "total_repeat_runs",
+          "unit": "run",
+          "grouping": "match_id"
+        },
+        {
+          "name": "peak_rss_bytes",
+          "numerator": "max_observed_rss_bytes",
+          "denominator": "2147483648_bytes_ceiling",
+          "unit": "bytes",
+          "grouping": "run"
+        },
+        {
+          "name": "anchor_wall_clock_s",
+          "numerator": "elapsed_seconds_per_anchor",
+          "denominator": "60.0_seconds_ceiling",
+          "unit": "seconds",
+          "grouping": "anchor"
+        },
+        {
+          "name": "falsification_gate_pass_rate",
+          "numerator": "passed_checks_among_F1_to_F8",
+          "denominator": "8_preregistered_checks",
+          "unit": "check",
+          "grouping": "run"
+        }
+      ]
+    },
+    "L2_exploratory_observed_motion_forecast": {
+      "claim_class": "ASSUMPTION_CONDITIONAL_EXPLORATORY",
+      "stratification": ["match_id", "cohort", "horizon_s"],
+      "metrics": [
+        {
+          "name": "ade_complete_m",
+          "numerator": "sum_l2_pos_error_over_horizon_steps_for_complete_player_windows",
+          "denominator": "horizon_steps * complete_players_at_anchor",
+          "unit": "m",
+          "grouping": "anchor",
+          "paired_reference_models": ["F0_stationary", "F1_constant_velocity"]
+        },
+        {
+          "name": "fde_endpoint_m",
+          "numerator": "sum_l2_pos_error_at_horizon_endpoint_for_complete_player_windows",
+          "denominator": "complete_players_at_anchor",
+          "unit": "m",
+          "grouping": "anchor",
+          "paired_reference_models": ["F0_stationary", "F1_constant_velocity"]
+        },
+        {
+          "name": "paired_delta_ade_minus_f1_cv_m",
+          "numerator": "anchor_ade_model - anchor_ade_f1_cv",
+          "denominator": "matched_anchors_in_stratum",
+          "unit": "m",
+          "grouping": "anchor"
+        },
+        {
+          "name": "paired_delta_fde_minus_f1_cv_m",
+          "numerator": "anchor_fde_model - anchor_fde_f1_cv",
+          "denominator": "matched_anchors_in_stratum",
+          "unit": "m",
+          "grouping": "anchor"
+        },
+        {
+          "name": "oob_step_rate",
+          "numerator": "predicted_steps_outside_[0,L]x[0,W]",
+          "denominator": "total_rollout_player_steps",
+          "unit": "proportion",
+          "grouping": "match_horizon_cohort"
+        },
+        {
+          "name": "endpoint_close_proximity_lt1m_pairs",
+          "numerator": "predicted_player_pairs_with_dist_lt_1m_at_horizon_endpoint",
+          "denominator": "total_predicted_player_pairs_at_horizon_endpoint",
+          "unit": "count_and_rate",
+          "grouping": "match_horizon_cohort"
+        }
+      ]
+    },
+    "L3_rton_structural_and_censoring_diagnostics": {
+      "claim_class": "SYNTHETIC_TOY_MODEL_DIAGNOSTIC_ONLY",
+      "stratification": ["match_id", "cohort", "horizon_s", "method"],
+      "cohorts": [
+        "strict_context_confirmed (expected EMPTY=0 on metrica_game_1)",
+        "assumption_conditional_context_unknown"
+      ],
+      "metrics": [
+        {
+          "name": "anchor_admission_waterfall",
+          "numerator": "count_in_state {ADMITTED, REJECTED_QUALITY, EMPTY_STRICT_COHORT, TIMED_OUT}",
+          "denominator": "nominal_candidate_anchors_screened",
+          "unit": "anchor",
+          "grouping": "match_id"
+        },
+        {
+          "name": "slot_outcome_partition",
+          "numerator": "count_in_status {VALID, INVALID, UNKNOWN_cap, UNKNOWN_world, UNKNOWN_callback}",
+          "denominator": "total_plan_world_slots_in_stratum (e.g., anchors_evaluated * 64 * 9)",
+          "unit": "plan_world_slot",
+          "grouping": "anchor_nested_in_match_horizon"
+        },
+        {
+          "name": "invalid_reason_breakdown",
+          "numerator": "count_by_reason {declaration_violation, ball_holder_equality_mismatch, reception_centre_mismatch, capture_speed_exceeded, opponent_contact}",
+          "denominator": "total_INVALID_slots_in_stratum",
+          "unit": "plan_world_slot",
+          "grouping": "anchor_nested_in_match_horizon",
+          "anti_degeneracy_flag": "flag if equality/reception mismatch > 0.95 across perturbed worlds"
+        },
+        {
+          "name": "quantifier_rates_per_anchor",
+          "numerator": "plans_with_E_VALID_or_R_VALID_or_UNKNOWN",
+          "denominator": "64_candidate_plans_per_anchor_horizon",
+          "unit": "plan_proportion_per_anchor",
+          "grouping": "anchor (summarize median/IQR across the 10 anchors, NEVER treat 64*9 as independent)"
+        },
+        {
+          "name": "first_action_bound_width",
+          "numerator": "E_non_excluded_count - E_certified_in_count (and R counterpart)",
+          "denominator": "canonical_first_action_groups_at_anchor_horizon",
+          "unit": "terminal_coords",
+          "grouping": "anchor"
+        },
+        {
+          "name": "production_vs_relaxed_gap",
+          "numerator": "plans_with_relaxed_E_VALID_and_joint_E_INVALID",
+          "denominator": "matched_candidate_plans_evaluated_uncapped_or_matched_budget",
+          "unit": "plan",
+          "grouping": "anchor_nested_in_match_horizon"
+        }
+      ]
+    },
+    "L4_annotation_and_real_world_validity": {
+      "claim_class": "BLOCKED_UNTIL_STAGE_2_NEW_MATCHES",
+      "required_corpus": ">=10 unseen matches disjoint by match_id across Train/Dev/Calibration/Test",
+      "metrics": [
+        {
+          "name": "inter_rater_cohens_kappa",
+          "numerator": "paired_blinded_reviewer_annotations",
+          "denominator": "total_paired_tasks_preserving_ambiguous_and_tracking_invalid",
+          "target_gate": ">= 0.60",
+          "current_status": "BLOCKED (0 human labels)"
+        },
+        {
+          "name": "median_onset_midpoint_diff_s",
+          "numerator": "abs(reviewerA_onset_mid - reviewerB_onset_mid)",
+          "denominator": "paired_breakdown_tasks",
+          "target_gate": "<= 1.0 s",
+          "current_status": "BLOCKED (0 human labels)"
+        }
+      ]
+    }
+  }
+}

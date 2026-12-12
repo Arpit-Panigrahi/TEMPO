@@ -1,0 +1,257 @@
+{
+  "051_partial_digest_match": true,
+  "051_reported_parser_offset": 332,
+  "052_diagnostic": {
+    "event_opens": 0,
+    "metadata_opens": 0,
+    "partial_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822",
+    "policy_sha256": "9ceab64930e7be0c931e9dad2e9aa572672e41c62629f32fdede4680401b6aed",
+    "source_bytes": 65536,
+    "source_opens": 1,
+    "source_reads": 1,
+    "status": "DIAGNOSTIC_COMPLETE",
+    "structures": [
+      {
+        "attributes": [
+          [
+            "",
+            "MessageTime"
+          ],
+          [
+            "",
+            "RequestId"
+          ],
+          [
+            "",
+            "TransmissionComplete"
+          ],
+          [
+            "",
+            "TransmissionSuspended"
+          ]
+        ],
+        "offset": 57,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "EventTime"
+          ]
+        ],
+        "offset": 225,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "MatchId"
+          ],
+          [
+            "",
+            "Type"
+          ]
+        ],
+        "offset": 279,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ],
+          [
+            "",
+            "MetaData"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "X"
+          ],
+          [
+            "",
+            "Y"
+          ]
+        ],
+        "offset": 333,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ],
+          [
+            "",
+            "MetaData"
+          ],
+          [
+            "",
+            "PitchSize"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "GameSection"
+          ],
+          [
+            "",
+            "MatchId"
+          ],
+          [
+            "",
+            "PersonId"
+          ],
+          [
+            "",
+            "TeamId"
+          ]
+        ],
+        "offset": 380,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ],
+          [
+            "",
+            "FrameSet"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "A"
+          ],
+          [
+            "",
+            "D"
+          ],
+          [
+            "",
+            "M"
+          ],
+          [
+            "",
+            "N"
+          ],
+          [
+            "",
+            "S"
+          ],
+          [
+            "",
+            "T"
+          ],
+          [
+            "",
+            "X"
+          ],
+          [
+            "",
+            "Y"
+          ]
+        ],
+        "offset": 483,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ],
+          [
+            "",
+            "FrameSet"
+          ],
+          [
+            "",
+            "Frame"
+          ]
+        ]
+      }
+    ],
+    "unexpected": {
+      "attributes": [
+        [
+          "",
+          "MatchId"
+        ],
+        [
+          "",
+          "Type"
+        ]
+      ],
+      "offset": 279,
+      "path": [
+        [
+          "",
+          "PutDataRequest"
+        ],
+        [
+          "",
+          "Positions"
+        ],
+        [
+          "",
+          "MetaData"
+        ]
+      ]
+    }
+  },
+  "D_raw_opens": 0,
+  "digests": {
+    "job.json": "854e86c98134b71095b81bd672b0b8ae28b86cb33ac94ed4d292710d24a598f4",
+    "scan.json": "e033dc6644de55bb2a10abdac7def4639db711c885a597676c41485428b16a3c"
+  },
+  "job": {
+    "exit": 0,
+    "job": {
+      "active_processes": 0,
+      "peak_job_memory_bytes": 770592768,
+      "peak_process_memory_bytes": 769363968,
+      "total_processes": 2,
+      "total_terminated_processes": 0
+    },
+    "memory_limit_bytes": 2147483648,
+    "timed_out": false,
+    "wall_seconds": 0.7786648999899626
+  },
+  "scope": "Structure and receipt only. Full identity requires the fresh index pass.",
+  "status": "PASS_RECEIPT_CHECK"
+}

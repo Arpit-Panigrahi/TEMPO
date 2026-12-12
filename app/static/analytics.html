@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>TEMPO — Counterfactual Sims &amp; Causal Intelligence</title>
+  
+  <meta property="og:title" content="TEMPO — Counterfactual Sims &amp; Causal Intelligence"/>
+  <meta property="og:description" content="Pearl Structural Causal Models and Monte Carlo stochastic rollouts for defensive counterfactuals."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D0F0C'/><circle cx='16' cy='16' r='6' fill='%23C9F0B1'/></svg>"/>
+
+  <!-- Fonts: System offline-first stack via /static/tempo_core.css -->
+  <link rel="stylesheet" href="/static/tempo_core.css"/>
+
+  <style>
+    /* Analytics page layout & telemetry components */
+    .moment-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    .moment-picker select {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font: 600 12px var(--mono);
+      cursor: pointer;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .head-left { max-width: 900px; min-width: 0; }
+    .badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .head-title {
+      font: 700 clamp(21px, 2vw, 27px)/1.2 var(--display);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .head-desc { color: var(--muted); font-size: 13.5px; line-height: 1.55; max-width: 74ch; }
+    .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* 4-KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font: 600 10.5px/1.3 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--quiet);
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font: 700 22px/1.2 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+    /* Workbench Layout */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 16px;
+      align-items: start;
+    }
+    .arena-col, .inspector-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .dual-pitches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pitch-compare-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pitch-compare-card.danger-border { border-color: rgba(255, 82, 71, 0.42); }
+    .pitch-compare-card.accent-border { border-color: rgba(201, 240, 181, 0.40); }
+    .compare-head {
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 600 11.5px var(--mono);
+      gap: 8px;
+    }
+    .compare-footer {
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 11.5px var(--mono);
+      margin-top: auto;
+    }
+
+    .card-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-title {
+      font: 600 12px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mc-chart-box { display: flex; flex-direction: column; gap: 8px; }
+    .chart-svg-wrap {
+      background: #080A08;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px;
+    }
+    #dangerSeriesSvg { width: 100%; height: auto; display: block; }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font: 500 11px/1.2 var(--mono);
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+
+    .readiness-list {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .readiness-row,
+    .readiness-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-2);
+      font-size: 11.5px;
+    }
+    .readiness-row > span:first-child {
+      text-transform: capitalize;
+      color: var(--muted);
+    }
+    .readiness-row > span:last-child {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: right;
+    }
+    .output-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font: 12px var(--mono);
+      margin: 10px 0;
+    }
+    .output-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 1200px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workbench-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .dual-pitches-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainWorkspace">Skip to main content</a>
+
+  <!-- Inline SVG Sprite for Clean Rendering (Zero External Fonts) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10l4-3ZM3.5 9.5 8 10m8 0 4.5-.5M9.5 15l-2 4m7-4 2 4M12 7V3"/></symbol>
+    <symbol id="i-pitch" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 8h3v8H3m18-8h-3v8h3M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-7"/><circle cx="19" cy="6" r="1"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21v-5h5"/></symbol>
+  </svg>
+
+  <!-- ========================================================================
+       TOPBAR NAVIGATION
+       ======================================================================== -->
+  <header class="topbar">
+    <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open navigation">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    
+    <a class="brand" href="/" aria-label="TEMPO home">
+      <svg class="brand-logo-svg" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="6" fill="#0D0F0C" stroke="#363B32" stroke-width="1"/>
+        <path d="M7 9H21M14 9V20" stroke="#C9F0B1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="9" r="2.2" fill="#FFFFFF"/>
+        <circle cx="21" cy="9" r="1.5" fill="#C9F0B1"/>
+      </svg>
+      <div>
+        <div class="brand-name">TEMPO</div>
+        <div class="brand-sub">MATCH INTELLIGENCE</div>
+      </div>
+    </a>
+
+    <div class="topbar-context">
+      <span>Workspace</span>
+      <span class="context-sep">/</span>
+      <strong>Counterfactuals</strong>
+      <span class="context-sep">/</span>
+      <span class="muted" id="analyticsMatchTitle">Episode 07 (60:00 Goal)</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="top-actions">
+      <div class="moment-picker">
+        <span class="eyebrow">Moment:</span>
+        <select id="analyticsEpisodeSelect" aria-label="Select match moment">
+          <!-- Dynamically populated -->
+        </select>
+      </div>
+
+      <a id="runMonteCarloTopBtn" href="/warroom" class="btn btn-sm" title="Open Physics-v1 and Reactive Multi-Agent-v1 in War Room">
+        <svg class="icon"><use href="#i-play"/></svg>
+        <span>Simulate Scenario ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SIDEBAR NAVIGATION
+       ======================================================================== -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Primary workspace navigation">
+    <div class="side-group">
+      <div class="side-label eyebrow">Workstation</div>
+      <nav class="side-nav" aria-label="Primary routes">
+        <a class="side-link" href="/matches">
+          <svg class="icon"><use href="#i-ball"/></svg>
+          <span>Match Center</span>
+          <span class="side-count">—</span>
+        </a>
+        <a class="side-link" href="/structure">
+          <svg class="icon"><use href="#i-pitch"/></svg>
+          <span>Structure</span>
+        </a>
+        <a class="side-link" href="/warroom">
+          <svg class="icon"><use href="#i-users"/></svg>
+          <span>War Room</span>
+        </a>
+        <a class="side-link active" href="/analytics" aria-current="page">
+          <svg class="icon"><use href="#i-chart"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a class="side-link" href="/coach">
+          <svg class="icon"><use href="#i-spark"/></svg>
+          <span>Coach Copilot</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-group">
+      <div class="side-label eyebrow">Project</div>
+      <nav class="side-nav" aria-label="System links">
+        <a class="side-link" href="/">
+          <svg class="icon"><use href="#i-doc"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="side-link" href="/admin">
+          <svg class="icon"><use href="#i-clock"/></svg>
+          <span>Admin Vault</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-bottom">
+      <div class="workspace-status">
+        <span class="status-dot"></span>
+        <span>Scenario &amp; Eval Ready</span>
+      </div>
+      <div class="side-status-meta">METRICA GAME 1 · PHASE 10R</div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN APP WORKSPACE
+       ======================================================================== -->
+  <main class="app" id="mainWorkspace">
+    <div class="page">
+      <div id="analyticsErrorBanner" class="status-banner error" style="display:none;" role="alert">
+        <span id="analyticsErrorText">Failed to load analytics payload.</span>
+        <button id="analyticsRetryBtn" class="btn btn-sm">Retry</button>
+      </div>
+      
+      <!-- Page Header -->
+      <header class="page-head">
+        <div class="head-left">
+          <div class="badge-row">
+            <span class="badge badge-accent" id="analyticsTimecodeBadge">TRACKING TELEMETRY</span>
+            <span class="badge" id="analyticsEpisodeBadge">EPISODE</span>
+            <span class="badge" id="analyticsScenarioBadge">Fixed-Context Illustrative CF</span>
+          </div>
+          <h1 class="head-title" id="analyticsHeadlineTitle">
+            Loading episode spatial comparison…
+          </h1>
+          <p class="head-desc" id="analyticsHeadlineDesc">
+            Compares observed 25 FPS tracking against deterministic fixed-context, Physics-v1, and Reactive Multi-Agent-v1 simulations. Calibrated xG &amp; empirical multi-match rollouts remain blocked on single-match data.
+          </p>
+        </div>
+
+        <div class="head-actions">
+          <a href="/warroom" class="btn btn-sm" id="analyticsWarroomLink">
+            <svg class="icon"><use href="#i-tune"/></svg>
+            <span>Simulate in War Room</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- 4-KPI Badges Strip -->
+      <section class="kpi-strip" aria-label="Counterfactual metrics summary">
+        <article class="kpi-card">
+          <div class="kpi-label">Observed Backline Gap</div>
+          <div class="kpi-val danger" id="kpiObsGap">—</div>
+          <div class="kpi-sub">Max adjacent 2D distance at candidate frame</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">Fixed-Context CF Gap</div>
+          <div class="kpi-val positive" id="kpiSimGap">—</div>
+          <div class="kpi-sub">Max adjacent 2D distance under anchor hold</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">Shot-Zone PPCF Delta</div>
+          <div class="kpi-val" id="kpiDeltaThreat">—</div>
+          <div class="kpi-sub" id="kpiDeltaSub">Observed vs fixed-context CF at shot frame</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">Candidate Lead Time</div>
+          <div class="kpi-val" style="color:var(--blue);" id="kpiOffside">—</div>
+          <div class="kpi-sub" id="kpiLeadSub">Retrospective lookback before shot</div>
+        </article>
+      </section>
+
+      <!-- Workbench Grid: Time Series & Diagnostic (Left) & Status Panel (Right) -->
+      <div class="workbench-grid">
+        
+        <div class="arena-col">
+          
+          <!-- Dual Summary Cards (Observed vs Fixed-Context Illustrative) -->
+          <div class="dual-pitches-grid">
+            
+            <article class="pitch-compare-card danger-border">
+              <div class="compare-head">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="status-dot danger"></span>
+                  <span class="danger">OBSERVED REALITY</span>
+                </div>
+                <span class="mono muted" id="obsTimeLabel">—</span>
+              </div>
+              <div style="padding:18px 16px;display:flex;flex-direction:column;gap:8px;">
+                <div class="eyebrow">Candidate Diagnostic</div>
+                <div id="obsDiagnosticText" style="font-size:13px;color:var(--text);line-height:1.5;">Loading…</div>
+                <div class="muted mono" style="font-size:11.5px;" id="obsDangerSpaceText">—</div>
+              </div>
+              <div class="compare-footer">
+                <span class="danger">Shot-Zone Attacking PPCF</span>
+                <strong class="danger" id="obsPpcfVal">—</strong>
+              </div>
+            </article>
+
+            <article class="pitch-compare-card accent-border">
+              <div class="compare-head">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="status-dot"></span>
+                  <span class="positive">FIXED-CONTEXT CF (ILLUSTRATIVE)</span>
+                </div>
+                <span class="mono muted" id="cfModeLabel">Unreactive Context</span>
+              </div>
+              <div style="padding:18px 16px;display:flex;flex-direction:column;gap:8px;">
+                <div class="eyebrow">Intervention Definition</div>
+                <div id="cfDiagnosticText" style="font-size:13px;color:var(--text);line-height:1.5;">Loading…</div>
+                <div class="muted mono" style="font-size:11.5px;" id="cfDangerSpaceText">—</div>
+              </div>
+              <div class="compare-footer">
+                <span class="positive">Shot-Zone Attacking PPCF</span>
+                <strong id="cfPpcfVal">—</strong>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Real Backend Dangerous-Space Time Series + Accessible Table -->
+          <article class="card-panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg class="icon"><use href="#i-chart"/></svg>
+                <span>Tracked vs Fixed-Context Dangerous Space Control (m²)</span>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span class="badge badge-accent" id="mcStatusBadge">Computed from Backend</span>
+                <button id="exportSeriesCsvBtn" class="btn btn-sm" type="button">Export CSV</button>
+              </div>
+            </div>
+
+            <div class="mc-chart-box">
+              <div style="display:flex;justify-content:space-between;font:11.5px var(--mono);color:var(--muted);flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                <span>Episode Timeline Dangerous Space (m²)</span>
+                <span id="mcMeanReductionDisplay">Loading series…</span>
+              </div>
+
+              <div class="chart-svg-wrap" id="mcBarsContainer">
+                <svg id="dangerSeriesSvg" viewBox="0 0 720 210" role="img" aria-label="Dangerous space control time series chart"></svg>
+              </div>
+
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--red);"></span><span id="mcObsModeDisplay">Observed</span></span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span><span id="mcSimModeDisplay">Fixed-Context CF</span></span>
+                <span class="legend-item" id="seriesStartLabel">Frame 0</span>
+                <span class="legend-item" id="seriesEndLabel">Shot Frame</span>
+              </div>
+
+              <div class="table-scroll" style="margin-top:10px;max-height:185px;">
+                <table class="data-table" aria-label="Sampled dangerous space series measurements">
+                  <thead>
+                    <tr>
+                      <th>Frame</th>
+                      <th>Observed (m²)</th>
+                      <th>Counterfactual (m²)</th>
+                      <th>Delta (m²)</th>
+                      <th>Window</th>
+                    </tr>
+                  </thead>
+                  <tbody id="seriesSummaryTableBody">
+                    <tr><td colspan="5" class="muted">Loading sampled frame series…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Right Column: Evaluation Scope & Empirical Readiness -->
+        <aside class="inspector-col">
+          
+          <article class="card-panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg class="icon"><use href="#i-tune"/></svg>
+                <span>Scenario &amp; Empirical Readiness</span>
+              </div>
+              <span class="badge" id="readinessBadge">Loading…</span>
+            </div>
+
+            <p class="head-desc" id="readinessSummaryText" style="font-size:12px;line-height:1.55;margin-bottom:10px;">
+              Checking empirical calibration status and Physics-v1 / Reactive Multi-Agent-v1 simulation availability…
+            </p>
+
+            <div class="readiness-list" id="readinessMatrixList"></div>
+
+            <div class="output-box">
+              <div class="eyebrow" id="computedValuesHeading">Computed Episode Values</div>
+              <div class="output-row">
+                <span class="muted">Observed Shot-Zone PPCF:</span>
+                <strong id="simOutputXg">—</strong>
+              </div>
+              <div class="output-row">
+                <span class="muted" id="simCfLabel">Counterfactual PPCF:</span>
+                <strong id="simOutputGap">—</strong>
+              </div>
+              <div class="output-row">
+                <span class="muted">Relative PPCF Reduction:</span>
+                <strong id="simOutputIntercept">—</strong>
+              </div>
+              <div class="output-row">
+                <span class="muted">Prospective Domino Status:</span>
+                <strong id="prospectiveDominoSummary">—</strong>
+              </div>
+              <div class="output-row" id="estimandStatusRow" style="display:none;">
+                <span class="muted">Causal Identifiability:</span>
+                <strong id="estimandStatusVal">—</strong>
+              </div>
+            </div>
+
+            <a id="runMcSandboxBtn" href="/warroom" class="btn btn-sm" style="width:100%;text-align:center;display:inline-flex;justify-content:center;align-items:center;gap:6px;">
+              <span>Open Scenario Simulation in War Room ↗</span>
+            </a>
+          </article>
+
+          <article class="card-panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg class="icon"><use href="#i-doc"/></svg>
+                <span>Model Provenance &amp; Limits</span>
+              </div>
+            </div>
+            <p class="head-desc" style="font-size:11.5px;line-height:1.55;" id="provenanceNotes">
+              Detection is a retrospective shot-conditioned candidate search. Counterfactuals hold the candidate defender at backline median depth with unreactive attackers and teammates. No calibrated xG or p-value is claimed.
+            </p>
+          </article>
+
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/static/tempo_ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (window.TempoUI) window.TempoUI.initSidebarNavigation();
+      const episodeSelect = document.getElementById("analyticsEpisodeSelect");
+      const mcBarsContainer = document.getElementById("mcBarsContainer");
+      const dangerSvg = document.getElementById("dangerSeriesSvg");
+      const seriesTbody = document.getElementById("seriesSummaryTableBody");
+      const mcMeanReduction = document.getElementById("mcMeanReductionDisplay");
+      const mcSimModeDisplay = document.getElementById("mcSimModeDisplay");
+      const mcObsModeDisplay = document.getElementById("mcObsModeDisplay");
+      const simOutputXg = document.getElementById("simOutputXg");
+      const simOutputGap = document.getElementById("simOutputGap");
+      const simOutputIntercept = document.getElementById("simOutputIntercept");
+      const errBanner = document.getElementById("analyticsErrorBanner");
+      const errText = document.getElementById("analyticsErrorText");
+      const retryBtn = document.getElementById("analyticsRetryBtn");
+      const exportCsvBtn = document.getElementById("exportSeriesCsvBtn");
+
+      const fetchSlot = window.TempoUI ? window.TempoUI.createAbortControllerSlot() : null;
+      let latestEpisodeData = null;
+
+      function renderDangerSeries(data) {
+        const actual = data.actual_danger_scores || [];
+        const cf = data.cf_danger_scores || [];
+        const n = Math.min(actual.length, cf.length);
+        if (n === 0) {
+          if (dangerSvg) dangerSvg.textContent = "";
+          if (seriesTbody) {
+            seriesTbody.textContent = "";
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 5;
+            td.className = "muted";
+            td.textContent = "No time-series data available.";
+            tr.appendChild(td);
+            seriesTbody.appendChild(tr);
+          }
+          return;
+        }
+
+        const endIdx = Math.min(n - 1, data.threat_frame_idx ?? (n - 1));
+        const dominoIdx = data.domino_frame_idx ?? 0;
+        const step = Math.max(1, Math.floor((endIdx + 1) / 24));
+        const indices = [];
+        for (let i = 0; i <= endIdx; i += step) indices.push(i);
+        if (indices[indices.length - 1] !== endIdx) indices.push(endIdx);
+
+        const maxVal = Math.max(100, ...indices.map(i => Math.max(actual[i] || 0, cf[i] || 0)));
+        const yCeil = Math.ceil(maxVal / 100) * 100;
+
+        if (dangerSvg) {
+          const ns = "http://www.w3.org/2000/svg";
+          dangerSvg.textContent = "";
+          const W = 720, H = 210, padL = 48, padR = 16, padT = 16, padB = 28;
+          const cw = W - padL - padR;
+          const ch = H - padT - padB;
+          const xFor = (f) => padL + (f / Math.max(1, endIdx)) * cw;
+          const yFor = (v) => padT + ch - (Math.max(0, v) / yCeil) * ch;
+
+          // Y gridlines & labels
+          for (let g = 0; g <= 4; g++) {
+            const val = (yCeil * g) / 4;
+            const y = yFor(val);
+            const line = document.createElementNS(ns, "line");
+            line.setAttribute("x1", padL); line.setAttribute("x2", W - padR);
+            line.setAttribute("y1", y); line.setAttribute("y2", y);
+            line.setAttribute("stroke", "rgba(201,240,181,0.12)");
+            line.setAttribute("stroke-width", "1");
+            dangerSvg.appendChild(line);
+
+            const txt = document.createElementNS(ns, "text");
+            txt.setAttribute("x", padL - 6); txt.setAttribute("y", y + 3);
+            txt.setAttribute("text-anchor", "end");
+            txt.setAttribute("fill", "#939D8F");
+            txt.setAttribute("font-size", "10");
+            txt.setAttribute("font-family", "monospace");
+            txt.textContent = `${Math.round(val)}`;
+            dangerSvg.appendChild(txt);
+          }
+
+          // Candidate Domino inflection line
+          const dx = xFor(dominoIdx);
+          const dLine = document.createElementNS(ns, "line");
+          dLine.setAttribute("x1", dx); dLine.setAttribute("x2", dx);
+          dLine.setAttribute("y1", padT); dLine.setAttribute("y2", H - padB);
+          dLine.setAttribute("stroke", "#E3B341");
+          dLine.setAttribute("stroke-dasharray", "4 4");
+          dangerSvg.appendChild(dLine);
+          const dLbl = document.createElementNS(ns, "text");
+          dLbl.setAttribute("x", Math.min(W - padR - 4, dx + 4));
+          dLbl.setAttribute("y", padT + 10);
+          dLbl.setAttribute("fill", "#E3B341");
+          dLbl.setAttribute("font-size", "10");
+          dLbl.setAttribute("font-family", "monospace");
+          dLbl.textContent = `Candidate F${dominoIdx}`;
+          dangerSvg.appendChild(dLbl);
+
+          const buildPath = (arr) => indices.map((f, idx) => `${idx === 0 ? "M" : "L"}${xFor(f).toFixed(1)},${yFor(arr[f] || 0).toFixed(1)}`).join(" ");
+
+          const pObs = document.createElementNS(ns, "path");
+          pObs.setAttribute("d", buildPath(actual));
+          pObs.setAttribute("fill", "none");
+          pObs.setAttribute("stroke", "#FF5247");
+          pObs.setAttribute("stroke-width", "2.2");
+          dangerSvg.appendChild(pObs);
+
+          const pCf = document.createElementNS(ns, "path");
+          pCf.setAttribute("d", buildPath(cf));
+          pCf.setAttribute("fill", "none");
+          pCf.setAttribute("stroke", "#C9F0B1");
+          pCf.setAttribute("stroke-width", "2.2");
+          pCf.setAttribute("stroke-dasharray", "5 3");
+          dangerSvg.appendChild(pCf);
+
+          indices.forEach(f => {
+            const c = document.createElementNS(ns, "circle");
+            c.setAttribute("cx", xFor(f).toFixed(1));
+            c.setAttribute("cy", yFor(actual[f] || 0).toFixed(1));
+            c.setAttribute("r", "3");
+            c.setAttribute("fill", "#FF5247");
+            const t = document.createElementNS(ns, "title");
+            t.textContent = `Frame ${f}: Observed ${(actual[f] || 0).toFixed(1)} m², CF ${(cf[f] || 0).toFixed(1)} m²`;
+            c.appendChild(t);
+            dangerSvg.appendChild(c);
+          });
+
+          const xLblL = document.createElementNS(ns, "text");
+          xLblL.setAttribute("x", padL); xLblL.setAttribute("y", H - 6);
+          xLblL.setAttribute("fill", "#939D8F"); xLblL.setAttribute("font-size", "10"); xLblL.setAttribute("font-family", "monospace");
+          xLblL.textContent = "Frame 0";
+          dangerSvg.appendChild(xLblL);
+
+          const xLblR = document.createElementNS(ns, "text");
+          xLblR.setAttribute("x", W - padR); xLblR.setAttribute("y", H - 6);
+          xLblR.setAttribute("text-anchor", "end");
+          xLblR.setAttribute("fill", "#939D8F"); xLblR.setAttribute("font-size", "10"); xLblR.setAttribute("font-family", "monospace");
+          xLblR.textContent = `Shot Frame ${endIdx} (m²)`;
+          dangerSvg.appendChild(xLblR);
+        }
+
+        if (seriesTbody) {
+          seriesTbody.textContent = "";
+          indices.forEach(i => {
+            const vObs = actual[i] || 0;
+            const vCf = cf[i] || 0;
+            const delta = vObs - vCf;
+            const tr = document.createElement("tr");
+            const tdF = document.createElement("td"); tdF.textContent = String(i);
+            const tdO = document.createElement("td"); tdO.textContent = vObs.toFixed(1);
+            const tdC = document.createElement("td"); tdC.textContent = vCf.toFixed(1);
+            const tdD = document.createElement("td");
+            tdD.className = delta >= 0 ? "positive" : "danger";
+            tdD.textContent = `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`;
+            const tdW = document.createElement("td");
+            tdW.textContent = i === dominoIdx ? "Candidate Inflection" : (i === endIdx ? "Shot Frame" : (i > dominoIdx ? "Post-Inflection" : "Pre-Inflection"));
+            tr.append(tdF, tdO, tdC, tdD, tdW);
+            seriesTbody.appendChild(tr);
+          });
+        }
+
+        const actT = data.danger_space_actual_m2;
+        const cfT = data.danger_space_cf_m2;
+        const dT = data.danger_space_delta_m2;
+        if (mcMeanReduction) {
+          mcMeanReduction.textContent = `Shot frame: Observed ${actT.toFixed(1)} m² vs CF ${cfT.toFixed(1)} m² (delta ${dT >= 0 ? "+" : ""}${dT.toFixed(1)} m²)`;
+        }
+        if (mcObsModeDisplay) mcObsModeDisplay.textContent = `Observed (${actT.toFixed(1)} m²)`;
+        if (mcSimModeDisplay) mcSimModeDisplay.textContent = `Fixed-Context CF (${cfT.toFixed(1)} m²)`;
+        const sStart = document.getElementById("seriesStartLabel");
+        const sEnd = document.getElementById("seriesEndLabel");
+        if (sStart) sStart.textContent = "Frame 0";
+        if (sEnd) sEnd.textContent = `Shot Frame ${endIdx}`;
+      }
+
+      async function loadEpisode(id, scenarioId) {
+        if (errBanner) errBanner.style.display = "none";
+        const signal = fetchSlot ? fetchSlot.next() : undefined;
+        try {
+          const epRes = await fetch(`/api/episode/${encodeURIComponent(id)}`, { signal });
+          if (!epRes.ok) throw new Error("Load failed: HTTP " + epRes.status);
+          const data = await epRes.json();
+          latestEpisodeData = data;
+
+          let scnData = null, estData = null;
+          if (scenarioId) {
+            const [sRes, eRes] = await Promise.all([
+              fetch(`/api/scenarios/${encodeURIComponent(scenarioId)}`, { signal }),
+              fetch(`/api/evaluation/scenario/${encodeURIComponent(scenarioId)}`, { signal })
+            ]);
+            if (sRes.ok) {
+              const cand = await sRes.json();
+              if (cand.episode_id === data.episode_id) scnData = cand;
+            }
+            if (eRes.ok && scnData) estData = await eRes.json();
+          }
+
+          const title = document.getElementById("analyticsMatchTitle");
+          const badge = document.getElementById("analyticsEpisodeBadge");
+          const tcBadge = document.getElementById("analyticsTimecodeBadge");
+          const scnBadge = document.getElementById("analyticsScenarioBadge");
+          const hTitle = document.getElementById("analyticsHeadlineTitle");
+          const hDesc = document.getElementById("analyticsHeadlineDesc");
+          const warroomLink = document.getElementById("analyticsWarroomLink");
+          const sandboxBtn = document.getElementById("runMcSandboxBtn");
+
+          if (title && data.meta) title.textContent = data.meta.label;
+          if (badge) badge.textContent = data.episode_id.toUpperCase();
+          if (tcBadge) tcBadge.textContent = `PERIOD ${data.period} · ${data.attacking_team.toUpperCase()} ATT`;
+          if (scnBadge) scnBadge.textContent = scnData ? `${scnData.action_type} (${scnData.scenario_id.slice(0, 12)})` : "Fixed-Context Illustrative CF";
+          if (warroomLink) warroomLink.href = `/warroom?episode=${encodeURIComponent(data.episode_id)}`;
+          if (sandboxBtn) sandboxBtn.href = `/warroom?episode=${encodeURIComponent(data.episode_id)}`;
+
+          const jersey = scnData ? scnData.player_jersey : (data.causal_defender_jersey || "N/A");
+          if (hTitle) {
+            hTitle.textContent = scnData
+              ? `${scnData.defending_team} #${jersey}: ${scnData.action_type} Comparison`
+              : `${data.defending_team} Defender #${jersey}: Fixed-Context Anchor Hold Comparison`;
+          }
+          if (hDesc && data.cf_dossier) {
+            hDesc.textContent = scnData ? (scnData.feasibility_note || data.cf_dossier.executive_summary || "") : (data.cf_dossier.executive_summary || "");
+          }
+
+          const obsGap = scnData ? scnData.gap_observed_m : data.actual_gap_width_m;
+          const cfGap = scnData ? scnData.gap_scenario_m : data.cf_gap_width_m;
+          const ppcfAct = scnData ? scnData.shot_zone_ppcf_observed : data.shot_zone_ppcf_actual;
+          const ppcfCf = scnData ? scnData.shot_zone_ppcf_scenario : data.shot_zone_ppcf_cf;
+          const deltaPpcf = scnData ? scnData.shot_zone_delta_ppcf : data.shot_zone_delta_ppcf;
+          const relPct = scnData ? scnData.relative_change_pct : data.risk_reduction_pct;
+
+          const kpiObsGap = document.getElementById("kpiObsGap");
+          const kpiSimGap = document.getElementById("kpiSimGap");
+          const kpiDeltaThreat = document.getElementById("kpiDeltaThreat");
+          const kpiDeltaSub = document.getElementById("kpiDeltaSub");
+          const kpiOffside = document.getElementById("kpiOffside");
+
+          if (kpiObsGap) kpiObsGap.textContent = typeof obsGap === "number" ? `${obsGap.toFixed(1)}m` : "Unavailable";
+          if (kpiSimGap) kpiSimGap.textContent = typeof cfGap === "number" ? `${cfGap.toFixed(1)}m` : "Unavailable";
+          if (kpiDeltaThreat) {
+            const pct = typeof relPct === "number" ? ` (${relPct >= 0 ? "+" : ""}${relPct.toFixed(1)}%)` : "";
+            kpiDeltaThreat.textContent = typeof deltaPpcf === "number" ? `${deltaPpcf >= 0 ? "+" : ""}${deltaPpcf.toFixed(3)} PPCF${pct}` : "Unavailable";
+            kpiDeltaThreat.className = deltaPpcf > 0 ? "kpi-val positive" : (deltaPpcf < 0 ? "kpi-val danger" : "kpi-val");
+          }
+          if (kpiDeltaSub) kpiDeltaSub.textContent = "Positive delta = lower modelled attacking control";
+          if (kpiOffside) kpiOffside.textContent = `${data.lead_time_sec.toFixed(2)}s`;
+
+          const obsTimeLabel = document.getElementById("obsTimeLabel");
+          const obsDiag = document.getElementById("obsDiagnosticText");
+          const obsDanger = document.getElementById("obsDangerSpaceText");
+          const obsPpcfVal = document.getElementById("obsPpcfVal");
+          const cfDiag = document.getElementById("cfDiagnosticText");
+          const cfDanger = document.getElementById("cfDangerSpaceText");
+          const cfPpcfVal = document.getElementById("cfPpcfVal");
+          const cfModeLabel = document.getElementById("cfModeLabel");
+
+          if (obsTimeLabel) obsTimeLabel.textContent = `Frame ${data.domino_frame_idx} -> ${data.threat_frame_idx}`;
+          if (obsDiag) obsDiag.textContent = data.causal_error_desc || "Observed tracking sequence.";
+          if (obsDanger) obsDanger.textContent = `Shot-frame dangerous space: ${data.danger_space_actual_m2.toFixed(1)} m²`;
+          if (obsPpcfVal && typeof ppcfAct === "number") obsPpcfVal.textContent = `${ppcfAct.toFixed(3)} PPCF`;
+
+          if (cfModeLabel) cfModeLabel.textContent = scnData ? scnData.realism_label : "Unreactive Context";
+          if (cfDiag) {
+            cfDiag.textContent = scnData
+              ? `Action ${scnData.action_type} targeting (${scnData.target_xy_normalized_m[0].toFixed(1)}m, ${scnData.target_xy_normalized_m[1].toFixed(1)}m) · feasible=${String(scnData.physically_feasible)}`
+              : ((data.cf_dossier && data.cf_dossier.counterfactual_simulation) ? data.cf_dossier.counterfactual_simulation.action : "");
+          }
+          const scnDangerVal = scnData && typeof scnData.danger_space_scenario_m2 === "number" ? scnData.danger_space_scenario_m2 : data.danger_space_cf_m2;
+          if (cfDanger) cfDanger.textContent = `Shot-frame dangerous space: ${scnDangerVal.toFixed(1)} m²`;
+          if (cfPpcfVal && typeof ppcfCf === "number") {
+            cfPpcfVal.textContent = `${ppcfCf.toFixed(3)} PPCF`;
+            cfPpcfVal.className = deltaPpcf >= 0 ? "positive" : "danger";
+          }
+
+          const cvHead = document.getElementById("computedValuesHeading");
+          const cfLbl = document.getElementById("simCfLabel");
+          if (cvHead) cvHead.textContent = scnData ? `Active Scenario Values (${scnData.scenario_id.slice(0, 10)})` : "Computed Episode Values";
+          if (cfLbl) cfLbl.textContent = scnData ? "Scenario PPCF:" : "Fixed-Context CF PPCF:";
+          if (simOutputXg && typeof ppcfAct === "number") simOutputXg.textContent = `${ppcfAct.toFixed(3)} PPCF`;
+          if (simOutputGap && typeof ppcfCf === "number") simOutputGap.textContent = `${ppcfCf.toFixed(3)} PPCF`;
+          if (simOutputIntercept) {
+            simOutputIntercept.textContent = typeof relPct === "number"
+              ? `${relPct >= 0 ? "+" : ""}${relPct.toFixed(1)}%`
+              : "Unavailable";
+          }
+
+          const estRow = document.getElementById("estimandStatusRow");
+          const estVal = document.getElementById("estimandStatusVal");
+          if (estRow && estVal) {
+            if (estData && estData.estimand) {
+              estRow.style.display = "flex";
+              estVal.textContent = estData.estimand.identifiability_status;
+            } else {
+              estRow.style.display = "none";
+            }
+          }
+
+          renderDangerSeries(data);
+
+          try {
+            const [readRes, domRes] = await Promise.all([
+              fetch("/api/evaluation/readiness", { signal }),
+              fetch(`/api/prospective_domino/${encodeURIComponent(data.episode_id)}`, { signal })
+            ]);
+            const readBadge = document.getElementById("readinessBadge");
+            const readSummary = document.getElementById("readinessSummaryText");
+            const readMatrix = document.getElementById("readinessMatrixList");
+            const domSummary = document.getElementById("prospectiveDominoSummary");
+            if (readRes.ok && readBadge && readSummary) {
+              const r = await readRes.json();
+              const matrix = r.readiness_matrix || {};
+              const keys = Object.keys(matrix);
+              const blockedKeys = keys.filter(k => matrix[k] && matrix[k].status === "BLOCKED");
+              const empStatus = r.empirical_validation_status || "BLOCKED_SINGLE_EMPIRICAL_MATCH";
+              const availMatches = r.available_empirical_matches ?? 1;
+              const reqMatches = r.required_empirical_matches_for_calibration ?? 10;
+
+              readBadge.textContent = empStatus;
+              readBadge.className = "badge badge-warn";
+              readSummary.textContent = `Physics-v1 & Reactive Multi-Agent-v1 available in War Room. Empirical status: ${empStatus} (${availMatches} local match vs ${reqMatches} required; ${blockedKeys.length} calibrated targets blocked).`;
+
+              if (readMatrix) {
+                readMatrix.textContent = "";
+                keys.forEach(k => {
+                  const item = matrix[k];
+                  const row = document.createElement("div");
+                  row.className = "readiness-row";
+                  const kSpan = document.createElement("span");
+                  kSpan.textContent = k.replace(/_/g, " ");
+                  const stSpan = document.createElement("span");
+                  const isReady = item && item.ui_enabled;
+                  stSpan.className = isReady ? "positive" : "warn-tone";
+                  stSpan.textContent = item ? item.status : "UNKNOWN";
+                  row.append(kSpan, stSpan);
+                  readMatrix.appendChild(row);
+                });
+              }
+            }
+            if (domRes.ok && domSummary) {
+              const d = await domRes.json();
+              const topHyp = (Array.isArray(d.ranked_hypotheses) && d.ranked_hypotheses[0]) ? d.ranked_hypotheses[0].hypothesis : "none";
+              domSummary.textContent = d.trigger_count > 0 ? `${d.trigger_count} triggers (top: ${topHyp})` : "0 triggers";
+            }
+          } catch (_metaErr) {
+            /* Keep core episode comparison visible if supplementary checks fail */
+          }
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+          if (errBanner && errText) {
+            errText.textContent = `Episode loading failed (${id}): ${e.message}`;
+            errBanner.style.display = "flex";
+          }
+        }
+      }
+
+      if (exportCsvBtn) {
+        exportCsvBtn.addEventListener("click", () => {
+          if (!latestEpisodeData) return;
+          const act = latestEpisodeData.actual_danger_scores || [];
+          const cf = latestEpisodeData.cf_danger_scores || [];
+          const rows = ["frame_idx,observed_danger_m2,cf_danger_m2,delta_m2"];
+          const n = Math.min(act.length, cf.length);
+          for (let i = 0; i < n; i++) {
+            rows.push(`${i},${(act[i] || 0).toFixed(2)},${(cf[i] || 0).toFixed(2)},${((act[i] || 0) - (cf[i] || 0)).toFixed(2)}`);
+          }
+          const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `TEMPO_${latestEpisodeData.episode_id}_danger_series.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlEp = urlParams.get("episode");
+      const urlScn = urlParams.get("scenario_id");
+
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          if (episodeSelect && episodeSelect.value) loadEpisode(episodeSelect.value, urlScn);
+        });
+      }
+
+      try {
+        const res = await fetch("/api/episodes");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const episodesList = data.episodes || [];
+        document.querySelectorAll(".side-count").forEach(el => {
+          el.textContent = String(episodesList.length);
+        });
+
+        if (episodeSelect) {
+          episodeSelect.textContent = "";
+          episodesList.forEach(ep => {
+            const opt = document.createElement("option");
+            opt.value = ep.id;
+            opt.textContent = ep.label;
+            episodeSelect.appendChild(opt);
+          });
+          episodeSelect.addEventListener("change", (e) => loadEpisode(e.target.value, null));
+        }
+
+        const initialEp = (urlEp && episodesList.find(e => e.id === urlEp)) ||
+                          episodesList.find(e => e.id === "ep_07_goal_player10") ||
+                          episodesList[0];
+
+        if (initialEp) {
+          if (episodeSelect) episodeSelect.value = initialEp.id;
+          await loadEpisode(initialEp.id, urlScn);
+        } else {
+          if (mcMeanReduction) mcMeanReduction.textContent = "No episodes indexed";
+        }
+      } catch (err) {
+        if (errBanner && errText) {
+          errText.textContent = `Failed to load episode manifest: ${err.message}`;
+          errBanner.style.display = "flex";
+        }
+        if (mcMeanReduction) mcMeanReduction.textContent = "Unavailable";
+      }
+    });
+  </script>
+</body>
+</html>

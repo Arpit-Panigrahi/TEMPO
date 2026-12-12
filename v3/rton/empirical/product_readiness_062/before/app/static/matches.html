@@ -1,0 +1,2793 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>TEMPO — Match Intelligence &amp; Tactical Workstation</title>
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="TEMPO — Match Intelligence"/>
+  <meta property="og:description" content="Spatial-causal match intelligence for defensive structure. Reconstructed on Metrica Sports optical tracking data."/>
+  <meta property="og:type" content="website"/>
+
+  <!-- Favicon: green dot on #121820 matching landing page -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D0F0C'/><circle cx='16' cy='16' r='6' fill='%23C9F0B1'/></svg>"/>
+
+  <!-- Fonts: Offline system stacks via /static/tempo_core.css -->
+  <link rel="stylesheet" href="/static/tempo_core.css"/>
+
+  <style>
+    /* ==========================================================================
+       MATCH CENTER WORKSTATION STYLES (TOKENS SHARED VIA tempo_core.css)
+       ========================================================================== */
+    :root {
+      --font-mono: var(--mono);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 var(--font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-3);
+      border: 1px solid var(--bg);
+      border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    .icon {
+      width: 17px;
+      height: 17px;
+      display: inline-block;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    .eyebrow {
+      font: 600 10px/1.4 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--quiet);
+    }
+
+    .muted { color: var(--muted); }
+    .quiet { color: var(--quiet); }
+    .danger { color: var(--red); }
+    .positive { color: var(--accent); }
+
+    /* ==========================================================================
+       TOPBAR
+       ========================================================================== */
+    .topbar {
+      height: var(--topbar-h);
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      background: rgba(11, 15, 20, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: calc(var(--sidebar-w) - 20px);
+    }
+
+    .brand-logo-svg {
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font: 700 16px/1 var(--display);
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      margin-top: 3px;
+      font: 500 9px/1 var(--mono);
+      color: var(--quiet);
+      letter-spacing: 0.1em;
+    }
+
+    .topbar-context {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .context-sep {
+      color: #313d4b;
+    }
+
+    .topbar-context strong {
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .topbar-spacer {
+      flex: 1;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 8px 13px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: #2b394d;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-quiet {
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn-quiet:hover {
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+
+    .search-trigger {
+      width: 210px;
+      justify-content: flex-start;
+      gap: 9px;
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .search-trigger:hover {
+      border-color: #2b394d;
+      color: var(--text);
+    }
+
+    .keycap {
+      font: 10px var(--mono);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 5px;
+      color: var(--quiet);
+      margin-left: auto;
+      background: #0d1218;
+    }
+
+    /* ==========================================================================
+       SIDEBAR
+       ========================================================================== */
+    .sidebar {
+      position: fixed;
+      z-index: 30;
+      left: 0;
+      top: var(--topbar-h);
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--sidebar);
+      border-right: 1px solid var(--line);
+      padding: 24px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transition: transform 0.22s ease;
+    }
+
+    .side-group {
+      margin-bottom: 24px;
+    }
+
+    .side-label {
+      padding: 0 10px;
+      margin-bottom: 8px;
+    }
+
+    .side-nav {
+      display: grid;
+      gap: 3px;
+    }
+
+    .side-link {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .side-link .icon {
+      width: 16px;
+      height: 16px;
+      color: #64748b;
+    }
+
+    .side-link:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .side-link:hover .icon {
+      color: var(--text);
+    }
+
+    .side-link.active {
+      background: var(--surface-2);
+      color: var(--accent);
+      border-color: rgba(46, 160, 67, 0.22);
+      font-weight: 600;
+    }
+
+    .side-link.active .icon {
+      color: var(--accent);
+    }
+
+    .side-count {
+      margin-left: auto;
+      border: 1px solid rgba(46, 160, 67, 0.28);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font: 10px var(--mono);
+      background: rgba(46, 160, 67, 0.08);
+    }
+
+    .side-bottom {
+      margin-top: auto;
+      padding: 14px 6px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .workspace-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(46, 160, 67, 0.12);
+    }
+
+    .side-status-meta {
+      margin: 6px 0 0 15px;
+      font: 10px var(--mono);
+      color: var(--quiet);
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    /* ==========================================================================
+       APP WORKSPACE CONTAINER
+       ========================================================================== */
+    .app {
+      margin-left: var(--sidebar-w);
+      padding: calc(var(--topbar-h) + 26px) 30px 42px;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(100%, 1660px);
+      margin: 0 auto;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .crumb-current {
+      color: var(--muted);
+    }
+
+    .head-title {
+      font: 700 clamp(26px, 2.2vw, 34px)/1.15 var(--display);
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .head-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0 0;
+      max-width: 660px;
+      line-height: 1.5;
+    }
+
+    .head-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+    .head-tools select {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .demo-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border: 1px solid rgba(210, 153, 34, 0.25);
+      background: rgba(210, 153, 34, 0.08);
+      color: var(--amber);
+      border-radius: 5px;
+      font: 10px var(--mono);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .demo-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--amber);
+      border-radius: 50%;
+    }
+
+    /* ==========================================================================
+       MATCH STRIP
+       ========================================================================== */
+    .match-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 84px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .competition-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font: 700 11px var(--mono);
+      background: #0e141a;
+    }
+
+    .match-identity {
+      min-width: 160px;
+    }
+
+    .match-comp {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .match-stamp {
+      font: 10px var(--mono);
+      letter-spacing: 0.04em;
+      color: var(--quiet);
+      margin-top: 3px;
+    }
+
+    .scoreline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .team {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .team-badge {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font: 700 10px var(--mono);
+      border: 1px solid var(--line);
+      background: #182230;
+      color: var(--text);
+    }
+
+    .team-badge.ars {
+      color: #ff9b97;
+      background: #3e161a;
+      border-color: #64262c;
+    }
+
+    .team-badge.liv {
+      color: #fff2c7;
+      background: #2e281b;
+      border-color: #554a32;
+    }
+
+    .score {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 700 22px/1 var(--display);
+      letter-spacing: 0.02em;
+    }
+
+    .score-dash {
+      color: var(--quiet);
+      font-weight: 400;
+    }
+
+    .match-clock {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      min-width: 100px;
+      margin-left: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .live-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .live-label::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .clock-time {
+      font: 600 15px var(--mono);
+    }
+
+    /* ==========================================================================
+       METRICS STRIP (CLEAN 3-METRIC SUMMARY)
+       ========================================================================== */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin: 0 0 20px;
+      border-bottom: 1px solid var(--line-soft);
+      padding: 0 2px 16px;
+    }
+
+    .metric {
+      padding: 0 20px;
+      border-right: 1px solid var(--line-soft);
+    }
+
+    .metric:first-child {
+      padding-left: 0;
+    }
+
+    .metric:last-child {
+      border-right: 0;
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--quiet);
+      font-size: 11px;
+    }
+
+    .metric-value {
+      font: 700 22px/1.2 var(--display);
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .metric-note {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* ==========================================================================
+       MAIN ANALYSIS GRID (PITCH + INSIGHT)
+       ========================================================================== */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(335px, 0.95fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(14, 20, 28, 0.4);
+    }
+
+    .panel-kicker {
+      font: 600 10px var(--mono);
+      letter-spacing: 0.1em;
+      color: var(--quiet);
+      text-transform: uppercase;
+    }
+
+    .panel-title {
+      font: 700 14px var(--display);
+      margin: 2px 0 0;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .panel-header-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #090e13;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      gap: 2px;
+    }
+
+    .segment {
+      border: 0;
+      background: transparent;
+      border-radius: 3px;
+      padding: 5px 8px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .segment:hover {
+      color: var(--text);
+    }
+
+    .segment.active {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .pitch-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 15px;
+      border-bottom: 1px solid var(--line-soft);
+      background: #0e141a;
+    }
+
+    .layer-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .layer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .layer-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .layer-btn.active {
+      border-color: rgba(46, 160, 67, 0.28);
+      background: rgba(46, 160, 67, 0.09);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .layer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .field-wrap {
+      position: relative;
+      padding: 8px 12px 2px;
+      background: #0b1116;
+      background-image: radial-gradient(ellipse at 50% 50%, rgba(46, 160, 67, 0.04), transparent 75%);
+    }
+
+    #pitchCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.59;
+      cursor: crosshair;
+      outline: none;
+    }
+
+    .field-hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 15px 9px;
+      border-top: 1px solid var(--line-soft);
+      background: #0e141a;
+    }
+
+    .hud-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      padding-right: 10px;
+      border-right: 1px solid var(--line-soft);
+    }
+
+    .hud-item:last-child {
+      border: 0;
+    }
+
+    .hud-swatch {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .hud-swatch.red { background: var(--red); }
+    .hud-swatch.blue { background: var(--blue); }
+    .hud-swatch.grey { background: #b0bac5; }
+
+    .pitch-foot {
+      padding: 9px 15px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--quiet);
+      font-size: 10px;
+      border-top: 1px solid var(--line-soft);
+      background: rgba(14, 20, 28, 0.4);
+    }
+
+    .pitch-foot strong {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .canvas-selection {
+      color: var(--accent);
+      font: 600 10px var(--mono);
+    }
+
+    /* ==========================================================================
+       INSIGHT PANEL
+       ========================================================================== */
+    .insight-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .finding-head {
+      padding: 18px 18px 15px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .finding-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .moment-label {
+      font: 600 10px var(--mono);
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .confidence {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(46, 160, 67, 0.25);
+      color: #9fe2a8;
+      background: rgba(46, 160, 67, 0.08);
+      border-radius: 4px;
+      padding: 3px 7px;
+      font: 10px var(--mono);
+    }
+
+    .confidence-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .finding-title {
+      font: 700 clamp(19px, 1.7vw, 24px)/1.2 var(--display);
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--text);
+      max-width: 440px;
+    }
+
+    .finding-copy {
+      margin: 10px 0 0;
+      color: #9aa8b8;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .inline-measure {
+      color: #ff9b97;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .finding-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .finding-actions .btn {
+      font-size: 11px;
+      padding: 7px 11px;
+    }
+
+    .chain-section {
+      padding: 15px 18px 16px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .section-title {
+      font: 700 12px var(--display);
+      margin: 0;
+      color: var(--text);
+    }
+
+    .small-link {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 3px 0;
+    }
+
+    .small-link:hover {
+      text-decoration: underline;
+    }
+
+    .causal-steps {
+      display: grid;
+      gap: 0;
+    }
+
+    .causal-step {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .causal-step:last-child {
+      border: 0;
+      padding-bottom: 0;
+    }
+
+    .step-n {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 4px;
+      color: var(--muted);
+      font: 600 10px var(--mono);
+    }
+
+    .causal-step.is-key .step-n {
+      background: rgba(248, 81, 73, 0.12);
+      color: var(--red);
+      border-color: rgba(248, 81, 73, 0.35);
+    }
+
+    .step-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .step-copy {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+
+    .step-value {
+      font: 10px var(--mono);
+      color: var(--quiet);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .causal-step.is-key .step-value {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .counter-section {
+      padding: 15px 18px 16px;
+      margin-top: auto;
+      background: rgba(14, 20, 28, 0.3);
+    }
+
+    .counter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .counter-label {
+      font: 600 10px var(--mono);
+      color: var(--quiet);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .counter-title {
+      font: 700 13px var(--display);
+      margin-top: 3px;
+      color: var(--text);
+    }
+
+    .cf-code {
+      font: 10px var(--mono);
+      padding: 3px 6px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #090e13;
+    }
+
+    .scenario-copy {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 8px 0 12px;
+      line-height: 1.55;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .compare-box {
+      background: #0d131a;
+      border: 1px solid var(--line);
+      padding: 10px 11px;
+      border-radius: 6px;
+      min-width: 0;
+    }
+
+    .compare-box.actual {
+      border-color: rgba(248, 81, 73, 0.28);
+    }
+
+    .compare-box.alt {
+      border-color: rgba(46, 160, 67, 0.28);
+    }
+
+    .compare-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font: 9px var(--mono);
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .compare-box.actual .compare-kicker strong { color: var(--red); }
+    .compare-box.alt .compare-kicker strong { color: var(--accent); }
+
+    .compare-xg {
+      font: 700 22px/1.2 var(--display);
+      margin-top: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .compare-box.actual .compare-xg { color: var(--red); }
+    .compare-box.alt .compare-xg { color: var(--accent); }
+
+    .compare-desc {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 4px;
+      min-height: 28px;
+    }
+
+    .scenario-control {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .scenario-control label {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .scenario-control output {
+      font: 10px var(--mono);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .scenario-control input {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      min-width: 40px;
+    }
+
+    .counter-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .model-note {
+      font-size: 10px;
+      color: var(--quiet);
+      max-width: 180px;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       TIMELINE PANEL
+       ========================================================================== */
+    .timeline-panel {
+      margin-top: 18px;
+    }
+
+    .timeline-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(14, 20, 28, 0.4);
+    }
+
+    .timeline-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .timeline-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      background: rgba(46, 160, 67, 0.1);
+      border: 1px solid rgba(46, 160, 67, 0.2);
+      color: var(--accent);
+      border-radius: 5px;
+    }
+
+    .timeline-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .transport-btn {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .transport-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: #2b394d;
+    }
+
+    .transport-btn.play {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .transport-btn.play:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .current-time {
+      font: 600 11px var(--mono);
+      color: var(--text);
+      margin-left: 6px;
+      min-width: 50px;
+    }
+
+    .event-ribbon {
+      padding: 11px 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .event-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .event-chip:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .event-chip.active {
+      background: rgba(46, 160, 67, 0.1);
+      border-color: rgba(46, 160, 67, 0.3);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .event-chip .mini-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #5a6675;
+    }
+
+    .event-chip.active .mini-dot {
+      background: var(--accent);
+    }
+
+    .event-chip.risk .mini-dot {
+      background: var(--red);
+    }
+
+    .track-wrap {
+      padding: 16px 18px 14px;
+    }
+
+    .track {
+      height: 22px;
+      position: relative;
+      border-radius: 4px;
+      background: #090e13;
+      border: 1px solid var(--line);
+      overflow: visible;
+      cursor: pointer;
+    }
+
+    .track::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.6;
+      background: repeating-linear-gradient(90deg, transparent 0, transparent calc(16.666% - 1px), rgba(255, 255, 255, 0.05) calc(16.666% - 1px), rgba(255, 255, 255, 0.05) 16.666%);
+      pointer-events: none;
+    }
+
+    .track-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(46, 160, 67, 0.08), rgba(46, 160, 67, 0.22));
+      width: 66.5%;
+      pointer-events: none;
+      transition: width 0.25s;
+    }
+
+    .track-playhead {
+      position: absolute;
+      top: -5px;
+      bottom: -5px;
+      left: 66.5%;
+      width: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.15);
+      pointer-events: none;
+      transition: left 0.25s;
+    }
+
+    .track-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      height: 11px;
+      width: 6px;
+      border: 1px solid #090e13;
+      border-radius: 2px;
+      background: #738090;
+      cursor: pointer;
+      padding: 0;
+      z-index: 3;
+      transition: height 0.12s, background 0.12s;
+    }
+
+    .track-marker:hover {
+      height: 16px;
+      background: #e6edf3;
+    }
+
+    .track-marker.selected {
+      height: 22px;
+      width: 5px;
+      background: var(--accent);
+      border: 0;
+      border-radius: 0;
+      box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.18);
+    }
+
+    .track-marker.risk {
+      background: var(--red);
+    }
+
+    .track-marker.risk.selected {
+      background: var(--accent);
+    }
+
+    .time-scale {
+      display: flex;
+      justify-content: space-between;
+      color: var(--quiet);
+      font: 9px var(--mono);
+      margin-top: 9px;
+    }
+
+    .time-scale span:nth-child(5) {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .timeline-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 18px 13px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .timeline-caption strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       LOWER GRID (PROVENANCE + MOMENT LIST)
+       ========================================================================== */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .evidence-body {
+      padding: 16px 17px;
+    }
+
+    .evidence-summary {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 15px;
+    }
+
+    .evidence-symbol {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    .evidence-head {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .evidence-copy {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.55;
+    }
+
+    .evidence-sources {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .source-item {
+      padding: 9px 10px;
+      background: #0d131a;
+      border: 1px solid var(--line-soft);
+      border-radius: 5px;
+      min-width: 0;
+    }
+
+    .source-item .source-no {
+      color: var(--quiet);
+      font: 9px var(--mono);
+    }
+
+    .source-item strong {
+      display: block;
+      font-size: 10px;
+      margin-top: 5px;
+      color: var(--text);
+    }
+
+    .source-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .events-list {
+      padding: 4px 17px 8px;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line-soft);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .event-row:last-child {
+      border-bottom: 0;
+    }
+
+    .event-time {
+      font: 10px var(--mono);
+      color: var(--quiet);
+      width: 40px;
+      flex-shrink: 0;
+    }
+
+    .event-marker {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5a6675;
+      flex-shrink: 0;
+    }
+
+    .event-row.selected .event-marker {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.18);
+    }
+
+    .event-row.risk .event-marker {
+      background: var(--red);
+    }
+
+    .event-row-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .event-row-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .event-row-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .event-row-arrow {
+      color: var(--quiet);
+      font-size: 14px;
+    }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 22px;
+      color: var(--quiet);
+      font-size: 10px;
+    }
+
+    .footer-note span:last-child {
+      font-family: var(--mono);
+    }
+
+    /* ==========================================================================
+       DRAWERS & OVERLAYS (CAUSAL MODEL, SEARCH, SCENARIOS)
+       ========================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .dialog {
+      width: min(100%, 640px);
+      max-height: min(86vh, 880px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(14, 20, 28, 0.5);
+    }
+
+    .dialog-head h2 {
+      font: 700 16px var(--display);
+      margin: 3px 0 0;
+      color: var(--text);
+    }
+
+    .dialog-content {
+      padding: 18px;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: #2b394d;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+    }
+
+    .drawer-overlay.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(540px, 100%);
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      z-index: 71;
+      transform: translateX(103%);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -25px 0 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer .dialog-content {
+      overflow-y: auto;
+    }
+
+    .causal-node {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: #0d131a;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .causal-node.root {
+      border-left: 3px solid var(--red);
+    }
+
+    .causal-node.outcome {
+      border-left: 3px solid var(--accent);
+    }
+
+    .causal-node strong {
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .causal-node p {
+      font-size: 10px;
+      color: var(--muted);
+      margin: 3px 0 0;
+    }
+
+    .causal-arrow {
+      text-align: center;
+      color: var(--quiet);
+      padding: 6px;
+      font: 10px var(--mono);
+    }
+
+    .node-beta {
+      font: 10px var(--mono);
+      color: var(--muted);
+      white-space: nowrap;
+      background: var(--surface-2);
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .matrix {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 11px;
+    }
+
+    .matrix th {
+      text-align: left;
+      color: var(--quiet);
+      font: 10px var(--mono);
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 500;
+    }
+
+    .matrix td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--muted);
+    }
+
+    .matrix td:first-child {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .matrix td:last-child {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .search-dialog {
+      align-self: flex-start;
+      margin-top: min(10vh, 90px);
+      width: min(100%, 620px);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .search-results {
+      padding: 6px;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .search-section-label {
+      font: 600 10px var(--mono);
+      color: var(--quiet);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+    }
+
+    .search-result {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.12s;
+    }
+
+    .search-result:hover {
+      background: var(--surface-2);
+      border-color: var(--line);
+    }
+
+    .search-result .result-time {
+      font: 10px var(--mono);
+      color: var(--accent);
+      width: 44px;
+    }
+
+    .search-result strong {
+      font-size: 12px;
+      display: block;
+      color: var(--text);
+    }
+
+    .search-result span {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .search-empty {
+      padding: 22px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    .select, .text-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #090e13;
+      color: var(--text);
+      padding: 10px 11px;
+      border-radius: 5px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .select:focus, .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .simulation-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .sim-stat {
+      padding: 12px;
+      background: #0d131a;
+      border: 1px solid var(--line-soft);
+      border-radius: 5px;
+    }
+
+    .sim-stat span {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .sim-stat strong {
+      font: 700 18px var(--display);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .progress-track {
+      height: 4px;
+      background: var(--surface-3);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 13px;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      display: grid;
+      gap: 7px;
+      max-width: min(350px, calc(100vw - 32px));
+    }
+
+    .toast {
+      padding: 11px 14px;
+      background: var(--surface-2);
+      border: 1px solid #2b394d;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      font-size: 12px;
+      color: var(--text);
+      animation: toastIn 0.2s ease;
+    }
+
+    .toast small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Desktop 1660 / 1280 / Tablet 1040 / 800 / Mobile 580)
+       ========================================================================== */
+    @media (min-width: 1700px) {
+      .app { padding-left: 40px; padding-right: 40px; }
+      .analysis-grid { grid-template-columns: minmax(0, 1.55fr) minmax(360px, 0.85fr); }
+    }
+
+    @media (max-width: 1280px) {
+      :root { --sidebar-w: 210px; }
+      .app { padding-left: 20px; padding-right: 20px; }
+      .topbar { padding: 0 18px; }
+      .brand { min-width: 160px; }
+      .search-trigger { width: 150px; }
+      .analysis-grid { grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.9fr); }
+      .pitch-toolbar { align-items: flex-start; flex-direction: column; }
+      .layer-controls { width: 100%; }
+      .head-tools .demo-tag { display: none; }
+    }
+
+    @media (max-width: 1040px) {
+      :root { --sidebar-w: 0px; }
+      .sidebar {
+        width: 235px;
+        transform: translateX(-105%);
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.4);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-menu {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--line);
+        background: transparent;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .brand { min-width: auto; }
+      .app { padding: calc(var(--topbar-h) + 24px) 18px 36px; }
+      .topbar { gap: 12px; }
+      .analysis-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, 0.85fr); }
+      .topbar-context { display: none; }
+    }
+
+    @media (max-width: 800px) {
+      .analysis-grid { grid-template-columns: 1fr; }
+      .pitch-toolbar { flex-direction: row; align-items: center; }
+      .pitch-toolbar .layer-controls { width: auto; }
+      .insight-panel { display: grid; grid-template-columns: 1fr 1fr; }
+      .finding-head { grid-column: 1 / -1; }
+      .chain-section { border-right: 1px solid var(--line-soft); border-bottom: 0; }
+      .counter-section { margin-top: 0; }
+      .lower-grid { grid-template-columns: 1fr; }
+      .match-strip { gap: 12px; padding: 12px 14px; }
+      .match-identity { min-width: 0; }
+      .match-comp { font-size: 10px; }
+      .team { gap: 6px; font-size: 11px; }
+      .team-badge { width: 26px; height: 26px; }
+      .scoreline { gap: 8px; }
+      .score { font-size: 19px; gap: 6px; }
+      .match-clock { min-width: 74px; }
+      .head-tools { align-self: flex-start; }
+      .search-trigger { width: 36px; justify-content: center; padding: 8px; }
+      .search-trigger .search-label, .search-trigger .keycap { display: none; }
+      .topbar { padding: 0 14px; }
+      .top-actions { gap: 6px; }
+      .page-head { align-items: flex-start; }
+      .head-title { font-size: 28px; }
+    }
+
+    @media (max-width: 580px) {
+      :root { --topbar-h: 56px; }
+      .app { padding: calc(var(--topbar-h) + 18px) 12px 24px; }
+      .topbar { padding: 0 12px; height: var(--topbar-h); }
+      .brand-name { font-size: 14px; }
+      .brand-sub { font-size: 8px; }
+      .top-actions { margin-left: auto; }
+      .mobile-menu { width: 30px; height: 30px; }
+      .top-actions .btn-primary { padding: 7px 9px; font-size: 10px; }
+      .top-actions .btn-primary .icon { display: none; }
+      .sidebar { top: 56px; }
+      .page-head { display: block; margin-bottom: 14px; }
+      .page-head .head-tools { margin-top: 12px; }
+      .head-title { font-size: 26px; }
+      .head-subtitle { font-size: 12px; }
+      .match-strip { flex-wrap: wrap; gap: 10px; }
+      .competition-mark { display: none; }
+      .match-identity { order: 0; width: calc(100% - 90px); }
+      .scoreline { order: 2; width: 100%; justify-content: flex-start; margin: 4px 0 0; padding-left: 0; }
+      .match-clock { order: 1; min-width: 80px; }
+      .metrics-strip { gap: 0; padding-bottom: 12px; }
+      .metric { padding: 0 10px; }
+      .metric-value { font-size: 17px; }
+      .metric-top { font-size: 9px; gap: 4px; }
+      .metric-note { font-size: 9px; }
+      .analysis-grid { gap: 12px; }
+      .panel-header { padding: 10px 12px; }
+      .panel-header-right .segmented .segment { padding: 5px 6px; }
+      .pitch-toolbar { display: block; padding: 8px 10px; }
+      .layer-controls { margin-top: 6px; }
+      .layer-btn { font-size: 9px; padding: 4px 6px; }
+      .field-wrap { padding: 5px 4px 0; }
+      .field-hud { padding: 6px 10px; }
+      .hud-item { font-size: 9px; padding-right: 6px; }
+      .pitch-foot { padding: 8px 10px; }
+      .insight-panel { display: flex; }
+      .finding-head { padding: 14px; }
+      .finding-title { font-size: 22px; }
+      .chain-section { border-right: 0; border-bottom: 1px solid var(--line-soft); padding: 12px 14px; }
+      .counter-section { padding: 12px 14px; }
+      .causal-step { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 7px; }
+      .step-title { font-size: 10px; }
+      .step-copy { font-size: 10px; }
+      .step-value { font-size: 9px; }
+      .timeline-header { padding: 11px 12px; gap: 6px; align-items: flex-start; }
+      .timeline-controls { gap: 4px; }
+      .transport-btn { width: 28px; height: 28px; }
+      .current-time { min-width: 42px; margin-left: 2px; }
+      .event-ribbon { padding: 9px 10px 0; gap: 4px; }
+      .event-chip { padding: 5px 6px; font-size: 9px; }
+      .track-wrap { padding: 15px 12px 12px; }
+      .time-scale { font-size: 8px; }
+      .timeline-caption { padding: 0 12px 11px; font-size: 9px; }
+      .evidence-body { padding: 12px; }
+      .evidence-sources { grid-template-columns: 1fr; }
+      .source-item { display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; padding: 8px; }
+      .source-item .source-no { grid-row: span 2; }
+      .source-item strong { margin-top: 0; }
+      .source-item span { grid-column: 2; margin-top: 2px; }
+      .event-row { gap: 7px; }
+      .event-time { width: 38px; }
+      .footer-note { flex-direction: column; }
+      .form-row { grid-template-columns: 1fr; }
+      .simulation-summary { grid-template-columns: 1fr 1fr; }
+      .dialog-content { padding: 14px; }
+      .drawer { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  
+    /* Phase 10R Workstation Polish & Accessibility Overrides */
+    .segment { white-space: nowrap; }
+    .track-marker.shot { border-color: var(--blue); background: rgba(108, 182, 255, 0.28); }
+    .backline-details {
+      border-top: 1px solid var(--line-soft);
+      padding: 8px 14px;
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .backline-details summary {
+      cursor: pointer;
+      font: 600 11.5px var(--mono);
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .backline-details summary:hover { color: var(--text); }
+    .card, .panel, .telemetry-card, .moment-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 600px) {
+      .toast-region {
+        top: calc(var(--topbar-h) + 8px);
+        bottom: auto;
+        left: 12px;
+        right: 12px;
+        max-width: none;
+        pointer-events: none;
+      }
+      .segmented { flex-shrink: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainWorkspace">Skip to main content</a>
+
+  <!-- Inline SVG Sprite for Clean Rendering (No External Icon Font) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 17v3h14v-3"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10l4-3ZM3.5 9.5 8 10m8 0 4.5-.5M9.5 15l-2 4m7-4 2 4M12 7V3"/></symbol>
+    <symbol id="i-pitch" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 8h3v8H3m18-8h-3v8h3M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-7"/><circle cx="19" cy="6" r="1"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="2" y="17" width="8" height="5" rx="1"/><rect x="14" y="17" width="8" height="5" rx="1"/><path d="M12 7v5M6 12h12M6 12v5m12-5v5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"/></symbol>
+  </svg>
+
+  <!-- ========================================================================
+       TOPBAR NAVIGATION (MATCHING LANDING PAGE THEMING)
+       ======================================================================== -->
+  <header class="topbar">
+    <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open navigation">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    
+    <a class="brand" href="/" aria-label="TEMPO home">
+      <svg class="brand-logo-svg" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="6" fill="#0D0F0C" stroke="#363B32" stroke-width="1"/>
+        <path d="M7 9H21M14 9V20" stroke="#C9F0B1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="9" r="2.2" fill="#FFFFFF"/>
+        <circle cx="21" cy="9" r="1.5" fill="#C9F0B1"/>
+      </svg>
+      <div>
+        <div class="brand-name">TEMPO</div>
+        <div class="brand-sub">MATCH INTELLIGENCE</div>
+      </div>
+    </a>
+
+    <div class="topbar-context">
+      <span>Workspace</span>
+      <span class="context-sep">/</span>
+      <strong>Match analysis</strong>
+      <span class="context-sep">/</span>
+      <span>Domino moments</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="top-actions">
+      <button class="btn search-trigger" id="openSearchBtn">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <span class="search-label">Search TEMPO</span>
+        <span class="keycap">⌘ K</span>
+      </button>
+      <button class="btn btn-primary" id="exportReportBtn">
+        <svg class="icon"><use href="#i-export"/></svg>
+        <span>Export</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SIDEBAR NAVIGATION
+       ======================================================================== -->
+  <aside class="sidebar" id="sidebar" aria-label="Workspace Navigation">
+    <div class="side-group">
+      <div class="side-label eyebrow">Workstation</div>
+      <nav class="side-nav" aria-label="Primary routes">
+        <a class="side-link active" href="/matches" aria-current="page">
+          <svg class="icon"><use href="#i-ball"/></svg>
+          <span>Match Center</span>
+          <span class="side-count">—</span>
+        </a>
+        <a class="side-link" href="/structure">
+          <svg class="icon"><use href="#i-pitch"/></svg>
+          <span>Structure &amp; Topology</span>
+        </a>
+        <a class="side-link" href="/warroom">
+          <svg class="icon"><use href="#i-users"/></svg>
+          <span>Tactical War Room</span>
+        </a>
+        <a class="side-link" href="/analytics">
+          <svg class="icon"><use href="#i-chart"/></svg>
+          <span>Counterfactuals</span>
+        </a>
+        <a class="side-link" href="/coach">
+          <svg class="icon"><use href="#i-spark"/></svg>
+          <span>Coach Copilot</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-group">
+      <div class="side-label eyebrow">System</div>
+      <nav class="side-nav" aria-label="System routes">
+        <a class="side-link" href="/">
+          <svg class="icon"><use href="#i-pitch"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="side-link" href="/admin">
+          <svg class="icon"><use href="#i-doc"/></svg>
+          <span>Admin Vault</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-bottom">
+      <div class="workspace-status">
+        <span class="status-dot"></span>
+        <span>Analysis Workspace</span>
+      </div>
+      <div class="side-status-meta">METRICA GAME 1 · PHASE 10R</div>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ========================================================================
+       MAIN APP WORKSPACE
+       ======================================================================== -->
+  <main class="app" id="mainWorkspace">
+    <div class="page">
+      <div id="matchesErrorBanner" class="status-banner error" style="display:none;" role="alert">
+        <span id="matchesErrorText">Failed to load episode data.</span>
+        <button id="matchesRetryBtn" class="btn btn-sm" type="button">Retry</button>
+      </div>
+      
+      <!-- Page Header -->
+      <div class="page-head">
+        <div>
+          <div class="breadcrumbs eyebrow">
+            <span>Match analysis</span>
+            <span>›</span>
+            <span class="crumb-current">Domino moments</span>
+          </div>
+          <h1 class="head-title">Match intelligence</h1>
+          <p class="head-subtitle">
+            Find the unforced decisions that ruptured backline cohesion — then inspect the causal evidence behind them.
+          </p>
+        </div>
+        <div class="head-tools">
+          <div class="demo-tag" id="episodeBadge">METRICA GAME 1</div>
+          <div class="demo-tag" id="tacticalStatePill" title="Causal tactical state phase & possession">PHASE: —</div>
+          <div class="demo-tag" id="videoStatusPill" title="Local broadcast/tactical video status">VIDEO: CHECKING</div>
+          <select id="episodeSelect" class="btn" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:600 12px var(--font);cursor:pointer;outline:none;" aria-label="Select match episode">
+            <option value="">Loading episodes…</option>
+          </select>
+          <a class="btn" id="exportSportscodeLink" href="/api/export/sportscode/ep_07_goal_player10" download>
+            <span>Sportscode XML</span>
+          </a>
+          <button class="btn" id="openCausalTopBtn">
+            <svg class="icon"><use href="#i-tree"/></svg>
+            <span>Evidence model</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Match Score & Context Strip -->
+      <section class="match-strip" aria-label="Match score and context">
+        <div class="competition-mark">M1</div>
+        <div class="match-identity">
+          <div class="match-comp" id="matchCompLabel">Metrica Sports · Game 1</div>
+          <div class="match-stamp" id="matchStampLabel">25 FPS OPTICAL TRACKING</div>
+        </div>
+        <div class="scoreline" aria-label="Episode matchup">
+          <div class="team">
+            <span class="team-badge" style="background:#2EA043;color:#0B0F14;font-weight:700">DEF</span>
+            <span id="matchDefTeamLabel">Defending Team</span>
+          </div>
+          <div class="score">
+            <span id="matchScoreLabel" style="font-size:13px;letter-spacing:0.04em;">LOADING</span>
+          </div>
+          <div class="team">
+            <span class="team-badge" style="background:#F85149;color:#FFFFFF;font-weight:700">ATT</span>
+            <span id="matchAttTeamLabel">Attacking Team</span>
+          </div>
+        </div>
+        <div class="match-clock">
+          <div class="live-label" id="matchClockLabel">Optical Frame —</div>
+          <div class="clock-time" id="matchClock">—</div>
+        </div>
+      </section>
+
+      <!-- Clean 3-Metric Summary Strip -->
+      <section class="metrics-strip" aria-label="Selected moment metrics">
+        <div class="metric">
+          <div class="metric-top">
+            <span class="hud-swatch red"></span> Backline max 2D gap
+          </div>
+          <div class="metric-value" id="metricGap">—</div>
+          <div class="metric-note" id="metricGapNote">Adjacent backline defender distance</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-top">
+            <span class="hud-swatch red"></span> Shot-zone PPCF (modelled)
+          </div>
+          <div class="metric-value" id="metricXg">—</div>
+          <div class="metric-note" id="metricPpcfNote">Attacking pitch control at shot frame</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-top">
+            <span class="hud-swatch"></span> Candidate lead time
+          </div>
+          <div class="metric-value" id="metricConfidence">—</div>
+          <div class="metric-note" id="metricLeadNote">Retrospective lookback before shot</div>
+        </div>
+      </section>
+
+      <!-- Main Analysis Grid: Pitch (Left) & Causal Insight (Right) -->
+      <section class="analysis-grid" aria-label="Tactical analysis workspace">
+        
+        <!-- Panel 1: Tactical Pitch -->
+        <article class="panel pitch-panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker">Spatial reconstruction</div>
+              <h2 class="panel-title">Tactical pitch</h2>
+            </div>
+            <div class="panel-header-right">
+              <div class="segmented" aria-label="Pitch view">
+                <button class="segment active" data-mode="tactical">Tactical</button>
+                <button class="segment" data-mode="compare">What-if</button>
+                <button class="segment" data-mode="sequence">Sequence</button>
+              </div>
+              <button class="btn btn-sm" id="fullscreenPitchBtn" title="Expand pitch">
+                <svg class="icon"><use href="#i-expand"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pitch-toolbar">
+            <div class="eyebrow" style="white-space:nowrap">Overlays</div>
+            <div class="layer-controls">
+              <button class="layer-btn active" data-layer="players">
+                <span class="layer-dot"></span>Players
+              </button>
+              <button class="layer-btn active" data-layer="movement">
+                <span class="layer-dot" style="background:var(--blue)"></span>Movement
+              </button>
+              <button class="layer-btn active" data-layer="channels">
+                <span class="layer-dot" style="background:var(--red)"></span>Space
+              </button>
+              <button class="layer-btn" data-layer="control">
+                <span class="layer-dot" style="background:#48bb78"></span>Pitch control
+              </button>
+              <button class="layer-btn" data-layer="line">
+                <span class="layer-dot" style="background:#e2e8f0"></span>Defensive line
+              </button>
+            </div>
+          </div>
+
+          <div class="field-wrap" id="pitchContainer">
+            <canvas id="pitchCanvas" width="1200" height="750" role="img" aria-label="Tactical pitch reconstruction. Click players to inspect coordinates."></canvas>
+          </div>
+
+          <div class="field-hud">
+            <div class="hud-item"><span class="hud-swatch red"></span>Candidate Root Defender</div>
+            <div class="hud-item"><span class="hud-swatch grey"></span>Backline Chain</div>
+            <div class="hud-item"><span class="hud-swatch blue"></span>Movement Vector</div>
+            <div class="hud-item"><span class="hud-swatch red" style="border-radius:1px"></span>Max Backline Gap</div>
+          </div>
+
+          <div class="pitch-foot">
+            <span>25 FPS Optical tracking · <strong id="frameLabel">Frame —</strong></span>
+            <span class="canvas-selection" id="canvasSelection">Loading tracking…</span>
+          </div>
+
+          <details class="backline-details">
+            <summary>Backline coordinate table (accessible tracking readout)</summary>
+            <div class="table-scroll" style="margin-top:8px;">
+              <table class="data-table" aria-label="Current frame backline defender coordinates">
+                <thead>
+                  <tr>
+                    <th>Defender</th>
+                    <th>Role</th>
+                    <th>Active X (m)</th>
+                    <th>Active Y (m)</th>
+                    <th>Dist to Ball</th>
+                  </tr>
+                </thead>
+                <tbody id="backlineRosterBody">
+                  <tr><td colspan="5" class="muted">Loading backline telemetry…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </article>
+
+        <!-- Panel 2: Causal Insight & Counterfactuals -->
+        <article class="panel insight-panel">
+          <div class="finding-head">
+            <div class="finding-meta">
+              <span class="moment-label" id="momentLabel">EPISODE</span>
+              <span class="confidence">
+                <span class="confidence-dot"></span>
+                <span id="confidencePill">Retrospective candidate</span>
+              </span>
+            </div>
+            <h2 class="finding-title" id="findingTitle">Loading candidate breakdown…</h2>
+            <p class="finding-copy" id="findingCopy">
+              Fetching optical tracking coordinates and Spearman PPCF surface from backend.
+            </p>
+            <div class="finding-actions">
+              <button class="btn btn-primary" id="watchSequenceBtn">
+                <svg class="icon"><use href="#i-play"/></svg>
+                <span>Review sequence</span>
+              </button>
+              <button class="btn" id="whyItHappenedBtn">
+                <svg class="icon"><use href="#i-tree"/></svg>
+                <span>Inspect diagnostics</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-Stage Candidate Diagnostic -->
+          <div class="chain-section">
+            <div class="section-row">
+              <h3 class="section-title">Candidate diagnostic</h3>
+              <button class="small-link" id="openChainBtn">Inspect model ↗</button>
+            </div>
+            <div class="causal-steps" id="causalSteps">
+              <div class="causal-step is-key">
+                <div class="step-n">01</div>
+                <div>
+                  <div class="step-title">Loading episode metrics…</div>
+                  <div class="step-copy">Awaiting backend payload.</div>
+                </div>
+                <div class="step-value">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fixed-Context Counterfactual Preview -->
+          <div class="counter-section">
+            <div class="counter-top">
+              <div>
+                <div class="counter-label">Fixed-context illustrative comparison</div>
+                <div class="counter-title">What if candidate held depth?</div>
+              </div>
+              <span class="cf-code">UNREACTIVE CF</span>
+            </div>
+            <p class="scenario-copy">
+              Compares observed tracking with a fixed-context anchor hold (attackers &amp; teammates remain unreactive).
+            </p>
+
+            <div class="compare-grid">
+              <div class="compare-box actual">
+                <div class="compare-kicker">
+                  <strong>OBSERVED</strong>
+                  <span>TRACKED</span>
+                </div>
+                <div class="compare-xg" id="actualXg">—</div>
+                <div class="compare-desc" id="actualDesc">Loading observed shot-zone PPCF…</div>
+              </div>
+
+              <div class="compare-box alt">
+                <div class="compare-kicker">
+                  <strong>FIXED-CONTEXT CF</strong>
+                  <span>ILLUSTRATIVE</span>
+                </div>
+                <div class="compare-xg" id="alternateXg">—</div>
+                <div class="compare-desc" id="alternateDesc">Loading fixed-context comparison…</div>
+              </div>
+            </div>
+
+            <div class="scenario-control">
+              <label for="anchorSlider">Preview depth</label>
+              <input id="anchorSlider" aria-label="Preview defensive depth" type="range" min="65" max="102" step="0.1" value="95.0"/>
+              <output id="anchorValue" for="anchorSlider">—</output>
+            </div>
+
+            <div class="counter-footer">
+              <span class="model-note" id="scenarioDelta">Spearman PPCF · Metrica Game 1</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+                <button class="btn btn-sm" id="openSimulationBtn">Evaluation status</button>
+                <button class="btn btn-sm" id="openScenarioBtn">Preview depth ↗</button>
+              </div>
+            </div>
+          </div>
+
+        </article>
+      </section>
+
+      <!-- Domino Timeline Panel -->
+      <section class="panel timeline-panel" id="matchTimeline">
+        <div class="timeline-header">
+          <div class="timeline-heading">
+            <div class="timeline-icon">
+              <svg class="icon"><use href="#i-clock"/></svg>
+            </div>
+            <div>
+              <div class="panel-kicker">90-minute overview</div>
+              <h2 class="panel-title">Domino timeline</h2>
+            </div>
+          </div>
+          <div class="timeline-controls">
+            <button class="transport-btn" id="previousMomentBtn" title="Previous moment" aria-label="Previous moment">
+              <svg class="icon"><use href="#i-prev"/></svg>
+            </button>
+            <button class="transport-btn" id="stepBackBtn" title="Step 1 frame back (Left Arrow)" aria-label="Step 1 frame back">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
+            </button>
+            <button class="transport-btn play" id="playTimelineBtn" title="Preview timeline (Space)" aria-label="Preview timeline">
+              <svg class="icon"><use href="#i-play"/></svg>
+            </button>
+            <button class="transport-btn" id="stepForwardBtn" title="Step 1 frame forward (Right Arrow)" aria-label="Step 1 frame forward">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5M13 17l5-5-5-5"/></svg>
+            </button>
+            <button class="transport-btn" id="nextMomentBtn" title="Next moment" aria-label="Next moment">
+              <svg class="icon"><use href="#i-next"/></svg>
+            </button>
+            <div class="speed-control-group" style="display:inline-flex;align-items:center;margin-left:6px;">
+              <select id="replaySpeedSelect" class="btn btn-sm" style="background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:3px 6px;font:600 11px var(--mono);cursor:pointer;" aria-label="Playback speed">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1.0" selected>1.0×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2.0">2.0×</option>
+              </select>
+            </div>
+            <span class="current-time" id="timelineCurrentTime">—</span>
+          </div>
+        </div>
+
+        <div class="event-ribbon" id="eventRibbon">
+          <span class="muted" style="font-size:12px;">Loading episode markers…</span>
+        </div>
+
+        <div class="track-wrap">
+          <div class="track" id="timelineTrack" role="slider" tabindex="0" aria-label="Episode frame timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="track-progress" id="trackProgress"></div>
+            <div class="track-playhead" id="trackPlayhead"></div>
+          </div>
+          <div class="time-scale" id="timelineScale">
+            <span>—</span>
+            <span>—</span>
+            <span>—</span>
+            <span>—</span>
+            <span>—</span>
+          </div>
+        </div>
+
+        <div class="timeline-caption">
+          <span id="timelineCaption"><strong>Selected episode:</strong> Loading candidate markers…</span>
+          <span class="mono" id="timelineMetaCount">METRICA GAME 1</span>
+        </div>
+      </section>
+
+      <!-- Lower Information Grid: Provenance & Navigator -->
+      <div class="lower-grid">
+        <section class="panel" id="evidence">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker">Evidence provenance</div>
+              <h2 class="panel-title">What supports this finding?</h2>
+            </div>
+            <button class="btn btn-sm" id="openEvidenceBtn">View evidence model ↗</button>
+          </div>
+          <div class="evidence-body">
+            <div class="evidence-summary">
+              <div class="evidence-symbol">
+                <svg class="icon"><use href="#i-check"/></svg>
+              </div>
+              <div>
+                <div class="evidence-head">Diagnostic model components</div>
+                <div class="evidence-copy">
+                  Combines 25 FPS Metrica optical tracking with Spearman (2018) time-to-intercept Pitch Control and a fixed-context backline depth hold (unreactive opponents).
+                </div>
+              </div>
+            </div>
+            <div class="evidence-sources">
+              <div class="source-item">
+                <div class="source-no">SOURCE 01</div>
+                <strong>Tracking state</strong>
+                <span>25 FPS optical coordinate data from Metrica Game 1.</span>
+              </div>
+              <div class="source-item">
+                <div class="source-no">SOURCE 02</div>
+                <strong>Spatial physics</strong>
+                <span>Spearman time-to-intercept pitch control surface (PPCF).</span>
+              </div>
+              <div class="source-item">
+                <div class="source-no">SOURCE 03</div>
+                <strong>Fixed-context CF</strong>
+                <span>Illustrative backline median depth hold (unreactive opponents).</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="evidence">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker">Episode navigator</div>
+              <h2 class="panel-title">Indexed episodes</h2>
+            </div>
+            <span class="eyebrow" id="eventsShownCount">—</span>
+          </div>
+          <div class="events-list" id="eventsList">
+            <div class="event-row">
+              <span class="event-time">—</span>
+              <span class="event-marker"></span>
+              <div class="event-row-text">
+                <div class="event-row-title">Loading indexed episodes…</div>
+                <div class="event-row-sub">Fetching /api/episodes manifest from backend.</div>
+              </div>
+              <span class="event-row-arrow">›</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer-note">
+        <span>TEMPO · Causal Football Analytics for Defensive Structure</span>
+        <span>RESEARCH WORKSTATION · METRICA GAME 1 DATASET</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       CAUSAL DRAWER (SLIDE-OUT INSPECTION)
+       ======================================================================== -->
+  <div class="drawer-overlay" id="drawerBackdrop"></div>
+  <aside class="drawer" id="causalDrawer" aria-labelledby="causalDrawerTitle" aria-modal="true" role="dialog">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">Diagnostic inspection</div>
+        <h2 id="causalDrawerTitle">Retrospective candidate &amp; fixed-context CF</h2>
+      </div>
+      <button class="close-btn" data-close-drawer aria-label="Close diagnostic drawer">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="dialog-content">
+      <div class="demo-tag" style="display:inline-flex">RETROSPECTIVE CANDIDATE · FIXED-CONTEXT CF</div>
+      <p class="muted" id="drawerSummaryText" style="font-size:12px;line-height:1.75;margin:14px 0 18px">
+        Loading episode comparison summary…
+      </p>
+
+      <h3 class="section-title" style="margin:22px 0 8px">State comparison</h3>
+      <div style="overflow:auto;border:1px solid var(--line);border-radius:6px">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Observed</th>
+              <th>Fixed-Context CF</th>
+              <th>Delta</th>
+            </tr>
+          </thead>
+          <tbody id="stateComparisonBody">
+            <tr>
+              <td>Loading…</td>
+              <td>—</td>
+              <td id="matrixDepth">—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <a href="/analytics" class="btn btn-primary">Open spatial comparison ↗</a>
+        <a href="/warroom" class="btn">Open war-room ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       SEARCH OVERLAY (⌘K)
+       ======================================================================== -->
+  <div class="overlay" id="searchOverlay" aria-modal="true" role="dialog" aria-labelledby="searchTitle">
+    <div class="dialog search-dialog">
+      <div class="search-box">
+        <svg class="icon muted"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="Search matches, moments, players…" autocomplete="off" aria-label="Search matches, moments, players"/>
+        <span class="keycap">ESC</span>
+        <button class="close-btn" data-close="searchOverlay" aria-label="Close search">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-section-label" id="searchTitle">Suggested moments</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SCENARIO ADJUSTMENT OVERLAY
+       ======================================================================== -->
+  <div class="overlay" id="scenarioOverlay" aria-modal="true" role="dialog" aria-labelledby="scenarioTitle">
+    <div class="dialog">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">Geometric preview</div>
+          <h2 id="scenarioTitle">Preview candidate anchor depth</h2>
+        </div>
+        <button class="close-btn" data-close="scenarioOverlay" aria-label="Close scenario editor">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="dialog-content">
+        <p class="muted" style="font-size:12px;line-height:1.7;margin:0 0 16px">
+          Adjust the local geometric preview depth for the candidate defender on the pitch canvas. Use the Tactical War Room to evaluate full Fixed-Context, Physics-v1, or Reactive Multi-Agent scenarios.
+        </p>
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="scenarioDepth">Preview line depth (x, m)</label>
+            <select class="select" id="scenarioDepth" aria-label="Preview line depth (x, m)">
+              <option value="88.0">88.0 m</option>
+              <option value="91.0">91.0 m</option>
+              <option value="93.0">93.0 m</option>
+              <option value="95.0" selected>95.0 m</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+          <button class="btn" data-close="scenarioOverlay">Cancel</button>
+          <button class="btn btn-primary" id="applyScenarioBtn">Apply geometric preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SIMULATION EVALUATION OVERLAY
+       ======================================================================== -->
+  <div class="overlay" id="simulationOverlay" aria-modal="true" role="dialog" aria-labelledby="simulationTitle">
+    <div class="dialog">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">Evaluation status</div>
+          <h2 id="simulationTitle">Deterministic PPCF &amp; rollout status</h2>
+        </div>
+        <button class="close-btn" data-close="simulationOverlay" aria-label="Close simulation preview">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="dialog-content">
+        <div class="demo-tag" style="display:inline-flex">PHASE 10 · MULTI-ENGINE SIMULATION &amp; READINESS</div>
+        <p class="muted" style="font-size:12px;line-height:1.75;margin:14px 0 0">
+          Fixed-Context SCM, Physics-v1 bounded-kinematics pursuit, and Reactive Multi-Agent-v1 simulations are active in Scenario Evaluation and War Room. Calibrated xG &amp; empirical shot probability remain blocked on single-match data (Metrica Game 1).
+        </p>
+        <div class="simulation-summary">
+          <div class="sim-stat">
+            <span>Observed shot-zone</span>
+            <strong class="danger" id="simObsPpcf">—</strong>
+          </div>
+          <div class="sim-stat">
+            <span>Counterfactual</span>
+            <strong class="positive" id="simCfPpcf">—</strong>
+          </div>
+          <div class="sim-stat">
+            <span>Simulation engine</span>
+            <strong id="simModeVal">Fixed-context</strong>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--muted)" id="simulationStatus">Deterministic PPCF &amp; reactive simulation ready; calibrated xG blocked on multi-match data.</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn" id="exportMatrixBtn">Export episode series CSV</button>
+          <a class="btn btn-primary" id="simulateBtn" href="/warroom">Open Tactical War Room</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="/replay" id="upstreamReplayLink" style="position:fixed;right:24px;bottom:24px;z-index:9999;padding:14px 22px;background:#b7ff45;color:#102000;font-weight:800;border-radius:6px">Open new pitch-first replay ?</a>
+  <!-- Notification Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ========================================================================
+       HIGH-PERFORMANCE INTERACTIVE JAVASCRIPT ENGINE
+       ======================================================================== -->
+  <script src="/static/tempo_ui.js"></script>
+  <script src="/static/vendor/d3_soccer_pitch.js"></script>
+  <script src="/static/tempo_pitch_replay.js"></script>
+  <script src="/static/scenario_client.js"></script>
+  <script src="/static/matches.js"></script>
+</body>
+</html>

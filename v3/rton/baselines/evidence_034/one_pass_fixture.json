@@ -1,0 +1,199 @@
+{
+  "plan": {
+    "id": "one",
+    "initial_holder": "p",
+    "ball_path": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        6,
+        2,
+        0
+      ]
+    ],
+    "passes": [
+      {
+        "passer": "p",
+        "receiver": "q",
+        "release": 1,
+        "receive": 2
+      }
+    ]
+  },
+  "worlds": [
+    {
+      "id": "clear",
+      "complete": true,
+      "quality_ok": true,
+      "player_paths": {
+        "p": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ],
+        "q": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            6,
+            2,
+            0
+          ]
+        ],
+        "r": [
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            6,
+            4,
+            0
+          ]
+        ],
+        "d": [
+          [
+            0,
+            100,
+            100
+          ],
+          [
+            6,
+            100,
+            100
+          ]
+        ]
+      }
+    }
+  ],
+  "config": {
+    "horizon": 6,
+    "contact_radius": "1/10",
+    "capture_speed_limit": 2,
+    "min_dwell": 1,
+    "max_pair_checks": 100,
+    "roster": {
+      "p": "red",
+      "q": "red",
+      "r": "red",
+      "d": "blue"
+    }
+  },
+  "expected": {
+    "joint_E": "VALID",
+    "relaxed_E": "VALID"
+  },
+  "actual": {
+    "plans": {
+      "one": {
+        "worlds": [
+          {
+            "world_key": [
+              "id",
+              "clear"
+            ],
+            "blocks": [
+              {
+                "status": "VALID",
+                "reason": "conjunction of closed-interval checks",
+                "evidence": {
+                  "checks": [
+                    {
+                      "status": "VALID",
+                      "reason": "Exact control interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "0",
+                            "distance_squared": "20000",
+                            "contact": false
+                          }
+                        }
+                      },
+                      "kind": "control"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "Exact flight interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "2",
+                            "distance_squared": "19604",
+                            "contact": false
+                          }
+                        },
+                        "relative_speed_squared": "4"
+                      },
+                      "kind": "flight"
+                    },
+                    {
+                      "status": "VALID",
+                      "reason": "Exact control interval clear within toy model",
+                      "evidence": {
+                        "opponents": {
+                          "d": {
+                            "time": "2",
+                            "distance_squared": "19604",
+                            "contact": false
+                          }
+                        }
+                      },
+                      "kind": "control"
+                    }
+                  ]
+                }
+              }
+            ],
+            "joint": "VALID"
+          }
+        ],
+        "joint_E": "VALID",
+        "relaxed_E": "VALID",
+        "block_E": [
+          "VALID"
+        ],
+        "joint_witnesses": [
+          [
+            "id",
+            "clear"
+          ]
+        ],
+        "block_witnesses": [
+          [
+            [
+              "id",
+              "clear"
+            ]
+          ]
+        ]
+      }
+    },
+    "pairs_attempted": 1,
+    "blocks_attempted": 1
+  }
+}

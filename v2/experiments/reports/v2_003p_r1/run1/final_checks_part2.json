@@ -1,0 +1,250 @@
+{
+  "providers": {
+    "metrica_game_1": {
+      "direction": {
+        "canonicalUnchanged": true,
+        "confPillH1": "Home attacks left on screen (user confirmed)",
+        "confPillH2": "Home attacks right on screen (user confirmed)",
+        "flipLabelH2": "flipped",
+        "flipPillH2": "Home attacks left on screen (user confirmed) / view flipped",
+        "hrPillH1": "Home attacks right on screen (user confirmed) / view flipped",
+        "initPillH1": "Attacking direction unknown",
+        "initPillH2": "Attacking direction unknown",
+        "resetPillH1": "Attacking direction unknown",
+        "restoredPillH1": "Home attacks right on screen (user confirmed) / view flipped"
+      },
+      "modes": {
+        "shape": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "shape",
+            "match": "metrica_game_1",
+            "maxErrPx": 6.355287432313019e-14,
+            "points": 12
+          },
+          "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+          "valuesCount": 8
+        },
+        "space": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "space",
+            "match": "metrica_game_1",
+            "maxErrPx": 0,
+            "points": 0
+          },
+          "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+          "valuesCount": 6
+        },
+        "passing": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "passing",
+            "match": "metrica_game_1",
+            "maxErrPx": 5.684341886080802e-14,
+            "points": 2
+          },
+          "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+          "valuesCount": 8
+        },
+        "relations": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "relations",
+            "match": "metrica_game_1",
+            "maxErrPx": 5.684341886080802e-14,
+            "points": 18
+          },
+          "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+          "valuesCount": 8
+        },
+        "changes": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "changes",
+            "match": "metrica_game_1",
+            "maxErrPx": 0,
+            "points": 0
+          },
+          "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+          "valuesCount": 8
+        },
+        "candidates": {
+          "draw": null,
+          "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+          "valuesCount": 0
+        },
+        "forecast": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "forecast",
+            "match": "metrica_game_1",
+            "maxErrPx": 8.038873388460929e-14,
+            "points": 25
+          },
+          "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+          "valuesCount": 8
+        },
+        "off": {
+          "draw": null,
+          "status": "off \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+          "valuesCount": 0
+        }
+      },
+      "h2ShapeFlipped": {
+        "draw": {
+          "flip": true,
+          "index": 71293,
+          "layer": "shape",
+          "match": "metrica_game_1",
+          "maxErrPx": 5.684341886080802e-14,
+          "points": 12
+        },
+        "status": "Descriptive measurements \u00b7 Half 2 \u00b7 2851.76 s \u00b7 frame 71294"
+      }
+    },
+    "DFL-MAT-J03WMX": {
+      "direction": {
+        "canonicalUnchanged": true,
+        "confPillH1": "Home attacks left on screen (user confirmed)",
+        "confPillH2": "Home attacks right on screen (user confirmed)",
+        "flipLabelH2": "flipped",
+        "flipPillH2": "Home attacks left on screen (user confirmed) / view flipped",
+        "hrPillH1": "Home attacks right on screen (user confirmed) / view flipped",
+        "initPillH1": "Attacking direction unknown",
+        "initPillH2": "Attacking direction unknown",
+        "resetPillH1": "Attacking direction unknown",
+        "restoredPillH1": "Home attacks right on screen (user confirmed) / view flipped"
+      },
+      "modes": {
+        "shape": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "shape",
+            "match": "DFL-MAT-J03WMX",
+            "maxErrPx": 1.1718571004216928e-13,
+            "points": 13
+          },
+          "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+          "valuesCount": 8
+        },
+        "space": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "space",
+            "match": "DFL-MAT-J03WMX",
+            "maxErrPx": 0,
+            "points": 0
+          },
+          "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+          "valuesCount": 6
+        },
+        "passing": {
+          "draw": null,
+          "status": "Unavailable: the ball is recorded out of play. \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+          "valuesCount": 0
+        },
+        "relations": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "relations",
+            "match": "DFL-MAT-J03WMX",
+            "maxErrPx": 1.1718571004216928e-13,
+            "points": 12
+          },
+          "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+          "valuesCount": 8
+        },
+        "changes": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "changes",
+            "match": "DFL-MAT-J03WMX",
+            "maxErrPx": 0,
+            "points": 0
+          },
+          "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+          "valuesCount": 8
+        },
+        "candidates": {
+          "draw": null,
+          "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+          "valuesCount": 0
+        },
+        "forecast": {
+          "draw": {
+            "flip": false,
+            "index": 250,
+            "layer": "forecast",
+            "match": "DFL-MAT-J03WMX",
+            "maxErrPx": 1.1368683772161603e-13,
+            "points": 25
+          },
+          "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+          "valuesCount": 8
+        },
+        "off": {
+          "draw": null,
+          "status": "off \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+          "valuesCount": 0
+        }
+      },
+      "h2ShapeFlipped": {
+        "draw": {
+          "flip": true,
+          "index": 70733,
+          "layer": "shape",
+          "match": "DFL-MAT-J03WMX",
+          "maxErrPx": 5.684341886080802e-14,
+          "points": 13
+        },
+        "status": "Descriptive measurements \u00b7 Half 2 \u00b7 3931.76 s \u00b7 frame 100025"
+      }
+    }
+  },
+  "missingData": {
+    "changesFrame0": {
+      "status": "Unavailable: velocity is missing for part of the observed player group. \u00b7 Half 1 \u00b7 0.04 s \u00b7 frame 1",
+      "values": ""
+    },
+    "passingNoPlayer": "Select an observed player on the pitch or in the list. \u00b7 Half 1 \u00b7 0.04 s \u00b7 frame 1"
+  },
+  "rapidDebounce": {
+    "changes": 20,
+    "finalStatus": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+    "finalValue": "candidates",
+    "requestsSent": 1
+  },
+  "fault503": {
+    "afterRetry": {
+      "retryHidden": true,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251"
+    },
+    "exhausted503": {
+      "attempts": 3,
+      "retryHidden": false,
+      "status": "Analysis is busy or unavailable. Retry while paused. \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251"
+    },
+    "recovered503": {
+      "attempts": 2,
+      "retryHidden": true,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251"
+    }
+  },
+  "fault409": {
+    "index": 250,
+    "match": "metrica_game_1",
+    "sent409": true,
+    "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251"
+  }
+}

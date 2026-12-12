@@ -1,0 +1,417 @@
+{
+  "frames_index": [
+    {
+      "period": 1,
+      "source_frame_id": 1000,
+      "storage_row_index": 0,
+      "t_s": "99/1"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1002,
+      "storage_row_index": 1,
+      "t_s": "2476/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1004,
+      "storage_row_index": 2,
+      "t_s": "2477/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1006,
+      "storage_row_index": 3,
+      "t_s": "2478/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1008,
+      "storage_row_index": 4,
+      "t_s": "2479/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1010,
+      "storage_row_index": 5,
+      "t_s": "496/5"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1012,
+      "storage_row_index": 6,
+      "t_s": "2481/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1014,
+      "storage_row_index": 7,
+      "t_s": "2482/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1016,
+      "storage_row_index": 8,
+      "t_s": "2483/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1018,
+      "storage_row_index": 9,
+      "t_s": "2484/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1020,
+      "storage_row_index": 10,
+      "t_s": "497/5"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1022,
+      "storage_row_index": 11,
+      "t_s": "2486/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1024,
+      "storage_row_index": 12,
+      "t_s": "2487/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1026,
+      "storage_row_index": 13,
+      "t_s": "2488/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1028,
+      "storage_row_index": 14,
+      "t_s": "2489/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1030,
+      "storage_row_index": 15,
+      "t_s": "498/5"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1032,
+      "storage_row_index": 16,
+      "t_s": "2491/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1034,
+      "storage_row_index": 17,
+      "t_s": "2492/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1036,
+      "storage_row_index": 18,
+      "t_s": "2493/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1038,
+      "storage_row_index": 19,
+      "t_s": "2494/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1040,
+      "storage_row_index": 20,
+      "t_s": "499/5"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1042,
+      "storage_row_index": 21,
+      "t_s": "2496/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1044,
+      "storage_row_index": 22,
+      "t_s": "2497/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1046,
+      "storage_row_index": 23,
+      "t_s": "2498/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1048,
+      "storage_row_index": 24,
+      "t_s": "2499/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1050,
+      "storage_row_index": 25,
+      "t_s": "100/1"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1052,
+      "storage_row_index": 26,
+      "t_s": "2501/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1054,
+      "storage_row_index": 27,
+      "t_s": "2502/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1056,
+      "storage_row_index": 28,
+      "t_s": "2503/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1058,
+      "storage_row_index": 29,
+      "t_s": "2504/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1060,
+      "storage_row_index": 30,
+      "t_s": "501/5"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1062,
+      "storage_row_index": 31,
+      "t_s": "2506/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1064,
+      "storage_row_index": 32,
+      "t_s": "2507/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1066,
+      "storage_row_index": 33,
+      "t_s": "2508/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1068,
+      "storage_row_index": 34,
+      "t_s": "2509/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1070,
+      "storage_row_index": 35,
+      "t_s": "502/5"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1072,
+      "storage_row_index": 36,
+      "t_s": "2511/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1074,
+      "storage_row_index": 37,
+      "t_s": "2512/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1076,
+      "storage_row_index": 38,
+      "t_s": "2513/25"
+    },
+    {
+      "period": 1,
+      "source_frame_id": 1078,
+      "storage_row_index": 39,
+      "t_s": "2514/25"
+    }
+  ],
+  "npz_file": "empty_candidates_11v11.arrays.npz",
+  "provenance": {
+    "archive_provenance": {
+      "archive_size_bytes": 43646,
+      "float_to_rational_policy": "round_trip_decimal_str_to_fraction",
+      "real_archive_identity_limitation": "Bounded reader does not compute O(N) CRC32 or full-archive SHA-256 at query time; real unindexed archives remain BLOCKED pending owner-approved offline index provenance.",
+      "trusted_archive_sha256": "9b50ce02c6f453228a462f363af98da7f9c4b4ad5cb5cb9ac7d16ba9c342c810"
+    },
+    "contract_version": "v2-001b.1",
+    "license_status": "synthetic_test_fixture_only",
+    "match_fingerprint_sha256": "05d352d0d0e877a62c073746978a33127a5f1c95da80d5dd918d4bba82cc13ed",
+    "match_id": "synth_r10c_empty_01",
+    "official_checksum_verified": false,
+    "pitch_dimensions_m": [
+      "105/1",
+      "68/1"
+    ],
+    "pitch_status": "provider_documented",
+    "provider": "idsse",
+    "raw_sha256": [
+      [
+        "empty_candidates_11v11_home.synthetic",
+        "86b4d2aa2c9e26a7147a061a668f002108a14537a7eadd7f162e75cd30c7ee19"
+      ],
+      [
+        "empty_candidates_11v11_away.synthetic",
+        "635ad0f299604cefef13e25e5980776f23b41ae7045e231c73fe2c9d10361feb"
+      ],
+      [
+        "empty_candidates_11v11_events.synthetic",
+        "4481d3a31ad6f8b294a6d5b07e5cba9a72ff668b680043fea1ae735a8c68e39b"
+      ]
+    ],
+    "read_backend": "bounded_zip_stored_npy_slice",
+    "source_convention": "lower_left_metres_synthetic",
+    "source_kind": "synthetic_fixture"
+  },
+  "roster": [
+    {
+      "jersey_number": "1",
+      "player_id": "home_01",
+      "source_label": "H1",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "2",
+      "player_id": "home_02",
+      "source_label": "H2",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "3",
+      "player_id": "home_03",
+      "source_label": "H3",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "4",
+      "player_id": "home_04",
+      "source_label": "H4",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "5",
+      "player_id": "home_05",
+      "source_label": "H5",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "6",
+      "player_id": "home_06",
+      "source_label": "H6",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "7",
+      "player_id": "home_07",
+      "source_label": "H7",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "8",
+      "player_id": "home_08",
+      "source_label": "H8",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "9",
+      "player_id": "home_09",
+      "source_label": "H9",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "10",
+      "player_id": "home_10",
+      "source_label": "H10",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "11",
+      "player_id": "home_11",
+      "source_label": "H11",
+      "team_id": "home"
+    },
+    {
+      "jersey_number": "1",
+      "player_id": "away_01",
+      "source_label": "A1",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "2",
+      "player_id": "away_02",
+      "source_label": "A2",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "3",
+      "player_id": "away_03",
+      "source_label": "A3",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "4",
+      "player_id": "away_04",
+      "source_label": "A4",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "5",
+      "player_id": "away_05",
+      "source_label": "A5",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "6",
+      "player_id": "away_06",
+      "source_label": "A6",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "7",
+      "player_id": "away_07",
+      "source_label": "A7",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "8",
+      "player_id": "away_08",
+      "source_label": "A8",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "9",
+      "player_id": "away_09",
+      "source_label": "A9",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "10",
+      "player_id": "away_10",
+      "source_label": "A10",
+      "team_id": "away"
+    },
+    {
+      "jersey_number": "11",
+      "player_id": "away_11",
+      "source_label": "A11",
+      "team_id": "away"
+    }
+  ],
+  "schema_version": "rton.synthetic_npz_indexed_fixture.v1",
+  "source_kind": "synthetic_fixture"
+}

@@ -1,0 +1,40 @@
+{
+  "head_pre": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_post": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_match": true,
+  "inspected_files_checked": 42,
+  "inspected_file_drift": [],
+  "pycaches_in_review": [],
+  "status_added": [],
+  "status_removed": [],
+  "created_artifacts": {
+    "v3/rton/empirical_prep/review/CLAIM_LEDGER.md": {
+      "size": 2774,
+      "sha256": "813b3f5b6bac00b0d8446d025eab393de39d3c2509cb4adfd41e1b01cf75dcad"
+    },
+    "v3/rton/empirical_prep/review/DELIVERY.md": {
+      "size": 2763,
+      "sha256": "c90c611552cc77bf23e9308ff43171b121d153ff4a185aae6de0aca0939ec7a5"
+    },
+    "v3/rton/empirical_prep/review/evidence/pre_state.json": {
+      "size": 10921,
+      "sha256": "5025b9a5190c33cacaa86181928bedc7716deff11ae322fc05a0add5897c7e6a"
+    },
+    "v3/rton/empirical_prep/review/FALSIFICATION_PLAN.md": {
+      "size": 6074,
+      "sha256": "20147e36c1a387ec0ad3f018f2e955989954533bf4b3fba603945dad8b55935a"
+    },
+    "v3/rton/empirical_prep/review/METRIC_SCHEMA.json": {
+      "size": 6915,
+      "sha256": "419f23701b55b66158e2d0494888b36a94c8416be43e966d85b48396d9fe054b"
+    },
+    "v3/rton/empirical_prep/review/PROTOCOL_REVIEW.md": {
+      "size": 25790,
+      "sha256": "99d0314d6dcd696749cbc8acf421c93bdc42a3d085a7553b84c1fe557d48d043"
+    },
+    "v3/rton/empirical_prep/review/R07_BC_GATE_CHECKLIST.md": {
+      "size": 3217,
+      "sha256": "5b18305815e4f503e74fa005dd2dd555b6b37d9553a35f239653cc748a3dc805"
+    }
+  }
+}

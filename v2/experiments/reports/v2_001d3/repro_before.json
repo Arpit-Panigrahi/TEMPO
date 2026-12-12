@@ -1,0 +1,91 @@
+{
+  "fold_1920x1080": {
+    "innerH": 1080,
+    "eventsTop": 1173.09375,
+    "eventsVisibleAboveFold": false,
+    "canvasW": 1089,
+    "frameW": 1089.4375
+  },
+  "fold_1440x900": {
+    "innerH": 900,
+    "eventsTop": 1070.390625,
+    "eventsVisibleAboveFold": false
+  },
+  "resize_trace": [
+    {
+      "step": "1280x720",
+      "scrollW": 1265,
+      "innerW": 1280,
+      "frameClientW": 719,
+      "frameRectW": 720.53125,
+      "canvasRectW": 720,
+      "canvasStyleW": "720px",
+      "canvasBackingW": 720,
+      "clippedInsideFrame": true
+    },
+    {
+      "step": "820x1180",
+      "scrollW": 820,
+      "innerW": 820,
+      "frameClientW": 754,
+      "frameRectW": 756,
+      "canvasRectW": 754,
+      "canvasStyleW": "754px",
+      "canvasBackingW": 754,
+      "clippedInsideFrame": false
+    },
+    {
+      "step": "640x720",
+      "scrollW": 640,
+      "innerW": 640,
+      "frameClientW": 756,
+      "frameRectW": 758,
+      "canvasRectW": 756,
+      "canvasStyleW": "756px",
+      "canvasBackingW": 756,
+      "clippedInsideFrame": false
+    },
+    {
+      "step": "640x720_dpr2",
+      "scrollW": 640,
+      "innerW": 640,
+      "frameClientW": 756,
+      "frameRectW": 758,
+      "canvasRectW": 756,
+      "canvasStyleW": "756px",
+      "canvasBackingW": 756,
+      "clippedInsideFrame": false
+    },
+    {
+      "step": "1280x720_restore",
+      "scrollW": 1265,
+      "innerW": 1280,
+      "frameClientW": 719,
+      "frameRectW": 720.53125,
+      "canvasRectW": 720,
+      "canvasStyleW": "720px",
+      "canvasBackingW": 720,
+      "clippedInsideFrame": true
+    },
+    {
+      "step": "320x720",
+      "scrollW": 320,
+      "innerW": 320,
+      "frameClientW": 722,
+      "frameRectW": 724,
+      "canvasRectW": 722,
+      "canvasStyleW": "722px",
+      "canvasBackingW": 722,
+      "clippedInsideFrame": false
+    }
+  ],
+  "buffer_stats_after_jumps_and_scrubs": {
+    "generation": 3,
+    "activeMatchId": "metrica_game_1",
+    "activePeriod": 1,
+    "chunkCount": 5,
+    "frameCount": 1001,
+    "inFlightCount": 0
+  },
+  "marker_tick_count_with_selected": 48
+}

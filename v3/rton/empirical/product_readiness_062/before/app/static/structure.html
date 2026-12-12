@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>TEMPO — Pitch Canvas &amp; Structure</title>
+  
+  <meta property="og:title" content="TEMPO — Pitch Canvas &amp; Structure"/>
+  <meta property="og:description" content="Spatial-causal in-possession structural topology and geometric invariants computed from 25 FPS optical tracking."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D0F0C'/><circle cx='16' cy='16' r='6' fill='%23C9F0B1'/></svg>"/>
+
+  <!-- Fonts: System offline-first stack via /static/tempo_core.css -->
+  <link rel="stylesheet" href="/static/tempo_core.css"/>
+
+  <style>
+    /* Structure page layout & spatial topology styling */
+    .moment-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    .moment-picker select {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font: 600 12px var(--mono);
+      cursor: pointer;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .head-left { max-width: 900px; min-width: 0; }
+    .badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .head-title {
+      font: 700 clamp(21px, 2vw, 27px)/1.2 var(--display);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .head-desc { color: var(--muted); font-size: 13.5px; line-height: 1.55; max-width: 74ch; }
+    .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Metrics Summary Strip (5 Cards) */
+    .metrics-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      position: relative;
+      min-width: 0;
+    }
+    .metric-card-label {
+      font: 600 10.5px/1.3 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--quiet);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .metric-card-val {
+      font: 700 23px/1 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .metric-card-val span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+    .metric-card-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Grid Layout: Main Pitch Section & Inspector */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Pitch Card Section */
+    .pitch-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .pitch-toolbar {
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .layer-toggles-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .toggle-chip {
+      padding: 5px 10px;
+      border-radius: 5px;
+      font: 500 11px var(--mono);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .toggle-chip:hover { color: var(--text); border-color: var(--line-strong); }
+    .toggle-chip.active {
+      background: var(--accent-subtle);
+      border-color: rgba(201, 240, 181, 0.42);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .focus-team-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+    .focus-btn {
+      padding: 4px 9px;
+      border-radius: 4px;
+      font: 600 11px var(--mono);
+      color: var(--muted);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .focus-btn.active-attack { background: var(--red-subtle); color: var(--red); font-weight: 700; }
+    .focus-btn.active-defense { background: var(--accent-subtle); color: var(--accent); font-weight: 700; }
+
+    /* Canvas Stage */
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 105 / 68;
+      background: #080A08;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .canvas-stage canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .canvas-footer {
+      padding: 8px 14px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font: 11px var(--mono);
+      color: var(--muted);
+    }
+
+    /* Inspector Column */
+    .inspector-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .card-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-title {
+      font: 600 12px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .inspector-data-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .inspector-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+    .inspector-label {
+      font: 500 10px var(--mono);
+      text-transform: uppercase;
+      color: var(--quiet);
+      margin-bottom: 3px;
+    }
+    .inspector-val { font: 600 12px var(--mono); color: var(--text); word-break: break-word; }
+
+    .guide-item { padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+    .guide-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .guide-item-title {
+      font: 600 12px var(--font);
+      color: var(--text);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .guide-item-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    @media (max-width: 1280px) {
+      .metrics-summary-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .workbench-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .metrics-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .metrics-summary-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainWorkspace">Skip to main content</a>
+
+  <!-- Inline SVG Sprite for Clean Rendering (Zero External Fonts) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 17v3h14v-3"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10l4-3ZM3.5 9.5 8 10m8 0 4.5-.5M9.5 15l-2 4m7-4 2 4M12 7V3"/></symbol>
+    <symbol id="i-pitch" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 8h3v8H3m18-8h-3v8h3M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-7"/><circle cx="19" cy="6" r="1"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  </svg>
+
+  <!-- ========================================================================
+       TOPBAR NAVIGATION
+       ======================================================================== -->
+  <header class="topbar">
+    <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open navigation">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    
+    <a class="brand" href="/" aria-label="TEMPO home">
+      <svg class="brand-logo-svg" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="6" fill="#0D0F0C" stroke="#363B32" stroke-width="1"/>
+        <path d="M7 9H21M14 9V20" stroke="#C9F0B1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="9" r="2.2" fill="#FFFFFF"/>
+        <circle cx="21" cy="9" r="1.5" fill="#C9F0B1"/>
+      </svg>
+      <div>
+        <div class="brand-name">TEMPO</div>
+        <div class="brand-sub">MATCH INTELLIGENCE</div>
+      </div>
+    </a>
+
+    <div class="topbar-context">
+      <span>Workspace</span>
+      <span class="context-sep">/</span>
+      <strong>Pitch &amp; Structure</strong>
+      <span class="context-sep">/</span>
+      <span class="muted" id="crumbMatchTitle">Episode 07 (60:00 Goal)</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="top-actions">
+      <div class="moment-picker">
+        <span class="eyebrow">Moment:</span>
+        <select id="structureEpisodeSelect" aria-label="Select match moment">
+          <!-- Dynamically populated -->
+        </select>
+      </div>
+
+      <a href="/warroom" class="btn btn-sm">
+        <svg class="icon"><use href="#i-tune"/></svg>
+        <span>War Room Sandbox</span>
+      </a>
+
+      <a href="/matches" class="btn btn-primary btn-sm">
+        <span>Domino Moments</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SIDEBAR NAVIGATION
+       ======================================================================== -->
+  <aside class="sidebar" id="sidebar" aria-label="Workspace Navigation">
+    <div class="side-group">
+      <div class="side-label eyebrow">Workstation</div>
+      <nav class="side-nav" aria-label="Primary routes">
+        <a class="side-link" href="/matches">
+          <svg class="icon"><use href="#i-ball"/></svg>
+          <span>Match Center</span>
+          <span class="side-count">—</span>
+        </a>
+        <a class="side-link active" href="/structure" aria-current="page">
+          <svg class="icon"><use href="#i-pitch"/></svg>
+          <span>Structure &amp; Topology</span>
+        </a>
+        <a class="side-link" href="/warroom">
+          <svg class="icon"><use href="#i-users"/></svg>
+          <span>Tactical War Room</span>
+        </a>
+        <a class="side-link" href="/analytics">
+          <svg class="icon"><use href="#i-chart"/></svg>
+          <span>Counterfactuals</span>
+        </a>
+        <a class="side-link" href="/coach">
+          <svg class="icon"><use href="#i-spark"/></svg>
+          <span>Coach Copilot</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-group">
+      <div class="side-label eyebrow">System</div>
+      <nav class="side-nav" aria-label="System routes">
+        <a class="side-link" href="/">
+          <svg class="icon"><use href="#i-pitch"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="side-link" href="/admin">
+          <svg class="icon"><use href="#i-shield"/></svg>
+          <span>Admin Vault</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-bottom">
+      <div class="workspace-status">
+        <span class="status-dot"></span>
+        <span>Topology Engine Online</span>
+      </div>
+      <div class="side-status-meta">METRICA GAME 1 · PHASE 10R</div>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ========================================================================
+       MAIN APP WORKSPACE
+       ======================================================================== -->
+  <main class="app" id="mainWorkspace">
+    <div class="page">
+      <div id="structureErrorBanner" class="status-banner error" style="display:none;" role="alert">
+        <span id="structureErrorText">Failed to load episode topology.</span>
+        <button id="structureRetryBtn" class="btn btn-sm" type="button">Retry</button>
+      </div>
+
+      <!-- Page Header -->
+      <header class="page-head">
+        <div class="head-left">
+          <div class="badge-row">
+            <span class="badge badge-accent" id="structureSequenceBadge">TRACKING TELEMETRY</span>
+          </div>
+          <h1 class="head-title" id="structureHeadlineTitle">In-Possession Structural Topology &amp; Positional Invariants</h1>
+          <p class="head-desc" id="structureHeadlineDesc">
+            Dynamic spatial dispersion computed from raw 25 FPS optical tracking. Evaluating Effective Playing Area (EPA), lateral width pinning, vertical stretch, compactness ratio, and tactical state classification.
+          </p>
+        </div>
+
+        <div class="head-actions">
+          <a href="/warroom" class="btn btn-sm">
+            <svg class="icon"><use href="#i-tune"/></svg>
+            <span>Open in Sandbox</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- 5-Metric Summary Cards Strip -->
+      <section class="metrics-summary-strip" aria-label="Geometric invariants summary">
+        <article class="metric-card">
+          <div class="metric-card-label">
+            <span>Effective Playing Area</span>
+            <span class="muted" id="epaStatusLabel">LOADING</span>
+          </div>
+          <div class="metric-card-val"><span id="epaValDisplay">—</span><span>m²</span></div>
+          <div class="metric-card-sub">Convex hull polygon (reference band: 1,150–1,350 m²)</div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-card-label">
+            <span>Lateral Width</span>
+            <span class="muted" id="widthStatusLabel">Awaiting data</span>
+          </div>
+          <div class="metric-card-val"><span id="widthValDisplay">—</span><span>m</span></div>
+          <div class="metric-card-sub">Lateral span across valid outfield players</div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-card-label">
+            <span>Vertical Depth</span>
+            <span class="muted" id="depthStatusLabel">Awaiting data</span>
+          </div>
+          <div class="metric-card-val"><span id="depthValDisplay">—</span><span>m</span></div>
+          <div class="metric-card-sub">Longitudinal span across valid outfield players</div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-card-label">
+            <span>Compactness Ratio</span>
+            <span class="muted" id="compactnessStatusLabel">Awaiting data</span>
+          </div>
+          <div class="metric-card-val" id="compactnessValDisplay">—</div>
+          <div class="metric-card-sub">EPA ÷ Bounding Box Area</div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-card-label">
+            <span>Players Behind Ball</span>
+            <span class="positive" id="restDefFoundationLabel">Observed Count</span>
+          </div>
+          <div class="metric-card-val" id="restDefPctDisplay">—</div>
+          <div class="metric-card-sub">Behind-ball spread: <strong class="mono" id="backlineSpreadDisplay">—</strong></div>
+        </article>
+      </section>
+
+      <!-- Workbench Grid: Pitch Section (Left) & Inspector (Right) -->
+      <div class="workbench-grid">
+        
+        <!-- Pitch Canvas Section -->
+        <section class="pitch-section">
+          <!-- Toolbar -->
+          <div class="pitch-toolbar">
+            <div class="layer-toggles-group" role="toolbar" aria-label="Pitch display layers">
+              <span class="eyebrow" style="margin-right:2px;">Layers:</span>
+              <button id="toggleHullBtn" class="toggle-chip active">Convex Hull</button>
+              <button id="toggleVectorsBtn" class="toggle-chip active">Passing Vectors</button>
+              <button id="toggleZone14Btn" class="toggle-chip">Zone 14</button>
+              <button id="toggleInterlineBtn" class="toggle-chip active">Inter-Line Spread</button>
+              <button id="toggleOpponentBtn" class="toggle-chip active">Defending Block</button>
+            </div>
+
+            <div class="focus-team-group" role="group" aria-label="Team focus">
+              <span class="eyebrow" style="margin-right:4px;">Focus:</span>
+              <button id="focusHomeBtn" class="focus-btn active-attack">Attacking</button>
+              <button id="focusAwayBtn" class="focus-btn">Defending</button>
+            </div>
+          </div>
+
+          <!-- Pitch Canvas Stage -->
+          <div class="canvas-stage" id="structureStage">
+            <canvas id="structurePitchCanvas" width="1050" height="680" aria-label="Interactive pitch topology diagram"></canvas>
+          </div>
+
+          <!-- Footer Status Strip -->
+          <div class="canvas-footer">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="status-dot"></span>
+              <span id="structureFooterStatus">Click any player to inspect individual spatial telemetry</span>
+            </div>
+            <span class="mono" id="structureFrameDisplay">FRAME: —</span>
+          </div>
+        </section>
+
+        <!-- Inspector Drawer Column -->
+        <aside class="inspector-col">
+          
+          <!-- Player Node Inspector Card -->
+          <article class="card-panel" id="playerInspectorCard">
+            <div class="panel-head">
+              <div class="panel-title">
+                <span class="status-dot" id="inspPlayerDot"></span>
+                <span id="inspPlayerName">—</span>
+              </div>
+              <span class="badge badge-accent" id="inspPlayerRole">Awaiting data</span>
+            </div>
+            <div class="inspector-data-grid">
+              <div class="inspector-item">
+                <div class="inspector-label">Pitch Coordinates</div>
+                <div class="inspector-val" id="inspCoord">—</div>
+              </div>
+              <div class="inspector-item">
+                <div class="inspector-label">Distance to Ball</div>
+                <div class="inspector-val positive" id="inspDistBall">—</div>
+              </div>
+              <div class="inspector-item">
+                <div class="inspector-label">Episode Shot-Zone PPCF</div>
+                <div class="inspector-val" id="inspPpc">—</div>
+              </div>
+              <div class="inspector-item">
+                <div class="inspector-label">Team Role</div>
+                <div class="inspector-val" id="inspZone">—</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Candidate Tactical State Card (Phase 04 Classification) -->
+          <article class="card-panel" id="tacticalStateInspectorCard">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg class="icon"><use href="#i-shield"/></svg>
+                <span>Candidate Frame Tactical State</span>
+              </div>
+              <span class="badge badge-accent" id="hullStateBadge">— HULL</span>
+            </div>
+            <div class="inspector-data-grid" style="margin-bottom:10px;">
+              <div class="inspector-item">
+                <div class="inspector-label">Possession</div>
+                <div class="inspector-val" id="tacPossessionVal">—</div>
+              </div>
+              <div class="inspector-item">
+                <div class="inspector-label">Attacking Phase</div>
+                <div class="inspector-val" id="tacPhaseVal">—</div>
+              </div>
+              <div class="inspector-item">
+                <div class="inspector-label">Nearest Press</div>
+                <div class="inspector-val" id="tacPressDistVal">—</div>
+              </div>
+              <div class="inspector-item">
+                <div class="inspector-label">Behind-Ball Count</div>
+                <div class="inspector-val" id="tacRestDefVal">—</div>
+              </div>
+              <div class="inspector-item">
+                <div class="inspector-label">Passing Corridors</div>
+                <div class="inspector-val" id="tacCorridorVal">—</div>
+              </div>
+              <div class="inspector-item">
+                <div class="inspector-label">Local Overload</div>
+                <div class="inspector-val" id="tacOverloadVal">—</div>
+              </div>
+            </div>
+            <p class="head-desc" style="font-size:11.5px;margin-bottom:8px;" id="restDefExplanation">
+              Candidate tactical heuristics (possession, phase, nearest press distance, behind-ball count, passing corridors, overload ratio) loaded from /api/tactical_state.
+            </p>
+            <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line-soft);padding-top:8px;font-size:11px;color:var(--muted);">
+              <span>Engine Status:</span>
+              <strong class="mono" id="structureStatusVal">Tactical State Engine + Observed Hull</strong>
+            </div>
+          </article>
+
+          <!-- Analytical Tactical Guide -->
+          <article class="card-panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg class="icon"><use href="#i-doc"/></svg>
+                <span>Tactical Reference Standards</span>
+              </div>
+            </div>
+            
+            <div class="guide-item">
+              <div class="guide-item-title positive">Effective Playing Area (EPA)</div>
+              <div class="guide-item-desc">
+                Convex hull encompassing all outfield players. Optimum between 1,150–1,350 m² achieves stretching opponent shape while enabling rapid counter-pressing upon turnover.
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-item-title">Width vs. Depth Ratio</div>
+              <div class="guide-item-desc">
+                Width forces fullbacks wide, creating space in half-spaces (Zone 14/11). Depth vertically stretches midfield and defensive lines.
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-item-title">Compactness Ratio</div>
+              <div class="guide-item-desc">
+                Calculated as EPA ÷ Bounding Box Area. Values &gt;0.45 indicate cohesive spatial clustering with minimal dead space.
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-item-title positive">3+2 Rest-Defence Structure</div>
+              <div class="guide-item-desc">
+                3 central anchors with 2 screening pivots directly in front delay and funnel transition counters into safe touchline areas.
+              </div>
+            </div>
+          </article>
+
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/static/tempo_ui.js"></script>
+  <script src="/static/vendor/d3_soccer_pitch.js"></script>
+  <script>
+    // --------------------------------------------------------------------------
+    // TEMPO Dynamic Structural Topology & Geometric Invariant Calculator
+    // --------------------------------------------------------------------------
+    const topoState = {
+      episodes: [],
+      activeEpisode: null,
+      focusTeam: "home", // "home" or "away"
+      toggles: {
+        hull: true,
+        vectors: true,
+        zone14: false,
+        interline: true,
+        opponent: true
+      },
+      selectedPlayer: null
+    };
+
+    const canvas = document.getElementById("structurePitchCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // High-DPI Scaling for Retina Displays
+    function setupCanvasDPI() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const cssWidth = rect.width || 1050;
+      const cssHeight = rect.height || 680;
+      
+      canvas.width = Math.round(cssWidth * dpr);
+      canvas.height = Math.round(cssHeight * dpr);
+      
+      ctx.setTransform(1, 0, 0, 1, 0, 0); // reset
+      ctx.scale(canvas.width / 1050, canvas.height / 680);
+    }
+
+    // Monotone Chain Convex Hull
+    function computeConvexHull(points) {
+      if (points.length <= 2) return points.slice();
+      const pts = points.slice().sort((a, b) => a[0] === b[0] ? a[1] - b[1] : a[0] - b[0]);
+      function cross(o, a, b) {
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      }
+      const lower = [];
+      for (const p of pts) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
+          lower.pop();
+        }
+        lower.push(p);
+      }
+      const upper = [];
+      for (let i = pts.length - 1; i >= 0; i--) {
+        const p = pts[i];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
+          upper.pop();
+        }
+        upper.push(p);
+      }
+      upper.pop();
+      lower.pop();
+      return lower.concat(upper);
+    }
+
+    // Shoelace formula for polygon area (m²)
+    function computePolygonArea(hull) {
+      let area = 0;
+      const n = hull.length;
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        area += hull[i][0] * hull[j][1];
+        area -= hull[j][0] * hull[i][1];
+      }
+      return Math.abs(area) / 2;
+    }
+
+    // Coordinate conversion (dynamic pitch_dims, origin="lower" matched to 45,30..1005,650)
+    function toCanvas(x, y) {
+      const dims = topoState.activeEpisode && topoState.activeEpisode.pitch_dims;
+      const L = (dims && typeof dims.length === "number" && dims.length > 0) ? dims.length : 105.0;
+      const W = (dims && typeof dims.width === "number" && dims.width > 0) ? dims.width : 68.0;
+      const px = 45 + (x / L) * 960;
+      const py = 30 + ((W - y) / W) * 620;
+      return { px, py };
+    }
+
+    // FIFA Standard Pitch Renderer
+    function drawPitchField(c, w, h) {
+      c.save();
+      c.fillStyle = "#0B0F14";
+      c.fillRect(0, 0, w, h);
+
+      const L = 105.0;
+      const W = 68.0;
+      const bounds = {
+        L: L,
+        W_m: W,
+        padX: 45,
+        padY: 30,
+        fw: 960,
+        fh: 620,
+        toX: x => 45 + (x / L) * 960,
+        toY: y => 30 + ((W - y) / W) * 620
+      };
+
+      if (window.D3SoccerPitch && typeof window.D3SoccerPitch.drawPitchMarkings === "function") {
+        window.D3SoccerPitch.drawTurfStripes(c, bounds, {
+          numStripes: 10,
+          stripeColor1: "rgba(46, 160, 67, 0.022)",
+          stripeColor2: "rgba(46, 160, 67, 0.052)"
+        });
+        window.D3SoccerPitch.drawPitchMarkings(c, bounds, {
+          lineColor: "rgba(230, 237, 243, 0.35)",
+          lineWidth: 1.5,
+          goalColor: "rgba(230, 237, 243, 0.45)"
+        });
+      } else {
+        // Pitch mowing stripes fallback
+        c.fillStyle = "#0E141B";
+        for (let i = 0; i < 10; i++) {
+          if (i % 2 === 0) {
+            c.fillRect(45 + (i * 96), 30, 96, 620);
+          }
+        }
+
+        c.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        c.lineWidth = 1.6;
+
+        // Outer boundary
+        c.strokeRect(45, 30, 960, 620);
+
+        // Halfway line & Center Circle
+        c.beginPath();
+        c.moveTo(525, 30);
+        c.lineTo(525, 650);
+        c.stroke();
+
+        c.beginPath();
+        c.arc(525, 340, 85, 0, Math.PI * 2);
+        c.stroke();
+
+        c.fillStyle = "rgba(255, 255, 255, 0.3)";
+        c.beginPath();
+        c.arc(525, 340, 3, 0, Math.PI * 2);
+        c.fill();
+
+        // Left Penalty Box
+        c.strokeRect(45, 166, 158, 348);
+        c.strokeRect(45, 244, 53, 192);
+
+        // Right Penalty Box
+        c.strokeRect(847, 166, 158, 348);
+        c.strokeRect(952, 244, 53, 192);
+      }
+
+      c.restore();
+    }
+
+    // Render Scene with dynamic calculations
+    function renderStructure() {
+      const ep = topoState.activeEpisode;
+      if (!ep || !canvas || !ctx) return;
+
+      setupCanvasDPI();
+
+      const f = ep.domino_frame_idx ?? 0;
+      const attIsHome = (ep.attacking_team || "Home") === "Home";
+      const attCoords = (attIsHome ? ep.home_coords : ep.away_coords)?.[f] || [];
+      const defCoords = (attIsHome ? ep.away_coords : ep.home_coords)?.[f] || [];
+      const attJerseys = (attIsHome ? ep.home_jerseys : ep.away_jerseys) || [];
+      const defJerseys = (attIsHome ? ep.away_jerseys : ep.home_jerseys) || [];
+      const ballCoord = (ep.ball_coords && ep.ball_coords[f]) || null;
+
+      ctx.clearRect(0, 0, 1050, 680);
+      drawPitchField(ctx, 1050, 680);
+
+      // Focus "home" button = Attacking Team ("attack"), "away" button = Defending Team ("defense")
+      const isAttackFocus = (topoState.focusTeam === "home");
+      const focusRole = isAttackFocus ? "attack" : "defense";
+      const oppRole = isAttackFocus ? "defense" : "attack";
+      const focusCoordsRaw = isAttackFocus ? attCoords : defCoords;
+      const focusJerseys = isAttackFocus ? attJerseys : defJerseys;
+
+      // Filter valid outfield players (exclude deepest GK by team role/x-extreme only if >= 5 valid)
+      const validAll = [];
+      focusCoordsRaw.forEach((pt, idx) => {
+        if (Array.isArray(pt) && pt.length >= 2 && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) {
+          validAll.push([pt[0], pt[1], idx]);
+        }
+      });
+
+      let outfieldPoints = validAll;
+      if (validAll.length >= 5) {
+        const sorted = validAll.slice().sort((a, b) => isAttackFocus ? (a[0] - b[0]) : (b[0] - a[0]));
+        const gkIdx = sorted[0][2];
+        outfieldPoints = validAll.filter(p => p[2] !== gkIdx);
+      }
+
+      // 1. Geometric Invariants (null when insufficient valid players)
+      let epa = null;
+      let width = null;
+      let depth = null;
+      let compactness = null;
+      let hull2D = [];
+
+      if (outfieldPoints.length >= 3) {
+        const raw2D = outfieldPoints.map(p => [p[0], p[1]]);
+        hull2D = computeConvexHull(raw2D);
+        epa = computePolygonArea(hull2D);
+
+        const xs = raw2D.map(p => p[0]);
+        const ys = raw2D.map(p => p[1]);
+        const minX = Math.min(...xs);
+        const maxX = Math.max(...xs);
+        const minY = Math.min(...ys);
+        const maxY = Math.max(...ys);
+
+        depth = maxX - minX;
+        width = maxY - minY;
+        const bboxArea = depth * width;
+        compactness = bboxArea > 1e-6 ? (epa / bboxArea) : 0.0;
+      }
+
+      // 2. Observed behind-ball count (relative to ball x-coordinate; attacking L->R)
+      const hasBall = Array.isArray(ballCoord) && ballCoord.length >= 2 && Number.isFinite(ballCoord[0]);
+      const ballX = hasBall ? ballCoord[0] : null;
+      let behindBallCount = 0;
+      const behindBallXs = [];
+      const behindBallYs = [];
+
+      if (ballX !== null) {
+        outfieldPoints.forEach(([x, y]) => {
+          const isBehind = isAttackFocus ? (x < ballX) : (x > ballX);
+          if (isBehind) {
+            behindBallCount++;
+            behindBallXs.push(x);
+            behindBallYs.push(y);
+          }
+        });
+      }
+
+      const behindBallTotal = outfieldPoints.length;
+      const backlineSpread = behindBallYs.length >= 2 ? (Math.max(...behindBallYs) - Math.min(...behindBallYs)) : null;
+
+      // 3. Zone 14 Hazard Box
+      if (topoState.toggles.zone14) {
+        ctx.save();
+        const z14A = toCanvas(68.6, 27.8);
+        const z14B = toCanvas(84.7, 40.2);
+        const zX = Math.min(z14A.px, z14B.px);
+        const zY = Math.min(z14A.py, z14B.py);
+        const zW = Math.abs(z14B.px - z14A.px);
+        const zH = Math.abs(z14B.py - z14A.py);
+        ctx.fillStyle = "rgba(88, 166, 255, 0.12)";
+        ctx.fillRect(zX, zY, zW, zH);
+        ctx.strokeStyle = "rgba(88, 166, 255, 0.4)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(zX, zY, zW, zH);
+        ctx.fillStyle = "#58A6FF";
+        ctx.font = "600 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("ZONE 14 (APERTURE)", zX + zW / 2, zY + zH / 2 + 4);
+        ctx.restore();
+      }
+
+      // 4. Convex Hull Layer
+      if (topoState.toggles.hull && hull2D.length >= 3) {
+        ctx.save();
+        ctx.beginPath();
+        const startC = toCanvas(hull2D[0][0], hull2D[0][1]);
+        ctx.moveTo(startC.px, startC.py);
+        for (let i = 1; i < hull2D.length; i++) {
+          const ptC = toCanvas(hull2D[i][0], hull2D[i][1]);
+          ctx.lineTo(ptC.px, ptC.py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = isAttackFocus ? "rgba(248, 81, 73, 0.08)" : "rgba(46, 160, 67, 0.08)";
+        ctx.fill();
+
+        ctx.strokeStyle = isAttackFocus ? "rgba(248, 81, 73, 0.65)" : "rgba(46, 160, 67, 0.75)";
+        ctx.lineWidth = 2.0;
+        ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 5. Passing Vectors Layer
+      if (topoState.toggles.vectors && outfieldPoints.length >= 3) {
+        ctx.save();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = isAttackFocus ? "rgba(248, 81, 73, 0.35)" : "rgba(46, 160, 67, 0.35)";
+        ctx.setLineDash([3, 3]);
+        for (let i = 0; i < outfieldPoints.length; i++) {
+          for (let j = i + 1; j < outfieldPoints.length; j++) {
+            const p1 = outfieldPoints[i];
+            const p2 = outfieldPoints[j];
+            const dist = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
+            if (dist < 22.0) {
+              const c1 = toCanvas(p1[0], p1[1]);
+              const c2 = toCanvas(p2[0], p2[1]);
+              ctx.beginPath();
+              ctx.moveTo(c1.px, c1.py);
+              ctx.lineTo(c2.px, c2.py);
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      // 6. Inter-Line Spread Markers
+      if (topoState.toggles.interline && behindBallXs.length > 0) {
+        ctx.save();
+        const avgBackX = behindBallXs.reduce((a, b) => a + b, 0) / behindBallXs.length;
+        const cLine = toCanvas(avgBackX, 34.0);
+        ctx.strokeStyle = "rgba(46, 160, 67, 0.4)";
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(cLine.px, 30);
+        ctx.lineTo(cLine.px, 650);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(18, 24, 32, 0.9)";
+        ctx.fillRect(cLine.px - 45, 40, 90, 22);
+        ctx.strokeStyle = "rgba(46, 160, 67, 0.5)";
+        ctx.strokeRect(cLine.px - 45, 40, 90, 22);
+
+        ctx.fillStyle = "#2EA043";
+        ctx.font = "600 10px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(`MEAN: ${avgBackX.toFixed(1)}m`, cLine.px, 55);
+        ctx.restore();
+      }
+
+      // 7. Opponent Block
+      if (topoState.toggles.opponent) {
+        const oppCoords = isAttackFocus ? defCoords : attCoords;
+        const oppJerseys = isAttackFocus ? defJerseys : attJerseys;
+        const oppColor = isAttackFocus ? "#2EA043" : "#F85149";
+
+        oppCoords.forEach((pt, idx) => {
+          if (!Array.isArray(pt) || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) return;
+          const c = toCanvas(pt[0], pt[1]);
+          const jersey = oppJerseys[idx] || String(idx + 1);
+          const isSelected = Boolean(
+            topoState.selectedPlayer &&
+            topoState.selectedPlayer.team === oppRole &&
+            topoState.selectedPlayer.idx === idx
+          );
+
+          ctx.save();
+          if (isSelected) {
+            ctx.beginPath();
+            ctx.arc(c.px, c.py, 16, 0, Math.PI * 2);
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 2.0;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(c.px, c.py, 10, 0, Math.PI * 2);
+          ctx.fillStyle = "#121820";
+          ctx.fill();
+          ctx.strokeStyle = oppColor;
+          ctx.lineWidth = isSelected ? 2.4 : 1.8;
+          ctx.stroke();
+
+          ctx.fillStyle = oppColor;
+          ctx.font = "bold 9px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(String(jersey), c.px, c.py + 3.5);
+          ctx.restore();
+        });
+      }
+
+      // 8. Focus Team Players
+      focusCoordsRaw.forEach((pt, idx) => {
+        if (!Array.isArray(pt) || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) return;
+        const c = toCanvas(pt[0], pt[1]);
+        const jersey = focusJerseys[idx] || String(idx + 1);
+        const isSelected = Boolean(
+          topoState.selectedPlayer &&
+          topoState.selectedPlayer.team === focusRole &&
+          topoState.selectedPlayer.idx === idx
+        );
+        const primaryColor = isAttackFocus ? "#F85149" : "#2EA043";
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(c.px, c.py + 2, 12, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+        ctx.fill();
+
+        if (isSelected) {
+          ctx.beginPath();
+          ctx.arc(c.px, c.py, 17, 0, Math.PI * 2);
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 2.0;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(c.px, c.py, 11, 0, Math.PI * 2);
+        ctx.fillStyle = isAttackFocus ? "#2A1016" : "#0D2316";
+        ctx.fill();
+        ctx.strokeStyle = primaryColor;
+        ctx.lineWidth = isSelected ? 2.5 : 1.8;
+        ctx.stroke();
+
+        ctx.fillStyle = primaryColor;
+        ctx.font = "bold 10px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(String(jersey), c.px, c.py + 3.5);
+        ctx.restore();
+      });
+
+      // 9. Ball (Crisp white match ball with dark outline)
+      if (Array.isArray(ballCoord) && Number.isFinite(ballCoord[0]) && Number.isFinite(ballCoord[1])) {
+        const cB = toCanvas(ballCoord[0], ballCoord[1]);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cB.px, cB.py, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 10. Update DOM Metrics
+      updateDomMetrics(epa, width, depth, compactness, behindBallCount, behindBallTotal, backlineSpread, ep);
+    }
+
+    function updateDomMetrics(epa, width, depth, compactness, behindBallCount, behindBallTotal, backlineSpread, ep) {
+      const epaValDisplay = document.getElementById("epaValDisplay");
+      const epaStatusLabel = document.getElementById("epaStatusLabel");
+      const hullStateBadge = document.getElementById("hullStateBadge");
+
+      if (epaValDisplay) epaValDisplay.textContent = epa !== null ? Math.round(epa).toLocaleString() : "Unavailable";
+      if (epaStatusLabel) {
+        if (epa === null) {
+          epaStatusLabel.textContent = "UNAVAILABLE";
+          epaStatusLabel.className = "muted";
+        } else if (epa >= 1150 && epa <= 1350) {
+          epaStatusLabel.textContent = "TARGET BAND";
+          epaStatusLabel.className = "positive";
+        } else if (epa > 1350) {
+          epaStatusLabel.textContent = "EXPANDED";
+          epaStatusLabel.className = "muted";
+        } else {
+          epaStatusLabel.textContent = "COMPACT";
+          epaStatusLabel.className = "positive";
+        }
+      }
+
+      if (hullStateBadge) {
+        hullStateBadge.textContent = epa !== null ? `${Math.round(epa)} m² HULL` : "UNAVAILABLE";
+      }
+
+      const widthValDisplay = document.getElementById("widthValDisplay");
+      const widthStatusLabel = document.getElementById("widthStatusLabel");
+      if (widthValDisplay) widthValDisplay.textContent = width !== null ? width.toFixed(1) : "—";
+      if (widthStatusLabel) widthStatusLabel.textContent = width !== null ? "Lateral span" : "Unavailable";
+
+      const depthValDisplay = document.getElementById("depthValDisplay");
+      const depthStatusLabel = document.getElementById("depthStatusLabel");
+      if (depthValDisplay) depthValDisplay.textContent = depth !== null ? depth.toFixed(1) : "—";
+      if (depthStatusLabel) depthStatusLabel.textContent = depth !== null ? "Longitudinal span" : "Unavailable";
+
+      const compactnessValDisplay = document.getElementById("compactnessValDisplay");
+      const compactnessStatusLabel = document.getElementById("compactnessStatusLabel");
+      if (compactnessValDisplay) compactnessValDisplay.textContent = compactness !== null ? compactness.toFixed(2) : "—";
+      if (compactnessStatusLabel) compactnessStatusLabel.textContent = compactness !== null ? "Hull / bbox ratio" : "Unavailable";
+
+      const restDefPctDisplay = document.getElementById("restDefPctDisplay");
+      const backlineSpreadDisplay = document.getElementById("backlineSpreadDisplay");
+      if (restDefPctDisplay) restDefPctDisplay.textContent = behindBallTotal > 0 ? `${behindBallCount} / ${behindBallTotal}` : "—";
+      if (backlineSpreadDisplay) backlineSpreadDisplay.textContent = backlineSpread !== null ? `${backlineSpread.toFixed(1)}m` : "Unavailable";
+
+      const fDisplay = document.getElementById("structureFrameDisplay");
+      if (fDisplay) fDisplay.textContent = `EPISODE: ${ep.episode_id.toUpperCase()} · FRAME ${ep.domino_frame_idx} · 25 FPS`;
+    }
+
+    // Inspect Player on Click
+    canvas.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clickX = (e.clientX - rect.left) * (1050 / rect.width);
+      const clickY = (e.clientY - rect.top) * (680 / rect.height);
+
+      const ep = topoState.activeEpisode;
+      if (!ep) return;
+      const f = ep.domino_frame_idx ?? 0;
+      const attIsHome = (ep.attacking_team || "Home") === "Home";
+      const isAttackFocus = (topoState.focusTeam === "home");
+      const focusRole = isAttackFocus ? "attack" : "defense";
+      const oppRole = isAttackFocus ? "defense" : "attack";
+      const attCoords = (attIsHome ? ep.home_coords : ep.away_coords)?.[f] || [];
+      const defCoords = (attIsHome ? ep.away_coords : ep.home_coords)?.[f] || [];
+      const attJerseys = (attIsHome ? ep.home_jerseys : ep.away_jerseys) || [];
+      const defJerseys = (attIsHome ? ep.away_jerseys : ep.home_jerseys) || [];
+      const ballCoord = (ep.ball_coords && ep.ball_coords[f]) || null;
+
+      let closest = null;
+      let minDist = 25;
+
+      function scanCandidates(coords, jerseys, role) {
+        coords.forEach((pt, idx) => {
+          if (!Array.isArray(pt) || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) return;
+          const c = toCanvas(pt[0], pt[1]);
+          const d = Math.hypot(clickX - c.px, clickY - c.py);
+          if (d < minDist) {
+            minDist = d;
+            closest = { team: role, idx, pt, jersey: jerseys[idx] || String(idx + 1) };
+          }
+        });
+      }
+
+      scanCandidates(isAttackFocus ? attCoords : defCoords, isAttackFocus ? attJerseys : defJerseys, focusRole);
+      if (topoState.toggles.opponent) {
+        scanCandidates(isAttackFocus ? defCoords : attCoords, isAttackFocus ? defJerseys : attJerseys, oppRole);
+      }
+
+      if (closest) {
+        topoState.selectedPlayer = closest;
+        renderStructure();
+
+        const inspName = document.getElementById("inspPlayerName");
+        const inspRole = document.getElementById("inspPlayerRole");
+        const inspCoord = document.getElementById("inspCoord");
+        const inspDistBall = document.getElementById("inspDistBall");
+        const inspPpc = document.getElementById("inspPpc");
+        const inspZone = document.getElementById("inspZone");
+
+        const isSelAttack = closest.team === "attack";
+        const teamName = isSelAttack ? ep.attacking_team : ep.defending_team;
+        if (inspName) inspName.textContent = `${teamName} #${closest.jersey}`;
+        if (inspRole) inspRole.textContent = isSelAttack ? "Attacking Unit" : "Defending Unit";
+        if (inspCoord) inspCoord.textContent = `X: ${closest.pt[0].toFixed(1)}m · Y: ${closest.pt[1].toFixed(1)}m`;
+        if (inspDistBall) {
+          if (Array.isArray(ballCoord) && Number.isFinite(ballCoord[0])) {
+            inspDistBall.textContent = `${Math.hypot(closest.pt[0] - ballCoord[0], closest.pt[1] - ballCoord[1]).toFixed(1)}m`;
+          } else {
+            inspDistBall.textContent = "Unavailable";
+          }
+        }
+        if (inspPpc) inspPpc.textContent = `${ep.shot_zone_ppcf_actual.toFixed(3)} PPCF`;
+        if (inspZone) inspZone.textContent = isSelAttack ? "Attacking Possession" : "Defending Structure";
+      }
+    });
+
+    // Layer Toggles
+    const toggleMap = [
+      { id: "toggleHullBtn", key: "hull" },
+      { id: "toggleVectorsBtn", key: "vectors" },
+      { id: "toggleZone14Btn", key: "zone14" },
+      { id: "toggleInterlineBtn", key: "interline" },
+      { id: "toggleOpponentBtn", key: "opponent" }
+    ];
+
+    toggleMap.forEach(({ id, key }) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        topoState.toggles[key] = !topoState.toggles[key];
+        btn.classList.toggle("active", topoState.toggles[key]);
+        renderStructure();
+      });
+    });
+
+    // Focus Team Switcher
+    const focusHomeBtn = document.getElementById("focusHomeBtn");
+    const focusAwayBtn = document.getElementById("focusAwayBtn");
+    if (focusHomeBtn && focusAwayBtn) {
+      focusHomeBtn.addEventListener("click", () => {
+        topoState.focusTeam = "home";
+        focusHomeBtn.classList.add("active-attack");
+        focusAwayBtn.classList.remove("active-defense");
+        renderStructure();
+      });
+      focusAwayBtn.addEventListener("click", () => {
+        topoState.focusTeam = "away";
+        focusAwayBtn.classList.add("active-defense");
+        focusHomeBtn.classList.remove("active-attack");
+        renderStructure();
+      });
+    }
+
+    const structureFetchSlot = window.TempoUI ? window.TempoUI.createAbortControllerSlot() : null;
+
+    // Episode Loading Engine
+    async function loadEpisode(id) {
+      const errBanner = document.getElementById("structureErrorBanner");
+      const errText = document.getElementById("structureErrorText");
+      if (errBanner) errBanner.style.display = "none";
+      const signal = structureFetchSlot ? structureFetchSlot.next() : undefined;
+      try {
+        const res = await fetch(`/api/episode/${encodeURIComponent(id)}`, signal ? { signal } : undefined);
+        if (!res.ok) throw new Error(`Episode load failed (HTTP ${res.status})`);
+        const data = await res.json();
+        topoState.activeEpisode = data;
+
+        const attIsHome = (data.attacking_team || "Home") === "Home";
+        const defCoordsAll = (attIsHome ? data.away_coords : data.home_coords) || [];
+        const defJerseys = (attIsHome ? data.away_jerseys : data.home_jerseys) || [];
+        const causalIdx = data.causal_defender_idx ?? -1;
+        const f = data.domino_frame_idx ?? 0;
+        const defFrame = defCoordsAll[f] || [];
+        const ballPt = Array.isArray(data.ball_coords) ? data.ball_coords[f] : null;
+
+        if (causalIdx >= 0 && Array.isArray(defFrame[causalIdx]) && Number.isFinite(defFrame[causalIdx][0])) {
+          topoState.selectedPlayer = {
+            team: "defense",
+            idx: causalIdx,
+            pt: defFrame[causalIdx],
+            jersey: defJerseys[causalIdx] || String(causalIdx + 1)
+          };
+          const inspName = document.getElementById("inspPlayerName");
+          const inspCoord = document.getElementById("inspCoord");
+          const inspDistBall = document.getElementById("inspDistBall");
+          const inspPpc = document.getElementById("inspPpc");
+          const inspZone = document.getElementById("inspZone");
+          const inspRole = document.getElementById("inspPlayerRole");
+          if (inspName) inspName.textContent = `${data.defending_team} #${topoState.selectedPlayer.jersey}`;
+          if (inspRole) inspRole.textContent = "Candidate Root Defender";
+          if (inspCoord) inspCoord.textContent = `X: ${defFrame[causalIdx][0].toFixed(1)}m · Y: ${defFrame[causalIdx][1].toFixed(1)}m`;
+          if (inspDistBall) {
+            if (Array.isArray(ballPt) && Number.isFinite(ballPt[0]) && Number.isFinite(ballPt[1])) {
+              const dBall = Math.hypot(defFrame[causalIdx][0] - ballPt[0], defFrame[causalIdx][1] - ballPt[1]);
+              inspDistBall.textContent = `${dBall.toFixed(1)}m`;
+            } else {
+              inspDistBall.textContent = "N/A";
+            }
+          }
+          if (inspPpc) inspPpc.textContent = `${data.shot_zone_ppcf_actual.toFixed(3)} PPCF`;
+          if (inspZone) inspZone.textContent = "Defending Structure";
+        } else {
+          topoState.selectedPlayer = null;
+        }
+
+        if (focusHomeBtn) focusHomeBtn.textContent = `${data.attacking_team} (Attack)`;
+        if (focusAwayBtn) focusAwayBtn.textContent = `${data.defending_team} (Defense)`;
+
+        const crumbTitle = document.getElementById("crumbMatchTitle");
+        const seqBadge = document.getElementById("structureSequenceBadge");
+        const hTitle = document.getElementById("structureHeadlineTitle");
+        const hDesc = document.getElementById("structureHeadlineDesc");
+        const epSelect = document.getElementById("structureEpisodeSelect");
+
+        if (crumbTitle && data.meta) crumbTitle.textContent = data.meta.label;
+        if (epSelect) epSelect.value = data.episode_id;
+        if (seqBadge) seqBadge.textContent = `PERIOD ${data.period} · FRAME ${f}`;
+
+        const causalName = `${data.defending_team} Defender #${data.causal_defender_jersey || "N/A"}`;
+        if (hTitle) hTitle.textContent = `Observed Spatial Topology: ${data.attacking_team} vs ${data.defending_team} (${causalName})`;
+        if (hDesc) hDesc.textContent = `Observed convex hull, bounding span, compactness ratio, and behind-ball player count at candidate frame ${f}.`;
+
+        const tacFields = {
+          poss: document.getElementById("tacPossessionVal"),
+          phase: document.getElementById("tacPhaseVal"),
+          press: document.getElementById("tacPressDistVal"),
+          rest: document.getElementById("tacRestDefVal"),
+          corr: document.getElementById("tacCorridorVal"),
+          ovl: document.getElementById("tacOverloadVal")
+        };
+        try {
+          const tacRes = await fetch(`/api/tactical_state/${encodeURIComponent(id)}?frame_idx=${encodeURIComponent(f)}`, signal ? { signal } : undefined);
+          if (tacRes.ok) {
+            const tac = await tacRes.json();
+            const fs = tac.frame || (Array.isArray(tac.frames) ? tac.frames[0] : null);
+            const possObj = fs && fs.possession ? fs.possession : {};
+            const pressObj = fs && fs.pressing ? fs.pressing : {};
+            const restObj = fs && fs.rest_defence ? fs.rest_defence : {};
+            const passObj = fs && fs.passing ? fs.passing : {};
+            const ovlObj = fs && fs.overload ? fs.overload : {};
+
+            const possTeam = possObj.possession_team
+              ? `${possObj.possession_team} (${possObj.possession_status || "active"})`
+              : (possObj.possession_status || "unknown");
+            const activePhase = possObj.possession_team === "away"
+              ? (possObj.away_phase || "unknown")
+              : (possObj.home_phase || possObj.away_phase || "unknown");
+
+            if (tacFields.poss) tacFields.poss.textContent = String(possTeam);
+            if (tacFields.phase) tacFields.phase.textContent = `${activePhase}`.replace(/_/g, " ");
+            if (tacFields.press) {
+              tacFields.press.textContent = typeof pressObj.nearest_defender_dist_m === "number"
+                ? `${pressObj.nearest_defender_dist_m.toFixed(1)}m (${pressObj.block_height || "block"})`
+                : (pressObj.status || "N/A");
+            }
+            if (tacFields.rest) {
+              tacFields.rest.textContent = restObj.available
+                ? `${restObj.rest_players_count} (${restObj.structure_label || "rest"})`
+                : `${restObj.rest_players_count ?? "N/A"}`;
+            }
+            if (tacFields.corr) {
+              tacFields.corr.textContent = passObj.available
+                ? `${passObj.feasible_lane_count} open / ${passObj.contested_lane_count} tight`
+                : (passObj.status || "N/A");
+            }
+            if (tacFields.ovl) {
+              if (ovlObj.available && typeof ovlObj.ball_zone_superiority === "number") {
+                const s = ovlObj.ball_zone_superiority >= 0 ? `+${ovlObj.ball_zone_superiority}` : String(ovlObj.ball_zone_superiority);
+                const sh = typeof ovlObj.ball_zone_control_share === "number" ? ` · ${(ovlObj.ball_zone_control_share * 100).toFixed(0)}%` : "";
+                tacFields.ovl.textContent = `${s} box${sh}`;
+              } else {
+                tacFields.ovl.textContent = ovlObj.status || "N/A";
+              }
+            }
+            if (hDesc && fs) {
+              const distText = typeof pressObj.nearest_defender_dist_m === "number" ? `${pressObj.nearest_defender_dist_m.toFixed(1)}m press` : "press N/A";
+              hDesc.textContent = `Phase: ${activePhase} · Possession: ${possTeam} · ${distText} · Behind-ball cover: ${restObj.rest_players_count ?? "N/A"}.`;
+            }
+          }
+        } catch (tacErr) {
+          if (tacErr && tacErr.name === "AbortError") return;
+          /* Keep geometric hull display active if tactical_state request fails */
+        }
+
+        renderStructure();
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+        console.error("Failed to load episode in structure view:", e);
+        if (errBanner && errText) {
+          errText.textContent = e.message || "Failed to load episode topology.";
+          errBanner.style.display = "flex";
+        }
+      }
+    }
+
+    async function initStructure() {
+      try {
+        const res = await fetch("/api/episodes");
+        const data = await res.json();
+        topoState.episodes = data.episodes || [];
+        document.querySelectorAll(".side-count").forEach(el => {
+          el.textContent = String(topoState.episodes.length);
+        });
+
+        const select = document.getElementById("structureEpisodeSelect");
+        if (select) {
+          select.innerHTML = "";
+          topoState.episodes.forEach(ep => {
+            const opt = document.createElement("option");
+            opt.value = ep.id;
+            opt.textContent = ep.label;
+            select.appendChild(opt);
+          });
+          select.addEventListener("change", (e) => {
+            loadEpisode(e.target.value);
+          });
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlEp = urlParams.get("episode");
+        const initialEp = (urlEp && topoState.episodes.find(e => e.id === urlEp)) ||
+                          topoState.episodes.find(e => e.id === "ep_07_goal_player10") ||
+                          topoState.episodes[0];
+
+        if (initialEp) {
+          await loadEpisode(initialEp.id);
+        } else {
+          const hTitle = document.getElementById("structureHeadlineTitle");
+          const hDesc = document.getElementById("structureHeadlineDesc");
+          if (hTitle) hTitle.textContent = "No indexed episodes available";
+          if (hDesc) hDesc.textContent = "No match tracking episodes were returned by /api/episodes.";
+        }
+      } catch (err) {
+        console.error("Initialization failed:", err);
+        const hTitle = document.getElementById("structureHeadlineTitle");
+        const hDesc = document.getElementById("structureHeadlineDesc");
+        const epaStatus = document.getElementById("epaStatusLabel");
+        if (hTitle) hTitle.textContent = "Failed to load episode manifest";
+        if (hDesc) hDesc.textContent = "Unable to connect to backend /api/episodes endpoint.";
+        if (epaStatus) epaStatus.textContent = "UNAVAILABLE";
+      }
+    }
+
+    // Sidebar Backdrop Navigation + Retry + Init
+    const structureRetryBtn = document.getElementById("structureRetryBtn");
+    if (structureRetryBtn) {
+      structureRetryBtn.addEventListener("click", () => {
+        const sel = document.getElementById("structureEpisodeSelect");
+        if (sel && sel.value) loadEpisode(sel.value);
+      });
+    }
+    if (window.TempoUI) window.TempoUI.initSidebarNavigation();
+    window.addEventListener("DOMContentLoaded", initStructure);
+    window.addEventListener("resize", () => renderStructure());
+  </script>
+</body>
+</html>

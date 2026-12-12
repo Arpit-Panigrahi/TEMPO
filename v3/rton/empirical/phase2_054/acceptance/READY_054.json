@@ -1,0 +1,24 @@
+{
+  "complete_primary": 0,
+  "files_sha256": {
+    "CRITERIA_054.md": "1b82b3ddea145d37c05c7ddcedb088873900300f3ea47df23d3e52e95ceaf45c",
+    "DELIVERY_PHASE2_054.md": "188bc03380c936722927b015e79ae090d9176b02c8a0aef6262c1eb1050c0318",
+    "Phase2_GATE_054.json": "476457214e45441497238106267f063c23044a8c6434ca430adf74a33d09175b",
+    "diagnostic_importlib_054.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "diagnostic_importlib_054.txt": "92aeccac3dcac21662da73c69e0e0baf5a10ee5c7ae0af39883b221483c1aa61",
+    "diagnostic_tests_054.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "diagnostic_tests_054.txt": "d5fbec55fe086c182b744d7293fc2aec47419ae9a6f6a16bac9e07ed240668d2",
+    "diagnostic_verification_054.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "diagnostic_verification_054.json": "30d67b21af8c433de660c89dfaf7703cc96b9b6867dbabfe996a1f5467a5a56c",
+    "preservation_054.json": "0f8c8e9857200f0cc0f6a263a361ce5939813cfcc142112abe6990e8a71fe618",
+    "verifier_054.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "verifier_054.txt": "19104547730f5a42aa0cc48af3415839dd9013187ec6ca15117c7ed86fad0640"
+  },
+  "no_writes_after_marker": true,
+  "planned_primary": 10,
+  "real_data_certified": false,
+  "schema_version": "rton.empirical.acceptance_ready.v054",
+  "sealed": true,
+  "source_diagnostic_sha256": "daf1cf70395a8287dc3eb0f6ca41a7f06917cbb74da1d0f7319b2b6746136215",
+  "status": "BLOCKED"
+}

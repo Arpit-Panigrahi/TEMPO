@@ -1,0 +1,19 @@
+{
+  "pre_hashes_checked": 152,
+  "hash_drift": [],
+  "oracle_hashes_checked": 6,
+  "oracle_drift": [],
+  "report_source_hashes_match_pre": true,
+  "rep_pre_drift": [],
+  "report_source_stable": true,
+  "pycaches_under_v3_rton": [],
+  "created_files_in_final_035_math": [
+    "v3\\rton\\acceptance\\final_035_math\\candidate_report.json",
+    "v3\\rton\\acceptance\\final_035_math\\independent_crosscheck.json",
+    "v3\\rton\\acceptance\\final_035_math\\pre_verification.json",
+    "v3\\rton\\acceptance\\final_035_math\\report_summary.json",
+    "v3\\rton\\acceptance\\final_035_math\\run_exit.txt",
+    "v3\\rton\\acceptance\\final_035_math\\run_stderr.txt",
+    "v3\\rton\\acceptance\\final_035_math\\run_stdout.txt"
+  ]
+}

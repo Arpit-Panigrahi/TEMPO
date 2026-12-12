@@ -1,0 +1,1 @@
+<PutDataRequest><MatchInformation><General MatchId="M_ULP" HomeTeamId="H" GuestTeamId="A"/><Environment PitchX="105" PitchY="68"/><Teams><Team TeamId="H" TeamName="H"><Players><Player PersonId="P1" ShirtNumber="1"/></Players></Team><Team TeamId="A" TeamName="A"><Players><Player PersonId="P2" ShirtNumber="2"/></Players></Team></Teams></MatchInformation></PutDataRequest>

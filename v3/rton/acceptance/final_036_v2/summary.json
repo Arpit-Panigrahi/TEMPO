@@ -1,0 +1,1150 @@
+{
+  "head_before": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_after": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "results": {
+    "historical": {
+      "entries": 5451,
+      "matched": 5451,
+      "mismatch": [],
+      "skipped": []
+    },
+    "oracle": {
+      "entries": 6,
+      "matched": 6,
+      "mismatch": [],
+      "skipped": []
+    },
+    "protected": {
+      "entries": 274,
+      "matched": 274,
+      "mismatch": [],
+      "skipped": []
+    },
+    "latest": {
+      "entries": 465,
+      "matched": 465,
+      "mismatch": [],
+      "skipped": []
+    }
+  },
+  "post_verified": 5550,
+  "post_skipped": [
+    {
+      "path": "v2/experiments/reports/v2_001c/cache/metrica_game_1_b1e7e4b877378142e3225b02/arrays.npz",
+      "size": 153273868,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_001e_r1/cache/DFL-MAT-J03WMX_dd65c58ed4a47229d5cc4c04/arrays.npz",
+      "size": 215742512,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_001e_r1/cache/metrica_game_1_57971c9ea0cd2c3250bd40de/arrays.npz",
+      "size": 153273868,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002d/idsse_reachability_anchors.jsonl",
+      "size": 4192344,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002d/metrica_reachability_anchors.jsonl",
+      "size": 2220766,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002d_preflight_snapshot.json",
+      "size": 912333,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002e/idsse_graph_summaries.jsonl",
+      "size": 1851249,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002e/metrica_graph_summaries.jsonl",
+      "size": 979067,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002f/idsse_temporal_dynamics.jsonl",
+      "size": 13873223,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002f/metrica_temporal_dynamics.jsonl",
+      "size": 7912023,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002g/idsse_baseline_candidates.jsonl",
+      "size": 1487890,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002g/metrica_baseline_candidates.jsonl",
+      "size": 1346072,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002h/idsse_forecast_anchors.jsonl",
+      "size": 7520143,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002h/metrica_forecast_anchors.jsonl",
+      "size": 3978466,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_002h/summary_002h.json",
+      "size": 77587,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_003p/backend/DFL-MAT-J03WMX_smoke.json",
+      "size": 356552,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_003p/backend/final/DFL-MAT-J03WMX_smoke.json",
+      "size": 358500,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_003p/backend/final/metrica_game_1_smoke.json",
+      "size": 225871,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_003p/backend/metrica_game_1_smoke.json",
+      "size": 209838,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_003p/backend/preservation.json",
+      "size": 289321,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/experiments/reports/v2_003p/preflight_20261203T060921064512Z.json",
+      "size": 1195290,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/features/arrival.py",
+      "size": 15595,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/features/geometry.py",
+      "size": 6915,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/features/passing.py",
+      "size": 14483,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/features/reachability.py",
+      "size": 31042,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/features/relations.py",
+      "size": 16378,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/features/structure.py",
+      "size": 11083,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/features/temporal.py",
+      "size": 23553,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/research/annotation.py",
+      "size": 4801,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/research/evaluation.py",
+      "size": 11886,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/research/experiments.py",
+      "size": 106797,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/research/forecasting_baselines.py",
+      "size": 19779,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/research/precursor_baselines.py",
+      "size": 10469,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/research/sampling.py",
+      "size": 18593,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_api_v2.py",
+      "size": 10306,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_direction_003p_r1.py",
+      "size": 2958,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_idsse.py",
+      "size": 13689,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_metrica.py",
+      "size": 7734,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_r1.py",
+      "size": 6040,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_research_002a.py",
+      "size": 18940,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_research_002b.py",
+      "size": 15613,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_research_002c.py",
+      "size": 14419,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_research_002d.py",
+      "size": 12641,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_research_002e.py",
+      "size": 9225,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_research_002f.py",
+      "size": 7352,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_research_002g.py",
+      "size": 7106,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_research_002h.py",
+      "size": 7263,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_science_003p.py",
+      "size": 7454,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_science_web_003p.py",
+      "size": 2167,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_snapshot_003p.py",
+      "size": 3106,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/tests/test_web_v2.py",
+      "size": 44645,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/analysis_controller.js",
+      "size": 11105,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/app.js",
+      "size": 66307,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/direction_context.js",
+      "size": 2647,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/event_nav.js",
+      "size": 17304,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/frame_buffer.js",
+      "size": 16403,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/index.html",
+      "size": 15180,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/pitch_geometry.js",
+      "size": 5967,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/pitch_renderer.js",
+      "size": 14421,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/playback_clock.js",
+      "size": 5750,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/science_layer.js",
+      "size": 2998,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v2/web/styles.css",
+      "size": 17941,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/ACCEPTANCE_PLAN.md",
+      "size": 10039,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/DELIVERY_033.md",
+      "size": 5185,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/DELIVERY_034.md",
+      "size": 8315,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/SHA256_acceptance.txt",
+      "size": 526,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/analytic_cases.py",
+      "size": 39128,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/baseline_034.py",
+      "size": 6815,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/candidate_034.py",
+      "size": 4258,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_033/green.txt",
+      "size": 788,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_033/green2.txt",
+      "size": 2364,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_033/green3.txt",
+      "size": 790,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_033/post.json",
+      "size": 3207,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_033/pre.json",
+      "size": 18524,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_033/red.txt",
+      "size": 2586,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/complete.txt",
+      "size": 1276,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/final2_034.txt",
+      "size": 15692,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/final_034.txt",
+      "size": 27968,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/green.txt",
+      "size": 3542,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/green2.txt",
+      "size": 952,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/green3.txt",
+      "size": 952,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/legacy_oracle_preservation.json",
+      "size": 1018,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/noskip_034.txt",
+      "size": 13678,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/pre.json",
+      "size": 109426,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/evidence_034/red.txt",
+      "size": 2618,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/gates_034.py",
+      "size": 10049,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/harness.py",
+      "size": 29841,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/harness_v1_1.py",
+      "size": 2223,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/preflight_baseline_hashes.json",
+      "size": 50026,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/primitive_034.py",
+      "size": 653,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/quality_034.py",
+      "size": 4480,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/raw_034.py",
+      "size": 4744,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/run_acceptance.py",
+      "size": 8829,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/run_acceptance_034.py",
+      "size": 4726,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/run_acceptance_v1_1.py",
+      "size": 4314,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/test_acceptance_spec.py",
+      "size": 13636,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/test_acceptance_v1_1.py",
+      "size": 1592,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/acceptance/test_gates_034.py",
+      "size": 20324,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/DELIVERY_032.md",
+      "size": 9111,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/DELIVERY_033.md",
+      "size": 5583,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/DELIVERY_034.md",
+      "size": 8890,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/MANIFEST_032.json",
+      "size": 2084,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/MANIFEST_033.json",
+      "size": 4823,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/comparator.py",
+      "size": 7388,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/complete.txt",
+      "size": 1954,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/final.txt",
+      "size": 1954,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/one_pass_fixture.json",
+      "size": 4274,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/partition_fixture.json",
+      "size": 13482,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/post.json",
+      "size": 84833,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/pre.json",
+      "size": 84309,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/production_adapter_pre.py.snapshot",
+      "size": 3520,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/red-ascii.txt",
+      "size": 2574,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/red.txt",
+      "size": 980,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/versioned-run.json",
+      "size": 14622,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/evidence_034/versioned.txt",
+      "size": 976,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/fixtures_034.py",
+      "size": 1243,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/green-final.txt",
+      "size": 1306,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/green.txt",
+      "size": 3028,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/oracle_test_adapter.py",
+      "size": 1333,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/postflight.json",
+      "size": 686,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/preflight.json",
+      "size": 3863,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/production_adapter.py",
+      "size": 3608,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/r033_evidence/final.txt",
+      "size": 1630,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/r033_evidence/green.txt",
+      "size": 1468,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/r033_evidence/post-existing.json",
+      "size": 114759,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/r033_evidence/pre-corrected.json",
+      "size": 86247,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/r033_evidence/pre.json",
+      "size": 99865,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/r033_evidence/red.txt",
+      "size": 2658,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/r033_evidence/sample.json",
+      "size": 9302,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/red.txt",
+      "size": 2580,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/run_focused_034.py",
+      "size": 1494,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/test_comparator.py",
+      "size": 8728,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/test_comparator_initial.py.snapshot",
+      "size": 6676,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/test_production_adapter.py",
+      "size": 3988,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/test_regressions_034.py",
+      "size": 9125,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/baselines/verified.txt",
+      "size": 1306,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/DELIVERY.md",
+      "size": 5422,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/SHA256.txt",
+      "size": 1388,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/contract_v1_1.py",
+      "size": 5615,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/green-final.txt",
+      "size": 1154,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/green.txt",
+      "size": 1152,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/initial-status.txt",
+      "size": 6382,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/network_v1_1.py",
+      "size": 3067,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/red.txt",
+      "size": 2892,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/sequence.py",
+      "size": 8437,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/engine/test_sequence.py",
+      "size": 3781,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/DELIVERY-R05.md",
+      "size": 4587,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/DELIVERY-R1.md",
+      "size": 9141,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/DELIVERY_034.md",
+      "size": 6598,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/SHA256-R05.json",
+      "size": 1406,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/baseline-tests.txt",
+      "size": 976,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/certified_v1_1.py",
+      "size": 803,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/compare.py",
+      "size": 1604,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/final.txt",
+      "size": 1302,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/final2.txt",
+      "size": 1302,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/green.txt",
+      "size": 14738,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/oracle-comparison.json",
+      "size": 7781,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/post-manifest.json",
+      "size": 18936,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/pre.json",
+      "size": 7079,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/primitives.json",
+      "size": 1320,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/raw-cli.txt",
+      "size": 1848,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/red.txt",
+      "size": 57814,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/red2.txt",
+      "size": 2540,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/evidence_034/status.txt",
+      "size": 6382,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/preservation-R05.json",
+      "size": 4159,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/primitive-comparison.json",
+      "size": 1320,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/comparison-log.txt",
+      "size": 340,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/comparison.json",
+      "size": 2183070,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/coverage-availability.txt",
+      "size": 86,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/final-comparison-log.txt",
+      "size": 340,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/final-raw-cli.txt",
+      "size": 1848,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/final-tests.txt",
+      "size": 1138,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/green.txt",
+      "size": 1138,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/green2.txt",
+      "size": 1138,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/post-manifest.json",
+      "size": 12579,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/pre.json",
+      "size": 3380,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/raw-cli.txt",
+      "size": 1852,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/red.txt",
+      "size": 2566,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/red2.txt",
+      "size": 3880,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/red3-exit.txt",
+      "size": 3,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/r1_evidence/red3.txt",
+      "size": 3956,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/raw-cli-exit.txt",
+      "size": 3,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/raw-cli.txt",
+      "size": 1866,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/test_contract_v1_1.py",
+      "size": 4946,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/test_strict_034.py",
+      "size": 2976,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/integration/verify_r1.py",
+      "size": 3685,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/kinematics/DELIVERY_033.md",
+      "size": 1547,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/kinematics/DELIVERY_R05.md",
+      "size": 3117,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/kinematics/SHA256_R05.txt",
+      "size": 326,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/kinematics/__init__.py",
+      "size": 2111,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/kinematics/quality.py",
+      "size": 44101,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/kinematics/test_quality.py",
+      "size": 30062,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/oracle/fixtures.py",
+      "size": 31409,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/oracle/geometry.py",
+      "size": 7705,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/oracle/integration_spec.py",
+      "size": 15773,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/oracle/rational.py",
+      "size": 7344,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/oracle/reference.py",
+      "size": 42121,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/oracle/test_oracle.py",
+      "size": 22434,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/DELIVERY.md",
+      "size": 3699,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/SHA256.txt",
+      "size": 885,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/certified_v1_1.py",
+      "size": 1062,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/exact_v1_1.py",
+      "size": 2654,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/initial-head.txt",
+      "size": 42,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/initial-status.txt",
+      "size": 3190,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/primitives.py",
+      "size": 6122,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/pytest.ini",
+      "size": 10,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/test-output.txt",
+      "size": 814,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/physics/test_primitives.py",
+      "size": 2340,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/quality_gate/DELIVERY.md",
+      "size": 2815,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/quality_gate/DELIVERY_033.md",
+      "size": 9470,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/quality_gate/SHA256.txt",
+      "size": 322,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/quality_gate/__init__.py",
+      "size": 2233,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/quality_gate/adapter.py",
+      "size": 36988,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/quality_gate/evidence_033/examples.json",
+      "size": 5481,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/quality_gate/evidence_033/test_final.txt",
+      "size": 8928,
+      "reason": "total 2GiB / 5 minute budget"
+    },
+    {
+      "path": "v3/rton/quality_gate/test_adapter.py",
+      "size": 42681,
+      "reason": "total 2GiB / 5 minute budget"
+    }
+  ],
+  "drift": [],
+  "bytes_read": 2147483648,
+  "seconds": 41.73485540004913,
+  "large_files": {
+    "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+      "pre_verified": true,
+      "post_verified": true
+    },
+    "v2/experiments/reports/v2_001e_r1/cache/metrica_game_1_57971c9ea0cd2c3250bd40de/arrays.npz": {
+      "pre_verified": true,
+      "post_verified": false
+    },
+    "v2/experiments/reports/v2_002c/metrica_passing_candidates.jsonl": {
+      "pre_verified": true,
+      "post_verified": true
+    },
+    "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml": {
+      "pre_verified": true,
+      "post_verified": true
+    },
+    "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+      "pre_verified": true,
+      "post_verified": true
+    },
+    "v2/experiments/reports/v2_001e_r1/cache/DFL-MAT-J03WMX_dd65c58ed4a47229d5cc4c04/arrays.npz": {
+      "pre_verified": true,
+      "post_verified": false
+    },
+    "v2/experiments/reports/v2_001c/cache/metrica_game_1_b1e7e4b877378142e3225b02/arrays.npz": {
+      "pre_verified": true,
+      "post_verified": false
+    },
+    "v2/experiments/reports/v2_001c/cache/DFL-MAT-J03WMX_4a90168b6df8134a86eab038/arrays.npz": {
+      "pre_verified": true,
+      "post_verified": true
+    }
+  }
+}

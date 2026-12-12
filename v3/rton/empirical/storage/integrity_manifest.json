@@ -1,0 +1,143 @@
+{
+  "expected_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_matched": true,
+  "owned_deliverables": {
+    "v3/rton/empirical/storage/DELIVERY.md": {
+      "bytes": 7504,
+      "sha256": "4938c7dcdfc651006322734e00c85cd4d853a58f48a29d721d61e005fb51d402"
+    },
+    "v3/rton/empirical/storage/__init__.py": {
+      "bytes": 1924,
+      "sha256": "c6dc8893ce8e758d79903adf95d60573d9d3f8a5c2d42c2504b44fd6948f2de1"
+    },
+    "v3/rton/empirical/storage/backend.py": {
+      "bytes": 30306,
+      "sha256": "cd83b282344b08b0f9449f82ad0ccce430a512903e6c5a7c125de61986195e3a"
+    },
+    "v3/rton/empirical/storage/errors.py": {
+      "bytes": 1209,
+      "sha256": "d15c82f5ba0e54beac0fcd1e0c9f62ffb07dd2be0819509b50b5f9a412caceec"
+    },
+    "v3/rton/empirical/storage/fixtures.py": {
+      "bytes": 10247,
+      "sha256": "30ae47189af8881bfc70123e7b233725804bf56f53c341bbcf16625fa13dc2d6"
+    },
+    "v3/rton/empirical/storage/io_tracker.py": {
+      "bytes": 10858,
+      "sha256": "c61c809bf16a80887fa518ff3a04947f55119aa593ce484b9ee9738af09417b2"
+    },
+    "v3/rton/empirical/storage/npy_slice.py": {
+      "bytes": 10342,
+      "sha256": "03f0b67987bf80919ce7c127bcc4edc76dfd02ed97112d58138910ec891f62a0"
+    },
+    "v3/rton/empirical/storage/sidecar_spec.py": {
+      "bytes": 5711,
+      "sha256": "3402f06af2eaea45774e9a12409a7d7d491048e8b31965c732c843ed0bfeaf60"
+    },
+    "v3/rton/empirical/storage/test_storage.py": {
+      "bytes": 32022,
+      "sha256": "07beab74d8225191e7f9439c242934883d61232bdd78d41de500c3916a187d1b"
+    },
+    "v3/rton/empirical/storage/zip_stored.py": {
+      "bytes": 22465,
+      "sha256": "8e80843242f87ce6a38eee272b4214d5d1554b3070d700ce24ed1571a1738ec0"
+    }
+  },
+  "schema_version": "rton.r09_storage.integrity_manifest.v1",
+  "verification": {
+    "command": "python -B -m pytest v3/rton/empirical/storage/test_storage.py -v -p no:cacheprovider --basetemp=v3/rton/empirical/storage/_tmp_r09_final",
+    "elapsed_s": 4.06,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 23
+  },
+  "verified_untouched_dependencies": {
+    "v2/contracts/invariants.py": {
+      "matched": true,
+      "post_sha256": "a9abf95f69dfaa2bbfce52a6c4084c0aeb2f59f99ff792f81736e4b89f83ecae",
+      "pre_sha256": "a9abf95f69dfaa2bbfce52a6c4084c0aeb2f59f99ff792f81736e4b89f83ecae"
+    },
+    "v2/contracts/tracking.py": {
+      "matched": true,
+      "post_sha256": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4",
+      "pre_sha256": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4"
+    },
+    "v2/data/catalog.py": {
+      "matched": true,
+      "post_sha256": "b93f70c0c6b9252cddc68ac60a5c54dfc7e6b80890d2cd2ef7bb856eea6c635f",
+      "pre_sha256": "b93f70c0c6b9252cddc68ac60a5c54dfc7e6b80890d2cd2ef7bb856eea6c635f"
+    },
+    "v3/rton/acceptance/final_035_math/candidate_report.json": {
+      "matched": true,
+      "post_sha256": "426218fc6a6fa8648b10bc07bea85b573706ca8d8f591314efb35feef38875ab",
+      "pre_sha256": "426218fc6a6fa8648b10bc07bea85b573706ca8d8f591314efb35feef38875ab"
+    },
+    "v3/rton/empirical/acceptance/CROSS_MODULE_ACCEPTANCE_PLAN.md": {
+      "matched": true,
+      "post_sha256": "1ecac6a443d02d9643990faa104b0ee1f95b37b970d2e69d52a49a0c3ebcd407",
+      "pre_sha256": "1ecac6a443d02d9643990faa104b0ee1f95b37b970d2e69d52a49a0c3ebcd407"
+    },
+    "v3/rton/empirical/acceptance/reconciliation.md": {
+      "matched": true,
+      "post_sha256": "d79cb97ddb5b9987fde76ed408dbb2ee382dfe49d7ef9179221ffac25c8256f3",
+      "pre_sha256": "d79cb97ddb5b9987fde76ed408dbb2ee382dfe49d7ef9179221ffac25c8256f3"
+    },
+    "v3/rton/empirical/eligibility/__init__.py": {
+      "matched": true,
+      "post_sha256": "5d1313b8a3c3d1a5af00dcba3bf1c42d3cec441d71c8c9f48ec27a15ea8a04b4",
+      "pre_sha256": "5d1313b8a3c3d1a5af00dcba3bf1c42d3cec441d71c8c9f48ec27a15ea8a04b4"
+    },
+    "v3/rton/empirical/eligibility/backend.py": {
+      "matched": true,
+      "post_sha256": "2faf70c9ee0fb9d889f7bd35d8605e88041d7990f8a766ebddd5900633478924",
+      "pre_sha256": "2faf70c9ee0fb9d889f7bd35d8605e88041d7990f8a766ebddd5900633478924"
+    },
+    "v3/rton/empirical/eligibility/fixtures.py": {
+      "matched": true,
+      "post_sha256": "b9d68d910c648313fd4f666ef31ac899255fa464451a46e3cd72ede6bdd8c09b",
+      "pre_sha256": "b9d68d910c648313fd4f666ef31ac899255fa464451a46e3cd72ede6bdd8c09b"
+    },
+    "v3/rton/empirical/eligibility/integrity_manifest.json": {
+      "matched": true,
+      "post_sha256": "8e13861a5ea8a95551662480a42060a7f21c92392c3dba1a70576aba0b778c68",
+      "pre_sha256": "8e13861a5ea8a95551662480a42060a7f21c92392c3dba1a70576aba0b778c68"
+    },
+    "v3/rton/empirical/eligibility/ledger.py": {
+      "matched": true,
+      "post_sha256": "c52e6486f7c830bd5f157f10455890a0dd288357c0862b916ba8bc042e7244c2",
+      "pre_sha256": "c52e6486f7c830bd5f157f10455890a0dd288357c0862b916ba8bc042e7244c2"
+    },
+    "v3/rton/empirical/eligibility/rationals.py": {
+      "matched": true,
+      "post_sha256": "737ab98a016967c079b4c9349e24f62c3e8088329eb845e37ccafaa0720dd37c",
+      "pre_sha256": "737ab98a016967c079b4c9349e24f62c3e8088329eb845e37ccafaa0720dd37c"
+    },
+    "v3/rton/empirical/eligibility/reader.py": {
+      "matched": true,
+      "post_sha256": "498237e7b708cf8336ca5878689497efcbe11a80215f5a666a4684e9be6f7fb9",
+      "pre_sha256": "498237e7b708cf8336ca5878689497efcbe11a80215f5a666a4684e9be6f7fb9"
+    },
+    "v3/rton/empirical/eligibility/schemas.py": {
+      "matched": true,
+      "post_sha256": "6d455d2c62d5cdf537d11291a211c595ff181cd1ddeaf53ff90d9e14eb8cb74f",
+      "pre_sha256": "6d455d2c62d5cdf537d11291a211c595ff181cd1ddeaf53ff90d9e14eb8cb74f"
+    },
+    "v3/rton/empirical/scenarios/DELIVERY_R08_PARTIAL.md": {
+      "matched": true,
+      "post_sha256": "3e43fe20e8c38c76402915aa39d8d88a147fbc24f5d5c6904ddb90df4383ed6d",
+      "pre_sha256": "3e43fe20e8c38c76402915aa39d8d88a147fbc24f5d5c6904ddb90df4383ed6d"
+    },
+    "v3/rton/empirical_prep/eligibility/ELIGIBILITY_SPEC.md": {
+      "matched": true,
+      "post_sha256": "07506c117c7aa0a159f5da01605ceb74c925cf3fac55d5cc1659be9c4d75f6f4",
+      "pre_sha256": "07506c117c7aa0a159f5da01605ceb74c925cf3fac55d5cc1659be9c4d75f6f4"
+    },
+    "v3/rton/empirical_prep/eligibility/bounded_window_reader.schema.json": {
+      "matched": true,
+      "post_sha256": "800086d38d4686e2d74ddc26a603f334f0ddf54160f3c6dc6e79e8cf8d4a99dd",
+      "pre_sha256": "800086d38d4686e2d74ddc26a603f334f0ddf54160f3c6dc6e79e8cf8d4a99dd"
+    }
+  },
+  "zero_dependency_drift": true
+}

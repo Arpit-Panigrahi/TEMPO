@@ -1,0 +1,28 @@
+{
+  "head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "tracked_worktree_or_index_diff": [],
+  "historical_code_protocol_pins_checked": 91,
+  "historical_code_protocol_missing": [],
+  "historical_code_protocol_mismatches": [],
+  "acceptance_058_pre_and_post_sha256": {
+    "Phase2_GATE_058.json": "8c139042a25162c28eaf03767da807b513ca99f73e18e1ff8b751a5bf45a37e8",
+    "READY_058.json": "9c1b296df8f69135df55ff94b93239bada7d3350dd46cd7a7c04f8dcc74bce74",
+    "DELIVERY_PHASE2_058.md": "7587669ac1db11520955c9165ba034642b54aed79852fcb19e49f83f3c603f66",
+    "LEAD_PROGRESS_058.md": "d148b7fd2f224b972b56d6bbe3b0bb591aed38b1eb755705ace420c8b0f98b7d"
+  },
+  "retained_057_receipts_sha256": {
+    "phase2_057/acceptance/INDEX_RELEASE_057.json": "f63b1daf66b447674b277bbefe914c19696ab07340f46a26dd04dd57c332ce7e",
+    "phase2_057/source/READY_057.json": "b32889bbfb8ccb8be4c7fef5391b7ddae87f388759eebd6ed0f3366d4cb2837e"
+  },
+  "protected_implementation_and_test_sha256": {
+    "app/server.py": "a2765fcb07b645d7c1ff535f4a8b814f37d13941f9d5f6de93a44a4d78437ee7",
+    "app/static/warroom.html": "86bbe0722cdb165e7c81333cba521787da141731aafa5a19e9a2dad95181347a",
+    "app/static/coach.html": "826b96f93a34725fbad9679c08a5e888eaf26467b74b5da3ac210f9fa44870a4",
+    "app/static/replay_adapter.js": "1a6e5f7c5b83a36afa6233b71a2b41fc096b2cfea5ccb5e55c9a9397fa857969",
+    "app/static/scenario_client.js": "645b72e8ab58f48dbba960f1860cdae1b717a1625742de6a6601c403a94b498d",
+    "app/static/matches.js": "f9340aeccee819971b1861ebd1ec18b3647d8a7a9982cd24ae554912c0acdf4f",
+    "src/tempo/data/episode_catalog.py": "a3ed82ad761693fba1e1921dcdc57197cd7f42a6b5c2d1aa1ae6d94a9cc6f64d",
+    "src/tempo/causal/scenario_service.py": "7c547a3d8505cad4ad0381e6115149aaee58cffd676f9b7d1a8ae0eebf96afc3",
+    "tests/test_workstation_integration.py": "1abd776e20f7a58ca25edf47d6f8c75665008a3966dc1f8b03cbf4d053031faa"
+  }
+}

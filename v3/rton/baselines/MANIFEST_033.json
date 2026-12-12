@@ -1,0 +1,117 @@
+[
+  {
+    "path": "v3/rton/baselines/comparator.py",
+    "pre_sha256": "5406cf5ccf99a474d11c68603085dd745df7272796487b6bf25e195d11971ba4",
+    "post_sha256": "6c693127cde1060cd1f094ce92dea1b49bafe7e410128a256bf992741210938f"
+  },
+  {
+    "path": "v3/rton/baselines/DELIVERY_032.md",
+    "pre_sha256": "84acad162d593c6c017ea7112726ad511530d1928b03c71697ad0a65a707672c",
+    "post_sha256": "84acad162d593c6c017ea7112726ad511530d1928b03c71697ad0a65a707672c"
+  },
+  {
+    "path": "v3/rton/baselines/DELIVERY_033.md",
+    "pre_sha256": null,
+    "post_sha256": "41f24bf45a73717471cec51d122b9b6307dd75e859dc5737c0f9e8f2cc118e6a"
+  },
+  {
+    "path": "v3/rton/baselines/green-final.txt",
+    "pre_sha256": "6ae7c6e7a07cf02b025e9e6fd98397c7b58bfda3a4b6b70ef1bbdd5aeabf2287",
+    "post_sha256": "6ae7c6e7a07cf02b025e9e6fd98397c7b58bfda3a4b6b70ef1bbdd5aeabf2287"
+  },
+  {
+    "path": "v3/rton/baselines/green.txt",
+    "pre_sha256": "fb57b8199da4611122f9f8ccdc5131373d35eef3f3fa60117a578e9ebdcd7b17",
+    "post_sha256": "fb57b8199da4611122f9f8ccdc5131373d35eef3f3fa60117a578e9ebdcd7b17"
+  },
+  {
+    "path": "v3/rton/baselines/MANIFEST_032.json",
+    "pre_sha256": null,
+    "post_sha256": "e092b92f93e1292d14ba5cc0ce9132a98e5f1fe21c46bb24bab4e382fb4665f0"
+  },
+  {
+    "path": "v3/rton/baselines/oracle_test_adapter.py",
+    "pre_sha256": "5be7fa8398db982d94dca02dccbe8514fc88876298e9ec3f40315d0b467a4dee",
+    "post_sha256": "5be7fa8398db982d94dca02dccbe8514fc88876298e9ec3f40315d0b467a4dee"
+  },
+  {
+    "path": "v3/rton/baselines/postflight.json",
+    "pre_sha256": "7aef705249e455dc2ee12dcf7f08391d17d0b4007a7ca8d90bb18f37ed529f2a",
+    "post_sha256": "7aef705249e455dc2ee12dcf7f08391d17d0b4007a7ca8d90bb18f37ed529f2a"
+  },
+  {
+    "path": "v3/rton/baselines/preflight.json",
+    "pre_sha256": "661d02845fbf4ea50319dda31dcb43f070f4cd261688e09fc6db5a0fcf7f8f8a",
+    "post_sha256": "661d02845fbf4ea50319dda31dcb43f070f4cd261688e09fc6db5a0fcf7f8f8a"
+  },
+  {
+    "path": "v3/rton/baselines/production_adapter.py",
+    "pre_sha256": null,
+    "post_sha256": "e15e226d72f5b7056b34d1c330ec78b99e5c60425be23e9dfbf43ac0ebd1c00e"
+  },
+  {
+    "path": "v3/rton/baselines/pytest.ini",
+    "pre_sha256": "ff9eb9d650e8df0e425b0719f982bebd83d076441ed3c9afc91054e71038372e",
+    "post_sha256": "ff9eb9d650e8df0e425b0719f982bebd83d076441ed3c9afc91054e71038372e"
+  },
+  {
+    "path": "v3/rton/baselines/red.txt",
+    "pre_sha256": "03a26b968dc90162eea75f114d606aca5d764b1c04b0d7b07882b2617a81ad84",
+    "post_sha256": "03a26b968dc90162eea75f114d606aca5d764b1c04b0d7b07882b2617a81ad84"
+  },
+  {
+    "path": "v3/rton/baselines/test_comparator.py",
+    "pre_sha256": "8de42a3cca6b29cd966406da46a92c2bad8f70ec46f36d8ce227284b44f60aef",
+    "post_sha256": "8de42a3cca6b29cd966406da46a92c2bad8f70ec46f36d8ce227284b44f60aef"
+  },
+  {
+    "path": "v3/rton/baselines/test_comparator_initial.py.snapshot",
+    "pre_sha256": "03cb5860f1408f3607ed84e3bbbf5b335eb286be909e5e2e9b0c15217f1a03df",
+    "post_sha256": "03cb5860f1408f3607ed84e3bbbf5b335eb286be909e5e2e9b0c15217f1a03df"
+  },
+  {
+    "path": "v3/rton/baselines/test_production_adapter.py",
+    "pre_sha256": null,
+    "post_sha256": "3222f1c04d8c7851dbe3ccffc959e5cde54370efbd82176156b3c936b481a16b"
+  },
+  {
+    "path": "v3/rton/baselines/verified.txt",
+    "pre_sha256": "1975d1eb46f3fe5772d93df2659c45bd4bce99b00bdd0bc529556ad8b94038b8",
+    "post_sha256": "1975d1eb46f3fe5772d93df2659c45bd4bce99b00bdd0bc529556ad8b94038b8"
+  },
+  {
+    "path": "v3/rton/baselines/r033_evidence/final.txt",
+    "pre_sha256": null,
+    "post_sha256": "86243a8f11024c7b59510d9c3def0b6726e67b1a43182f5a511bd18ae32f75c0"
+  },
+  {
+    "path": "v3/rton/baselines/r033_evidence/green.txt",
+    "pre_sha256": null,
+    "post_sha256": "94a6d6335a7ae99f342401a93425199af1d85d1b9182f8ad92889eaf210cbd06"
+  },
+  {
+    "path": "v3/rton/baselines/r033_evidence/post-existing.json",
+    "pre_sha256": null,
+    "post_sha256": "2a853e5d8d073ba46957776c44ab5e31fea16393b01218305053e4bf62521b87"
+  },
+  {
+    "path": "v3/rton/baselines/r033_evidence/pre-corrected.json",
+    "pre_sha256": null,
+    "post_sha256": "fe7932acd78f38c6b34f9d6657bdc87d92a3983e75284474b7058a9b46d79649"
+  },
+  {
+    "path": "v3/rton/baselines/r033_evidence/pre.json",
+    "pre_sha256": null,
+    "post_sha256": "35fb8a257fe72b0fe90dc289195d130eeee8ed9563463ff63b60839b4810ceed"
+  },
+  {
+    "path": "v3/rton/baselines/r033_evidence/red.txt",
+    "pre_sha256": null,
+    "post_sha256": "6f539322cb58a111316366fb2f7ad3c803cb860f4ef4954487f0b745e7b80625"
+  },
+  {
+    "path": "v3/rton/baselines/r033_evidence/sample.json",
+    "pre_sha256": null,
+    "post_sha256": "56c5ea6d84f7bee41744a8a259e5eb741d3a8d7f5e4a688d9afc18e66a440298"
+  }
+]

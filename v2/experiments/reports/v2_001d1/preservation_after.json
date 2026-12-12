@@ -1,0 +1,22 @@
+{
+  "ticket": "V2-001D-1",
+  "head_sha": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_unchanged_vs_v2_001c": true,
+  "pdf_sha256": "9e8af02165c87de8859792a3ab5ab3a4bc251faab1f0a20eb36fd932580800c0",
+  "pdf_sha256_verified": true,
+  "v1_paths_modified_in_d1": [],
+  "v1_baseline_dirty_entries_preserved": 24,
+  "allowed_d1_paths": [
+    "v2/api/app.py",
+    "v2/web/index.html",
+    "v2/web/styles.css",
+    "v2/web/pitch_geometry.js",
+    "v2/web/frame_buffer.js",
+    "v2/web/playback_clock.js",
+    "v2/web/pitch_renderer.js",
+    "v2/web/app.js",
+    "v2/tests/test_web_v2.py",
+    "docs/v2/V2_001D1.md",
+    "v2/experiments/reports/v2_001d1/"
+  ]
+}

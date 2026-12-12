@@ -1,0 +1,20 @@
+{
+  "war_room": {
+    "final_episode_after_out_of_order_load": "episode-a",
+    "active_episode_when_old_evaluation_redirects": "episode-b",
+    "stale_redirect": "/matches?episode=episode-a&scenario_id=scn_000000000000000000000001&compare=1",
+    "api_delta": 0.2,
+    "displayed_ppcf": "0.700 -> 0.500 (-0.200)",
+    "api_reachability": null,
+    "displayed_feasibility": "no / reachable",
+    "default_horizon_control_seconds": 4,
+    "requested_horizon_frames": 281,
+    "reactive_status_text": "Fixed-Context Illustrative (Physically Unconstrained) · Shot-Zone ΔPPCF Unavailable · Danger Δ Unavailable"
+  },
+  "coach": {
+    "final_episode_after_out_of_order_load": "episode-a"
+  },
+  "replay": {
+    "empty_catalog_status": "Replay unavailable: Cannot read properties of undefined (reading 'id')"
+  }
+}

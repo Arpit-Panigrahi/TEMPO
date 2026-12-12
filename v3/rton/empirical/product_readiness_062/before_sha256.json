@@ -1,0 +1,67 @@
+﻿{
+    "app/static/coach.html":  {
+                                  "archive":  "before/app/static/coach.html",
+                                  "sha256":  "4057eb8d2859de1deda9f469fd7ab78fc64c670ba8943240b42457e040ad00f6",
+                                  "bytes":  31918
+                              },
+    "app/static/scenario_client.js":  {
+                                          "archive":  "before/app/static/scenario_client.js",
+                                          "sha256":  "af2ff5e18c1f2baa2442a1c94d9ca16afe57cf19dce0f37425ae1014108b8d43",
+                                          "bytes":  7207
+                                      },
+    "app/static/warroom.html":  {
+                                    "archive":  "before/app/static/warroom.html",
+                                    "sha256":  "3d7f19dbde97b23c000c018c5c96fb6b4009731c5a072506791975a72f00bec4",
+                                    "bytes":  71106
+                                },
+    "app/static/matches.html":  {
+                                    "archive":  "before/app/static/matches.html",
+                                    "sha256":  "a7371b1efbfc6e229f85e6311e036b11e3dcd9de77e55c6df26d10d17413a80d",
+                                    "bytes":  84206
+                                },
+    "app/server.py":  {
+                          "archive":  "before/app/server.py",
+                          "sha256":  "a2765fcb07b645d7c1ff535f4a8b814f37d13941f9d5f6de93a44a4d78437ee7",
+                          "bytes":  45129
+                      },
+    "app/static/tempo_pitch_replay.js":  {
+                                             "archive":  "before/app/static/tempo_pitch_replay.js",
+                                             "sha256":  "0456d0df7563fd30640c0c86b6aa812a1e4a32297b021a06202b0bbe96c12fb0",
+                                             "bytes":  40564
+                                         },
+    "app/static/tempo_core.css":  {
+                                      "archive":  "before/app/static/tempo_core.css",
+                                      "sha256":  "9918c95b2a41ac1a77e2fa6da3e194e1eb6b85bb12735ab6df4aa88674103e35",
+                                      "bytes":  11089
+                                  },
+    "app/static/structure.html":  {
+                                      "archive":  "before/app/static/structure.html",
+                                      "sha256":  "c71e728890a26b3f7850762909b7c843985f392dd122bfb13c1766a13de03be5",
+                                      "bytes":  58421
+                                  },
+    "app/static/replay.html":  {
+                                   "archive":  "before/app/static/replay.html",
+                                   "sha256":  "b9edfb9a1dfd8de203ba08165573152b4d6d75fc204e7f0ab1766e5a32d4eb2f",
+                                   "bytes":  83634
+                               },
+    "docs/PITCH_REPLAY_ACCEPTANCE.md":  {
+                                            "archive":  "before/docs/PITCH_REPLAY_ACCEPTANCE.md",
+                                            "sha256":  "7e0249feca7207a3879532e8f241e167962ec570aca3774498106e2589a637b2",
+                                            "bytes":  17412
+                                        },
+    "app/static/tempo_ui.js":  {
+                                   "archive":  "before/app/static/tempo_ui.js",
+                                   "sha256":  "a1c3dce9ae85350c4fcda86807afcf0c1325226ce71cbf5db965f15c8abb88b4",
+                                   "bytes":  6070
+                               },
+    "app/static/matches.js":  {
+                                  "archive":  "before/app/static/matches.js",
+                                  "sha256":  "3f3cac4caeeff60302d9fa4216d5475b63a6ac6779bd580f4bb0eea583843d36",
+                                  "bytes":  74463
+                              },
+    "app/static/replay_adapter.js":  {
+                                         "archive":  "before/app/static/replay_adapter.js",
+                                         "sha256":  "a747d82b4e9de25c7069f8a10f0e8c19d83031331e621c3d4d95266abba7daf2",
+                                         "bytes":  6400
+                                     }
+}

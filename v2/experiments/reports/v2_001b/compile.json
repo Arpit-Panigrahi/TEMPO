@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "files": {
+    "v2/contracts/events.py": "94f488f224de27bd2a6c34ab2679a1d442c8ab7f2e4f836ab5706344d38b52f8",
+    "v2/contracts/invariants.py": "f0ca345e513c51cf5bf26468dc779987465b0d29c1ecc268aa4d2309b298ddd6",
+    "v2/contracts/tracking.py": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4",
+    "v2/data/idsse_oracle.py": "4a487664cdf97ea8c568b601d8bbee53e21c9cb010b101bd327f52a8233a9a43",
+    "v2/data/integrity.py": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "v2/data/providers/idsse.py": "b91231bb570ebd3c7b9de44854e375836c6a79c89efeef4b0fa4eda073cdf704",
+    "v2/data/providers/metrica.py": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3",
+    "v2/data/raw_oracle.py": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "v2/data/validate.py": "03bc919257f5c3a212ccf6a6e84c09af9844b472155d95d924210a4c724b23bf",
+    "v2/features/kinematics.py": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "v2/tests/test_idsse.py": "c17cdf9fe56145ec1daa047df4b5733b0828e2b4fe8dc2cfc807a6c95989d846",
+    "v2/tests/test_metrica.py": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "v2/tests/test_r1.py": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e"
+  }
+}

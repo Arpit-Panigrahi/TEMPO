@@ -1,0 +1,8 @@
+<PutDataRequest MessageTime="" RequestId="" TransmissionComplete="" TransmissionSuspended="">
+<Positions EventTime=""><MetaData MatchId="DFL-MAT-J03WMX" Type="fixture_type">
+<PitchSize X="105" Y="68"/></MetaData>
+<FrameSet GameSection="firstHalf" MatchId="DFL-MAT-J03WMX" PersonId="p1" TeamId="unknown">
+<Frame N="10000" T="2020-01-01T12:00:00Z" X="0" Y="0" A="decorative"/></FrameSet>
+<FrameSet GameSection="firstHalf" MatchId="DFL-MAT-J03WMX" PersonId="ball" TeamId="Ball">
+<Frame N="10000" T="2020-01-01T12:00:00Z" X="1" Y="0" Z="0" BallStatus="1" BallPossession="OUTCOME"/></FrameSet>
+</Positions></PutDataRequest>

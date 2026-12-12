@@ -1,0 +1,22 @@
+[
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "B95198B5F05A4236F312AA2A106809229E1451DE5B5E177C1CBD4FBCF15FD3EB",
+        "Path":  "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\scenarios\\candidates_039.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "59E5243A6CCD4A735A59BB12FD3CB1464E6418CBF7B8291D38F979A3BEEFADEE",
+        "Path":  "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\scenarios\\test_candidates_039.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "821714F0EFE429E61A199924B257B61A402BA5E5729C25A8BBC8B9D8D15FD0F3",
+        "Path":  "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\scenarios\\DELIVERY_CANDIDATES_039.md"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "46B0D30F2805D248FC9D726924CCD84619CFB306F5AF4D3D9E1ADA261C508123",
+        "Path":  "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\scenarios\\candidate_evidence_039\\sample.json"
+    }
+]

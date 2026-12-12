@@ -80,9 +80,11 @@ def run_real_goal_analysis():
     print(f"  • EARLY WARNING LEAD TIME:          tau_lead = {res.lead_time_sec:.2f} SECONDS")
     print(f"  • Primary Causal Root Defender:     Jersey #{res.causal_root_jersey} (Away Defense)")
     print(f"  • Tactical Diagnostic:              {res.causal_root_error_desc}")
-    print(f"  • Actual Shot Zone Control (PPCF):  {res.shot_zone_ppcf_actual:.2f} (Attackers Dominant)")
-    print(f"  • Counterfactual Shot Zone (PPCF):  {res.shot_zone_ppcf_cf:.2f} (Defenders Recover Space)")
-    print(f"  • CONCEDED THREAT MITIGATION:       -{res.risk_reduction_pct:.1f}%")
+    print(f"  • Actual Shot Zone Control (PPCF):  {res.shot_zone_ppcf_actual:.3f}")
+    print(f"  • Counterfactual Shot Zone (PPCF):  {res.shot_zone_ppcf_cf:.3f} (fixed-context illustrative)")
+    print(f"  • Shot-Zone PPCF Delta:             {res.shot_zone_delta_ppcf:+.4f} (positive = lower attacking control)")
+    pct_display = f"{res.risk_reduction_pct:+.1f}%" if res.risk_reduction_pct is not None else "N/A (near-zero baseline)"
+    print(f"  • Relative Shot-Zone Reduction:     {pct_display}")
     print("=" * 78)
 
     # Render Publication-Grade 3-Panel Figure

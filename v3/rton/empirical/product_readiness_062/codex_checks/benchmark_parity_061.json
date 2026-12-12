@@ -1,0 +1,374 @@
+{
+  "empirical_validation_status": "BLOCKED_SINGLE_EMPIRICAL_MATCH",
+  "evaluation_harness_version": "9.0.0",
+  "frozen_harness_diagnostics": {
+    "legacy_ap_under_tie_permutations": [
+      1.0,
+      0.5
+    ],
+    "legacy_reported_lead_sec_at_alerts_7_and_9": [
+      3.38,
+      3.38
+    ]
+  },
+  "r21": {
+    "all_nonempty": 0,
+    "baseline_pairs": 2727,
+    "certified_pairs": 2727,
+    "complete_all_horizons": 9,
+    "complete_with_some_nonempty": 9,
+    "evaluated_plans": 303,
+    "forecast_metrics": {
+      "1/1": {
+        "ADE": {
+          "cv_m": {
+            "count": 10,
+            "iqr": 0.07183555293376095,
+            "max": 0.3314852065288994,
+            "median": 0.2534061315350899,
+            "min": 0.1871932401169303,
+            "q1": 0.21338743018858777,
+            "q3": 0.2852229831223487
+          },
+          "cv_minus_stationary_m": {
+            "count": 10,
+            "iqr": 0.23345234984473628,
+            "max": -0.455153810844458,
+            "median": -1.001843959261846,
+            "min": -1.4971022368728546,
+            "q1": -1.128786958366843,
+            "q3": -0.8953346085221068
+          },
+          "stationary_m": {
+            "count": 10,
+            "iqr": 0.24460732357689263,
+            "max": 1.7062101254090833,
+            "median": 1.2852672483725138,
+            "min": 0.7424450801637614,
+            "q1": 1.1434992803288404,
+            "q3": 1.388106603905733
+          }
+        },
+        "FDE": {
+          "cv_m": {
+            "count": 10,
+            "iqr": 0.16383854700611344,
+            "max": 0.8564304392377295,
+            "median": 0.6633752210760504,
+            "min": 0.43639608342397584,
+            "q1": 0.536115385561261,
+            "q3": 0.6999539325673745
+          },
+          "cv_minus_stationary_m": {
+            "count": 10,
+            "iqr": 0.5452656511730134,
+            "max": -0.7241046425956293,
+            "median": -1.6689945725926387,
+            "min": -2.825139545491272,
+            "q1": -2.027352333398996,
+            "q3": -1.4820866822259826
+          },
+          "stationary_m": {
+            "count": 10,
+            "iqr": 0.47348258587250225,
+            "max": 3.342898565492732,
+            "median": 2.4863518990002653,
+            "min": 1.3961416583257873,
+            "q1": 2.1488446322002264,
+            "q3": 2.6223272180727286
+          }
+        }
+      },
+      "2/1": {
+        "ADE": {
+          "cv_m": {
+            "count": 10,
+            "iqr": 0.35634009438741543,
+            "max": 1.0971637207101954,
+            "median": 0.7892913370836179,
+            "min": 0.5665649751923438,
+            "q1": 0.6502768836497342,
+            "q3": 1.0066169780371497
+          },
+          "cv_minus_stationary_m": {
+            "count": 10,
+            "iqr": 0.7302339907563,
+            "max": -0.5825451123700907,
+            "median": -1.4220717765178505,
+            "min": -2.812983624073388,
+            "q1": -1.9256532861301308,
+            "q3": -1.1954192953738307
+          },
+          "stationary_m": {
+            "count": 10,
+            "iqr": 0.4729698476444191,
+            "max": 3.4396002154030323,
+            "median": 2.4873928405445547,
+            "min": 1.303802872980095,
+            "q1": 2.159334584552116,
+            "q3": 2.632304432196535
+          }
+        },
+        "FDE": {
+          "cv_m": {
+            "count": 10,
+            "iqr": 1.0622299023795763,
+            "max": 3.3261953555891624,
+            "median": 2.1143913578090414,
+            "min": 1.531611484134695,
+            "q1": 1.6311146389403932,
+            "q3": 2.6933445413199695
+          },
+          "cv_minus_stationary_m": {
+            "count": 10,
+            "iqr": 2.0451369083307944,
+            "max": -0.5391942933418234,
+            "median": -1.9325103600079414,
+            "min": -5.256617997134632,
+            "q1": -3.2728233731482756,
+            "q3": -1.2276864648174812
+          },
+          "stationary_m": {
+            "count": 10,
+            "iqr": 0.9548714479904623,
+            "max": 6.867958809944177,
+            "median": 4.620743841717001,
+            "min": 2.2296304106747593,
+            "q1": 4.200615128423652,
+            "q3": 5.1554865764141145
+          }
+        }
+      },
+      "2/5": {
+        "ADE": {
+          "cv_m": {
+            "count": 10,
+            "iqr": 0.01921953283339562,
+            "max": 0.07775738877703052,
+            "median": 0.06074130693711545,
+            "min": 0.05364527296452131,
+            "q1": 0.05548896458049136,
+            "q3": 0.07470849741388698
+          },
+          "cv_minus_stationary_m": {
+            "count": 10,
+            "iqr": 0.09606581817265264,
+            "max": -0.24765503520673873,
+            "median": -0.47211512040549486,
+            "min": -0.6478371451181587,
+            "q1": -0.5298740201322854,
+            "q3": -0.4338082019596327
+          },
+          "stationary_m": {
+            "count": 10,
+            "iqr": 0.11337718244936384,
+            "max": 0.70148241808268,
+            "median": 0.537673337509979,
+            "min": 0.32181570119937714,
+            "q1": 0.48994328854008057,
+            "q3": 0.6033204709894444
+          }
+        },
+        "FDE": {
+          "cv_m": {
+            "count": 10,
+            "iqr": 0.043143221868402915,
+            "max": 0.17450451595943528,
+            "median": 0.13203544991393132,
+            "min": 0.11669703385238905,
+            "q1": 0.11966441895188085,
+            "q3": 0.16280764082028376
+          },
+          "cv_minus_stationary_m": {
+            "count": 10,
+            "iqr": 0.16777305050970492,
+            "max": -0.4163525951032807,
+            "median": -0.8377808897944077,
+            "min": -1.171445718579676,
+            "q1": -0.9341479188317133,
+            "q3": -0.7663748683220084
+          },
+          "stationary_m": {
+            "count": 10,
+            "iqr": 0.19808203995971108,
+            "max": 1.2889047684170907,
+            "median": 0.982406706841074,
+            "min": 0.5777937857604889,
+            "q1": 0.8935848436841004,
+            "q3": 1.0916668836438115
+          }
+        }
+      }
+    },
+    "forecast_missingness": {
+      "missing_player_time_slots": 0,
+      "missing_time_slots": 0,
+      "windows_with_missing_forecast_state": 0
+    },
+    "match_scope": "single reused IDSSE match DFL-MAT-J03WMX",
+    "nonempty_per_horizon": {
+      "1/1": 2,
+      "2/1": 9,
+      "2/5": 0
+    },
+    "pending_horizon_policy": "R20 rank 0 uncomputed horizons (1/1, 2/1) remain permanently UNKNOWN.",
+    "planned": 10,
+    "posthoc_windows": 30,
+    "prior_failed_tactical_horizons": {
+      "1/1": "UNKNOWN",
+      "2/1": "UNKNOWN"
+    },
+    "reserve_promotions": 0,
+    "retries": 0,
+    "scope": "exploratory_single_match_with_disclosed_continuation_protocol_deviation",
+    "sealed_sha256": {
+      "Phase2_GATE_058.json": "8c139042a25162c28eaf03767da807b513ca99f73e18e1ff8b751a5bf45a37e8",
+      "READY_058.json": "9c1b296df8f69135df55ff94b93239bada7d3350dd46cd7a7c04f8dcc74bce74"
+    },
+    "selection_status": "SELECTION_FROZEN",
+    "status": "PASS",
+    "strict_witnesses": 0
+  },
+  "scope": "sealed_single_match_descriptive_and_synthetic_engineering_only",
+  "synthetic": {
+    "closed_quantities": {
+      "conditional_xg": null,
+      "missing_ball_xt": null,
+      "shot_probability": null
+    },
+    "held_out_metrics": {
+      "available": true,
+      "average_precision": 1.0,
+      "brier_score": 0.064198,
+      "ece_calibration": 0.228155,
+      "log_loss": 0.269269,
+      "positive_count": 2,
+      "sample_count": 4,
+      "status": "measured"
+    },
+    "registered": false,
+    "status": "measured_synthetic_pipeline_only",
+    "support": {
+      "test_matches": 1,
+      "train_matches": 2
+    },
+    "training_fit_metrics": {
+      "available": true,
+      "average_precision": 1.0,
+      "brier_score": 0.023535,
+      "ece_calibration": 0.135655,
+      "log_loss": 0.14923,
+      "positive_count": 4,
+      "sample_count": 8,
+      "status": "measured"
+    },
+    "trajectory": {
+      "horizon_0_5s": [
+        {
+          "accel_violation_rate": 0.0,
+          "ade_m": 0.44,
+          "boundary_coverage_rate": 1.0,
+          "deterministic_replay": true,
+          "fde_m": 0.88,
+          "horizon_frames": 12,
+          "horizon_sec": 0.5,
+          "model_name": "no_motion_baseline",
+          "speed_violation_rate": 0.0
+        },
+        {
+          "accel_violation_rate": 0.0,
+          "ade_m": 0.0,
+          "boundary_coverage_rate": 1.0,
+          "deterministic_replay": true,
+          "fde_m": 0.0,
+          "horizon_frames": 12,
+          "horizon_sec": 0.5,
+          "model_name": "constant_velocity_baseline",
+          "speed_violation_rate": 0.0
+        },
+        {
+          "accel_violation_rate": 0.0,
+          "ade_m": 0.191,
+          "boundary_coverage_rate": 1.0,
+          "deterministic_replay": true,
+          "fde_m": 0.528,
+          "horizon_frames": 12,
+          "horizon_sec": 0.5,
+          "model_name": "physics_v1_pursuit",
+          "speed_violation_rate": 0.0
+        }
+      ],
+      "horizon_1_0s": [
+        {
+          "accel_violation_rate": 0.0,
+          "ade_m": 0.96,
+          "boundary_coverage_rate": 1.0,
+          "deterministic_replay": true,
+          "fde_m": 1.92,
+          "horizon_frames": 25,
+          "horizon_sec": 1.0,
+          "model_name": "no_motion_baseline",
+          "speed_violation_rate": 0.0
+        },
+        {
+          "accel_violation_rate": 0.0,
+          "ade_m": 0.0,
+          "boundary_coverage_rate": 1.0,
+          "deterministic_replay": true,
+          "fde_m": 0.0,
+          "horizon_frames": 25,
+          "horizon_sec": 1.0,
+          "model_name": "constant_velocity_baseline",
+          "speed_violation_rate": 0.0
+        },
+        {
+          "accel_violation_rate": 0.0,
+          "ade_m": 0.832,
+          "boundary_coverage_rate": 1.0,
+          "deterministic_replay": true,
+          "fde_m": 2.4,
+          "horizon_frames": 25,
+          "horizon_sec": 1.0,
+          "model_name": "physics_v1_pursuit",
+          "speed_violation_rate": 0.0
+        }
+      ],
+      "horizon_2_0s": [
+        {
+          "accel_violation_rate": 0.0,
+          "ade_m": 1.96,
+          "boundary_coverage_rate": 1.0,
+          "deterministic_replay": true,
+          "fde_m": 3.92,
+          "horizon_frames": 50,
+          "horizon_sec": 2.0,
+          "model_name": "no_motion_baseline",
+          "speed_violation_rate": 0.0
+        },
+        {
+          "accel_violation_rate": 0.0,
+          "ade_m": 0.0,
+          "boundary_coverage_rate": 1.0,
+          "deterministic_replay": true,
+          "fde_m": 0.0,
+          "horizon_frames": 50,
+          "horizon_sec": 2.0,
+          "model_name": "constant_velocity_baseline",
+          "speed_violation_rate": 0.0
+        },
+        {
+          "accel_violation_rate": 0.0,
+          "ade_m": 2.629,
+          "boundary_coverage_rate": 1.0,
+          "deterministic_replay": true,
+          "fde_m": 5.522,
+          "horizon_frames": 50,
+          "horizon_sec": 2.0,
+          "model_name": "physics_v1_pursuit",
+          "speed_violation_rate": 0.0
+        }
+      ]
+    },
+    "trajectory_deterministic": true
+  }
+}

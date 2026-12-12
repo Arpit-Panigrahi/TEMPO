@@ -1,0 +1,24 @@
+{
+  "governance": {
+    "digest": "7818831d266be586ec1d390f08ab12a26b4a2b9c2fcede62027a09cc5c3e0027",
+    "status": "READY",
+    "checked": 5
+  },
+  "pilot": {
+    "digest": "85d9c7bf24ea2bfbcdb06e7f26989e20b9a3e13839e797b9633b58e95408b6e2",
+    "status": "READY",
+    "checked": 24
+  },
+  "source": {
+    "digest": "a407a0d7a80031ce4953d8bf911f9c7e6127c6d8e52244cb9862f69f558209c7",
+    "scope": "marker and requested source contracts, API and scan. Full prior seal relies on 051 D verification."
+  },
+  "acceptance": {
+    "digest": "dce6f06a61ef084d6415e88e7acf96278c926f7f8a92e5e80a7f4bea609e7bc0",
+    "checked": 39
+  },
+  "early_policy": {
+    "digest": "ed6f02e5f1b780f2ca22745b5675968bb2904e30eeb63cc6900fbc1e33c50bd8",
+    "verified": true
+  }
+}

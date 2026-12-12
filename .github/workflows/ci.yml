@@ -1,0 +1,52 @@
+﻿name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - run: python -B -X utf8 -m pytest tests -q -p no:cacheprovider
+      # The V2 validator confines generated reports to specific directories.
+      - run: >-
+          python -B -X utf8 -m pytest v2/tests -q -p no:cacheprovider
+          --basetemp="v2/experiments/reports/v2_001b/ci-pytest-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+  tracked-file-size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject tracked blobs over 50 MB
+        run: |
+          git ls-tree -r -l HEAD | awk '
+            $2 == "blob" && $4 > 50000000 { print; too_large = 1 }
+            END { exit too_large }
+          '
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked files for credential patterns
+        env:
+          SECRET_PATTERN: >-
+            -----BEGIN ([A-Z0-9]+ )*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,}|(AKIA|ASIA)[A-Z0-9]{16}|sk-(proj-|ant-)?[A-Za-z0-9_-]{24,}|xox[baprs]-[A-Za-z0-9-]{15,}|AIza[A-Za-z0-9_-]{35}|(api[_-]?key|access[_-]?token|client[_-]?secret)[[:space:]]*[:=][[:space:]]*["'][A-Za-z0-9_./+=-]{24,}["']
+        run: |
+          # This exact path contains verified inert credentials for masker tests.
+          status=0
+          git grep --cached -a -l -i -E -e "$SECRET_PATTERN" -- . \
+            ':(top,exclude,literal)tests/test_security_audit.py' || status=$?
+          test "$status" -eq 1

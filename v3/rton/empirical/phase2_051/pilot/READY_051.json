@@ -1,0 +1,67 @@
+{
+  "agents_md_sha256": "8d39c1fc1468598954bff7b0cad5c0e985d9fa1b2b5b66d94d363f59db99634b",
+  "api": {
+    "cli": "python -B -m v3.rton.empirical.phase2_051.pilot.cli_051 {selection,tactics,posthoc}",
+    "contract": "PILOT_CONTRACT_051.md",
+    "proposal_schema": "rton.empirical.pilot_proposal.v051",
+    "python": "runner_051.run(request, output)",
+    "source_admission_schema": "rton.empirical.source_admission.v051"
+  },
+  "blocked_reasons": [
+    "A stopped at byte 332 with UNEXPECTED_TRACKING_LAYOUT in its only authorized read pass. No index manifest was released.",
+    "Full source verification, R09 BL-2 resolution, and independent D admission remain unavailable."
+  ],
+  "dependency_markers": {
+    "governance_051": "7818831d266be586ec1d390f08ab12a26b4a2b9c2fcede62027a09cc5c3e0027",
+    "model_050": "0cfa578a297df3e33425cb27320404da228658d2e024daed9f16bc4afb2b9d70",
+    "pilot_050": "4547054af8d2a969cbc5e175e91d742069a183a21ab1d1aa8d76e4c581519f40",
+    "source_051": "a407a0d7a80031ce4953d8bf911f9c7e6127c6d8e52244cb9862f69f558209c7"
+  },
+  "files_sha256": {
+    "PILOT_CONTRACT_051.md": "ec7e878969ad5c05ca2040fdc719a8c5f29ac2b7f3305ab75735b1b1d462b9bf",
+    "SYNTHETIC_EVIDENCE_051.json": "6a4cf5c1d61ccaf4ab218ae356546b75afc42c8d9de9a132a7fede3d38288ff3",
+    "adapter_051.py": "0cace560d2f5f7af4f4555000f48cef8da9965f29ea3f53ce2a9d857ed76e5c9",
+    "admission_051.py": "4a7f16aa307d7ed9fe16f6c5ed52e2f17672f5e5a9a3814ef64abfc22103a00c",
+    "approval_051.py": "7fffea1a30a4ca374a706ef8b7c59cce5569b5f54b15dcc755f047165c5f2461",
+    "cli_051.py": "2b7031a459aeb39b7379d0b4f655bbffe3019023b87ff804e3ea26053d0dbcb3",
+    "coverage_final.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "coverage_final.txt": "4b94dc63140e8e1db3c3e7968e26e25da8e0ef2b5a6ed578014b0f69a4707465",
+    "coverage_first.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "coverage_first.txt": "ff76fc20ce65948d49ff4451fc9f92b8f1dd5a5ae5c7b40695847a694f4a6773",
+    "coverage_sealed.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "coverage_sealed.txt": "d8ce599a3294069b8f629f0b03ef3ab6e3840a8ac25176b636bffbbb4a26ba33",
+    "fixture_run.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "fixture_run.txt": "854e44a532f78a34a57323f03662ad33c34b58af4b85bcec135167d0eb72acb5",
+    "fixture_thin.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "fixture_thin.txt": "d16532c5ce703676e4bc9915dd386c7d094c71873caf56464c41cb168b3fc310",
+    "red.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "red.txt": "a55fb3bb8284f8b989f04b5b7c00a07cedd8a109296d55a5167d9f2f81d788f7",
+    "runner_051.py": "e57134e3422f35773a30f67441bd4c09d21fce04048f1294eb9178d41a888bdd",
+    "selection_051.py": "2c2d6e12654c65046b13374ac72e567c83f6f3d126463ea2d9cebe81422ea60b",
+    "test_pilot_051.py": "d221bf0930028c3a75ac60fb2854c6093aa1cc8883989a37ae5186d943a9c3af",
+    "verify_051.py": "57d0e4cd2958ce32bb68ae312d2238c51d81accdf156850a17b0c4e326927e87",
+    "watchdog_051.py": "ef7095a5790f0d4aa65620f7b5bb671b6c9ce27dec4fbf8a964c7d5059717a0a",
+    "worker_051.py": "ebed78ac0c4aa01b29268cd9a6321df7963772c25330ff8b765d415fc17edb0f"
+  },
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "no_writes_after_marker": true,
+  "ready_scope": "Governed runner implementation and synthetic Windows Job verification only",
+  "real_data_certified": false,
+  "real_derived_index_opens_by_c": 0,
+  "real_pilot_status": "BLOCKED",
+  "real_posthoc_windows_by_c": 0,
+  "real_prefix_windows_by_c": 0,
+  "real_source_logical_bytes_by_c": 0,
+  "real_source_opens_by_c": 0,
+  "schema_version": "rton.empirical.pilot_ready.v051",
+  "status": "READY",
+  "tests": {
+    "coverage_exit": 0,
+    "coverage_percent": 85.54572271386431,
+    "evidence": "coverage_sealed.txt",
+    "pytest_exit": 0,
+    "pytest_passed": 9,
+    "synthetic_evidence": "SYNTHETIC_EVIDENCE_051.json",
+    "worker_traces": 3
+  }
+}

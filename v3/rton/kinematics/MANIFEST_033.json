@@ -1,0 +1,45 @@
+{
+  "batch": "03.3",
+  "head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "ownership": "v3/rton/kinematics/**",
+  "files": [
+    {
+      "path": "v3/rton/kinematics/__init__.py",
+      "pre_sha256": "d58934de0fe5f2912e7782f4cd85cd3ae44b1bf68aeec3c5ca6d0f592468a7fc",
+      "post_sha256": "d58934de0fe5f2912e7782f4cd85cd3ae44b1bf68aeec3c5ca6d0f592468a7fc"
+    },
+    {
+      "path": "v3/rton/kinematics/DELIVERY_R05.md",
+      "pre_sha256": "3bf39c65cb9889d0f2e42af173e065ac8c84364bfb00a6b0d9cb27ac092859ae",
+      "post_sha256": "3bf39c65cb9889d0f2e42af173e065ac8c84364bfb00a6b0d9cb27ac092859ae"
+    },
+    {
+      "path": "v3/rton/kinematics/SHA256_R05.txt",
+      "pre_sha256": "673b839ca6f7950bb02375016a54d387bbc8d0e39cc3c5186b9174cd6633a59d",
+      "post_sha256": "673b839ca6f7950bb02375016a54d387bbc8d0e39cc3c5186b9174cd6633a59d"
+    },
+    {
+      "path": "v3/rton/kinematics/quality.py",
+      "pre_sha256": "c69d11c28dce541eeb1d5a1fcd857e39c7745718107de83188299a963a1a2fdb",
+      "post_sha256": "707aff44dc007266902417bfc786a521430a99b6ae6066891e2483acfccb0dbf"
+    },
+    {
+      "path": "v3/rton/kinematics/test_quality.py",
+      "pre_sha256": "9eae8faa8ebd5bcb913a8e8858c66960a31238038e931f53cfae057543c03e44",
+      "post_sha256": "776572cec99f920157f46779c20b1a40be2b761fde29c82d711bd5c344adb761"
+    },
+    {
+      "path": "v3/rton/kinematics/DELIVERY_033.md",
+      "pre_sha256": null,
+      "post_sha256": "6958dd5c7169fb7b0cd6bfe18cb93f14e295dcd753e6b6fe2497216a97db8819"
+    }
+  ],
+  "oracle_hashes_verified": {
+    "v3/rton/oracle/fixtures.py": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+    "v3/rton/oracle/geometry.py": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+    "v3/rton/oracle/integration_spec.py": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+    "v3/rton/oracle/rational.py": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+    "v3/rton/oracle/reference.py": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+    "v3/rton/oracle/test_oracle.py": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a"
+  }
+}

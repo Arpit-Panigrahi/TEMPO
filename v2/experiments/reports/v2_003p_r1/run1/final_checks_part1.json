@@ -1,0 +1,50 @@
+{
+  "keyboard": {
+    "start": 250,
+    "arrow_right": 251,
+    "arrow_left": 250,
+    "playing_after_space": true,
+    "paused_after_space": true,
+    "home": 0,
+    "end": 71267,
+    "passed": true
+  },
+  "resize": {
+    "1920x1080": {
+      "analysisTop": 138.05357360839844,
+      "innerW": 1920,
+      "overflow": false,
+      "pitchBottom": 830.6250457763672,
+      "pitchTop": 155.7678680419922,
+      "playTop": 979.4910888671875,
+      "scrollW": 1905
+    },
+    "1440x900": {
+      "analysisTop": 138.05357360839844,
+      "innerW": 1440,
+      "overflow": false,
+      "pitchBottom": 650.3393096923828,
+      "pitchTop": 155.7678680419922,
+      "playTop": 799.2053833007812,
+      "scrollW": 1425
+    },
+    "1280x720": {
+      "analysisTop": 126.05357360839844,
+      "innerW": 1280,
+      "overflow": false,
+      "pitchBottom": 454.60716247558594,
+      "pitchTop": 139.7678680419922,
+      "playTop": 557.4732666015625,
+      "scrollW": 1265
+    },
+    "640x900": {
+      "analysisTop": 1193.0179443359375,
+      "innerW": 640,
+      "overflow": false,
+      "pitchBottom": 703.4554138183594,
+      "pitchTop": 331.45538330078125,
+      "playTop": 852.3214721679688,
+      "scrollW": 625
+    }
+  }
+}

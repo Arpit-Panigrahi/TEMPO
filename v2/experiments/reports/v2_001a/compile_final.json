@@ -1,0 +1,22 @@
+{
+  "command": "python -B: compile(source, path, exec) for each non-experiment V2 *.py; no bytecode written",
+  "files": [
+    "v2\\contracts\\events.py",
+    "v2\\contracts\\tracking.py",
+    "v2\\data\\raw_oracle.py",
+    "v2\\data\\validate.py",
+    "v2\\features\\kinematics.py",
+    "v2\\tests\\test_metrica.py",
+    "v2\\data\\providers\\metrica.py"
+  ],
+  "sha256": {
+    "v2\\contracts\\events.py": "1e0fd9a3fc2fe2dab59666a7fe6abb40c1ba903a52d7350eba0617ff07e556f9",
+    "v2\\contracts\\tracking.py": "67b8c846aaf24ee754bf712d73c805532277e7446d745761c4da40051723e395",
+    "v2\\data\\raw_oracle.py": "3d841ce63da34bf7d8065be62cb76042a57a547fb30f7e5762cec05e5d704d65",
+    "v2\\data\\validate.py": "70911d6d5aeac831458639496c80cf72bdc5d03502ed0e745578ffd1fba552b7",
+    "v2\\features\\kinematics.py": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "v2\\tests\\test_metrica.py": "6562dfccfbeed71208db58bad8aa2cc3f511b23f8a2494ab3a00fd78d7ab3e48",
+    "v2\\data\\providers\\metrica.py": "36f179e586d97a56e5d40ee4759d9116793c4afa5802ff4db4239e60e71f7208"
+  },
+  "exit_code": 0
+}

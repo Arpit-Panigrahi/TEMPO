@@ -1,0 +1,93 @@
+{
+  "E-H1_real_app_js_red": {
+    "half2Fail": {
+      "half1_pressed": "false",
+      "half2_pressed": "true",
+      "playDisabled": false,
+      "detailFrameId": "1 (canonical #0)",
+      "clockCaption": "First half \u00b7 Paused \u00b7 Source clock: 0.00 s",
+      "bannerHidden": false,
+      "bannerText": "Loading frames...",
+      "liveAnnouncer": "Loaded Home vs Away",
+      "logs": [
+        [
+          "banner:status-banner is-info",
+          "Loading match catalog..."
+        ],
+        [
+          "banner:status-banner is-info",
+          "Loading match metadata..."
+        ],
+        [
+          "banner:status-banner is-info",
+          "Loading frames..."
+        ],
+        [
+          "announce",
+          "First half loaded"
+        ],
+        [
+          "announce",
+          "Loaded Home vs Away"
+        ],
+        [
+          "banner:status-banner is-info",
+          "Loading frames..."
+        ],
+        [
+          "banner:status-banner is-error",
+          "Match data is currently unavailable on disk or still loading. Please wait a moment and try again."
+        ],
+        [
+          "announce",
+          "Second half loaded"
+        ]
+      ]
+    },
+    "initFail": {
+      "half1_pressed": "true",
+      "half2_pressed": "false",
+      "playDisabled": false,
+      "detailFrameId": "",
+      "clockCaption": "Loading match...",
+      "bannerHidden": true,
+      "bannerText": "",
+      "liveAnnouncer": "Loaded Home vs Away",
+      "logs": [
+        [
+          "banner:status-banner is-info",
+          "Loading match catalog..."
+        ],
+        [
+          "banner:status-banner is-info",
+          "Loading match metadata..."
+        ],
+        [
+          "banner:status-banner is-info",
+          "Loading frames..."
+        ],
+        [
+          "banner:status-banner is-error",
+          "Match data is currently unavailable on disk or still loading. Please wait a moment and try again."
+        ],
+        [
+          "announce",
+          "First half loaded"
+        ],
+        [
+          "announce",
+          "Loaded Home vs Away"
+        ]
+      ]
+    }
+  },
+  "E-P1_clock_skip_on_85ms_step": 2,
+  "E-T1_allowlist_failure": {
+    "returncode": 1,
+    "stdout_tail": "        if not any(args.output.resolve().is_relative_to(p.resolve()) for p in allowed) or args.output.exists():\n>           raise ValueError('output must be new within ticket report directory')\nE           ValueError: output must be new within ticket report directory\n\nv2\\data\\validate.py:208: ValueError\n=========================== short test summary info ===========================\nFAILED v2/tests/test_idsse.py::test_idsse_oracle_detects_corruptions_and_cli_exits\n1 failed, 3 deselected in 0.62s\n"
+  },
+  "E-M2_cache_key_lacks_impl_identity": {
+    "cache_key_len_24": "775c81f1019f2a4d971b768d",
+    "no_snapshot_id_or_impl_digest_in_meta": true
+  }
+}

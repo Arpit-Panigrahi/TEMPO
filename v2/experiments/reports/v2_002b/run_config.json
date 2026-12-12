@@ -1,0 +1,41 @@
+{
+  "experiment_id": "V2_002B_001",
+  "ticket": "V2-002B",
+  "output_class": "ASSUMPTION_CONDITIONAL",
+  "model_version": "v2-002b.arrival.1",
+  "primary_config": {
+    "model_version": "v2-002b.arrival.1",
+    "output_class": "ASSUMPTION_CONDITIONAL",
+    "tau_s": 0.7,
+    "effective_tau_s": 0.7,
+    "v_max_mps": 5.0,
+    "velocity_mode": "velocity_aware",
+    "over_vmax_policy": "exclude_and_flag",
+    "grid_step_m": 5.0,
+    "parameter_provenance": "explicitly_assumed_pilot_constants_not_fitted_or_calibrated"
+  },
+  "position_only_baseline": {
+    "model_version": "v2-002b.arrival.1",
+    "output_class": "ASSUMPTION_CONDITIONAL",
+    "tau_s": 0.0,
+    "effective_tau_s": 0.0,
+    "v_max_mps": 5.0,
+    "velocity_mode": "position_only",
+    "over_vmax_policy": "exclude_and_flag",
+    "grid_step_m": 5.0,
+    "parameter_provenance": "explicitly_assumed_pilot_constants_not_fitted_or_calibrated"
+  },
+  "sensitivity_grid": {
+    "tau_s": [
+      0.3,
+      0.7,
+      1.0
+    ],
+    "v_max_mps": [
+      4.0,
+      5.0,
+      7.0
+    ]
+  },
+  "prerequisite_002a_experiment": "V2_002A_001"
+}

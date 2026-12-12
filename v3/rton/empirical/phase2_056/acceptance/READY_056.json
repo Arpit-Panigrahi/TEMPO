@@ -1,0 +1,24 @@
+{
+  "blocked_reason": "UNVERIFIED_TRACKING_ROLE",
+  "files_sha256": {
+    "DELIVERY_PHASE2_056.md": "0f468f07eae2c7828bdfcacf5cd08aa93338dbb1db52eba10cb1e3045e4825f0",
+    "EARLY_POLICY_056.json": "63e72a85091a7234d230e990b5f399b7d9e63c1ec5d4a602718722f05906fbdd",
+    "EARLY_POLICY_READY_056.json": "896616ff1f07f003190a3f431b0a98c9ce10e6a60ec876d171673e56ad198b8b",
+    "INDEX_APPROVAL_056.json": "73c86b39c535cc8652788d22c338e5ebd2091490682b73d1924350332c07461a",
+    "Phase2_GATE_056.json": "fc9e7a51be7d24f322e1dd7e87ddeb0603d5740b0795a0326a6e76294b473823"
+  },
+  "schema_version": 1,
+  "source_evidence_sha256": {
+    "READY_056.json": "aba980ef71d2d37646fc64ad15f9cccb7eb2c23854b8c9f74862a94caf4ac66c",
+    "ROSTER_READY_056.json": "9a490a0d47c6e9e79878b41398c7f7ba1f7f3e9baf34ace441cd71b4285a194f",
+    "index_attempt_056/job.json": "c9ff74d42d4fd3ad7a9796a94401038f4fc9781693568b0a1ec52daddb3311ec",
+    "index_attempt_056/scan.json": "6905ebb61183c652cf2ef4c4fedbdffc0ed3539f2e820991166bcfec551f62ba",
+    "one_index_056.lock": "f5253426a73f097800adb1ec405eb0b97b61a4ff831e23596bfb106a44662f1b",
+    "one_static_056.lock": "405661b34a01f56a1391c04b690ab3950705776b14c4b6db7dd0f261ea89ad9e",
+    "policy_056.py": "23d4ed80fad44ab9b9e5b10ed39ee49489ecd58f03183710c01f33d49a63c882",
+    "static_attempt_056/job.json": "e934affcfdc11d379afcbd0f0619a651de4b1ff9c77f25a969fd945cb168cde0",
+    "static_attempt_056/scan.json": "c598152e5fee87d3c137b193a455bce74ef368cb1db5520c63ed378d74f4896d",
+    "verification_complete_056/coverage_056.json": "1e66028c64a18fdf6d2c22fdbab191035bda8e9bb681f24abbaca0a80839e26d"
+  },
+  "status": "BLOCKED"
+}

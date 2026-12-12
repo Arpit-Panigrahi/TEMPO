@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TEMPO | Causal Football Analytics</title>
+  <meta name="description" content="Physics-grounded tactical analytics for defensive structure. Evaluates candidate backline ruptures and counterfactual positioning using spatial pitch control and causal sensitivity modeling."/>
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="TEMPO | Causal Football Analytics"/>
+  <meta property="og:description" content="Physics-grounded tactical analytics for defensive structure. Evaluates candidate backline ruptures and counterfactual positioning using spatial pitch control and causal sensitivity modeling."/>
+  <meta property="og:type" content="website"/>
+
+  <!-- Favicon: green dot on #0D0F0C -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D0F0C'/><circle cx='16' cy='16' r='6' fill='%23C9F0B1'/></svg>"/>
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM TOKENS (OFFLINE SYSTEM TYPOGRAPHY · WCAG AA DARK SLATE)
+       ========================================================================== */
+    :root {
+      /* Machine Football × TEMPO Design Tokens */
+      --bg: #000000;
+      --surface: #0D0F0C;
+      --elevated: #141813;
+      --surface-3: #1B2119;
+      --surface-4: #242C22;
+      --border: #363B32;
+      --border-subtle: rgba(201, 240, 181, 0.14);
+      --border-highlight: #C9F0B1;
+      --text: #FFFFFF;
+      --muted: #B0B8AD;
+      --small-text: #B0B8AD;
+      --quiet: #939D8F;
+      --accent-green: #C9F0B1;
+      --accent-pitch: #147612;
+      --danger-red: #FF5247;
+      --brand: #C9F0B1;
+      --brand-glow: rgba(201, 240, 181, 0.18);
+
+      --font-display: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+      --font-heading: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+      --font-body: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+      --font-mono: 'Cascadia Mono', 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+
+      --max-width: 1200px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -64px;
+      left: 16px;
+      z-index: 200;
+      background: var(--accent-green);
+      color: #000000;
+      font: 700 12px/1 var(--font-body);
+      padding: 10px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent-green);
+      outline-offset: 2px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(20, 118, 18, 0.16), transparent 70%),
+        radial-gradient(circle at 85% 30%, rgba(201, 240, 181, 0.04), transparent 40%);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Motion: fade-up 24px on scroll, 0.4s ease-out, once */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.4s ease-out forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, .fade-up {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Layout Containers */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       1. STICKY NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 20, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 24px;
+      border-radius: 9999px;
+      background: var(--accent-green);
+      color: #000000;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--accent-green);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: #D8F5C6;
+      border-color: #D8F5C6;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: rgba(13, 15, 12, 0.8);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+      background: rgba(20, 24, 19, 0.9);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       2. HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      padding: 72px 0 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-overline {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(201, 240, 181, 0.08);
+      border: 1px solid rgba(201, 240, 181, 0.22);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.2vw, 68px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtext {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tiny-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--small-text);
+    }
+
+    /* Hero Right: Placeholder Frame for Episode07Pitch Code Component */
+    .pitch-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pitch-frame-header {
+      padding: 10px 14px;
+      background: #0d131a;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .step-toggle-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #090e13;
+      border-bottom: 1px solid var(--border);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .step-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .step-btn:hover {
+      color: var(--text);
+    }
+
+    .step-btn.active {
+      background: var(--accent-green) !important;
+      color: #000000 !important;
+      font-weight: 700 !important;
+      border-color: var(--accent-green) !important;
+      box-shadow: 0 0 16px rgba(201, 240, 181, 0.35);
+    }
+
+    .step-btn.active.safe {
+      color: var(--accent-green);
+      border-color: rgba(46, 160, 67, 0.4);
+    }
+
+    .step-btn.active.danger {
+      color: var(--danger-red);
+      border-color: rgba(248, 81, 73, 0.4);
+    }
+
+    .pitch-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #090e13;
+      overflow: hidden;
+    }
+
+    .pitch-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pitch-frame-footer {
+      padding: 10px 14px;
+      background: #0d131a;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pitch-readout-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: flex;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       3. FOUNDATIONS STRIP
+       ========================================================================== */
+    .foundations-strip {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 24, 32, 0.4);
+    }
+
+    .foundations-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .foundation-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .foundation-icon {
+      color: var(--accent-green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .foundation-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .foundation-text strong {
+      display: block;
+      color: var(--text);
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
+    /* ==========================================================================
+       4. EPISODE 07 RESULT METRICS
+       ========================================================================== */
+    .result-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-green);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 600px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 28px 0 16px 0;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 20px;
+    }
+
+    .metric-numeral {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .metric-numeral.highlight {
+      color: var(--accent-green);
+    }
+
+    .metric-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .metric-explainer {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .result-footnote {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--small-text);
+      margin-top: 12px;
+    }
+
+    .result-footnote a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       5. #METHOD HOW IT WORKS
+       ========================================================================== */
+    .method-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .method-step-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-green);
+      letter-spacing: 0.04em;
+    }
+
+    .method-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .method-card-sentence {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       6. CAPABILITIES (2x2)
+       ========================================================================== */
+    .capabilities-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .capability-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .capability-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .capability-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 500;
+    }
+
+    .status-chip.live {
+      background: rgba(46, 160, 67, 0.12);
+      color: var(--accent-green);
+      border: 1px solid rgba(46, 160, 67, 0.35);
+    }
+
+    .status-chip.prototype {
+      background: rgba(210, 153, 34, 0.12);
+      color: #d29922;
+      border: 1px solid rgba(210, 153, 34, 0.35);
+    }
+
+    .status-chip.planned {
+      background: rgba(139, 148, 158, 0.12);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .capability-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       7. CONCEPTS (6 CARDS)
+       ========================================================================== */
+    .concepts-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 16px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .concept-card:hover {
+      border-color: #2e3a4e;
+    }
+
+    .concept-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .concept-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .concept-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .concept-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-green);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ==========================================================================
+       8. ROADMAP (3 COLUMNS)
+       ========================================================================== */
+    .roadmap-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .roadmap-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 20px;
+    }
+
+    .roadmap-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .roadmap-col-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .roadmap-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roadmap-item {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .roadmap-item::before {
+      content: "—";
+      color: var(--small-text);
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       9. RESEARCH (2 CARDS)
+       ========================================================================== */
+    .research-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .research-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .research-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .research-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .research-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-green);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .research-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       10. FAQ ACCORDION
+       ========================================================================== */
+    .faq-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-accordion {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .faq-summary {
+      padding: 18px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+      user-select: none;
+    }
+
+    .faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-arrow {
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-content {
+      padding: 0 20px 18px 20px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 4px;
+      padding-top: 14px;
+    }
+
+    /* ==========================================================================
+       11. FINAL CTA & FOOTER
+       ========================================================================== */
+    .final-cta {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 24, 32, 0.3);
+      text-align: center;
+    }
+
+    .final-cta-title {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .final-cta-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .footer {
+      padding: 32px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Desktop 1200 / Tablet 810 / Phone 390)
+       ========================================================================== */
+    @media (max-width: 1200px) {
+      .container {
+        padding: 0 20px;
+      }
+      .hero-grid {
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 810px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .hero-title {
+        font-size: 34px;
+      }
+      .foundations-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .method-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .capabilities-grid {
+        grid-template-columns: 1fr;
+      }
+      .concepts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+      .research-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 390px) {
+      body {
+        font-size: 14px;
+      }
+      .hero-title {
+        font-size: 28px;
+      }
+      .foundations-grid {
+        grid-template-columns: 1fr;
+      }
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+      .concepts-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-btn {
+        font-size: 10px;
+        padding: 5px 2px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- ========================================================================
+       1. STICKY NAVBAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-link">
+        <svg class="brand-logo-svg" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="6" fill="#121820" stroke="#1E2633" stroke-width="1"/>
+          <path d="M7 9H21M14 9V20" stroke="#2EA043" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="14" cy="9" r="2.2" fill="#E6EDF3"/>
+          <circle cx="21" cy="9" r="1.5" fill="#2EA043"/>
+        </svg>
+        <span class="brand-name">TEMPO</span>
+        <span class="brand-badge">RESEARCH</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="https://github.com/Arpit-Panigrahi/TEMPO" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+
+      <a href="/matches" class="btn-primary">
+        <span>Launch Studio</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- ======================================================================
+         2. HERO SECTION (2 COLUMNS)
+         ====================================================================== -->
+    <section class="hero-section" id="demo">
+      <div class="container hero-grid">
+        <!-- Hero Left Column -->
+        <div class="fade-up">
+          <div class="hero-overline">Episode 07 · Metrica sample Game 1</div>
+
+          <h1 class="hero-title">
+            Causal football analytics for defensive structure.
+          </h1>
+
+          <p class="hero-subtext">
+            Standard metrics record that a goal was conceded. TEMPO identifies the unforced backline rupture that caused it and models what would have happened if players held their shape.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/matches" class="btn-primary">
+              <span>Launch Studio</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#method" class="btn-secondary">
+              <span>See the method</span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 3V13M8 13L12 9M8 13L4 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <p class="hero-tiny-line">
+            Metrica sample data (25 FPS) · Spatial pitch control baseline · Structural causal modeling
+          </p>
+        </div>
+
+        <!-- Hero Right Column: Interactive Episode 07 Pitch Preview -->
+        <div class="pitch-frame fade-up" id="episode07PitchContainer">
+          <div class="pitch-frame-header">
+            <span style="color: var(--text);">Episode 07 · Metrica Game 1</span>
+            <span id="pitchBadge" style="color: var(--danger-red); font-weight: 600;">CANDIDATE INFLECTION (FRAME 143)</span>
+          </div>
+
+          <!-- Step Controller (Enum 0-3) -->
+          <div class="step-toggle-bar" role="tablist" aria-label="Episode 07 chronological stages">
+            <button class="step-btn" id="stepBtn0" role="tab" aria-selected="false" type="button" onclick="setDemoStep(0)">0: Baseline</button>
+            <button class="step-btn active danger" id="stepBtn1" role="tab" aria-selected="true" type="button" onclick="setDemoStep(1)">1: Step-Out</button>
+            <button class="step-btn" id="stepBtn2" role="tab" aria-selected="false" type="button" onclick="setDemoStep(2)">2: Shot Frame</button>
+            <button class="step-btn" id="stepBtn3" role="tab" aria-selected="false" type="button" onclick="setDemoStep(3)">3: Anchor Hold (CF)</button>
+          </div>
+
+          <!-- Attacking Third Pitch Canvas (x: 70-105m, y: 10-60m) -->
+          <div class="pitch-viewport">
+            <canvas id="pitchCanvas" class="pitch-canvas" role="img" aria-label="Episode 07 tracking pitch canvas showing CB #21 defensive geometry"></canvas>
+          </div>
+
+          <div class="pitch-frame-footer">
+            <span id="pitchCaption">CB #21 depth vs adjacent backline defenders.</span>
+            <div class="pitch-readout-pill">
+              <span>Max Gap: <strong id="readoutCorridor" style="color:var(--danger-red);">9.2m</strong></span>
+              <span>Mode: <strong id="readoutMode" style="color:var(--danger-red);">Observed</strong></span>
+              <span>Shot PPCF: <strong id="readoutPpcf" style="color:var(--danger-red);">0.822</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. FOUNDATIONS STRIP (4 ITEMS, NOT LOGOS)
+         ====================================================================== -->
+    <section class="foundations-strip">
+      <div class="container foundations-grid">
+        <div class="foundation-item">
+          <svg class="foundation-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+          <div class="foundation-text">
+            <strong>Metrica Open Sample Data</strong>
+            25 FPS optical tracking from sample Game 1
+          </div>
+        </div>
+
+        <div class="foundation-item">
+          <svg class="foundation-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M2 12h20"/>
+          </svg>
+          <div class="foundation-text">
+            <strong>Spatial Pitch Control Baseline</strong>
+            Fastest-arrival logistic baseline inspired by Spearman (2018)
+          </div>
+        </div>
+
+        <div class="foundation-item">
+          <svg class="foundation-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9v12"/>
+          </svg>
+          <div class="foundation-text">
+            <strong>Structural Causal Models</strong>
+            Counterfactual interventions and modeled sensitivity analysis
+          </div>
+        </div>
+
+        <div class="foundation-item">
+          <svg class="foundation-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+          <div class="foundation-text">
+            <strong>Open-Source on GitHub</strong>
+            MIT License with verified test suites
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. EPISODE 07 RESULT (3 METRIC CARDS)
+         ====================================================================== -->
+    <section class="result-section">
+      <div class="container">
+        <div class="section-eyebrow">Retrospective Candidate Diagnostic · Game 1 Episode 07</div>
+        <h2 class="section-heading">Spatial breakdown &amp; fixed-context comparison</h2>
+        <p class="section-desc">
+          Observed Metrica Game 1 Episode 07 tracking diagnostics alongside fixed-context illustrative anchor-hold behavior (unreactive opponents).
+        </p>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-numeral">4.28 s</div>
+            <div class="metric-label">Candidate lookback lead time</div>
+            <div class="metric-explainer">Retrospective interval between candidate inflection (Frame 143) and shot release (Frame 250).</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-numeral highlight">9.2 m → 7.4 m</div>
+            <div class="metric-label">Max adjacent backline 2D gap</div>
+            <div class="metric-explainer">Observed max 2D distance between y-sorted backline defenders vs fixed-context anchor hold at candidate frame.</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-numeral">PPCF Only</div>
+            <div class="metric-label">Modelled pitch control (no xG)</div>
+            <div class="metric-explainer">Evaluates Spearman shot-zone PPCF without claiming calibrated xG or reactive opponent behavior.</div>
+          </div>
+        </div>
+
+        <p class="result-footnote">
+          * Retrospective shot-conditioned candidate from one sample episode. Fixed-context hold does not simulate opponent adaptation. <a href="#method">See method.</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. #METHOD HOW IT WORKS (4 CARDS)
+         ====================================================================== -->
+    <section class="method-section" id="method">
+      <div class="container">
+        <div class="section-eyebrow">Methodology</div>
+        <h2 class="section-heading">How it works</h2>
+        <p class="section-desc">
+          Four pipeline stages translating 25 FPS optical tracking into retrospective candidate diagnostics and fixed-context spatial comparisons.
+        </p>
+
+        <div class="method-grid">
+          <div class="method-card">
+            <span class="method-step-tag">01 / INGEST</span>
+            <h3 class="method-card-title">Track</h3>
+            <p class="method-card-sentence">Ingests 25 FPS X,Y tracking coordinates and derives speed-bounded kinematics over contiguous observed stretches.</p>
+          </div>
+
+          <div class="method-card">
+            <span class="method-step-tag">02 / PHYSICS</span>
+            <h3 class="method-card-title">Pitch Control</h3>
+            <p class="method-card-sentence">Computes continuous spatial dominance surfaces based on Spearman's (2018) time-to-intercept physics.</p>
+          </div>
+
+          <div class="method-card">
+            <span class="method-step-tag">03 / CANDIDATE</span>
+            <h3 class="method-card-title">Flag Inflection</h3>
+            <p class="method-card-sentence">Retrospectively searches the shot lookback window for backline depth acceleration and flags the largest candidate divergence.</p>
+          </div>
+
+          <div class="method-card">
+            <span class="method-step-tag">04 / FIXED-CF</span>
+            <h3 class="method-card-title">Anchor Comparison</h3>
+            <p class="method-card-sentence">Holds the candidate defender at backline median depth (unreactive attackers) to measure signed shot-zone PPCF deltas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CAPABILITIES (2x2 CONFIRMED STATUS)
+         ====================================================================== -->
+    <section class="capabilities-section" id="capabilities">
+      <div class="container">
+        <div class="section-eyebrow">Platform Capabilities</div>
+        <h2 class="section-heading">Analytical capabilities</h2>
+
+        <div class="capabilities-grid">
+          <div class="capability-card">
+            <div class="capability-header">
+              <h3 class="capability-title">Domino Detector</h3>
+              <span class="status-chip live">Live</span>
+            </div>
+            <p class="capability-body">
+              Monitors lateral and vertical spacing across the back four to identify the specific frame where defensive cohesion ruptured.
+            </p>
+          </div>
+
+          <div class="capability-card">
+            <div class="capability-header">
+              <h3 class="capability-title">Pitch Control Physics</h3>
+              <span class="status-chip live">Live</span>
+            </div>
+            <p class="capability-body">
+              Evaluates player reach boundaries using Spearman kinematics, reaction delays, and physical maximum sprint speeds across 105×68m.
+            </p>
+          </div>
+
+          <div class="capability-card">
+            <div class="capability-header">
+              <h3 class="capability-title">War Room Sandbox</h3>
+              <span class="status-chip live">Live</span>
+            </div>
+            <p class="capability-body">
+              Interactive tactical board allowing analysts to test alternative player positioning and observe simulated corridor adjustments.
+            </p>
+          </div>
+
+          <div class="capability-card">
+            <div class="capability-header">
+              <h3 class="capability-title">Coach AI</h3>
+              <span class="status-chip prototype">Prototype</span>
+            </div>
+            <p class="capability-body">
+              Generates structured tactical debriefs explaining the structural mechanism behind conceded opportunities using tracking state deltas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CONCEPTS (6 CARDS LINKING TO GITHUB)
+         ====================================================================== -->
+    <section class="concepts-section">
+      <div class="container">
+        <div class="section-eyebrow">Tactical Foundations</div>
+        <h2 class="section-heading">Core structural concepts</h2>
+        <p class="section-desc">
+          Formal measurement models for key tactical principles discussed in European professional analysis.
+        </p>
+
+        <div class="concepts-grid">
+          <a href="/structure?episode=ep_07_goal_player10" class="concept-card">
+            <div class="concept-header">
+              <h3 class="concept-title">Half-spaces</h3>
+              <span class="concept-link">Structure →</span>
+            </div>
+            <p class="concept-desc">Measures corridor overload and channel isolation between opponent fullback and center-back.</p>
+          </a>
+
+          <a href="/warroom?episode=ep_07_goal_player10" class="concept-card">
+            <div class="concept-header">
+              <h3 class="concept-title">Rest defence</h3>
+              <span class="concept-link">War Room →</span>
+            </div>
+            <p class="concept-desc">Audits behind-ball structural integrity while in possession to prevent transition counters.</p>
+          </a>
+
+          <a href="/matches?episode=ep_07_goal_player10" class="concept-card">
+            <div class="concept-header">
+              <h3 class="concept-title">Third-man runs</h3>
+              <span class="concept-link">Match Center →</span>
+            </div>
+            <p class="concept-desc">Identifies diagonal blindside runs into vacated space created when center-backs step to press.</p>
+          </a>
+
+          <a href="/matches?episode=ep_07_goal_player10#evidence" class="concept-card">
+            <div class="concept-header">
+              <h3 class="concept-title">La Pausa</h3>
+              <span class="concept-link">Evidence →</span>
+            </div>
+            <p class="concept-desc">Detects intentional pass delay that provokes a defender to break line discipline prematurely.</p>
+          </a>
+
+          <a href="/analytics?episode=ep_07_goal_player10" class="concept-card">
+            <div class="concept-header">
+              <h3 class="concept-title">Pinning</h3>
+              <span class="concept-link">Analytics →</span>
+            </div>
+            <p class="concept-desc">Evaluates striker depth positioning that forces central defenders deep, creating central midfield space.</p>
+          </a>
+
+          <a href="/coach?episode=ep_07_goal_player10" class="concept-card">
+            <div class="concept-header">
+              <h3 class="concept-title">Backline depth synchrony</h3>
+              <span class="concept-link">Coach Copilot →</span>
+            </div>
+            <p class="concept-desc">Calculates longitudinal depth variance across the backline chain to flag irregular step-out positioning.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. ROADMAP (3 COLUMNS)
+         ====================================================================== -->
+    <section class="roadmap-section" id="roadmap">
+      <div class="container">
+        <div class="section-eyebrow">Product Direction</div>
+        <h2 class="section-heading">Roadmap</h2>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-col">
+            <div class="roadmap-header">
+              <span class="roadmap-col-title">Built</span>
+              <span class="status-chip live">v1.0</span>
+            </div>
+            <ul class="roadmap-list">
+              <li class="roadmap-item">25 FPS Metrica optical tracking parser</li>
+              <li class="roadmap-item">Spearman (2018) pitch control &amp; spatial kinematics service</li>
+              <li class="roadmap-item">Retrospective &amp; prospective Domino detection</li>
+              <li class="roadmap-item">Fixed-Context, Physics-v1 &amp; Reactive Multi-Agent scenarios</li>
+              <li class="roadmap-item">Match Center, Structure, War Room, Analytics &amp; Coach views</li>
+              <li class="roadmap-item">Hudl Sportscode XML export &amp; interactive scenario REST API</li>
+            </ul>
+          </div>
+
+          <div class="roadmap-col">
+            <div class="roadmap-header">
+              <span class="roadmap-col-title">Next</span>
+              <span class="status-chip prototype">Calibration</span>
+            </div>
+            <ul class="roadmap-list">
+              <li class="roadmap-item">Multi-match empirical dataset ingestion</li>
+              <li class="roadmap-item">Calibrated xG / shot conversion hazard model</li>
+              <li class="roadmap-item">Simultaneous multi-player intervention optimization</li>
+              <li class="roadmap-item">Cross-match structural signature clustering</li>
+            </ul>
+          </div>
+
+          <div class="roadmap-col">
+            <div class="roadmap-header">
+              <h3 class="roadmap-col-title" style="margin:0;font-size:inherit;">Later</h3>
+              <span class="status-chip planned">v2.0</span>
+            </div>
+            <ul class="roadmap-list">
+              <li class="roadmap-item">Broadcast video 2D homography extraction (CV)</li>
+              <li class="roadmap-item">Club SSO and multi-tenant match vaulting</li>
+              <li class="roadmap-item">Pitchside tablet live synchronization</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. RESEARCH (2 CARDS)
+         ====================================================================== -->
+    <section class="research-section" id="research">
+      <div class="container">
+        <div class="section-eyebrow">Academic Rigor</div>
+        <h2 class="section-heading">Research directions</h2>
+
+        <div class="research-grid">
+          <div class="research-card">
+            <div>
+              <h3 class="research-title">Causal discovery in tracking data</h3>
+              <p class="research-desc">
+                Moving beyond correlational statistics toward Pearl's Structural Causal Models to distinguish unforced defensive errors from inevitable concessions.
+              </p>
+            </div>
+            <a href="https://github.com/Arpit-Panigrahi/TEMPO" target="_blank" rel="noopener noreferrer" class="research-link">
+              View methodology on GitHub ↗
+            </a>
+          </div>
+
+          <div class="research-card">
+            <div>
+              <h3 class="research-title">Beyond xG / xT</h3>
+              <p class="research-desc">
+                While xG evaluates shots at termination, TEMPO models upstream structure: how holding defensive line discipline denies the passing lane entirely.
+              </p>
+            </div>
+            <a href="https://github.com/Arpit-Panigrahi/TEMPO" target="_blank" rel="noopener noreferrer" class="research-link">
+              Read whitepaper &amp; code ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. FAQ ACCORDION
+         ====================================================================== -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-eyebrow">Technical FAQ</div>
+        <h2 class="section-heading">Frequently asked questions</h2>
+
+        <div class="faq-accordion">
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>What data does it need?</span>
+              <svg class="faq-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="faq-content">
+              TEMPO runs on 25 FPS tracking coordinates with continuous X,Y pitch positions for 22 players and the ball. The current demo is verified on open Metrica Sports Game 1 data.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Does it work on broadcast video?</span>
+              <svg class="faq-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="faq-content">
+              Currently no. TEMPO requires calibrated 2D optical coordinate data. Broadcast video homography coordinate extraction using computer vision is planned for future work (v2.0).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>How is it different from xG/xT?</span>
+              <svg class="faq-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="faq-content">
+              xG models shot conversion probability and xT models territorial possession value. TEMPO computes retrospective and prospective backline spacing diagnostics alongside fixed-context, physics-constrained, and reactive multi-agent Spearman Pitch Control counterfactuals; calibrated xG remains explicitly blocked until multi-match training data is loaded.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>What are the current limits?</span>
+              <svg class="faq-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="faq-content">
+              All currently indexed episodes come from a single match (Metrica Sports Sample Game 1). Reactive policies and kinematic feasibility checks run deterministically in the studio, while empirical xG calibration and multi-match validation stay gated on additional tracking matches.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. FINAL CTA & FOOTER
+         ====================================================================== -->
+    <section class="final-cta">
+      <div class="container">
+        <h2 class="final-cta-title">Test the causal engine on match data</h2>
+        <p class="final-cta-sub">
+          Experience interactive counterfactual simulation on Metrica Game 1 Episode 07.
+        </p>
+        <a href="/matches" class="btn-primary" style="padding: 10px 22px; font-size: 15px;">
+          <span>Launch Tactical Studio</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="6" fill="#121820" stroke="#1E2633" stroke-width="1"/>
+          <path d="M7 9H21M14 9V20" stroke="#2EA043" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span style="font-weight: 700;">TEMPO</span>
+        <span style="font-family: var(--font-mono); font-size: 11px; color: var(--small-text);">· MIT License · &copy; 2026 Arpit Panigrahi</span>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="/matches">Studio</a></li>
+        <li><a href="https://github.com/Arpit-Panigrahi/TEMPO" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       HERO DEMO CONTROLLER (PITCH RANGE: X: 70-105m, Y: 10-60m)
+       ======================================================================== -->
+  <script>
+    (function() {
+      const canvas = document.getElementById("pitchCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      // Cropped Attacking Third Range (x: 70-105m, y: 10-60m)
+      const X_MIN = 70.0;
+      const X_MAX = 105.0;
+      const Y_MIN = 10.0;
+      const Y_MAX = 60.0;
+
+      // 4 Illustrative Stages from Metrica Episode 07 Geometry
+      const DEMO_STAGES = [
+        {
+          step: 0,
+          label: "0: Baseline",
+          badge: "BASELINE SHAPE (OBSERVED)",
+          badgeColor: "var(--accent-green)",
+          caption: "Baseline backline alignment prior to candidate inflection.",
+          corridor: "6.4m",
+          mode: "Observed",
+          ppcf: "0.410",
+          isSafe: true,
+          cb21: { x: 95.1, y: 22.5 },
+          cb16: { x: 97.7, y: 28.2 },
+          lb15: { x: 95.1, y: 33.0 },
+          rb20: { x: 90.4, y: 14.4 },
+          striker10: { x: 86.3, y: 23.0 },
+          attacker9: { x: 93.8, y: 27.0 },
+          ball: { x: 86.4, y: 21.7 }
+        },
+        {
+          step: 1,
+          label: "1: Step-Out",
+          badge: "CANDIDATE STEP-OUT (FRAME 143)",
+          badgeColor: "var(--danger-red)",
+          caption: "Candidate Defender #21 steps ahead of backline median depth at Frame 143.",
+          corridor: "9.2m",
+          mode: "Observed",
+          ppcf: "0.822",
+          isSafe: false,
+          cb21: { x: 90.5, y: 22.5 },
+          cb16: { x: 97.7, y: 28.2 },
+          lb15: { x: 95.1, y: 33.0 },
+          rb20: { x: 90.4, y: 14.4 },
+          striker10: { x: 86.3, y: 23.0 },
+          attacker9: { x: 93.8, y: 27.0 },
+          ball: { x: 86.4, y: 21.7 }
+        },
+        {
+          step: 2,
+          label: "2: Shot Frame",
+          badge: "TERMINAL SHOT (FRAME 250)",
+          badgeColor: "var(--danger-red)",
+          caption: "Observed shot release 4.28s after candidate inflection frame.",
+          corridor: "7.3m",
+          mode: "Observed",
+          ppcf: "0.822",
+          isSafe: false,
+          cb21: { x: 90.5, y: 22.5 },
+          cb16: { x: 97.7, y: 28.2 },
+          lb15: { x: 95.1, y: 33.0 },
+          rb20: { x: 90.4, y: 14.4 },
+          striker10: { x: 96.5, y: 20.8 },
+          attacker9: { x: 93.8, y: 27.0 },
+          ball: { x: 96.3, y: 20.7 }
+        },
+        {
+          step: 3,
+          label: "3: Anchor Hold (CF)",
+          badge: "FIXED-CONTEXT CF (ANCHOR HOLD)",
+          badgeColor: "var(--accent-green)",
+          caption: "Fixed-context anchor hold keeps #21 at backline median depth (unreactive attackers).",
+          corridor: "7.4m",
+          mode: "Unreactive CF",
+          ppcf: "0.618",
+          isSafe: true,
+          cb21: { x: 95.1, y: 22.5 },
+          cb16: { x: 97.7, y: 28.2 },
+          lb15: { x: 95.1, y: 33.0 },
+          rb20: { x: 90.4, y: 14.4 },
+          striker10: { x: 96.5, y: 20.8 },
+          attacker9: { x: 93.8, y: 27.0 },
+          ball: { x: 86.4, y: 21.7 }
+        }
+      ];
+
+      let currentStep = 1;
+
+      function getBounds() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const displayW = Math.floor(rect.width);
+        const displayH = Math.floor(rect.height);
+
+        if (canvas.width !== displayW * dpr || canvas.height !== displayH * dpr) {
+          canvas.width = displayW * dpr;
+          canvas.height = displayH * dpr;
+        }
+
+        const margin = 14 * dpr;
+        const drawW = canvas.width - margin * 2;
+        const drawH = canvas.height - margin * 2;
+
+        return {
+          dpr,
+          margin,
+          drawW,
+          drawH,
+          toX: (x) => margin + ((x - X_MIN) / (X_MAX - X_MIN)) * drawW,
+          toY: (y) => margin + ((y - Y_MIN) / (Y_MAX - Y_MIN)) * drawH
+        };
+      }
+
+      function renderPitch() {
+        const { dpr, margin, drawW, drawH, toX, toY } = getBounds();
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Turf background
+        ctx.fillStyle = "#0c1218";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Pitch Markings for Cropped Attacking Third (x: 70-105m, y: 10-60m)
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.lineWidth = 1 * dpr;
+
+        // Outer cropped pitch border
+        ctx.strokeRect(margin, margin, drawW, drawH);
+
+        // Penalty box: x in [88.5, 105], y in [13.84, 54.16]
+        const pBoxX = toX(88.5);
+        const pBoxY1 = toY(13.84);
+        const pBoxY2 = toY(54.16);
+        ctx.strokeRect(pBoxX, pBoxY1, margin + drawW - pBoxX, pBoxY2 - pBoxY1);
+
+        // 6-yard box: x in [99.5, 105], y in [24.84, 43.16]
+        const gBoxX = toX(99.5);
+        const gBoxY1 = toY(24.84);
+        const gBoxY2 = toY(43.16);
+        ctx.strokeRect(gBoxX, gBoxY1, margin + drawW - gBoxX, gBoxY2 - gBoxY1);
+
+        // Penalty spot: x = 94.0, y = 34.0
+        ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+        ctx.beginPath();
+        ctx.arc(toX(94.0), toY(34.0), 2 * dpr, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Goal on right line (x = 105m, y in [30.34, 37.66])
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+        ctx.lineWidth = 2 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(margin + drawW, toY(30.34));
+        ctx.lineTo(margin + drawW, toY(37.66));
+        ctx.stroke();
+        ctx.lineWidth = 1 * dpr;
+
+        const stage = DEMO_STAGES[currentStep];
+
+        // 95.1m Anchor Plane
+        const anchorPx = toX(95.1);
+        ctx.strokeStyle = "rgba(46, 160, 67, 0.4)";
+        ctx.lineWidth = 1.2 * dpr;
+        ctx.setLineDash([4 * dpr, 4 * dpr]);
+        ctx.beginPath();
+        ctx.moveTo(anchorPx, margin + 2);
+        ctx.lineTo(anchorPx, margin + drawH - 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.save();
+        ctx.font = `600 ${8.5 * dpr}px 'Cascadia Mono', 'Consolas', monospace`;
+        const anchorText = "95.1m ANCHOR PLANE";
+        const anchorTw = ctx.measureText(anchorText).width;
+        const anchorLabelX = Math.max(margin + 6 * dpr, anchorPx - anchorTw - 8 * dpr);
+        const anchorLabelY = margin + drawH - 8 * dpr;
+        ctx.fillStyle = "rgba(8, 10, 8, 0.88)";
+        ctx.fillRect(anchorLabelX - 4 * dpr, anchorLabelY - 9 * dpr, anchorTw + 8 * dpr, 13 * dpr);
+        ctx.fillStyle = "rgba(201, 240, 181, 0.92)";
+        ctx.fillText(anchorText, anchorLabelX, anchorLabelY);
+        ctx.restore();
+
+        // Corridor Void Polygon
+        const cb21Px = toX(stage.cb21.x);
+        const cb21Py = toY(stage.cb21.y);
+        const cb16Px = toX(stage.cb16.x);
+        const cb16Py = toY(stage.cb16.y);
+
+        ctx.fillStyle = stage.isSafe ? "rgba(201, 240, 181, 0.12)" : "rgba(255, 82, 71, 0.12)";
+        ctx.strokeStyle = stage.isSafe ? "rgba(201, 240, 181, 0.55)" : "rgba(255, 82, 71, 0.55)";
+        ctx.lineWidth = 1 * dpr;
+        ctx.setLineDash([3 * dpr, 3 * dpr]);
+
+        ctx.beginPath();
+        ctx.moveTo(cb21Px, cb21Py);
+        ctx.lineTo(cb16Px, cb16Py);
+        ctx.lineTo(cb16Px - (30 * dpr), cb16Py + (10 * dpr));
+        ctx.lineTo(cb21Px - (30 * dpr), cb21Py - (10 * dpr));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Label Corridor cleanly outside player nodes
+        ctx.save();
+        const voidText = stage.isSafe ? `${stage.corridor} CLAMPED` : `${stage.corridor} CORRIDOR VOID`;
+        ctx.font = `bold ${8.5 * dpr}px 'Cascadia Mono', 'Consolas', monospace`;
+        const voidTw = ctx.measureText(voidText).width;
+        const voidLx = Math.max(margin + 8 * dpr, (cb21Px + cb16Px) / 2 - voidTw / 2 - 22 * dpr);
+        const voidLy = (cb21Py + cb16Py) / 2 + 18 * dpr;
+        ctx.fillStyle = "rgba(8, 10, 8, 0.88)";
+        ctx.fillRect(voidLx - 4 * dpr, voidLy - 9 * dpr, voidTw + 8 * dpr, 13 * dpr);
+        ctx.fillStyle = stage.isSafe ? "#C9F0B1" : "#FF5247";
+        ctx.fillText(voidText, voidLx, voidLy);
+        ctx.restore();
+
+        // Draw Defenders
+        drawPlayer(toX(stage.cb16.x), toY(stage.cb16.y), "#2EA043", "16", "CB #16", dpr);
+        drawPlayer(toX(stage.lb15.x), toY(stage.lb15.y), "#2EA043", "15", "#15", dpr);
+        drawPlayer(toX(stage.rb20.x), toY(stage.rb20.y), "#2EA043", "20", "#20", dpr);
+
+        // CB #21 (Causal Target)
+        const cb21Color = stage.isSafe ? "#C9F0B1" : "#FF5247";
+        const cb21Label = stage.isSafe ? "CB #21 (HELD)" : "CB #21 (+4.2m)";
+        drawPlayer(cb21Px, cb21Py, cb21Color, "21", cb21Label, dpr, "#FFFFFF", 16 * dpr);
+
+        // Displacement ghost vector if stepped out
+        if (!stage.isSafe) {
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+          ctx.lineWidth = 1 * dpr;
+          ctx.setLineDash([2 * dpr, 2 * dpr]);
+          ctx.beginPath();
+          ctx.moveTo(toX(95.1), toY(22.5));
+          ctx.lineTo(cb21Px, cb21Py);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Draw Attackers
+        drawPlayer(toX(stage.attacker9.x), toY(stage.attacker9.y), "#E6EDF3", "9", "#9", dpr, "#0B0F14");
+        
+        const strikerPx = toX(stage.striker10.x);
+        const strikerPy = toY(stage.striker10.y);
+        const strikerLabel = currentStep === 3 ? "Striker #10 (Fixed-Context CF)" : "Striker #10";
+        drawPlayer(strikerPx, strikerPy, "#F85149", "10", strikerLabel, dpr);
+
+        // Attack Run Vector
+        if (currentStep >= 2) {
+          ctx.strokeStyle = "rgba(248, 81, 73, 0.5)";
+          ctx.lineWidth = 1.2 * dpr;
+          ctx.setLineDash([3 * dpr, 3 * dpr]);
+          ctx.beginPath();
+          ctx.moveTo(toX(86.3), toY(23.0));
+          ctx.lineTo(strikerPx, strikerPy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Ball (Crisp white match ball with dark outline)
+        ctx.save();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(toX(stage.ball.x), toY(stage.ball.y), 4.5 * dpr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 1.5 * dpr;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawPlayer(x, y, color, num, label, dpr, textColor = "#FFFFFF", labelDy = -10 * dpr) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, 7 * dpr, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = textColor;
+        ctx.font = `bold ${7.5 * dpr}px 'Cascadia Mono', monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(num, x, y);
+
+        if (label) {
+          ctx.fillStyle = "rgba(230, 237, 243, 0.92)";
+          ctx.font = `${8.5 * dpr}px 'Segoe UI', sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillText(label, x, y + labelDy);
+        }
+        ctx.restore();
+      }
+
+      window.setDemoStep = function(stepIdx) {
+        currentStep = stepIdx;
+        const stage = DEMO_STAGES[stepIdx];
+
+        // Button states
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById("stepBtn" + i);
+          if (btn) {
+            btn.classList.remove("active", "safe", "danger");
+            btn.setAttribute("aria-selected", i === stepIdx ? "true" : "false");
+            if (i === stepIdx) {
+              btn.classList.add("active", stage.isSafe ? "safe" : "danger");
+            }
+          }
+        }
+
+        // Header badge
+        const badge = document.getElementById("pitchBadge");
+        if (badge) {
+          badge.textContent = stage.badge;
+          badge.style.color = stage.badgeColor;
+        }
+
+        // Caption & Readout
+        const caption = document.getElementById("pitchCaption");
+        if (caption) caption.textContent = stage.caption;
+
+        const rCorridor = document.getElementById("readoutCorridor");
+        const rMode = document.getElementById("readoutMode");
+        const rPpcf = document.getElementById("readoutPpcf");
+
+        const color = stage.isSafe ? "var(--accent-green)" : "var(--danger-red)";
+        if (rCorridor) { rCorridor.textContent = stage.corridor; rCorridor.style.color = color; }
+        if (rMode) { rMode.textContent = stage.mode; rMode.style.color = color; }
+        if (rPpcf) { rPpcf.textContent = stage.ppcf; rPpcf.style.color = color; }
+
+        renderPitch();
+      };
+
+      // Live hydration from backend Episode 07 API with safe local fallback
+      fetch("/api/episode/ep_07_goal_player10").then(r => r.ok ? r.json() : null).then(ep => {
+        if (!ep) return;
+        if (typeof ep.shot_zone_ppcf_actual === "number") {
+          DEMO_STAGES[1].ppcf = ep.shot_zone_ppcf_actual.toFixed(3);
+          DEMO_STAGES[2].ppcf = ep.shot_zone_ppcf_actual.toFixed(3);
+        }
+        if (typeof ep.shot_zone_ppcf_cf === "number") {
+          DEMO_STAGES[3].ppcf = ep.shot_zone_ppcf_cf.toFixed(3);
+        }
+        if (typeof ep.max_gap_actual_m === "number") {
+          DEMO_STAGES[1].corridor = ep.max_gap_actual_m.toFixed(1) + "m";
+        }
+        if (typeof ep.max_gap_cf_m === "number") {
+          DEMO_STAGES[3].corridor = ep.max_gap_cf_m.toFixed(1) + "m";
+        }
+        window.setDemoStep(currentStep);
+      }).catch(() => {});
+
+      // Initial Render
+      setDemoStep(1);
+
+      window.addEventListener("resize", () => {
+        renderPitch();
+      });
+    })();
+  </script>
+</body>
+</html>

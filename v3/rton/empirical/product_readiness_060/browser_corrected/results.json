@@ -1,0 +1,34 @@
+{
+  "scenario_id": "scn_19266319fe615d812f4640f1",
+  "horizon_frames": 50,
+  "warroom_horizon_contrast": 17.95,
+  "keyboard_visible_focus": true,
+  "replay_attacking_teams": [
+    "Away",
+    "Home"
+  ],
+  "narrow_layout": {
+    "warroom": {
+      "viewport": 390,
+      "scroll_width": 383,
+      "selector_visible": true
+    },
+    "coach": {
+      "viewport": 390,
+      "scroll_width": 383,
+      "selector_visible": true
+    },
+    "matches": {
+      "viewport": 390,
+      "scroll_width": 383,
+      "selector_visible": true
+    },
+    "replay": {
+      "viewport": 390,
+      "scroll_width": 390,
+      "selector_visible": true
+    }
+  },
+  "runtime_exceptions": [],
+  "external_requests": []
+}

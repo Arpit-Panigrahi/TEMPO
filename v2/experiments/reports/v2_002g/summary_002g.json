@@ -1,0 +1,233 @@
+{
+  "experiment_id": "V2_002G_001",
+  "ticket": "V2-002G",
+  "claim_status": "exploratory",
+  "output_class": "DESCRIPTIVE / ASSUMPTION_CONDITIONAL",
+  "model_version": "v2-002g.baselines.1",
+  "runtime_total_pipeline_s": 322.627,
+  "peak_memory_bytes": 555110400,
+  "raw_hashes_unchanged": true,
+  "prior_abc_immutable": true,
+  "per_match": {
+    "metrica_game_1": {
+      "runtime_s": 0.033,
+      "exposure_denominators": {
+        "nominal_anchors_total": 1161,
+        "tracking_eligible_total": 617,
+        "tactical_candidate_anchors_active_or_unknown": 617,
+        "excluded_inactive_ball_anchors": 0,
+        "excluded_quality_anchors": 544
+      },
+      "eligible_minutes_in_tactical_view": 51.4167,
+      "retrospective_budget_per_team": 17,
+      "causal_online_alert_counts": {
+        "B0": 123,
+        "B1_hull_pos_expansion_m2": 20,
+        "B2_nn_max_pos_change_m": 4,
+        "B3_opp_arrival_adv_pos_change_s": 250
+      },
+      "evaluation_gate": {
+        "evaluation_version": "v2-002g.evaluation.1",
+        "status": "EVALUATION_BLOCKED_NO_LABELS",
+        "reason": "zero_adjudicated_human_labels_present",
+        "window_ranking_ap": null,
+        "event_level_matching": null,
+        "false_alerts_per_eligible90": null,
+        "match_level_uncertainty_status": "BLOCKED_INSUFFICIENT_MATCHES"
+      },
+      "score_distributions_by_team": {
+        "home": {
+          "candidate_count": 617,
+          "b0_random": {
+            "count": 617,
+            "median": 0.4855,
+            "q25": 0.2472,
+            "q75": 0.7483,
+            "iqr": 0.5011,
+            "min": 0.0036,
+            "max": 0.9987
+          },
+          "b1_hull_pos_expansion_m2": {
+            "count": 617,
+            "median": 0.0,
+            "q25": 0.0,
+            "q75": 44.8349,
+            "iqr": 44.8349,
+            "min": 0.0,
+            "max": 272.1049
+          },
+          "b2_nn_max_pos_change_m": {
+            "count": 617,
+            "median": 0.0577,
+            "q25": 0.0,
+            "q75": 1.0014,
+            "iqr": 1.0014,
+            "min": 0.0,
+            "max": 5.7855
+          },
+          "b3_opp_arrival_adv_pos_change_s": {
+            "count": 617,
+            "median": 0.0088,
+            "q25": 0.0,
+            "q75": 0.3163,
+            "iqr": 0.3163,
+            "min": 0.0,
+            "max": 1.4108
+          }
+        },
+        "away": {
+          "candidate_count": 617,
+          "b0_random": {
+            "count": 617,
+            "median": 0.5248,
+            "q25": 0.2422,
+            "q75": 0.7403,
+            "iqr": 0.4981,
+            "min": 0.0007,
+            "max": 0.9994
+          },
+          "b1_hull_pos_expansion_m2": {
+            "count": 617,
+            "median": 0.1899,
+            "q25": 0.0,
+            "q75": 35.7303,
+            "iqr": 35.7303,
+            "min": 0.0,
+            "max": 241.5075
+          },
+          "b2_nn_max_pos_change_m": {
+            "count": 617,
+            "median": 0.0893,
+            "q25": 0.0,
+            "q75": 0.8753,
+            "iqr": 0.8753,
+            "min": 0.0,
+            "max": 5.2732
+          },
+          "b3_opp_arrival_adv_pos_change_s": {
+            "count": 617,
+            "median": 0.0,
+            "q25": 0.0,
+            "q75": 0.2294,
+            "iqr": 0.2294,
+            "min": 0.0,
+            "max": 1.2271
+          }
+        }
+      },
+      "artifacts": {
+        "baseline_candidates_jsonl": "v2/experiments/reports/v2_002g/metrica_baseline_candidates.jsonl"
+      }
+    },
+    "DFL-MAT-J03WMX": {
+      "runtime_s": 0.143,
+      "exposure_denominators": {
+        "nominal_anchors_total": 1169,
+        "tracking_eligible_total": 1167,
+        "tactical_candidate_anchors_active_or_unknown": 690,
+        "excluded_inactive_ball_anchors": 477,
+        "excluded_quality_anchors": 2
+      },
+      "eligible_minutes_in_tactical_view": 57.5,
+      "retrospective_budget_per_team": 19,
+      "causal_online_alert_counts": {
+        "B0": 131,
+        "B1_hull_pos_expansion_m2": 17,
+        "B2_nn_max_pos_change_m": 1,
+        "B3_opp_arrival_adv_pos_change_s": 302
+      },
+      "evaluation_gate": {
+        "evaluation_version": "v2-002g.evaluation.1",
+        "status": "EVALUATION_BLOCKED_NO_LABELS",
+        "reason": "zero_adjudicated_human_labels_present",
+        "window_ranking_ap": null,
+        "event_level_matching": null,
+        "false_alerts_per_eligible90": null,
+        "match_level_uncertainty_status": "BLOCKED_INSUFFICIENT_MATCHES"
+      },
+      "score_distributions_by_team": {
+        "home": {
+          "candidate_count": 690,
+          "b0_random": {
+            "count": 690,
+            "median": 0.5127,
+            "q25": 0.2532,
+            "q75": 0.7431,
+            "iqr": 0.4899,
+            "min": 0.0017,
+            "max": 0.9998
+          },
+          "b1_hull_pos_expansion_m2": {
+            "count": 690,
+            "median": 3.3899,
+            "q25": 0.0,
+            "q75": 42.537,
+            "iqr": 42.537,
+            "min": 0.0,
+            "max": 272.9599
+          },
+          "b2_nn_max_pos_change_m": {
+            "count": 690,
+            "median": 0.0523,
+            "q25": 0.0,
+            "q75": 0.6987,
+            "iqr": 0.6987,
+            "min": 0.0,
+            "max": 5.2159
+          },
+          "b3_opp_arrival_adv_pos_change_s": {
+            "count": 690,
+            "median": 0.0,
+            "q25": 0.0,
+            "q75": 0.2399,
+            "iqr": 0.2399,
+            "min": 0.0,
+            "max": 1.3964
+          }
+        },
+        "away": {
+          "candidate_count": 690,
+          "b0_random": {
+            "count": 690,
+            "median": 0.5202,
+            "q25": 0.2826,
+            "q75": 0.7688,
+            "iqr": 0.4863,
+            "min": 0.0009,
+            "max": 0.9989
+          },
+          "b1_hull_pos_expansion_m2": {
+            "count": 690,
+            "median": 2.8641,
+            "q25": 0.0,
+            "q75": 50.2401,
+            "iqr": 50.2401,
+            "min": 0.0,
+            "max": 227.0283
+          },
+          "b2_nn_max_pos_change_m": {
+            "count": 690,
+            "median": 0.0767,
+            "q25": 0.0,
+            "q75": 0.8293,
+            "iqr": 0.8293,
+            "min": 0.0,
+            "max": 3.203
+          },
+          "b3_opp_arrival_adv_pos_change_s": {
+            "count": 690,
+            "median": 0.0467,
+            "q25": 0.0,
+            "q75": 0.3485,
+            "iqr": 0.3485,
+            "min": 0.0,
+            "max": 1.6403
+          }
+        }
+      },
+      "artifacts": {
+        "baseline_candidates_jsonl": "v2/experiments/reports/v2_002g/idsse_baseline_candidates.jsonl"
+      }
+    }
+  }
+}

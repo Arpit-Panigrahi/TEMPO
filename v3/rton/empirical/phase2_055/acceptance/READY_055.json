@@ -1,0 +1,17 @@
+{
+  "files_sha256": {
+    "DELIVERY_PHASE2_055.md": "60ea1ca0f1a7cec768e502041f941b162c3263245d7cd57ff935c146ec4436ec",
+    "EARLY_POLICY_055.json": "ab13920947ff520db4b8474c5fa05d52e03a275aa02f6f57f8d7bdc4ab91f582",
+    "PREREGISTRATION_055.md": "cbbfe8d55373e6b9d4f0333539012de5aafac622e99aed4a5669c562495c9c54",
+    "Phase2_GATE_055.json": "2223026e019ebf285f729eb670b9a1a552f36b3f7a8594a0778a42dcff6d4b1f"
+  },
+  "index_approval": "WITHHELD",
+  "real_pilot_status": "UNRUN",
+  "schema_version": "rton.empirical.acceptance_ready.v055",
+  "source_admission_status": "BLOCKED",
+  "source_seals_sha256": {
+    "DIAGNOSTIC_READY_055.json": "2d68ff6bce6cf8b96129fb78201c8e4789c78e58cdab1faf0298afb9b4c6a5ed",
+    "READY_055.json": "421f72ae805da848a9b05a18884ec444632a966a56721e9c3fb5f661a87783ea"
+  },
+  "status": "BLOCKED"
+}

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE root [<!ENTITY xxe "bad">]>
+<PutDataRequest><MatchInformation><General MatchId="DFL-MAT-SYNTH1" HomeTeamId="DFL-CLU-HOME" AwayTeamId="DFL-CLU-AWAY"/><Environment PitchX="100.0" PitchY="64.0"/><Teams><Team TeamId="DFL-CLU-HOME" TeamName="HomeFC"><Players><Player PersonId="DFL-OBJ-H1" ShirtNumber="1" Shortname="KeeperH"/><Player PersonId="DFL-OBJ-H2" ShirtNumber="9" Shortname="ForwardH"/></Players></Team><Team TeamId="DFL-CLU-AWAY" TeamName="AwayFC"><Players><Player PersonId="DFL-OBJ-A1" ShirtNumber="4" Shortname="CenterA"/></Players></Team><Team TeamId="DFL-CLU-REF" TeamName="Referees"><Players><Player PersonId="DFL-OBJ-REF1" ShirtNumber="0" Shortname="Ref"/></Players></Team></Teams></MatchInformation></PutDataRequest>

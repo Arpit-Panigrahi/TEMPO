@@ -1,0 +1,67 @@
+"""Explicit fail-closed quality-gate admission adapter for RTON-toy.1.
+
+Bridges prefix-only float-space kinematics quality diagnostics
+(``v3.rton.kinematics.quality``) with separately declared exact rational
+hypothetical scenario worlds without automatic float-to-Fraction conversion
+or future ground-truth leakage.
+"""
+
+from v3.rton.quality_gate.adapter import (
+    ADAPTER_CONTRACT,
+    GATE_REASON_ADMITTED,
+    GATE_REASON_CORRUPT_SCENARIO_PATH,
+    GATE_REASON_CORRUPT_STATE_FLAG,
+    GATE_REASON_EXISTING_FALSE_FLAG,
+    GATE_REASON_EXTRA_STATE_FLAG,
+    GATE_REASON_FUTURE_INPUT_DETECTED,
+    GATE_REASON_IDENTITY_MISMATCH,
+    GATE_REASON_INFERRED_PATH_FORBIDDEN,
+    GATE_REASON_INVALID_ROSTER,
+    GATE_REASON_INVALID_TIMESTAMP,
+    GATE_REASON_INVALID_WORLD_ID,
+    GATE_REASON_MISSING_OBSERVED_PREFIX,
+    GATE_REASON_MISSING_ROSTER,
+    GATE_REASON_MISSING_STATE_FLAG,
+    GATE_REASON_MISSING_WORLD,
+    GATE_REASON_NON_CV_SCENARIO_PATH,
+    GATE_REASON_QUALITY_NOT_OK,
+    GATE_REASON_STALE_QUALITY_FLAGS,
+    GATE_REASON_UNSUPPORTED_FLOAT_PATH,
+    GATE_REASON_WORLD_INCOMPLETE,
+    QUALITY_GATE_CONTRACT_VERSION,
+    admit_toy_world,
+    admit_toy_worlds,
+    slice_observed_prefix,
+    to_json_safe_admission,
+    validate_exact_scenario_world,
+)
+
+__all__ = [
+    "QUALITY_GATE_CONTRACT_VERSION",
+    "ADAPTER_CONTRACT",
+    "GATE_REASON_ADMITTED",
+    "GATE_REASON_MISSING_ROSTER",
+    "GATE_REASON_INVALID_ROSTER",
+    "GATE_REASON_MISSING_WORLD",
+    "GATE_REASON_INVALID_WORLD_ID",
+    "GATE_REASON_MISSING_OBSERVED_PREFIX",
+    "GATE_REASON_IDENTITY_MISMATCH",
+    "GATE_REASON_CORRUPT_STATE_FLAG",
+    "GATE_REASON_MISSING_STATE_FLAG",
+    "GATE_REASON_EXTRA_STATE_FLAG",
+    "GATE_REASON_EXISTING_FALSE_FLAG",
+    "GATE_REASON_STALE_QUALITY_FLAGS",
+    "GATE_REASON_INFERRED_PATH_FORBIDDEN",
+    "GATE_REASON_UNSUPPORTED_FLOAT_PATH",
+    "GATE_REASON_CORRUPT_SCENARIO_PATH",
+    "GATE_REASON_NON_CV_SCENARIO_PATH",
+    "GATE_REASON_FUTURE_INPUT_DETECTED",
+    "GATE_REASON_INVALID_TIMESTAMP",
+    "GATE_REASON_QUALITY_NOT_OK",
+    "GATE_REASON_WORLD_INCOMPLETE",
+    "slice_observed_prefix",
+    "validate_exact_scenario_world",
+    "admit_toy_world",
+    "admit_toy_worlds",
+    "to_json_safe_admission",
+]

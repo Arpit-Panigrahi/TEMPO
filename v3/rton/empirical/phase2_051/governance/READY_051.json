@@ -1,0 +1,39 @@
+{
+  "api": {
+    "allowlist": "INDEX_ALLOWLIST_051.json",
+    "contract": "GOVERNANCE_CONTRACT_051.md",
+    "phase1_closure": "PHASE1_CLOSURE_051.json"
+  },
+  "checks": {
+    "new_test_coverage": "not applicable; governance documents only",
+    "oracle_verified_live": 6,
+    "protected_verified_live": 274,
+    "sealed_043_fresh_test_counts": [
+      21,
+      51
+    ],
+    "sealed_043_line_coverage_percent": 80.41172800998129,
+    "tracked_differences": 0,
+    "verification_exit": 0,
+    "verified_043_artifacts": 142,
+    "verified_050_acceptance_artifacts": 50
+  },
+  "files_sha256": {
+    "GOVERNANCE_CONTRACT_051.md": "0e06dd2dc90d5c55cb59c43df1f89c58a71c99ad2b95ccd085843b40313504e8",
+    "INDEX_ALLOWLIST_051.json": "c5e1555da7c04bee0cec4c7dc703717a595ed4b841bc26dcbc2655bfbbaa5b65",
+    "PHASE1_CLOSURE_051.json": "c131d6302fcc4f81e6ad6da867974c11f604e32c265bad34fd7021b730c9aca6",
+    "PHASE1_CLOSURE_051.md": "9509341df8fe438666c4335827a11cf8b8e27bb00e09e3b35855993fbb563219",
+    "PRESERVATION_AUDIT_051.json": "2c5957070918644b8b08019e84cb35d857d10dc1fb5b08f9e0d39f32f66c6e62"
+  },
+  "governance_payload_bytes": 0,
+  "governance_payload_opens": 0,
+  "no_writes_after_marker": true,
+  "phase1_formal_status": "PASS",
+  "publisher_checksum_verified": false,
+  "ready_scope": "one offline tracking index pass by A",
+  "real_data_certified": false,
+  "real_index_status": "AUTHORIZED_PENDING_A_VERIFICATION",
+  "real_pilot_status": "BLOCKED",
+  "schema_version": "rton.empirical.governance_ready.v051",
+  "status": "READY"
+}

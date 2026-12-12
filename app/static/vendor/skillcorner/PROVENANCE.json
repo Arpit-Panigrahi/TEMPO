@@ -1,0 +1,26 @@
+{
+  "upstream": "https://github.com/SkillCorner/opendata",
+  "revision": "4340d274572876239c154c90bc507a9b3250a656",
+  "path": "viz_tools/SkillCorner_Tracking_Viewer.html",
+  "license": "MIT, Copyright (c) 2020 SkillCorner",
+  "original_sha256": "c13f1d394db0ab1cd5ef0e0454618ae015360e755092b4581e1bde5a2fd3df1b",
+  "license_sha256": "3384cc66ffd008209759af5e6328677eabded72756fb1f56f4f82e68e9b3c6eb",
+  "reused": [
+    "complete extracted viewer HTML, CSS and JavaScript",
+    "finishLoad and match roster mapping",
+    "buildPitchCache, renderFrame and player/ball drawing",
+    "transport, timeline, speed selection, keyboard controls",
+    "optional player legend, trails and Voronoi controls"
+  ],
+  "changes": [
+    "TEMPO canonical episode adapter",
+    "default side panels hidden; player trails off",
+    "ball trail does not bridge invalid observations",
+    "bundled font faces and brand images omitted from adapted page; system fonts",
+    "no inferred ball corrections or invented z",
+    "upstream transport relocated into visible toolbar",
+    "pitch line opacity increased to 0.9"
+  ],
+  "build_sha256": "bc4f20d093cb04c150cc60f0506bbdf05d6a357a28a35ae8fa80ab1fb175e71f",
+  "adapter_sha256": "1a6e5f7c5b83a36afa6233b71a2b41fc096b2cfea5ccb5e55c9a9397fa857969"
+}

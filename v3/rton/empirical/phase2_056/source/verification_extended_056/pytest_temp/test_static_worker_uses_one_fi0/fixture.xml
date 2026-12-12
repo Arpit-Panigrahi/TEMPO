@@ -1,0 +1,7 @@
+<PutDataRequest><MatchInformation>
+<General MatchId="DFL-MAT-J03WMX" HomeTeamId="home_club" GuestTeamId="away_club" Score="OUTCOME"/>
+<Environment PitchX="105" PitchY="68"/>
+<Teams><Team TeamId="home_club"><Players><Player PersonId="p1" Starting="OUTCOME"/></Players></Team>
+<Team TeamId="away_club"><Players><Player PersonId="p2"/></Players></Team>
+<Team TeamId="DFL-CLU-REF"/></Teams><Events><Event Result="OUTCOME"/></Events>
+</MatchInformation></PutDataRequest>

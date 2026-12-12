@@ -1,0 +1,38 @@
+﻿{
+  "status": "PASS_SYNTHETIC_READINESS",
+  "marker_sha256": "85d9c7bf24ea2bfbcdb06e7f26989e20b9a3e13839e797b9633b58e95408b6e2",
+  "files_checked": 24,
+  "synthetic_artifacts_checked": 8,
+  "tests": {
+    "coverage_exit": 0,
+    "coverage_percent": 85.54572271386431,
+    "evidence": "coverage_sealed.txt",
+    "pytest_exit": 0,
+    "pytest_passed": 9,
+    "synthetic_evidence": "SYNTHETIC_EVIDENCE_051.json",
+    "worker_traces": 3
+  },
+  "matched_counts": {
+    "baseline_blocks_attempted": 981,
+    "baseline_pairs_attempted": 603,
+    "certified_pairs_checked": 603
+  },
+  "posthoc_paired_players": {
+    "2/5": [
+      22,
+      22
+    ],
+    "1/1": [
+      22,
+      22
+    ],
+    "2/1": [
+      22,
+      22
+    ]
+  },
+  "verified_journals": 2,
+  "worker_wall_s": 21.09692340006586,
+  "peak_job_commit_bytes": 139849728,
+  "real_pilot_status": "BLOCKED"
+}

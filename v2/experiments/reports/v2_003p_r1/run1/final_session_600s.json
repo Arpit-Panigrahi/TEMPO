@@ -1,0 +1,2292 @@
+{
+  "summary": {
+    "start": 1796404187033,
+    "end": 1796404794199,
+    "elapsed_s": 607.166,
+    "actions_count": 76,
+    "requests_count": 142,
+    "draws_count": 47,
+    "errors": [],
+    "externalRequests": [],
+    "incoherent_draws": 0,
+    "max_draw_error_px": 1.1718571004216928e-13,
+    "natural_503_count": 0,
+    "non_200_requests": [],
+    "matches_exercised": [
+      "DFL-MAT-J03WMX",
+      "metrica_game_1"
+    ],
+    "periods_exercised": [
+      1,
+      2
+    ],
+    "modes_exercised": [
+      "candidates",
+      "changes",
+      "forecast",
+      "off",
+      "passing",
+      "relations",
+      "shape",
+      "space"
+    ]
+  },
+  "actions": [
+    {
+      "direction": "Attacking direction unknown",
+      "index": 250,
+      "match": "metrica_game_1",
+      "mode": "shape",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 251,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+      "time": 1796404187970
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 270,
+      "match": "metrica_game_1",
+      "mode": "space",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 271,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.84 s \u00b7 frame 271",
+      "time": 1796404195904
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 290,
+      "match": "metrica_game_1",
+      "mode": "passing",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 291,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 11.64 s \u00b7 frame 291",
+      "time": 1796404203847
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 310,
+      "match": "metrica_game_1",
+      "mode": "relations",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 311,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 12.44 s \u00b7 frame 311",
+      "time": 1796404211769
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 0,
+      "match": "metrica_game_1",
+      "mode": "changes",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 1,
+      "status": "Unavailable: velocity is missing for part of the observed player group. \u00b7 Half 1 \u00b7 0.04 s \u00b7 frame 1",
+      "time": 1796404219934
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 250,
+      "match": "metrica_game_1",
+      "mode": "candidates",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 251,
+      "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+      "time": 1796404227879
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 270,
+      "match": "metrica_game_1",
+      "mode": "forecast",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 271,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.84 s \u00b7 frame 271",
+      "time": 1796404235811
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 290,
+      "match": "metrica_game_1",
+      "mode": "off",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 291,
+      "status": "off \u00b7 Half 1 \u00b7 11.64 s \u00b7 frame 291",
+      "time": 1796404243751
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71328,
+      "match": "metrica_game_1",
+      "mode": "shape",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71329,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 2853.16 s \u00b7 frame 71329",
+      "time": 1796404252109
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71408,
+      "match": "metrica_game_1",
+      "mode": "space",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71409,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 2856.36 s \u00b7 frame 71409",
+      "time": 1796404260047
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71408,
+      "match": "metrica_game_1",
+      "mode": "passing",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71409,
+      "status": "Unavailable: ball position is missing. \u00b7 Half 2 \u00b7 2856.36 s \u00b7 frame 71409",
+      "time": 1796404268001
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71428,
+      "match": "metrica_game_1",
+      "mode": "relations",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71429,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 2857.16 s \u00b7 frame 71429",
+      "time": 1796404275935
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71468,
+      "match": "metrica_game_1",
+      "mode": "changes",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71469,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 2858.76 s \u00b7 frame 71469",
+      "time": 1796404283859
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71528,
+      "match": "metrica_game_1",
+      "mode": "candidates",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71529,
+      "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 2 \u00b7 2861.16 s \u00b7 frame 71529",
+      "time": 1796404291789
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71608,
+      "match": "metrica_game_1",
+      "mode": "forecast",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71609,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 2864.36 s \u00b7 frame 71609",
+      "time": 1796404299732
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71608,
+      "match": "metrica_game_1",
+      "mode": "off",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71609,
+      "status": "off \u00b7 Half 2 \u00b7 2864.36 s \u00b7 frame 71609",
+      "time": 1796404307666
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 270,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "shape",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10270,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.80 s \u00b7 frame 10270",
+      "time": 1796404315863
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 290,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "space",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10290,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 11.60 s \u00b7 frame 10290",
+      "time": 1796404323794
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 310,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "passing",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10310,
+      "status": "Unavailable: the ball is recorded out of play. \u00b7 Half 1 \u00b7 12.40 s \u00b7 frame 10310",
+      "time": 1796404331732
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 330,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "relations",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10330,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 13.20 s \u00b7 frame 10330",
+      "time": 1796404339677
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 0,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "changes",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10000,
+      "status": "Unavailable: velocity is missing for part of the observed player group. \u00b7 Half 1 \u00b7 0.00 s \u00b7 frame 10000",
+      "time": 1796404347804
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 270,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "candidates",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10270,
+      "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 1 \u00b7 10.80 s \u00b7 frame 10270",
+      "time": 1796404355732
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 290,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "forecast",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10290,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 11.60 s \u00b7 frame 10290",
+      "time": 1796404363656
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 310,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "off",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10310,
+      "status": "off \u00b7 Half 1 \u00b7 12.40 s \u00b7 frame 10310",
+      "time": 1796404371590
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70788,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "shape",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100080,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 3933.96 s \u00b7 frame 100080",
+      "time": 1796404379964
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70788,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "space",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100080,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 3933.96 s \u00b7 frame 100080",
+      "time": 1796404387882
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70808,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "passing",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100100,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 3934.76 s \u00b7 frame 100100",
+      "time": 1796404395816
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70848,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "relations",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100140,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 3936.36 s \u00b7 frame 100140",
+      "time": 1796404403750
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70908,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "changes",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100200,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 3938.76 s \u00b7 frame 100200",
+      "time": 1796404411701
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70988,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "candidates",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100280,
+      "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 2 \u00b7 3941.96 s \u00b7 frame 100280",
+      "time": 1796404419637
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70988,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "forecast",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100280,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 3941.96 s \u00b7 frame 100280",
+      "time": 1796404427576
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71008,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "off",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100300,
+      "status": "off \u00b7 Half 2 \u00b7 3942.76 s \u00b7 frame 100300",
+      "time": 1796404435520
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 290,
+      "match": "metrica_game_1",
+      "mode": "shape",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 291,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 11.64 s \u00b7 frame 291",
+      "time": 1796404443688
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 310,
+      "match": "metrica_game_1",
+      "mode": "space",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 311,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 12.44 s \u00b7 frame 311",
+      "time": 1796404451608
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 330,
+      "match": "metrica_game_1",
+      "mode": "passing",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 331,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 13.24 s \u00b7 frame 331",
+      "time": 1796404459552
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 250,
+      "match": "metrica_game_1",
+      "mode": "relations",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 251,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+      "time": 1796404467494
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 0,
+      "match": "metrica_game_1",
+      "mode": "changes",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 1,
+      "status": "Unavailable: velocity is missing for part of the observed player group. \u00b7 Half 1 \u00b7 0.04 s \u00b7 frame 1",
+      "time": 1796404475631
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 290,
+      "match": "metrica_game_1",
+      "mode": "candidates",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 291,
+      "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 1 \u00b7 11.64 s \u00b7 frame 291",
+      "time": 1796404483581
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 310,
+      "match": "metrica_game_1",
+      "mode": "forecast",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 311,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 12.44 s \u00b7 frame 311",
+      "time": 1796404491524
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 330,
+      "match": "metrica_game_1",
+      "mode": "off",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 331,
+      "status": "off \u00b7 Half 1 \u00b7 13.24 s \u00b7 frame 331",
+      "time": 1796404499456
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71268,
+      "match": "metrica_game_1",
+      "mode": "shape",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71269,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 2850.76 s \u00b7 frame 71269",
+      "time": 1796404507823
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71288,
+      "match": "metrica_game_1",
+      "mode": "space",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71289,
+      "status": "Unavailable: an unusually high observed speed makes this model unreliable. \u00b7 Half 2 \u00b7 2851.56 s \u00b7 frame 71289",
+      "time": 1796404515751
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71328,
+      "match": "metrica_game_1",
+      "mode": "passing",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71329,
+      "status": "Unavailable: ball position is missing. \u00b7 Half 2 \u00b7 2853.16 s \u00b7 frame 71329",
+      "time": 1796404523697
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71388,
+      "match": "metrica_game_1",
+      "mode": "relations",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71389,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 2855.56 s \u00b7 frame 71389",
+      "time": 1796404531643
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71468,
+      "match": "metrica_game_1",
+      "mode": "changes",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71469,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 2858.76 s \u00b7 frame 71469",
+      "time": 1796404539571
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71468,
+      "match": "metrica_game_1",
+      "mode": "candidates",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71469,
+      "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 2 \u00b7 2858.76 s \u00b7 frame 71469",
+      "time": 1796404547497
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71488,
+      "match": "metrica_game_1",
+      "mode": "forecast",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71489,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 2859.56 s \u00b7 frame 71489",
+      "time": 1796404555445
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71528,
+      "match": "metrica_game_1",
+      "mode": "off",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71529,
+      "status": "off \u00b7 Half 2 \u00b7 2861.16 s \u00b7 frame 71529",
+      "time": 1796404563398
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 310,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "shape",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10310,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 12.40 s \u00b7 frame 10310",
+      "time": 1796404571531
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 330,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "space",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10330,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 13.20 s \u00b7 frame 10330",
+      "time": 1796404579460
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 250,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "passing",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10250,
+      "status": "Unavailable: the ball is recorded out of play. \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+      "time": 1796404587389
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 270,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "relations",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10270,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 10.80 s \u00b7 frame 10270",
+      "time": 1796404595333
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 0,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "changes",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10000,
+      "status": "Unavailable: velocity is missing for part of the observed player group. \u00b7 Half 1 \u00b7 0.00 s \u00b7 frame 10000",
+      "time": 1796404603494
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 310,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "candidates",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10310,
+      "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 1 \u00b7 12.40 s \u00b7 frame 10310",
+      "time": 1796404611438
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 330,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "forecast",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10330,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 13.20 s \u00b7 frame 10330",
+      "time": 1796404619382
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 250,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "off",
+      "period": 1,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 10250,
+      "status": "off \u00b7 Half 1 \u00b7 10.00 s \u00b7 frame 10250",
+      "time": 1796404627323
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70728,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "shape",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100020,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 3931.56 s \u00b7 frame 100020",
+      "time": 1796404635715
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70768,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "space",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100060,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 3933.16 s \u00b7 frame 100060",
+      "time": 1796404643656
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70828,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "passing",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100120,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 3935.56 s \u00b7 frame 100120",
+      "time": 1796404651600
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70908,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "relations",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100200,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 3938.76 s \u00b7 frame 100200",
+      "time": 1796404659560
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70908,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "changes",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100200,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 3938.76 s \u00b7 frame 100200",
+      "time": 1796404667500
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70928,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "candidates",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100220,
+      "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 2 \u00b7 3939.56 s \u00b7 frame 100220",
+      "time": 1796404675432
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 70968,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "forecast",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100260,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 3941.16 s \u00b7 frame 100260",
+      "time": 1796404683373
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71028,
+      "match": "DFL-MAT-J03WMX",
+      "mode": "off",
+      "period": 2,
+      "snapshot": "c3b61a161516a95ab0dbd221",
+      "source": 100320,
+      "status": "off \u00b7 Half 2 \u00b7 3943.56 s \u00b7 frame 100320",
+      "time": 1796404691296
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 330,
+      "match": "metrica_game_1",
+      "mode": "shape",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 331,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 13.24 s \u00b7 frame 331",
+      "time": 1796404699406
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 250,
+      "match": "metrica_game_1",
+      "mode": "space",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 251,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+      "time": 1796404707335
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 270,
+      "match": "metrica_game_1",
+      "mode": "passing",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 271,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.84 s \u00b7 frame 271",
+      "time": 1796404715268
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 290,
+      "match": "metrica_game_1",
+      "mode": "relations",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 291,
+      "status": "Descriptive measurements \u00b7 Half 1 \u00b7 11.64 s \u00b7 frame 291",
+      "time": 1796404723192
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 0,
+      "match": "metrica_game_1",
+      "mode": "changes",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 1,
+      "status": "Unavailable: velocity is missing for part of the observed player group. \u00b7 Half 1 \u00b7 0.04 s \u00b7 frame 1",
+      "time": 1796404731231
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 330,
+      "match": "metrica_game_1",
+      "mode": "candidates",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 331,
+      "status": "Unavailable: saved research results have not passed artifact provenance verification. \u00b7 Half 1 \u00b7 13.24 s \u00b7 frame 331",
+      "time": 1796404739148
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 250,
+      "match": "metrica_game_1",
+      "mode": "forecast",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 251,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 1 \u00b7 10.04 s \u00b7 frame 251",
+      "time": 1796404747071
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 270,
+      "match": "metrica_game_1",
+      "mode": "off",
+      "period": 1,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 271,
+      "status": "off \u00b7 Half 1 \u00b7 10.84 s \u00b7 frame 271",
+      "time": 1796404755010
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71308,
+      "match": "metrica_game_1",
+      "mode": "shape",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71309,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 2852.36 s \u00b7 frame 71309",
+      "time": 1796404763370
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71368,
+      "match": "metrica_game_1",
+      "mode": "space",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71369,
+      "status": "Experimental model \u2014 assumptions apply \u00b7 Half 2 \u00b7 2854.76 s \u00b7 frame 71369",
+      "time": 1796404771308
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71448,
+      "match": "metrica_game_1",
+      "mode": "passing",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71449,
+      "status": "Unavailable: ball position is missing. \u00b7 Half 2 \u00b7 2857.96 s \u00b7 frame 71449",
+      "time": 1796404779247
+    },
+    {
+      "direction": "Attacking direction unknown",
+      "index": 71448,
+      "match": "metrica_game_1",
+      "mode": "relations",
+      "period": 2,
+      "snapshot": "2d3843d4af48fae40ecfc858",
+      "source": 71449,
+      "status": "Descriptive measurements \u00b7 Half 2 \u00b7 2857.96 s \u00b7 frame 71449",
+      "time": 1796404787189
+    }
+  ],
+  "requests": [
+    {
+      "ms": 15.5,
+      "status": 200,
+      "time": 1796404187051,
+      "url": "/api/v2/matches/metrica_game_1"
+    },
+    {
+      "ms": 81.69999998807907,
+      "status": 200,
+      "time": 1796404187138,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=0&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 81.20000000298023,
+      "status": 200,
+      "time": 1796404187224,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=200&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 27.599999994039536,
+      "status": 200,
+      "time": 1796404187228,
+      "url": "/api/v2/matches/metrica_game_1/science/shape?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=250&team_id=home"
+    },
+    {
+      "ms": 79,
+      "status": 200,
+      "time": 1796404187310,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=400&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 55.5,
+      "status": 200,
+      "time": 1796404187372,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=600&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 44.20000000298023,
+      "status": 200,
+      "time": 1796404187437,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=800&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 46.70000000298023,
+      "status": 200,
+      "time": 1796404187491,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1000&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 44.3999999910593,
+      "status": 200,
+      "time": 1796404187543,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1200&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 75.3999999910593,
+      "status": 200,
+      "time": 1796404187625,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1400&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 56.099999994039536,
+      "status": 200,
+      "time": 1796404187689,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1600&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 30.400000005960464,
+      "status": 200,
+      "time": 1796404195156,
+      "url": "/api/v2/matches/metrica_game_1/science/space?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=270&team_id=home"
+    },
+    {
+      "ms": 33.3999999910593,
+      "status": 200,
+      "time": 1796404203104,
+      "url": "/api/v2/matches/metrica_game_1/science/passing?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=290&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 26.099999994039536,
+      "status": 200,
+      "time": 1796404211017,
+      "url": "/api/v2/matches/metrica_game_1/science/relations?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=310&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 156.5,
+      "status": 200,
+      "time": 1796404218947,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=0&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 11.5,
+      "status": 200,
+      "time": 1796404219153,
+      "url": "/api/v2/matches/metrica_game_1/science/changes?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=0&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 15.199999988079071,
+      "status": 200,
+      "time": 1796404227103,
+      "url": "/api/v2/matches/metrica_game_1/science/candidates?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=250&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 21.799999997019768,
+      "status": 200,
+      "time": 1796404235052,
+      "url": "/api/v2/matches/metrica_game_1/science/forecast?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=270&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home&horizon_s=1&baseline=F1_constant_velocity"
+    },
+    {
+      "ms": 114.90000000596046,
+      "status": 200,
+      "time": 1796404250870,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=71268&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 17.600000008940697,
+      "status": 200,
+      "time": 1796404251348,
+      "url": "/api/v2/matches/metrica_game_1/science/shape?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71328&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 121.79999999701977,
+      "status": 200,
+      "time": 1796404259252,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=71468&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 45.79999999701977,
+      "status": 200,
+      "time": 1796404259302,
+      "url": "/api/v2/matches/metrica_game_1/science/space?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71408&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 13.300000011920929,
+      "status": 200,
+      "time": 1796404267235,
+      "url": "/api/v2/matches/metrica_game_1/science/passing?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71408&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    },
+    {
+      "ms": 24.700000002980232,
+      "status": 200,
+      "time": 1796404275179,
+      "url": "/api/v2/matches/metrica_game_1/science/relations?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71428&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    },
+    {
+      "ms": 115,
+      "status": 200,
+      "time": 1796404283194,
+      "url": "/api/v2/matches/metrica_game_1/science/changes?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71468&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    },
+    {
+      "ms": 15.200000002980232,
+      "status": 200,
+      "time": 1796404291024,
+      "url": "/api/v2/matches/metrica_game_1/science/candidates?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71528&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    },
+    {
+      "ms": 126.79999999701977,
+      "status": 200,
+      "time": 1796404298936,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=71668&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 53.29999999701977,
+      "status": 200,
+      "time": 1796404298990,
+      "url": "/api/v2/matches/metrica_game_1/science/forecast?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71608&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home&horizon_s=1&baseline=F1_constant_velocity"
+    },
+    {
+      "ms": 22,
+      "status": 200,
+      "time": 1796404314700,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX"
+    },
+    {
+      "ms": 170.70000000298023,
+      "status": 200,
+      "time": 1796404314873,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=200&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 63.5,
+      "status": 200,
+      "time": 1796404315007,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=0&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 53,
+      "status": 200,
+      "time": 1796404315065,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=200&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 57,
+      "status": 200,
+      "time": 1796404315128,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=400&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 58.400000005960464,
+      "status": 200,
+      "time": 1796404315140,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/shape?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=270&team_id=home"
+    },
+    {
+      "ms": 70.70000000298023,
+      "status": 200,
+      "time": 1796404315206,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=600&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 56.400000005960464,
+      "status": 200,
+      "time": 1796404315287,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=800&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 56.20000000298023,
+      "status": 200,
+      "time": 1796404315349,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=1000&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 57,
+      "status": 200,
+      "time": 1796404315412,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=1200&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 60.5,
+      "status": 200,
+      "time": 1796404315482,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=1400&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 58.80000001192093,
+      "status": 200,
+      "time": 1796404315548,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=1600&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 24.700000002980232,
+      "status": 200,
+      "time": 1796404323040,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/space?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=290&team_id=home"
+    },
+    {
+      "ms": 17.399999991059303,
+      "status": 200,
+      "time": 1796404330966,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/passing?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=310&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 220.6000000089407,
+      "status": 200,
+      "time": 1796404338978,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=400&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 134,
+      "status": 200,
+      "time": 1796404339015,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/relations?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=330&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 136.90000000596046,
+      "status": 200,
+      "time": 1796404346822,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=0&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 14.799999997019768,
+      "status": 200,
+      "time": 1796404347039,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/changes?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=0&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 14.799999997019768,
+      "status": 200,
+      "time": 1796404354969,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/candidates?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=270&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 26.299999997019768,
+      "status": 200,
+      "time": 1796404362901,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/forecast?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=290&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home&horizon_s=1&baseline=F1_constant_velocity"
+    },
+    {
+      "ms": 120.5,
+      "status": 200,
+      "time": 1796404378729,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=70708&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 17.799999997019768,
+      "status": 200,
+      "time": 1796404379202,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/shape?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70788&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 30.700000002980232,
+      "status": 200,
+      "time": 1796404387136,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/space?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70788&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 28.19999998807907,
+      "status": 200,
+      "time": 1796404395063,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/passing?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70808&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 258.1000000089407,
+      "status": 200,
+      "time": 1796404403098,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=70908&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 149.40000000596046,
+      "status": 200,
+      "time": 1796404403124,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/relations?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70848&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 157.09999999403954,
+      "status": 200,
+      "time": 1796404411078,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/changes?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70908&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 14.5,
+      "status": 200,
+      "time": 1796404418867,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/candidates?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70988&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 25.200000002980232,
+      "status": 200,
+      "time": 1796404426817,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/forecast?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70988&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home&horizon_s=1&baseline=F1_constant_velocity"
+    },
+    {
+      "ms": 32.5,
+      "status": 200,
+      "time": 1796404442568,
+      "url": "/api/v2/matches/metrica_game_1"
+    },
+    {
+      "ms": 122.79999999701977,
+      "status": 200,
+      "time": 1796404442692,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=200&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 59.5,
+      "status": 200,
+      "time": 1796404442820,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=0&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 52,
+      "status": 200,
+      "time": 1796404442879,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=200&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 54.20000000298023,
+      "status": 200,
+      "time": 1796404442940,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=400&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 60.70000000298023,
+      "status": 200,
+      "time": 1796404442953,
+      "url": "/api/v2/matches/metrica_game_1/science/shape?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=290&team_id=home"
+    },
+    {
+      "ms": 49.099999994039536,
+      "status": 200,
+      "time": 1796404442995,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=600&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 98.70000000298023,
+      "status": 200,
+      "time": 1796404443101,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=800&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 52.6000000089407,
+      "status": 200,
+      "time": 1796404443160,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1000&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 50.900000005960464,
+      "status": 200,
+      "time": 1796404443218,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1200&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 42.5,
+      "status": 200,
+      "time": 1796404443267,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1400&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 43.099999994039536,
+      "status": 200,
+      "time": 1796404443318,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1600&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 36.099999994039536,
+      "status": 200,
+      "time": 1796404450866,
+      "url": "/api/v2/matches/metrica_game_1/science/space?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=310&team_id=home"
+    },
+    {
+      "ms": 128.59999999403954,
+      "status": 200,
+      "time": 1796404458757,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=400&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 41.5,
+      "status": 200,
+      "time": 1796404458799,
+      "url": "/api/v2/matches/metrica_game_1/science/passing?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=330&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 13.299999997019768,
+      "status": 200,
+      "time": 1796404466726,
+      "url": "/api/v2/matches/metrica_game_1/science/relations?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=250&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 157.3999999910593,
+      "status": 200,
+      "time": 1796404474667,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=0&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 10.400000005960464,
+      "status": 200,
+      "time": 1796404474859,
+      "url": "/api/v2/matches/metrica_game_1/science/changes?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=0&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 19.899999991059303,
+      "status": 200,
+      "time": 1796404482817,
+      "url": "/api/v2/matches/metrica_game_1/science/candidates?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=290&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 32,
+      "status": 200,
+      "time": 1796404490762,
+      "url": "/api/v2/matches/metrica_game_1/science/forecast?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=310&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home&horizon_s=1&baseline=F1_constant_velocity"
+    },
+    {
+      "ms": 118.5,
+      "status": 200,
+      "time": 1796404506585,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=71268&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 17.400000005960464,
+      "status": 200,
+      "time": 1796404507058,
+      "url": "/api/v2/matches/metrica_game_1/science/shape?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71268&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 16.099999994039536,
+      "status": 200,
+      "time": 1796404514983,
+      "url": "/api/v2/matches/metrica_game_1/science/space?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71288&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 13.599999994039536,
+      "status": 200,
+      "time": 1796404522917,
+      "url": "/api/v2/matches/metrica_game_1/science/passing?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71328&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    },
+    {
+      "ms": 114.70000000298023,
+      "status": 200,
+      "time": 1796404530838,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=71468&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 29.900000005960464,
+      "status": 200,
+      "time": 1796404530878,
+      "url": "/api/v2/matches/metrica_game_1/science/relations?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71388&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    },
+    {
+      "ms": 14,
+      "status": 200,
+      "time": 1796404538805,
+      "url": "/api/v2/matches/metrica_game_1/science/changes?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71468&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    },
+    {
+      "ms": 16.900000005960464,
+      "status": 200,
+      "time": 1796404546734,
+      "url": "/api/v2/matches/metrica_game_1/science/candidates?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71468&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    },
+    {
+      "ms": 26.5,
+      "status": 200,
+      "time": 1796404554695,
+      "url": "/api/v2/matches/metrica_game_1/science/forecast?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71488&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home&horizon_s=1&baseline=F1_constant_velocity"
+    },
+    {
+      "ms": 18.599999994039536,
+      "status": 200,
+      "time": 1796404570429,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX"
+    },
+    {
+      "ms": 121.79999999701977,
+      "status": 200,
+      "time": 1796404570552,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=200&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 68.5,
+      "status": 200,
+      "time": 1796404570685,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=0&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 105.40000000596046,
+      "status": 200,
+      "time": 1796404570797,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=200&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 55.70000000298023,
+      "status": 200,
+      "time": 1796404570807,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/shape?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=310&team_id=home"
+    },
+    {
+      "ms": 60,
+      "status": 200,
+      "time": 1796404570863,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=400&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 63,
+      "status": 200,
+      "time": 1796404570932,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=600&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 54.80000001192093,
+      "status": 200,
+      "time": 1796404570993,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=800&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 57.69999998807907,
+      "status": 200,
+      "time": 1796404571057,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=1000&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 56.20000000298023,
+      "status": 200,
+      "time": 1796404571120,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=1200&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 52.900000005960464,
+      "status": 200,
+      "time": 1796404571179,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=1400&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 50.8999999910593,
+      "status": 200,
+      "time": 1796404571239,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/events?offset=1600&limit=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 135.29999999701977,
+      "status": 200,
+      "time": 1796404578684,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=400&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 43.599999994039536,
+      "status": 200,
+      "time": 1796404578722,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/space?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=330&team_id=home"
+    },
+    {
+      "ms": 12.299999997019768,
+      "status": 200,
+      "time": 1796404586621,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/passing?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=250&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 26.200000002980232,
+      "status": 200,
+      "time": 1796404594582,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/relations?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=270&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 161.59999999403954,
+      "status": 200,
+      "time": 1796404602510,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=0&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 11.099999994039536,
+      "status": 200,
+      "time": 1796404602725,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/changes?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=0&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 17.099999994039536,
+      "status": 200,
+      "time": 1796404610678,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/candidates?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=310&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 27,
+      "status": 200,
+      "time": 1796404618630,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/forecast?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=330&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home&horizon_s=1&baseline=F1_constant_velocity"
+    },
+    {
+      "ms": 135.79999999701977,
+      "status": 200,
+      "time": 1796404634468,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=70708&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 16.80000001192093,
+      "status": 200,
+      "time": 1796404634954,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/shape?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70728&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 23.900000005960464,
+      "status": 200,
+      "time": 1796404642892,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/space?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70768&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 177.70000000298023,
+      "status": 200,
+      "time": 1796404650861,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=70908&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 78.69999998807907,
+      "status": 200,
+      "time": 1796404650898,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/passing?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70828&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 25.299999997019768,
+      "status": 200,
+      "time": 1796404658811,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/relations?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70908&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 14.599999994039536,
+      "status": 200,
+      "time": 1796404666726,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/changes?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70908&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 17.600000008940697,
+      "status": 200,
+      "time": 1796404674671,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/candidates?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70928&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home"
+    },
+    {
+      "ms": 22.80000001192093,
+      "status": 200,
+      "time": 1796404682603,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/science/forecast?snapshot_id=c3b61a161516a95ab0dbd221&frame_index=70968&player_id=idsse%3ADFL-MAT-J03WMX%3Ahome%3ADFL-OBJ-00012X&team_id=home&horizon_s=1&baseline=F1_constant_velocity"
+    },
+    {
+      "ms": 133.6000000089407,
+      "status": 200,
+      "time": 1796404690519,
+      "url": "/api/v2/matches/DFL-MAT-J03WMX/frames?start=71108&count=200&snapshot_id=c3b61a161516a95ab0dbd221"
+    },
+    {
+      "ms": 17.599999994039536,
+      "status": 200,
+      "time": 1796404698331,
+      "url": "/api/v2/matches/metrica_game_1"
+    },
+    {
+      "ms": 104.5,
+      "status": 200,
+      "time": 1796404698436,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=200&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 54.5,
+      "status": 200,
+      "time": 1796404698537,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=0&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 249.3999999910593,
+      "status": 200,
+      "time": 1796404698738,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=400&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 199.70000000298023,
+      "status": 200,
+      "time": 1796404698743,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=200&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 162.90000000596046,
+      "status": 200,
+      "time": 1796404698775,
+      "url": "/api/v2/matches/metrica_game_1/science/shape?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=330&team_id=home"
+    },
+    {
+      "ms": 55.6000000089407,
+      "status": 200,
+      "time": 1796404698852,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=400&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 60.29999999701977,
+      "status": 200,
+      "time": 1796404698944,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=600&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 52,
+      "status": 200,
+      "time": 1796404699004,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=800&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 48.3999999910593,
+      "status": 200,
+      "time": 1796404699066,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1000&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 57,
+      "status": 200,
+      "time": 1796404699131,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1200&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 53.5,
+      "status": 200,
+      "time": 1796404699191,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1400&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 51.900000005960464,
+      "status": 200,
+      "time": 1796404699250,
+      "url": "/api/v2/matches/metrica_game_1/events?offset=1600&limit=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 28.799999997019768,
+      "status": 200,
+      "time": 1796404706587,
+      "url": "/api/v2/matches/metrica_game_1/science/space?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=250&team_id=home"
+    },
+    {
+      "ms": 40.80000001192093,
+      "status": 200,
+      "time": 1796404714530,
+      "url": "/api/v2/matches/metrica_game_1/science/passing?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=270&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 24,
+      "status": 200,
+      "time": 1796404722434,
+      "url": "/api/v2/matches/metrica_game_1/science/relations?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=290&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 78.59999999403954,
+      "status": 200,
+      "time": 1796404730282,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=0&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 9,
+      "status": 200,
+      "time": 1796404730463,
+      "url": "/api/v2/matches/metrica_game_1/science/changes?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=0&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 10.5,
+      "status": 200,
+      "time": 1796404738384,
+      "url": "/api/v2/matches/metrica_game_1/science/candidates?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=330&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 9.299999997019768,
+      "status": 200,
+      "time": 1796404746305,
+      "url": "/api/v2/matches/metrica_game_1/science/forecast?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=250&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home&horizon_s=1&baseline=F1_constant_velocity"
+    },
+    {
+      "ms": 110.5,
+      "status": 200,
+      "time": 1796404762135,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=71268&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 14.899999991059303,
+      "status": 200,
+      "time": 1796404762610,
+      "url": "/api/v2/matches/metrica_game_1/science/shape?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71308&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 28.200000002980232,
+      "status": 200,
+      "time": 1796404770555,
+      "url": "/api/v2/matches/metrica_game_1/science/space?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71368&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer1&team_id=home"
+    },
+    {
+      "ms": 110.59999999403954,
+      "status": 200,
+      "time": 1796404778438,
+      "url": "/api/v2/matches/metrica_game_1/frames?start=71468&count=200&snapshot_id=2d3843d4af48fae40ecfc858"
+    },
+    {
+      "ms": 11.099999994039536,
+      "status": 200,
+      "time": 1796404778495,
+      "url": "/api/v2/matches/metrica_game_1/science/passing?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71448&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    },
+    {
+      "ms": 31.599999994039536,
+      "status": 200,
+      "time": 1796404786430,
+      "url": "/api/v2/matches/metrica_game_1/science/relations?snapshot_id=2d3843d4af48fae40ecfc858&frame_index=71448&player_id=metrica%3Ametrica_game_1%3Ahome%3APlayer2&team_id=home"
+    }
+  ],
+  "draws": [
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 6.355287432313019e-14,
+      "flip": false,
+      "index": 250,
+      "layer": "shape",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 12,
+      "time": 1796404187238
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 270,
+      "layer": "space",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 0,
+      "time": 1796404195163
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 290,
+      "layer": "passing",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 2,
+      "time": 1796404203108
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 8.038873388460929e-14,
+      "flip": false,
+      "index": 310,
+      "layer": "relations",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 20,
+      "time": 1796404211022
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 8.038873388460929e-14,
+      "flip": false,
+      "index": 270,
+      "layer": "forecast",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 25,
+      "time": 1796404235055
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 71328,
+      "layer": "shape",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 11,
+      "time": 1796404251350
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 71408,
+      "layer": "space",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 0,
+      "time": 1796404259309
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 1.1368683772161603e-13,
+      "flip": false,
+      "index": 71428,
+      "layer": "relations",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 14,
+      "time": 1796404275183
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 71468,
+      "layer": "changes",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 0,
+      "time": 1796404283198
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 6.355287432313019e-14,
+      "flip": false,
+      "index": 71608,
+      "layer": "forecast",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 25,
+      "time": 1796404298993
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 1.1718571004216928e-13,
+      "flip": false,
+      "index": 270,
+      "layer": "shape",
+      "match": "DFL-MAT-J03WMX",
+      "period": 1,
+      "points": 14,
+      "time": 1796404315143
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 290,
+      "layer": "space",
+      "match": "DFL-MAT-J03WMX",
+      "period": 1,
+      "points": 0,
+      "time": 1796404323046
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 330,
+      "layer": "relations",
+      "match": "DFL-MAT-J03WMX",
+      "period": 1,
+      "points": 12,
+      "time": 1796404339037
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 2.842170943040401e-14,
+      "flip": false,
+      "index": 290,
+      "layer": "forecast",
+      "match": "DFL-MAT-J03WMX",
+      "period": 1,
+      "points": 25,
+      "time": 1796404362904
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 8.038873388460929e-14,
+      "flip": false,
+      "index": 70788,
+      "layer": "shape",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 13,
+      "time": 1796404379206
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 70788,
+      "layer": "space",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 0,
+      "time": 1796404387147
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 4.0194366942304644e-14,
+      "flip": false,
+      "index": 70808,
+      "layer": "passing",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 2,
+      "time": 1796404395066
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.859285502108464e-14,
+      "flip": false,
+      "index": 70848,
+      "layer": "relations",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 22,
+      "time": 1796404403164
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 70908,
+      "layer": "changes",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 0,
+      "time": 1796404411084
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.859285502108464e-14,
+      "flip": false,
+      "index": 70988,
+      "layer": "forecast",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 25,
+      "time": 1796404426821
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 290,
+      "layer": "shape",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 13,
+      "time": 1796404442956
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 310,
+      "layer": "space",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 0,
+      "time": 1796404450872
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 330,
+      "layer": "passing",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 2,
+      "time": 1796404458817
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 250,
+      "layer": "relations",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 18,
+      "time": 1796404466730
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 8.038873388460929e-14,
+      "flip": false,
+      "index": 310,
+      "layer": "forecast",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 25,
+      "time": 1796404490766
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 1.1368683772161603e-13,
+      "flip": false,
+      "index": 71268,
+      "layer": "shape",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 10,
+      "time": 1796404507061
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 6.355287432313019e-14,
+      "flip": false,
+      "index": 71388,
+      "layer": "relations",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 14,
+      "time": 1796404530895
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 71468,
+      "layer": "changes",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 0,
+      "time": 1796404538809
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 6.355287432313019e-14,
+      "flip": false,
+      "index": 71488,
+      "layer": "forecast",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 25,
+      "time": 1796404554699
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 1.1368683772161603e-13,
+      "flip": false,
+      "index": 310,
+      "layer": "shape",
+      "match": "DFL-MAT-J03WMX",
+      "period": 1,
+      "points": 14,
+      "time": 1796404570811
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 330,
+      "layer": "space",
+      "match": "DFL-MAT-J03WMX",
+      "period": 1,
+      "points": 0,
+      "time": 1796404578741
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 1.1718571004216928e-13,
+      "flip": false,
+      "index": 270,
+      "layer": "relations",
+      "match": "DFL-MAT-J03WMX",
+      "period": 1,
+      "points": 12,
+      "time": 1796404594585
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 1.1718571004216928e-13,
+      "flip": false,
+      "index": 330,
+      "layer": "forecast",
+      "match": "DFL-MAT-J03WMX",
+      "period": 1,
+      "points": 25,
+      "time": 1796404618632
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 1.1368683772161603e-13,
+      "flip": false,
+      "index": 70728,
+      "layer": "shape",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 13,
+      "time": 1796404634959
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 70768,
+      "layer": "space",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 0,
+      "time": 1796404642897
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 70828,
+      "layer": "passing",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 2,
+      "time": 1796404650934
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 70908,
+      "layer": "relations",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 18,
+      "time": 1796404658814
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 70908,
+      "layer": "changes",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 0,
+      "time": 1796404666730
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.859285502108464e-14,
+      "flip": false,
+      "index": 70968,
+      "layer": "forecast",
+      "match": "DFL-MAT-J03WMX",
+      "period": 2,
+      "points": 25,
+      "time": 1796404682607
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 330,
+      "layer": "shape",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 14,
+      "time": 1796404698805
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 250,
+      "layer": "space",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 0,
+      "time": 1796404706613
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 270,
+      "layer": "passing",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 2,
+      "time": 1796404714534
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 290,
+      "layer": "relations",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 18,
+      "time": 1796404722437
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 8.038873388460929e-14,
+      "flip": false,
+      "index": 250,
+      "layer": "forecast",
+      "match": "metrica_game_1",
+      "period": 1,
+      "points": 25,
+      "time": 1796404746307
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 71308,
+      "layer": "shape",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 12,
+      "time": 1796404762613
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 0,
+      "flip": false,
+      "index": 71368,
+      "layer": "space",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 0,
+      "time": 1796404770561
+    },
+    {
+      "coherent": true,
+      "dpr": 1.75,
+      "error": 5.684341886080802e-14,
+      "flip": false,
+      "index": 71448,
+      "layer": "relations",
+      "match": "metrica_game_1",
+      "period": 2,
+      "points": 14,
+      "time": 1796404786434
+    }
+  ]
+}

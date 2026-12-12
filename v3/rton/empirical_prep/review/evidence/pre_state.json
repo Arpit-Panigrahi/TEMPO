@@ -1,0 +1,279 @@
+{
+  "head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "status_count": 103,
+  "status_lines": [
+    " M DESIGN.md",
+    " M FRONTEND_REPORT.md",
+    " M PRODUCT.md",
+    " M README.md",
+    " M TEMPO_COMPLETE_STATE_AND_ROADMAP.md",
+    " M app/server.py",
+    " M app/static/404.html",
+    " M app/static/admin.html",
+    " M app/static/analytics.html",
+    " M app/static/coach.html",
+    " M app/static/index.html",
+    " M app/static/landing.html",
+    " M app/static/matches.html",
+    " M app/static/studio.css",
+    " M app/static/studio.js",
+    " M app/static/warroom.html",
+    " M pyproject.toml",
+    " M requirements.txt",
+    " M run_studio.py",
+    " M scripts/analyze_real_goal.py",
+    " M src/tempo/analytics/pitch_control.py",
+    " M src/tempo/causal/scm_domino.py",
+    " M src/tempo/causal/tactical_llm.py",
+    " M src/tempo/data/episode_catalog.py",
+    " M src/tempo/data/metrica_io.py",
+    " M src/tempo/geometry/pitch.py",
+    " M src/tempo/security/audit.py",
+    " M src/tempo/security/auth.py",
+    " M tests/test_metrica_pipeline.py",
+    " M tests/test_security_audit.py",
+    "?? .agents/",
+    "?? .impeccable/",
+    "?? AGENTS.md",
+    "?? \"ChatGPT Image Sep 6, 2026, 01_15_22 PM.png\"",
+    "?? DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "?? DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "?? DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "?? \"TEMPO V2 Research Blueprint and Product Specification.pdf\"",
+    "?? app/static/Episode07Pitch.tsx",
+    "?? app/static/data/",
+    "?? app/static/matches.js",
+    "?? app/static/previews/",
+    "?? app/static/replay.html",
+    "?? app/static/replay_adapter.js",
+    "?? app/static/scenario_client.js",
+    "?? app/static/structure.html",
+    "?? app/static/tempo_core.css",
+    "?? app/static/tempo_pitch_replay.js",
+    "?? app/static/tempo_ui.js",
+    "?? app/static/vendor/",
+    "?? app/static/workstation.css",
+    "?? data/idsse/",
+    "?? docs/AUTONOMOUS_PHASE_LEDGER.md",
+    "?? docs/DOMINO_PROSPECTIVE_CONTRACT.md",
+    "?? docs/ENGINEERING_STATUS.md",
+    "?? docs/FRONTEND_ACCEPTANCE.md",
+    "?? docs/FRONTEND_INDUSTRIAL_AUDIT.md",
+    "?? docs/MULTI_AGENT_SIM_CONTRACT.md",
+    "?? docs/PHYSICS_SIMULATION_CONTRACT.md",
+    "?? docs/PITCH_REPLAY_ACCEPTANCE.md",
+    "?? docs/PREDICTIVE_EVAL_CONTRACT.md",
+    "?? docs/RESEARCH_GAP_AND_METHODS.md",
+    "?? docs/SCENARIO_API_CONTRACT.md",
+    "?? docs/SPATIAL_ENGINE_CONTRACT.md",
+    "?? docs/TACTICAL_STATE_CONTRACT.md",
+    "?? docs/WORKSTATION_ACCEPTANCE.md",
+    "?? docs/WORLD_STATE_CONTRACT.md",
+    "?? docs/audit_screenshots/",
+    "?? docs/v2/",
+    "?? references/",
+    "?? scratch/",
+    "?? src/tempo/analytics/spatial_primitives.py",
+    "?? src/tempo/analytics/spatial_service.py",
+    "?? src/tempo/causal/domino_eval.py",
+    "?? src/tempo/causal/prospective_domino.py",
+    "?? src/tempo/causal/scenario_service.py",
+    "?? src/tempo/data/kinematics.py",
+    "?? src/tempo/data/metrica_adapter.py",
+    "?? src/tempo/data/world_state.py",
+    "?? src/tempo/eval/",
+    "?? src/tempo/sim/",
+    "?? src/tempo/tactical/",
+    "?? tailwind-input.css",
+    "?? tailwind.config.js",
+    "?? tests/conftest.py",
+    "?? tests/synthetic_fixture.py",
+    "?? tests/test_frontend_industrial.py",
+    "?? tests/test_multi_agent_sim.py",
+    "?? tests/test_physics_sim.py",
+    "?? tests/test_pitch_replay.py",
+    "?? tests/test_predictive_eval.py",
+    "?? tests/test_prospective_domino.py",
+    "?? tests/test_research_benchmarks.py",
+    "?? tests/test_scenario_api.py",
+    "?? tests/test_scm_and_catalog.py",
+    "?? tests/test_skillcorner_replay.py",
+    "?? tests/test_spatial_engine.py",
+    "?? tests/test_tactical_graph.py",
+    "?? tests/test_tactical_state.py",
+    "?? tests/test_workstation_integration.py",
+    "?? tests/test_world_state.py",
+    "?? v2/",
+    "?? v3/"
+  ],
+  "inspected_file_hashes": {
+    "AGENTS.md": {
+      "size": 8805,
+      "sha256": "8d39c1fc1468598954bff7b0cad5c0e985d9fa1b2b5b66d94d363f59db99634b"
+    },
+    "v3/rton/acceptance/final_035_math/candidate_report.json": {
+      "size": 2629781,
+      "sha256": "426218fc6a6fa8648b10bc07bea85b573706ca8d8f591314efb35feef38875ab"
+    },
+    "v3/rton/acceptance/final_035_math/independent_crosscheck.json": {
+      "size": 3995,
+      "sha256": "3e713918c81de78f044607981125dfb8c7346c1d87a6d782fc16d7c3b6b61cf4"
+    },
+    "v3/rton/acceptance/final_035_math/post_verification.json": {
+      "size": 743,
+      "sha256": "7a000e4fd7d50085dc96874b0cbe2286e5ed29adcd21ff86c80497c86ea7b53c"
+    },
+    "v3/rton/acceptance/final_035_math/report_summary.json": {
+      "size": 8538,
+      "sha256": "12b22efe259bc49120ea94543c5dbe4cc515b1b2120dcac14de54963cd5eacc1"
+    },
+    "v3/rton/acceptance/final_035_math/run_exit.txt": {
+      "size": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "v3/rton/acceptance/final_035_engineering/DELIVERY.md": {
+      "size": 3966,
+      "sha256": "7f2654694bd84b8aeeeb426b8bd753892fdab5591f7b77047ecc1be31f25bef4"
+    },
+    "v3/rton/acceptance/final_035_engineering/v2-regression.json": {
+      "size": 6264,
+      "sha256": "5466e170b423921ae20081cd9da6181799846ef1dd1fd3e3241d0404d34df6a0"
+    },
+    "v3/rton/acceptance/final_035_engineering/v3-combined.json": {
+      "size": 1698,
+      "sha256": "39880dc046b0c05b98f419e2713e2adafae8380b5562acfa37057f99f7992e85"
+    },
+    "v3/rton/acceptance/final_035_engineering/preservation-gate.json": {
+      "size": 801,
+      "sha256": "0a6db4f145e1a309136d82478685ba9ed71223f1d3b9ac64714ac9d08bad5b8c"
+    },
+    "v3/rton/acceptance/final_035_engineering/large-skips.json": {
+      "size": 1003,
+      "sha256": "351ee3adb2a8138ffc2c2335f452204ded1d329f848977fd0727ce60fb2f9c85"
+    },
+    "v3/rton/acceptance/DELIVERY_034.md": {
+      "size": 8315,
+      "sha256": "5881348c4c9659a60487f415f9156e90dd1bd09e4aab099c78d15c54d85bb404"
+    },
+    "v3/rton/integration/certified_v1_1.py": {
+      "size": 803,
+      "sha256": "1c510622787e0ef0b46933013052f4d082e3fd2d1054e8d8c0592036feb238ea"
+    },
+    "v3/rton/physics/certified_v1_1.py": {
+      "size": 1062,
+      "sha256": "e9399126cf4f1f21db2d43ef234f66c9f3248c5e4c1c6829f20c8b2491d0cc46"
+    },
+    "v3/rton/physics/primitives.py": {
+      "size": 6122,
+      "sha256": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715"
+    },
+    "v3/rton/engine/contract_v1_1.py": {
+      "size": 5615,
+      "sha256": "d8e6bf89639d09f43c2ac1fb4aa35289597a42be1a5ea13a58a28ec8b0e1fdec"
+    },
+    "v3/rton/engine/sequence.py": {
+      "size": 8437,
+      "sha256": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852"
+    },
+    "v3/rton/engine/network_v1_1.py": {
+      "size": 3067,
+      "sha256": "21b3f2a327f98acd742d9bbf2ef357879bdf1d2e870646de055f8fc810664b90"
+    },
+    "v3/rton/baselines/production_adapter.py": {
+      "size": 3608,
+      "sha256": "8e04f1e165769eb8c655addcd24c7ba991ed9dff1fb3174ad89cd7c11e48f6a3"
+    },
+    "v3/rton/baselines/comparator.py": {
+      "size": 7388,
+      "sha256": "6c693127cde1060cd1f094ce92dea1b49bafe7e410128a256bf992741210938f"
+    },
+    "v3/rton/quality_gate/adapter.py": {
+      "size": 36988,
+      "sha256": "a602f1f9c710dafdf8f725c2d7fc75dbc1ea94e831a1d6c1cd2547d9a1c0a47c"
+    },
+    "v3/rton/kinematics/quality.py": {
+      "size": 44101,
+      "sha256": "707aff44dc007266902417bfc786a521430a99b6ae6066891e2483acfccb0dbf"
+    },
+    "v2/contracts/tracking.py": {
+      "size": 6415,
+      "sha256": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4"
+    },
+    "v2/contracts/events.py": {
+      "size": 2160,
+      "sha256": "94f488f224de27bd2a6c34ab2679a1d442c8ab7f2e4f836ab5706344d38b52f8"
+    },
+    "v2/contracts/labels.py": {
+      "size": 7306,
+      "sha256": "e01e440e64490d11e8698d4b4d3689836217e4402425dd3be6b48c0a8aeded57"
+    },
+    "v2/contracts/features.py": {
+      "size": 9376,
+      "sha256": "2917408b2fd2717b3963b9134d2300f6b40adf7c9fd07f0b736ee3362ef1cfa9"
+    },
+    "v2/data/catalog.py": {
+      "size": 29177,
+      "sha256": "b93f70c0c6b9252cddc68ac60a5c54dfc7e6b80890d2cd2ef7bb856eea6c635f"
+    },
+    "v2/data/validate.py": {
+      "size": 17500,
+      "sha256": "63a8ff02e2df44ded05eac892f7227b33ed3bb5cd90834322d222a0be5c7c843"
+    },
+    "v2/research/sampling.py": {
+      "size": 18593,
+      "sha256": "1c91c794ec36fc1dc3d4e43f65080599198e58eae78b569557ba8dc2d0171e30"
+    },
+    "v2/research/experiments.py": {
+      "size": 106797,
+      "sha256": "886f304a5bb06bd5bfee06c6bb4e59c48f9da7cb4bd794c98a7f58f8092becdf"
+    },
+    "v2/research/forecasting_baselines.py": {
+      "size": 19779,
+      "sha256": "9d73846124ddfa238488a035c63b96f23224948879c46955d5293a3ccfb7ae0c"
+    },
+    "v2/runtime/cache/DFL-MAT-J03WMX_523ebca75648eeb7916e67b7/meta.json": {
+      "size": 1917044,
+      "sha256": "5cdff6a241ff681de2eecd82a99a17704bb9046afc9144d81a062460adee0fd7"
+    },
+    "v2/runtime/cache/metrica_game_1_2d3843d4af48fae40ecfc858/meta.json": {
+      "size": 1231878,
+      "sha256": "d730218bc592a03d8d1a458c92bfc765e696a6f1c5c48d59c62b9f0cdce1fd80"
+    },
+    "v2/experiments/reports/v2_001b_r1/idsse_full_match.json": {
+      "size": 12533,
+      "sha256": "23c9717876fafada467b0b84d09ff38067e176fcea485991388045a9c1158e6f"
+    },
+    "v2/experiments/reports/v2_001b_r1/metrica_full_match.json": {
+      "size": 19370,
+      "sha256": "fcab252dbb364ea8bf63824d052e468292aaf92617ed7934c05af9e92a06c943"
+    },
+    "v2/experiments/reports/v2_002a/descriptive_summary.json": {
+      "size": 24473,
+      "sha256": "d26f3dc1242084fc0ec5ebe8b9409ebc740d239de3de376e169efd16f3ac720f"
+    },
+    "v2/experiments/reports/v2_002c/summary_002c.json": {
+      "size": 20623,
+      "sha256": "d14e1ab090925136dd630d1427ebfa8036b6c23c0f0fb74f31f34265a5960f0d"
+    },
+    "v2/experiments/reports/v2_002g/summary_002g.json": {
+      "size": 6963,
+      "sha256": "04749c7a7769675bfeea87a4cb59acae330f8f48bc0afe61220013f338e14043"
+    },
+    "v2/experiments/reports/v2_002h/summary_002h.json": {
+      "size": 77587,
+      "sha256": "770dddcdd96b8441fb87990a3fcf91e44ca68ec70221511c8d7e1e661752cd8c"
+    },
+    "docs/v2/ANNOTATION_V0_1.md": {
+      "size": 4050,
+      "sha256": "275d8127fa29a277174db88294ed0762b589c35cde617f3b3df4efae5c12ec53"
+    },
+    "docs/v2/V2_002A.md": {
+      "size": 9620,
+      "sha256": "635106bfa46991f69d3c57781bbe6d9c4b7e7b93ee830a54eb120221093c37a3"
+    },
+    "docs/v2/V2_002H.md": {
+      "size": 3910,
+      "sha256": "722fae5bb974fc06d189d65254bd2efacd8b77f587e7ee5d1c99e0a00b5ea161"
+    }
+  }
+}

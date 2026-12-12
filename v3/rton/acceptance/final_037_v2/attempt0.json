@@ -1,0 +1,1 @@
+{"command":"python -B v3/rton/acceptance/final_037_v2/audit.py","exit":1,"failure":"KeyError: files; acceptance manifest uses owned_files_post_sha256","tests_executed":false,"hash_pass_started":false}

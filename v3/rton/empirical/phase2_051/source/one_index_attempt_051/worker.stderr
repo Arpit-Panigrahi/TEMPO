@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\arpit\Desktop\fcie\v3\rton\empirical\phase2_051\source\launch_051.py", line 139, in <module>
+    sys.exit(worker())
+             ~~~~~~^^
+  File "C:\Users\arpit\Desktop\fcie\v3\rton\empirical\phase2_051\source\launch_051.py", line 115, in worker
+    raise ValueError('INDEX_JOB_REQUIRED')
+ValueError: INDEX_JOB_REQUIRED

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "head_before": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_now": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_unchanged": true,
+  "coverage_available": false,
+  "v1_fingerprints_checked": 84,
+  "v1_fingerprints_changed": [],
+  "preflight_hashes_checked": 112,
+  "preflight_missing": [],
+  "preflight_changed": {
+    "v2/contracts/events.py": {
+      "before": "743a398b4a461c79225a29e219c6506b8874b7a93598d5cba63544a9381ec49d",
+      "after": "94f488f224de27bd2a6c34ab2679a1d442c8ab7f2e4f836ab5706344d38b52f8"
+    },
+    "v2/contracts/invariants.py": {
+      "before": "00f7414b21bf18752f10165e872100ecb4731e7cbd294667fceb51cc3945336b",
+      "after": "f0ca345e513c51cf5bf26468dc779987465b0d29c1ecc268aa4d2309b298ddd6"
+    },
+    "v2/contracts/tracking.py": {
+      "before": "30df3cf633f59b3342192555e3e0edd52b1b2ac5a032fb4cc7636f1dcb71c075",
+      "after": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4"
+    },
+    "v2/data/validate.py": {
+      "before": "b957f387128ab86a7575d593cca1639e5f4c839511f7756a0b5623098dc4fc83",
+      "after": "03bc919257f5c3a212ccf6a6e84c09af9844b472155d95d924210a4c724b23bf"
+    }
+  },
+  "removed_original_status_entries": []
+}

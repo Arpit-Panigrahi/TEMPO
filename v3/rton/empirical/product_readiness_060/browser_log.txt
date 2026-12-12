@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\browser_check.py", line 262, in <module>
+    result = check(browser, origin, episodes, args.output)
+  File "C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\browser_check.py", line 184, in check
+    route(f"/warroom?episode={second}", f"document.querySelector('#warroomCanvasId').textContent.includes('{second.upper()}')")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\browser_check.py", line 177, in route
+    browser.until(f"location.pathname === {json.dumps(path)} && document.readyState === 'complete'")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\browser_check.py", line 57, in until
+    raise AssertionError(f"Browser condition timed out: {expression}")
+AssertionError: Browser condition timed out: location.pathname === "/warroom" && document.readyState === 'complete'

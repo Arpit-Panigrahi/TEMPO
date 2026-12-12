@@ -1,0 +1,14 @@
+{
+  "engineering_gate_status": "PASS",
+  "files_sha256": {
+    "INTEGRATED_REPLAY.md": "a412bb392c5d4e132bf1285ca7b043a527ec5fb16a47188fc0fcff9d59226b56",
+    "INTEGRATED_REPLAY_GATE_062.json": "ca3111c9157e6369c8821afa392119f6caae1909027889b665108a971bd5a418",
+    "successor_mapping_r2.json": "519256224d82b413827d1397bfc89ffd0452f91ee2efd08fbd1265abb01b14ab"
+  },
+  "historical_run_11": "REJECTED",
+  "integrated_owner_visual": "PENDING",
+  "phase5_empirical_validation": "BLOCKED_SINGLE_EMPIRICAL_MATCH",
+  "schema": "tempo.integrated_replay_ready.062.v1",
+  "source_revision": 2,
+  "status": "READY_FOR_OWNER_VISUAL_INSPECTION"
+}

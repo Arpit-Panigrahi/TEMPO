@@ -1,0 +1,13 @@
+# R07-A delivery: NO-GO
+
+V2 regression BLOCKED, not executed. The requested full suite creates synthetic disk caches (v2/tests/test_api_v2.py:155 and test_web_v2.py:797), conflicting with the explicit no-new-caches restriction. No test-output directory created. The safe absent permitted path and exact proposed command are in regression.json. Previously failed tests were identified but not freshly collected or passed. Clarification permitting synthetic fixture caches within the owned test subtree is required to run the unmodified full suite.
+
+Historical initial verification GO: 5,451 unique paths matched, including all eight previously skipped large files. Source inventories contain 4,850 preflight, 598 prior-backend and 11 final-freeze entries; changed-after records applied before final-freeze precedence. Zero conflicting prior-backend hashes. The 5,459 base records overlap by eight paths; changed-after records are overrides, not additional unique files. See inventory.json for full precedence evidence.
+
+Historical before/after scope NO-GO: post-check verified 5393/5451 historical paths. The total streaming budget reached exactly 2147483648 bytes (2 GiB); 216 union paths were skipped at post-check, with exact paths, sizes and reasons in post.json. Zero drift among 5,550 post-verified union paths. No exhaustive preservation claim.
+
+Frozen baseline initial verification: 6/6 oracle and 274/274 protected hashes match. Post matches: oracle 0/6, protected 233/274. Latest normalized prior evidence contains 471 records and 465 unique paths, all initially matched; post matches 270/465. This audit read the five originating manifest files but reused the prior normalized expected mapping rather than independently reconstructing all 471 reported aggregate entries: latest-manifest scope remains limited. Candidate source stability NO-GO for full requested scope because the bounded post-pass is incomplete.
+
+HEAD before/after: 45337adf42b6a40a453b9628059c8e3caf78fc55 / 45337adf42b6a40a453b9628059c8e3caf78fc55. Audit command: python -B v3/rton/acceptance/final_036_v2/audit.py; subprocess exit 0; runtime 41.73s. stdout reported initial group matches, post count and budget; stderr empty. Discovery commands are retained in the conversation tool transcript, not a separate complete command log. One rg discovery used an unsupported Windows glob path and reported an error; later explicit paths were used.
+
+Only new audit evidence was written under this directory. No production/test edits, git mutations, installs, network, match experiments, forecast execution, subagents, or V3 regression. No empirical or calibrated-confidence claims. STOP.
