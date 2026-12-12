@@ -28,16 +28,17 @@ This initial structural break triggers a catastrophic chain reaction: adjacent d
 
 ---
 
-## 🚀 Quickstart: Launching the TEMPO Tactical Studio
+## Quickstart
 
-TEMPO includes a full-stack, interactive **Tactical Studio Web Application** designed for match analysts and coaching staffs:
+See [STATUS.md](STATUS.md) for the scope of V1, V2, and V3/RTON and the limits of the current empirical evaluation.
 
-### 1. Install & Launch the Studio
+Install dependencies from `requirements.txt`, then run the 063 workstation from the repository root.
+
 ```bash
-pip install -r requirements.txt
-python3 run_studio.py
+python -B -m uvicorn v3.rton.empirical.product_readiness_063.workstation:create_app --factory --host 127.0.0.1 --port 8000
 ```
-By default `run_studio.py` binds to loopback (`127.0.0.1:8000`; override via `TEMPO_HOST` / `TEMPO_PORT`). Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)**.
+
+Open [the local workstation](http://127.0.0.1:8000).
 
 ### Current Capabilities vs. Empirical Scope Boundaries
 - **Implemented Engineering Stack (Phases 00–10):**
