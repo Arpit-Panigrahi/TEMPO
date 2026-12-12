@@ -1,0 +1,501 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.0",
+  "host_logical_cpus": 22,
+  "shared_logical_cpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "worker_affinity_masks": [
+    [
+      15,
+      15,
+      15,
+      15
+    ],
+    [
+      15,
+      15,
+      15,
+      15
+    ]
+  ],
+  "worker_time_limit_s": 25,
+  "synthetic_shape": {
+    "frames": 281,
+    "home_roster_size": 6,
+    "away_roster_size": 6
+  },
+  "sweep": {
+    "manifest": {
+      "cold": {
+        "wall_ms": 40.509,
+        "process_cpu_ms": 46.875
+      },
+      "warm": {
+        "wall_ms": 12.882,
+        "process_cpu_ms": 15.625
+      },
+      "response_bytes": 856
+    },
+    "episode": {
+      "cold": {
+        "wall_ms": 2133.636,
+        "process_cpu_ms": 1906.25
+      },
+      "warm": {
+        "wall_ms": 22.774,
+        "process_cpu_ms": 15.625
+      },
+      "response_bytes": 126656
+    },
+    "pitch_control": {
+      "cold": {
+        "wall_ms": 26.049,
+        "process_cpu_ms": 31.25
+      },
+      "warm": {
+        "wall_ms": 12.437,
+        "process_cpu_ms": 15.625
+      },
+      "response_bytes": 3303
+    },
+    "tactical_state": {
+      "cold": {
+        "wall_ms": 3043.189,
+        "process_cpu_ms": 2859.375
+      },
+      "warm": {
+        "wall_ms": 269.13,
+        "process_cpu_ms": 265.625
+      },
+      "response_bytes": 850399
+    },
+    "prospective_domino": {
+      "cold": {
+        "wall_ms": 95.321,
+        "process_cpu_ms": 93.75
+      },
+      "warm": {
+        "wall_ms": 23.042,
+        "process_cpu_ms": 15.625
+      },
+      "response_bytes": 54345
+    },
+    "readiness": {
+      "cold": {
+        "wall_ms": 52.426,
+        "process_cpu_ms": 62.5
+      },
+      "warm": {
+        "wall_ms": 10.487,
+        "process_cpu_ms": 15.625
+      },
+      "response_bytes": 1060
+    },
+    "scenario": {
+      "cold": {
+        "wall_ms": 994.913,
+        "process_cpu_ms": 937.5
+      },
+      "warm": {
+        "wall_ms": 39.145,
+        "process_cpu_ms": 31.25
+      },
+      "response_bytes": 46040
+    }
+  },
+  "sweep_budget_passes": true,
+  "budgets_ms": {
+    "manifest": 100,
+    "episode": 150,
+    "pitch_control": 250,
+    "scenario": 2500
+  },
+  "warm_episode": {
+    "standalone_original": {
+      "n": 20,
+      "wall_ms": {
+        "p50": 71.452,
+        "p95": 87.759,
+        "max": 148.29
+      },
+      "at_or_above_episode_gate": 0
+    },
+    "standalone_successor": {
+      "n": 20,
+      "wall_ms": {
+        "p50": 19.52,
+        "p95": 20.924,
+        "max": 28.505
+      },
+      "at_or_above_episode_gate": 0
+    },
+    "contended_original": {
+      "n": 20,
+      "wall_ms": {
+        "p50": 270.677,
+        "p95": 643.846,
+        "max": 669.813
+      },
+      "at_or_above_episode_gate": 16
+    },
+    "contended_successor": {
+      "n": 20,
+      "wall_ms": {
+        "p50": 97.634,
+        "p95": 239.184,
+        "max": 278.979
+      },
+      "at_or_above_episode_gate": 5
+    }
+  },
+  "samples": {
+    "standalone_original": [
+      [
+        {
+          "wall_ms": 67.864,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 66.947,
+          "process_cpu_ms": 78.125
+        },
+        {
+          "wall_ms": 61.7,
+          "process_cpu_ms": 46.875
+        },
+        {
+          "wall_ms": 57.922,
+          "process_cpu_ms": 46.875
+        },
+        {
+          "wall_ms": 61.251,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 59.942,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 78.591,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 87.759,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 77.559,
+          "process_cpu_ms": 78.125
+        },
+        {
+          "wall_ms": 68.797,
+          "process_cpu_ms": 62.5
+        }
+      ],
+      [
+        {
+          "wall_ms": 70.142,
+          "process_cpu_ms": 78.125
+        },
+        {
+          "wall_ms": 81.405,
+          "process_cpu_ms": 78.125
+        },
+        {
+          "wall_ms": 80.723,
+          "process_cpu_ms": 93.75
+        },
+        {
+          "wall_ms": 74.424,
+          "process_cpu_ms": 78.125
+        },
+        {
+          "wall_ms": 148.29,
+          "process_cpu_ms": 140.625
+        },
+        {
+          "wall_ms": 75.19,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 72.085,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 70.819,
+          "process_cpu_ms": 78.125
+        },
+        {
+          "wall_ms": 69.968,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 79.059,
+          "process_cpu_ms": 78.125
+        }
+      ]
+    ],
+    "standalone_successor": [
+      [
+        {
+          "wall_ms": 18.729,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 17.986,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 19.054,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 18.189,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 19.833,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 19.56,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 19.983,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 20.458,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 20.917,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 19.839,
+          "process_cpu_ms": 31.25
+        }
+      ],
+      [
+        {
+          "wall_ms": 19.479,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 18.141,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 18.923,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 19.751,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 17.24,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 18.815,
+          "process_cpu_ms": 0.0
+        },
+        {
+          "wall_ms": 20.924,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 18.037,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 19.847,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 28.505,
+          "process_cpu_ms": 0.0
+        }
+      ]
+    ],
+    "contended_original": [
+      [
+        {
+          "wall_ms": 475.095,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 104.121,
+          "process_cpu_ms": 46.875
+        },
+        {
+          "wall_ms": 450.098,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 530.956,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 281.712,
+          "process_cpu_ms": 46.875
+        },
+        {
+          "wall_ms": 212.738,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 639.828,
+          "process_cpu_ms": 46.875
+        },
+        {
+          "wall_ms": 259.642,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 224.389,
+          "process_cpu_ms": 78.125
+        },
+        {
+          "wall_ms": 94.809,
+          "process_cpu_ms": 78.125
+        }
+      ],
+      [
+        {
+          "wall_ms": 334.903,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 669.813,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 395.068,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 99.032,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 643.846,
+          "process_cpu_ms": 93.75
+        },
+        {
+          "wall_ms": 183.687,
+          "process_cpu_ms": 78.125
+        },
+        {
+          "wall_ms": 165.237,
+          "process_cpu_ms": 93.75
+        },
+        {
+          "wall_ms": 72.124,
+          "process_cpu_ms": 62.5
+        },
+        {
+          "wall_ms": 200.835,
+          "process_cpu_ms": 93.75
+        },
+        {
+          "wall_ms": 315.412,
+          "process_cpu_ms": 62.5
+        }
+      ]
+    ],
+    "contended_successor": [
+      [
+        {
+          "wall_ms": 88.316,
+          "process_cpu_ms": 0.0
+        },
+        {
+          "wall_ms": 85.624,
+          "process_cpu_ms": 0.0
+        },
+        {
+          "wall_ms": 97.652,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 30.049,
+          "process_cpu_ms": 0.0
+        },
+        {
+          "wall_ms": 60.637,
+          "process_cpu_ms": 0.0
+        },
+        {
+          "wall_ms": 112.705,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 97.616,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 26.913,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 84.571,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 53.687,
+          "process_cpu_ms": 15.625
+        }
+      ],
+      [
+        {
+          "wall_ms": 191.816,
+          "process_cpu_ms": 0.0
+        },
+        {
+          "wall_ms": 141.412,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 208.775,
+          "process_cpu_ms": 0.0
+        },
+        {
+          "wall_ms": 164.827,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 278.979,
+          "process_cpu_ms": 15.625
+        },
+        {
+          "wall_ms": 95.784,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 93.717,
+          "process_cpu_ms": 31.25
+        },
+        {
+          "wall_ms": 239.184,
+          "process_cpu_ms": 0.0
+        },
+        {
+          "wall_ms": 127.595,
+          "process_cpu_ms": 0.0
+        },
+        {
+          "wall_ms": 141.838,
+          "process_cpu_ms": 31.25
+        }
+      ]
+    ]
+  }
+}

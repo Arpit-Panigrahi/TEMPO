@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: latest episode wins across out-of-order success and error
+ok 1 - latest episode wins across out-of-order success and error
+  ---
+  duration_ms: 10.4467
+  type: 'test'
+  ...
+# Subtest: switching episodes cancels the older scenario without persisting or redirecting
+ok 2 - switching episodes cancels the older scenario without persisting or redirecting
+  ---
+  duration_ms: 3.6997
+  type: 'test'
+  ...
+# Subtest: canonical horizon, signed delta, reachability and scenario label survive handoff
+ok 3 - canonical horizon, signed delta, reachability and scenario label survive handoff
+  ---
+  duration_ms: 2.6919
+  type: 'test'
+  ...
+# Subtest: late rejection leaves a useful error and keeps actions disabled until a new episode loads
+ok 4 - late rejection leaves a useful error and keeps actions disabled until a new episode loads
+  ---
+  duration_ms: 1.4988
+  type: 'test'
+  ...
+# Subtest: empty catalog disables unavailable controls and announces the empty state
+ok 5 - empty catalog disables unavailable controls and announces the empty state
+  ---
+  duration_ms: 1.5526
+  type: 'test'
+  ...
+# Subtest: catalog selects the requested moment and a wrong episode response stays unavailable
+ok 6 - catalog selects the requested moment and a wrong episode response stays unavailable
+  ---
+  duration_ms: 3.9513
+  type: 'test'
+  ...
+# Subtest: invalid horizon and wrong scenario provenance leave evaluation recoverable
+ok 7 - invalid horizon and wrong scenario provenance leave evaluation recoverable
+  ---
+  duration_ms: 1.6819
+  type: 'test'
+  ...
+# Subtest: scenario client preserves frame callers and bounds a seconds selection to the real episode
+ok 8 - scenario client preserves frame callers and bounds a seconds selection to the real episode
+  ---
+  duration_ms: 0.6411
+  type: 'test'
+  ...
+# Subtest: scenario descriptions preserve the distinction between observed, illustration and simulation
+ok 9 - scenario descriptions preserve the distinction between observed, illustration and simulation
+  ---
+  duration_ms: 0.1674
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.0432
+# start of coverage report
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# file                 | line % | branch % | funcs % | uncovered lines
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# app                  |        |          |         | 
+#  static              |        |          |         | 
+#   scenario_client.js |  88.57 |    65.28 |   83.33 | 9-10 45-46 53-54 69-70 90-91 121-122 126-127 135-136 142-145
+#   warroom.html       |  86.11 |    51.27 |   56.58 | 722-731 752-761 814-818 844-857 882-897 970-981 985-998 1004-1017 1091-1099 1102-1107 1111-1140 1144-1159 1163-1168 1176-1177 1231-1242 1247-1254 1259-1267 1272-1280 1289-1296 1310-1311 1440-1441 1455-1456 1563-1565 1602 1629-1633 1640-1642
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# all files            |  86.35 |    55.02 |   60.23 | 
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report
+scenario_client.js: 27/27 changed nonblank JavaScript lines covered by V8 (includes structural lines); misses []
+warroom.html: 171/181 changed nonblank JavaScript lines covered by V8 (includes structural lines); misses [1111, 1440, 1441, 1455, 1563, 1564, 1565, 1630, 1631, 1632]

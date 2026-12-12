@@ -1,0 +1,1265 @@
+{
+  "selection_note": "First predeclared outcome-blind pilot_tasks_v0_1 anchor (not selected on clearance/outcome)",
+  "velocity_aware": {
+    "model_version": "v2-002c.passing.1",
+    "output_class": "ASSUMPTION_CONDITIONAL",
+    "future_information_used": false,
+    "units": {
+      "time": "s",
+      "distance": "m",
+      "speed": "m/s"
+    },
+    "match_id": "metrica_game_1",
+    "provider": "metrica",
+    "match_fingerprint_sha256": "916b367a1ff9f2e55379c1576947958c6e125161cf5b2dd97df60ca548ac164c",
+    "period": 1,
+    "source_frame_id": 4501,
+    "canonical_index": 4500,
+    "source_timestamp_s": 180.04,
+    "config": {
+      "model_version": "v2-002c.passing.1",
+      "output_class": "ASSUMPTION_CONDITIONAL",
+      "ball_speed_mps": 12.0,
+      "path_step_m": 0.5,
+      "min_pass_distance_m": 1.0,
+      "max_pass_distance_m": 40.0,
+      "grace_start_m": 1.0,
+      "max_ball_z_m": 0.3,
+      "arrival_config": {
+        "model_version": "v2-002b.arrival.1",
+        "output_class": "ASSUMPTION_CONDITIONAL",
+        "tau_s": 0.7,
+        "effective_tau_s": 0.7,
+        "v_max_mps": 5.0,
+        "velocity_mode": "velocity_aware",
+        "over_vmax_policy": "exclude_and_flag",
+        "grid_step_m": 5.0,
+        "parameter_provenance": "explicitly_assumed_pilot_constants_not_fitted_or_calibrated"
+      },
+      "parameter_provenance": "explicitly_assumed_pilot_constants_not_empirical_pass_speed"
+    },
+    "anchor_status": "evaluated",
+    "context_flag": "ground_pass_assumption_conditional_z_or_inplay_unknown",
+    "ball_xy_m": [
+      54.0582,
+      9.360880000000002
+    ],
+    "ball_z_m": null,
+    "ball_in_play_status": "unknown",
+    "candidates": [
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player11",
+        "receiver_xy_m": [
+          14.53095,
+          31.614559999999997
+        ],
+        "pass_distance_m": 45.361104,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player1",
+        "receiver_xy_m": [
+          53.4009,
+          7.888679999999994
+        ],
+        "pass_distance_m": 1.61227,
+        "sampled_point_count": 3,
+        "ball_flight_end_s": 0.13435587,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.67505144,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          53.4009,
+          7.88868
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player19",
+        "endpoint_opponent_margin_s": 0.67505144,
+        "receiver_endpoint_readiness_s": -0.74000489,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player2",
+        "receiver_xy_m": [
+          39.756150000000005,
+          10.178240000000002
+        ],
+        "pass_distance_m": 14.325387,
+        "sampled_point_count": 28,
+        "ball_flight_end_s": 1.19378225,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.04735322,
+        "margin_sign": "positive",
+        "critical_u": 0.90748,
+        "critical_point_xy_m": [
+          41.079378,
+          10.102618
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player24",
+        "endpoint_opponent_margin_s": 0.10692362,
+        "receiver_endpoint_readiness_s": 0.28959953,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player3",
+        "receiver_xy_m": [
+          37.09545,
+          26.3296
+        ],
+        "pass_distance_m": 23.993173,
+        "sampled_point_count": 47,
+        "ball_flight_end_s": 1.99943108,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.35179258,
+        "margin_sign": "positive",
+        "critical_u": 0.56266,
+        "critical_point_xy_m": [
+          44.513938,
+          18.908501
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player23",
+        "endpoint_opponent_margin_s": 1.22346113,
+        "receiver_endpoint_readiness_s": 0.90957487,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player4",
+        "receiver_xy_m": [
+          48.01125,
+          44.66036
+        ],
+        "pass_distance_m": 35.813669,
+        "sampled_point_count": 71,
+        "ball_flight_end_s": 2.98447242,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.31958788,
+        "margin_sign": "positive",
+        "critical_u": 0.23734,
+        "critical_point_xy_m": [
+          52.62302,
+          17.738843
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player21",
+        "endpoint_opponent_margin_s": 1.03755725,
+        "receiver_endpoint_readiness_s": 2.09704742,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player5",
+        "receiver_xy_m": [
+          61.002900000000004,
+          5.271360000000001
+        ],
+        "pass_distance_m": 8.059344,
+        "sampled_point_count": 16,
+        "ball_flight_end_s": 0.67161203,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.4717811,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          61.0029,
+          5.27136
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player22",
+        "endpoint_opponent_margin_s": 0.4717811,
+        "receiver_endpoint_readiness_s": -0.33275896,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player6",
+        "receiver_xy_m": [
+          48.8817,
+          11.85716
+        ],
+        "pass_distance_m": 5.746961,
+        "sampled_point_count": 11,
+        "ball_flight_end_s": 0.47891346,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.97815499,
+        "margin_sign": "positive",
+        "critical_u": 0.261007,
+        "critical_point_xy_m": [
+          52.707095,
+          10.012428
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player19",
+        "endpoint_opponent_margin_s": 1.3297653,
+        "receiver_endpoint_readiness_s": -0.29820965,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player7",
+        "receiver_xy_m": [
+          51.0657,
+          23.108439999999995
+        ],
+        "pass_distance_m": 14.069487,
+        "sampled_point_count": 28,
+        "ball_flight_end_s": 1.17245724,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.3350083,
+        "margin_sign": "positive",
+        "critical_u": 0.959523,
+        "critical_point_xy_m": [
+          51.186827,
+          22.551984
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player23",
+        "endpoint_opponent_margin_s": 0.34188993,
+        "receiver_endpoint_readiness_s": 0.20920076,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player8",
+        "receiver_xy_m": [
+          67.7376,
+          39.5488
+        ],
+        "pass_distance_m": 33.142669,
+        "sampled_point_count": 66,
+        "ball_flight_end_s": 2.76188907,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -1.00010624,
+        "margin_sign": "negative",
+        "critical_u": 0.905178,
+        "critical_point_xy_m": [
+          66.440486,
+          36.686308
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player18",
+        "endpoint_opponent_margin_s": -0.83546347,
+        "receiver_endpoint_readiness_s": 1.7937262,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player9",
+        "receiver_xy_m": [
+          64.1067,
+          14.110679999999995
+        ],
+        "pass_distance_m": 11.114538,
+        "sampled_point_count": 22,
+        "ball_flight_end_s": 0.92621149,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.28797408,
+        "margin_sign": "positive",
+        "critical_u": 0.629806,
+        "critical_point_xy_m": [
+          60.386803,
+          12.352331
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player20",
+        "endpoint_opponent_margin_s": 0.67543295,
+        "receiver_endpoint_readiness_s": 0.16555649,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player10",
+        "receiver_xy_m": [
+          57.9789,
+          14.359559999999995
+        ],
+        "pass_distance_m": 6.352849,
+        "sampled_point_count": 12,
+        "ball_flight_end_s": 0.52940408,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.62651094,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          57.9789,
+          14.35956
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player20",
+        "endpoint_opponent_margin_s": 0.62651094,
+        "receiver_endpoint_readiness_s": -0.20875974,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player25",
+        "receiver_xy_m": [
+          94.81185,
+          30.013840000000002
+        ],
+        "pass_distance_m": 45.688125,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player15",
+        "receiver_xy_m": [
+          69.87015,
+          30.421840000000003
+        ],
+        "pass_distance_m": 26.335941,
+        "sampled_point_count": 52,
+        "ball_flight_end_s": 2.19466177,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.19440882,
+        "margin_sign": "positive",
+        "critical_u": 0.246811,
+        "critical_point_xy_m": [
+          57.960763,
+          14.558957
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player10",
+        "endpoint_opponent_margin_s": 0.64293564,
+        "receiver_endpoint_readiness_s": 1.2688435,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player16",
+        "receiver_xy_m": [
+          67.31025,
+          21.40912
+        ],
+        "pass_distance_m": 17.910246,
+        "sampled_point_count": 35,
+        "ball_flight_end_s": 1.49252051,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.41170547,
+        "margin_sign": "positive",
+        "critical_u": 0.390838,
+        "critical_point_xy_m": [
+          59.237601,
+          14.069787
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player10",
+        "endpoint_opponent_margin_s": 0.85935508,
+        "receiver_endpoint_readiness_s": 0.65552054,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player17",
+        "receiver_xy_m": [
+          68.23740000000001,
+          12.700359999999996
+        ],
+        "pass_distance_m": 14.567149,
+        "sampled_point_count": 29,
+        "ball_flight_end_s": 1.21392911,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.20545494,
+        "margin_sign": "positive",
+        "critical_u": 0.789448,
+        "critical_point_xy_m": [
+          65.251934,
+          11.997224
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player9",
+        "endpoint_opponent_margin_s": 0.38441936,
+        "receiver_endpoint_readiness_s": 0.40920911,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player18",
+        "receiver_xy_m": [
+          63.4956,
+          36.1964
+        ],
+        "pass_distance_m": 28.446611,
+        "sampled_point_count": 56,
+        "ball_flight_end_s": 2.37055088,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.49860343,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          63.4956,
+          36.1964
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player8",
+        "endpoint_opponent_margin_s": -0.49860343,
+        "receiver_endpoint_readiness_s": 1.45519588,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player19",
+        "receiver_xy_m": [
+          54.97905,
+          8.336120000000001
+        ],
+        "pass_distance_m": 1.377715,
+        "sampled_point_count": 2,
+        "ball_flight_end_s": 0.11480956,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.86867189,
+        "margin_sign": "positive",
+        "critical_u": 0.72584,
+        "critical_point_xy_m": [
+          54.726589,
+          8.617069
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player1",
+        "endpoint_opponent_margin_s": 0.89769207,
+        "receiver_endpoint_readiness_s": -1.01303712,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player20",
+        "receiver_xy_m": [
+          60.23325,
+          12.395719999999997
+        ],
+        "pass_distance_m": 6.880516,
+        "sampled_point_count": 13,
+        "ball_flight_end_s": 0.57337631,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.76206731,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          60.23325,
+          12.39572
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player10",
+        "endpoint_opponent_margin_s": 0.76206731,
+        "receiver_endpoint_readiness_s": -0.27015143,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player21",
+        "receiver_xy_m": [
+          55.809599999999996,
+          17.12444
+        ],
+        "pass_distance_m": 7.95866,
+        "sampled_point_count": 15,
+        "ball_flight_end_s": 0.66322165,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.67931396,
+        "margin_sign": "positive",
+        "critical_u": 0.879545,
+        "critical_point_xy_m": [
+          55.598635,
+          16.189281
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player10",
+        "endpoint_opponent_margin_s": 0.7043982,
+        "receiver_endpoint_readiness_s": -0.36427737,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player22",
+        "receiver_xy_m": [
+          63.749700000000004,
+          7.632999999999996
+        ],
+        "pass_distance_m": 9.844325,
+        "sampled_point_count": 19,
+        "ball_flight_end_s": 0.82036045,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.82860317,
+        "margin_sign": "positive",
+        "critical_u": 0.812651,
+        "critical_point_xy_m": [
+          61.934006,
+          7.956717
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player5",
+        "endpoint_opponent_margin_s": 0.89411283,
+        "receiver_endpoint_readiness_s": -0.16073945,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player23",
+        "receiver_xy_m": [
+          48.6507,
+          20.773320000000005
+        ],
+        "pass_distance_m": 12.628731,
+        "sampled_point_count": 25,
+        "ball_flight_end_s": 1.05239424,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.08442451,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          48.6507,
+          20.77332
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player7",
+        "endpoint_opponent_margin_s": 0.08442451,
+        "receiver_endpoint_readiness_s": 0.20984924,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player24",
+        "receiver_xy_m": [
+          42.34335,
+          12.10944
+        ],
+        "pass_distance_m": 12.032967,
+        "sampled_point_count": 24,
+        "ball_flight_end_s": 1.00274724,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.14472802,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          42.34335,
+          12.10944
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player2",
+        "endpoint_opponent_margin_s": 0.14472802,
+        "receiver_endpoint_readiness_s": 0.25745663,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      }
+    ],
+    "team_summary": {
+      "home": {
+        "total_observed_teammates": 11,
+        "valid_candidates": 10,
+        "unavailable_reasons": {
+          "above_max_pass_distance": 1,
+          "receiver_position_missing": 3
+        }
+      },
+      "away": {
+        "total_observed_teammates": 11,
+        "valid_candidates": 10,
+        "unavailable_reasons": {
+          "above_max_pass_distance": 1,
+          "receiver_position_missing": 3
+        }
+      }
+    }
+  },
+  "position_only": {
+    "model_version": "v2-002c.passing.1",
+    "output_class": "ASSUMPTION_CONDITIONAL",
+    "future_information_used": false,
+    "units": {
+      "time": "s",
+      "distance": "m",
+      "speed": "m/s"
+    },
+    "match_id": "metrica_game_1",
+    "provider": "metrica",
+    "match_fingerprint_sha256": "916b367a1ff9f2e55379c1576947958c6e125161cf5b2dd97df60ca548ac164c",
+    "period": 1,
+    "source_frame_id": 4501,
+    "canonical_index": 4500,
+    "source_timestamp_s": 180.04,
+    "config": {
+      "model_version": "v2-002c.passing.1",
+      "output_class": "ASSUMPTION_CONDITIONAL",
+      "ball_speed_mps": 12.0,
+      "path_step_m": 0.5,
+      "min_pass_distance_m": 1.0,
+      "max_pass_distance_m": 40.0,
+      "grace_start_m": 1.0,
+      "max_ball_z_m": 0.3,
+      "arrival_config": {
+        "model_version": "v2-002b.arrival.1",
+        "output_class": "ASSUMPTION_CONDITIONAL",
+        "tau_s": 0.0,
+        "effective_tau_s": 0.0,
+        "v_max_mps": 5.0,
+        "velocity_mode": "position_only",
+        "over_vmax_policy": "exclude_and_flag",
+        "grid_step_m": 5.0,
+        "parameter_provenance": "explicitly_assumed_pilot_constants_not_fitted_or_calibrated"
+      },
+      "parameter_provenance": "explicitly_assumed_pilot_constants_not_empirical_pass_speed"
+    },
+    "anchor_status": "evaluated",
+    "context_flag": "ground_pass_assumption_conditional_z_or_inplay_unknown",
+    "ball_xy_m": [
+      54.0582,
+      9.360880000000002
+    ],
+    "ball_z_m": null,
+    "ball_in_play_status": "unknown",
+    "candidates": [
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player11",
+        "receiver_xy_m": [
+          14.53095,
+          31.614559999999997
+        ],
+        "pass_distance_m": 45.361104,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player1",
+        "receiver_xy_m": [
+          53.4009,
+          7.888679999999994
+        ],
+        "pass_distance_m": 1.61227,
+        "sampled_point_count": 3,
+        "ball_flight_end_s": 0.13435587,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.1833103,
+        "margin_sign": "positive",
+        "critical_u": 0.620243,
+        "critical_point_xy_m": [
+          53.650514,
+          8.447758
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player19",
+        "endpoint_opponent_margin_s": 0.19371485,
+        "receiver_endpoint_readiness_s": 0.13435587,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player2",
+        "receiver_xy_m": [
+          39.756150000000005,
+          10.178240000000002
+        ],
+        "pass_distance_m": 14.325387,
+        "sampled_point_count": 28,
+        "ball_flight_end_s": 1.19378225,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.60899332,
+        "margin_sign": "negative",
+        "critical_u": 0.90748,
+        "critical_point_xy_m": [
+          41.079378,
+          10.102618
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player24",
+        "endpoint_opponent_margin_s": -0.54808457,
+        "receiver_endpoint_readiness_s": 1.19378225,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player3",
+        "receiver_xy_m": [
+          37.09545,
+          26.3296
+        ],
+        "pass_distance_m": 23.993173,
+        "sampled_point_count": 47,
+        "ball_flight_end_s": 1.99943108,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.21912019,
+        "margin_sign": "negative",
+        "critical_u": 0.583499,
+        "critical_point_xy_m": [
+          44.160447,
+          19.262117
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player23",
+        "endpoint_opponent_margin_s": 0.56490939,
+        "receiver_endpoint_readiness_s": 1.99943108,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player4",
+        "receiver_xy_m": [
+          48.01125,
+          44.66036
+        ],
+        "pass_distance_m": 35.813669,
+        "sampled_point_count": 71,
+        "ball_flight_end_s": 2.98447242,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.39366644,
+        "margin_sign": "negative",
+        "critical_u": 0.376951,
+        "critical_point_xy_m": [
+          51.778796,
+          22.667056
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player23",
+        "endpoint_opponent_margin_s": 0.5448545,
+        "receiver_endpoint_readiness_s": 2.98447242,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player5",
+        "receiver_xy_m": [
+          61.002900000000004,
+          5.271360000000001
+        ],
+        "pass_distance_m": 8.059344,
+        "sampled_point_count": 16,
+        "ball_flight_end_s": 0.67161203,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.03386233,
+        "margin_sign": "negative",
+        "critical_u": 0.186119,
+        "critical_point_xy_m": [
+          55.350743,
+          8.599741
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player19",
+        "endpoint_opponent_margin_s": 0.052881,
+        "receiver_endpoint_readiness_s": 0.67161203,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player6",
+        "receiver_xy_m": [
+          48.8817,
+          11.85716
+        ],
+        "pass_distance_m": 5.746961,
+        "sampled_point_count": 11,
+        "ball_flight_end_s": 0.47891346,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.38345248,
+        "margin_sign": "positive",
+        "critical_u": 0.174005,
+        "critical_point_xy_m": [
+          53.157463,
+          9.795245
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player19",
+        "endpoint_opponent_margin_s": 0.8297296,
+        "receiver_endpoint_readiness_s": 0.47891346,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player7",
+        "receiver_xy_m": [
+          51.0657,
+          23.108439999999995
+        ],
+        "pass_distance_m": 14.069487,
+        "sampled_point_count": 28,
+        "ball_flight_end_s": 1.17245724,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.50546525,
+        "margin_sign": "negative",
+        "critical_u": 0.959523,
+        "critical_point_xy_m": [
+          51.186827,
+          22.551984
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player23",
+        "endpoint_opponent_margin_s": -0.50059385,
+        "receiver_endpoint_readiness_s": 1.17245724,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player8",
+        "receiver_xy_m": [
+          67.7376,
+          39.5488
+        ],
+        "pass_distance_m": 33.142669,
+        "sampled_point_count": 66,
+        "ball_flight_end_s": 2.76188907,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -1.91058703,
+        "margin_sign": "negative",
+        "critical_u": 0.890091,
+        "critical_point_xy_m": [
+          66.234114,
+          36.230884
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player18",
+        "endpoint_opponent_margin_s": -1.68053529,
+        "receiver_endpoint_readiness_s": 2.76188907,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player9",
+        "receiver_xy_m": [
+          64.1067,
+          14.110679999999995
+        ],
+        "pass_distance_m": 11.114538,
+        "sampled_point_count": 22,
+        "ball_flight_end_s": 0.92621149,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.55142023,
+        "margin_sign": "negative",
+        "critical_u": 0.629806,
+        "critical_point_xy_m": [
+          60.386803,
+          12.352331
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player20",
+        "endpoint_opponent_margin_s": -0.07898772,
+        "receiver_endpoint_readiness_s": 0.92621149,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "metrica:metrica_game_1:home:Player10",
+        "receiver_xy_m": [
+          57.9789,
+          14.359559999999995
+        ],
+        "pass_distance_m": 6.352849,
+        "sampled_point_count": 12,
+        "ball_flight_end_s": 0.52940408,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.06855115,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          57.9789,
+          14.35956
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:away:Player20",
+        "endpoint_opponent_margin_s": 0.06855115,
+        "receiver_endpoint_readiness_s": 0.52940408,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player25",
+        "receiver_xy_m": [
+          94.81185,
+          30.013840000000002
+        ],
+        "pass_distance_m": 45.688125,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player15",
+        "receiver_xy_m": [
+          69.87015,
+          30.421840000000003
+        ],
+        "pass_distance_m": 26.335941,
+        "sampled_point_count": 52,
+        "ball_flight_end_s": 2.19466177,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.50162271,
+        "margin_sign": "negative",
+        "critical_u": 0.246811,
+        "critical_point_xy_m": [
+          57.960763,
+          14.558957
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player10",
+        "endpoint_opponent_margin_s": -0.32010402,
+        "receiver_endpoint_readiness_s": 2.19466177,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player16",
+        "receiver_xy_m": [
+          67.31025,
+          21.40912
+        ],
+        "pass_distance_m": 17.910246,
+        "sampled_point_count": 35,
+        "ball_flight_end_s": 1.49252051,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.32500818,
+        "margin_sign": "negative",
+        "critical_u": 0.390838,
+        "critical_point_xy_m": [
+          59.237601,
+          14.069787
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player10",
+        "endpoint_opponent_margin_s": 0.10159315,
+        "receiver_endpoint_readiness_s": 1.49252051,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player17",
+        "receiver_xy_m": [
+          68.23740000000001,
+          12.700359999999996
+        ],
+        "pass_distance_m": 14.567149,
+        "sampled_point_count": 29,
+        "ball_flight_end_s": 1.21392911,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.48391909,
+        "margin_sign": "negative",
+        "critical_u": 0.823771,
+        "critical_point_xy_m": [
+          65.738618,
+          12.111848
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player9",
+        "endpoint_opponent_margin_s": -0.34096439,
+        "receiver_endpoint_readiness_s": 1.21392911,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player18",
+        "receiver_xy_m": [
+          63.4956,
+          36.1964
+        ],
+        "pass_distance_m": 28.446611,
+        "sampled_point_count": 56,
+        "ball_flight_end_s": 2.37055088,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -1.2891971,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          63.4956,
+          36.1964
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player8",
+        "endpoint_opponent_margin_s": -1.2891971,
+        "receiver_endpoint_readiness_s": 2.37055088,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player19",
+        "receiver_xy_m": [
+          54.97905,
+          8.336120000000001
+        ],
+        "pass_distance_m": 1.377715,
+        "sampled_point_count": 2,
+        "ball_flight_end_s": 0.11480956,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.21326116,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          54.97905,
+          8.33612
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player1",
+        "endpoint_opponent_margin_s": 0.21326116,
+        "receiver_endpoint_readiness_s": 0.11480956,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player20",
+        "receiver_xy_m": [
+          60.23325,
+          12.395719999999997
+        ],
+        "pass_distance_m": 6.880516,
+        "sampled_point_count": 13,
+        "ball_flight_end_s": 0.57337631,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.02457892,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          60.23325,
+          12.39572
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player10",
+        "endpoint_opponent_margin_s": 0.02457892,
+        "receiver_endpoint_readiness_s": 0.57337631,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player21",
+        "receiver_xy_m": [
+          55.809599999999996,
+          17.12444
+        ],
+        "pass_distance_m": 7.95866,
+        "sampled_point_count": 15,
+        "ball_flight_end_s": 0.66322165,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.0171178,
+        "margin_sign": "positive",
+        "critical_u": 0.879545,
+        "critical_point_xy_m": [
+          55.598635,
+          16.189281
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player10",
+        "endpoint_opponent_margin_s": 0.03964175,
+        "receiver_endpoint_readiness_s": 0.66322165,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player22",
+        "receiver_xy_m": [
+          63.749700000000004,
+          7.632999999999996
+        ],
+        "pass_distance_m": 9.844325,
+        "sampled_point_count": 19,
+        "ball_flight_end_s": 0.82036045,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.11853398,
+        "margin_sign": "negative",
+        "critical_u": 0.914232,
+        "critical_point_xy_m": [
+          62.918482,
+          7.781196
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player5",
+        "endpoint_opponent_margin_s": -0.09586742,
+        "receiver_endpoint_readiness_s": 0.82036045,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player23",
+        "receiver_xy_m": [
+          48.6507,
+          20.773320000000005
+        ],
+        "pass_distance_m": 12.628731,
+        "sampled_point_count": 25,
+        "ball_flight_end_s": 1.05239424,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.38053085,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          48.6507,
+          20.77332
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player7",
+        "endpoint_opponent_margin_s": -0.38053085,
+        "receiver_endpoint_readiness_s": 1.05239424,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "metrica:metrica_game_1:away:Player24",
+        "receiver_xy_m": [
+          42.34335,
+          12.10944
+        ],
+        "pass_distance_m": 12.032967,
+        "sampled_point_count": 24,
+        "ball_flight_end_s": 1.00274724,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.35704956,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          42.34335,
+          12.10944
+        ],
+        "earliest_intercept_opponent_id": "metrica:metrica_game_1:home:Player2",
+        "endpoint_opponent_margin_s": -0.35704956,
+        "receiver_endpoint_readiness_s": 1.00274724,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      }
+    ],
+    "team_summary": {
+      "home": {
+        "total_observed_teammates": 11,
+        "valid_candidates": 10,
+        "unavailable_reasons": {
+          "above_max_pass_distance": 1,
+          "receiver_position_missing": 3
+        }
+      },
+      "away": {
+        "total_observed_teammates": 11,
+        "valid_candidates": 10,
+        "unavailable_reasons": {
+          "above_max_pass_distance": 1,
+          "receiver_position_missing": 3
+        }
+      }
+    }
+  }
+}

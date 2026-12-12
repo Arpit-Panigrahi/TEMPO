@@ -1,0 +1,67 @@
+{
+  "experiment_id": "V2_002A_001",
+  "ticket": "V2-002A",
+  "claim_status": "exploratory",
+  "owner_direction_override_note": "OWNER_DIRECTION_OVERRIDE recorded to sequence into isolated offline descriptive V2-002A while V2-001 acceptance remains REJECTED/OPEN (avoiding HTTP API/MatchStore reload/runtime cache).",
+  "blueprint_sha256": "9e8af02165c87de8859792a3ab5ab3a4bc251faab1f0a20eb36fd932580800c0",
+  "feature_version": "v2-002a.features.1",
+  "output_class": "DESCRIPTIVE",
+  "label_schema_version": "v2-002a.annotation.1",
+  "label_status": "UNLABELLED",
+  "annotation_gate_status": "BLOCKED",
+  "sampling_policy": {
+    "sampling_version": "v2-002a.sampling.1",
+    "anchor_stride_s": 5.0,
+    "prior_context_s": 5.0,
+    "future_continuation_s": 2.0,
+    "anchor_tolerance_s": 0.04,
+    "lookback_s": 1.0,
+    "lookback_tolerance_s": 0.08,
+    "max_frame_gap_s": 0.25,
+    "min_observed_players_per_team": 10,
+    "require_ball_valid_at_anchor": true,
+    "min_prefix_frame_coverage": 0.9,
+    "pilot_seed": 20261202,
+    "pilot_per_period": 6,
+    "parameter_status": "predeclared_pilot_design_parameters_not_outcome_tuned"
+  },
+  "split_policy": {
+    "unit": "by_match_group_no_same_match_overlap",
+    "idsse_corpus_local_count": 1,
+    "idsse_corpus_published_count": 7,
+    "metrica_role": "external_provider_shift_and_reproducibility",
+    "model_split_status": "not_admissible_with_two_local_matches"
+  },
+  "dataset_manifest": {
+    "metrica_home_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+      "size_bytes": 32782961,
+      "sha256": "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364"
+    },
+    "metrica_away_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+      "size_bytes": 32782073,
+      "sha256": "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618"
+    },
+    "metrica_events_csv": {
+      "path": "data/metrica/Sample_Game_1_RawEventsData.csv",
+      "size_bytes": 139446,
+      "sha256": "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05"
+    },
+    "idsse_matchinfo_xml": {
+      "path": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 11930,
+      "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9"
+    },
+    "idsse_events_xml": {
+      "path": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 776578,
+      "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00"
+    },
+    "idsse_positions_xml": {
+      "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 418524833,
+      "sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49"
+    }
+  }
+}

@@ -1,0 +1,777 @@
+{
+  "ticket": "V2-001E-R1",
+  "match_id": "metrica_game_1",
+  "criteria": {
+    "manual_step_exact_delta": 1,
+    "manual_step_max_skipped": 0,
+    "realtime_1x_duration_s": 600.0,
+    "realtime_1x_max_wall_error_pct": 1.0,
+    "realtime_1x_max_skipped_source_transitions": 0,
+    "realtime_1x_max_duplicate_renders": 0,
+    "realtime_1x_max_buffering_pauses": 0,
+    "realtime_half_2x_max_skipped_source_transitions": 0,
+    "desktop_1280x720_transport_max_bottom_px": 720.0,
+    "max_browser_chunk_count": 5,
+    "max_browser_frame_count": 1000
+  },
+  "boundary_steps": {
+    "p1": {
+      "period": 1,
+      "frame_count": 71268,
+      "first_index": 0,
+      "last_index": 71267,
+      "first_key": [
+        1,
+        1
+      ],
+      "last_key": [
+        1,
+        71268
+      ],
+      "source_start_s": 0.04,
+      "source_end_s": 2850.72,
+      "observed_span_s": 2850.68,
+      "nominal_cadence_s": 0.04
+    },
+    "p2": {
+      "period": 2,
+      "frame_count": 73738,
+      "first_index": 71268,
+      "last_index": 145005,
+      "first_key": [
+        2,
+        71269
+      ],
+      "last_key": [
+        2,
+        145006
+      ],
+      "source_start_s": 2850.76,
+      "source_end_s": 5800.24,
+      "observed_span_s": 2949.4799999999996,
+      "nominal_cadence_s": 0.04
+    },
+    "p1Start": {
+      "before": 0,
+      "afterNext": 1,
+      "afterPrev": 0
+    },
+    "p1NearEnd": {
+      "before": 71266,
+      "afterNext": 71267,
+      "afterPrev": 71266
+    },
+    "p1ClampEnd": 71267,
+    "p2Start": {
+      "before": 71268,
+      "afterNext": 71269,
+      "afterPrev": 71268
+    },
+    "p2ClampEnd": 145005
+  },
+  "speed_0_5x_20s": {
+    "label": "metrica_game_1:0.5x",
+    "speed": 0.5,
+    "target_duration_s": 20.0,
+    "actual_wall_s": 20.027,
+    "start_index": 500,
+    "end_index": 750,
+    "index_delta": 250,
+    "source_elapsed_s": 10.0,
+    "expected_source_s": 10.014,
+    "wall_error_pct": 0.1372,
+    "playing_renders": 250,
+    "duplicate_playing_renders": 0,
+    "skipped_playing_steps": 0,
+    "buffering_pauses": 0,
+    "lag_pauses": 0,
+    "clock_stats_end": {
+      "rafTicks": 1202,
+      "advancedSteps": 250,
+      "maxLagS": 0.007450000023840886,
+      "catchupTicks": 0
+    },
+    "max_chunk_count": 5,
+    "max_frame_count": 938,
+    "heap_start_mb": 5.728,
+    "heap_end_mb": 8.063,
+    "heap_min_mb": 5.728,
+    "heap_max_mb": 8.063,
+    "samples": [
+      {
+        "elapsed_wall_s": 10.011,
+        "heap_used_mb": 5.869,
+        "playing": true,
+        "index": 624,
+        "source_timestamp_s": 25,
+        "playingRenders": 124,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 601,
+          "advancedSteps": 124,
+          "maxLagS": 0.007450000023840886,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 938,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 20.014,
+        "heap_used_mb": 7.895,
+        "playing": true,
+        "index": 749,
+        "source_timestamp_s": 30,
+        "playingRenders": 249,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 1201,
+          "advancedSteps": 249,
+          "maxLagS": 0.007450000023840886,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 938,
+          "inFlightCount": 0
+        },
+        "banner": null
+      }
+    ],
+    "transitions_tail": [
+      {
+        "index": 741,
+        "period": 1,
+        "ts": 29.68,
+        "wallMs": 23383,
+        "playing": true
+      },
+      {
+        "index": 742,
+        "period": 1,
+        "ts": 29.72,
+        "wallMs": 23468,
+        "playing": true
+      },
+      {
+        "index": 743,
+        "period": 1,
+        "ts": 29.76,
+        "wallMs": 23550,
+        "playing": true
+      },
+      {
+        "index": 744,
+        "period": 1,
+        "ts": 29.8,
+        "wallMs": 23633,
+        "playing": true
+      },
+      {
+        "index": 745,
+        "period": 1,
+        "ts": 29.84,
+        "wallMs": 23718,
+        "playing": true
+      },
+      {
+        "index": 746,
+        "period": 1,
+        "ts": 29.88,
+        "wallMs": 23784,
+        "playing": true
+      },
+      {
+        "index": 747,
+        "period": 1,
+        "ts": 29.92,
+        "wallMs": 23866,
+        "playing": true
+      },
+      {
+        "index": 748,
+        "period": 1,
+        "ts": 29.96,
+        "wallMs": 23950,
+        "playing": true
+      },
+      {
+        "index": 749,
+        "period": 1,
+        "ts": 30,
+        "wallMs": 24033,
+        "playing": true
+      },
+      {
+        "index": 750,
+        "period": 1,
+        "ts": 30.04,
+        "wallMs": 24118,
+        "playing": true
+      }
+    ]
+  },
+  "speed_2_0x_20s": {
+    "label": "metrica_game_1:2x",
+    "speed": 2.0,
+    "target_duration_s": 20.0,
+    "actual_wall_s": 20.027,
+    "start_index": 2000,
+    "end_index": 3000,
+    "index_delta": 1000,
+    "source_elapsed_s": 40.0,
+    "expected_source_s": 40.055,
+    "wall_error_pct": 0.1361,
+    "playing_renders": 1000,
+    "duplicate_playing_renders": 0,
+    "skipped_playing_steps": 0,
+    "buffering_pauses": 0,
+    "lag_pauses": 0,
+    "clock_stats_end": {
+      "rafTicks": 2404,
+      "advancedSteps": 1250,
+      "maxLagS": 0.030800000000013483,
+      "catchupTicks": 0
+    },
+    "max_chunk_count": 5,
+    "max_frame_count": 1000,
+    "heap_start_mb": 7.444,
+    "heap_end_mb": 5.475,
+    "heap_min_mb": 5.15,
+    "heap_max_mb": 7.444,
+    "samples": [
+      {
+        "elapsed_wall_s": 10.016,
+        "heap_used_mb": 5.15,
+        "playing": true,
+        "index": 2500,
+        "source_timestamp_s": 100.04,
+        "playingRenders": 500,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 1804,
+          "advancedSteps": 750,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 20.013,
+        "heap_used_mb": 5.308,
+        "playing": true,
+        "index": 2999,
+        "source_timestamp_s": 120,
+        "playingRenders": 999,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 2403,
+          "advancedSteps": 1249,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      }
+    ],
+    "transitions_tail": [
+      {
+        "index": 2991,
+        "period": 1,
+        "ts": 119.68,
+        "wallMs": 44433,
+        "playing": true
+      },
+      {
+        "index": 2992,
+        "period": 1,
+        "ts": 119.72,
+        "wallMs": 44449,
+        "playing": true
+      },
+      {
+        "index": 2993,
+        "period": 1,
+        "ts": 119.76,
+        "wallMs": 44465,
+        "playing": true
+      },
+      {
+        "index": 2994,
+        "period": 1,
+        "ts": 119.8,
+        "wallMs": 44482,
+        "playing": true
+      },
+      {
+        "index": 2995,
+        "period": 1,
+        "ts": 119.84,
+        "wallMs": 44516,
+        "playing": true
+      },
+      {
+        "index": 2996,
+        "period": 1,
+        "ts": 119.88,
+        "wallMs": 44534,
+        "playing": true
+      },
+      {
+        "index": 2997,
+        "period": 1,
+        "ts": 119.92,
+        "wallMs": 44549,
+        "playing": true
+      },
+      {
+        "index": 2998,
+        "period": 1,
+        "ts": 119.96,
+        "wallMs": 44566,
+        "playing": true
+      },
+      {
+        "index": 2999,
+        "period": 1,
+        "ts": 120,
+        "wallMs": 44582,
+        "playing": true
+      },
+      {
+        "index": 3000,
+        "period": 1,
+        "ts": 120.04,
+        "wallMs": 44616,
+        "playing": true
+      }
+    ]
+  },
+  "realtime_1x_600s": {
+    "label": "metrica_game_1:1x_600s",
+    "speed": 1.0,
+    "target_duration_s": 600.0,
+    "actual_wall_s": 600.024,
+    "start_index": 0,
+    "end_index": 15000,
+    "index_delta": 15000,
+    "source_elapsed_s": 600.0,
+    "expected_source_s": 600.024,
+    "wall_error_pct": 0.004,
+    "playing_renders": 15000,
+    "duplicate_playing_renders": 0,
+    "skipped_playing_steps": 0,
+    "buffering_pauses": 0,
+    "lag_pauses": 0,
+    "clock_stats_end": {
+      "rafTicks": 38406,
+      "advancedSteps": 16250,
+      "maxLagS": 0.030800000000013483,
+      "catchupTicks": 0
+    },
+    "max_chunk_count": 5,
+    "max_frame_count": 1000,
+    "heap_start_mb": 6.261,
+    "heap_end_mb": 5.722,
+    "heap_min_mb": 5.428,
+    "heap_max_mb": 6.261,
+    "samples": [
+      {
+        "elapsed_wall_s": 60.013,
+        "heap_used_mb": 5.619,
+        "playing": true,
+        "index": 1500,
+        "source_timestamp_s": 60.04,
+        "playingRenders": 1500,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 6006,
+          "advancedSteps": 2750,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 120.003,
+        "heap_used_mb": 5.553,
+        "playing": true,
+        "index": 2999,
+        "source_timestamp_s": 120,
+        "playingRenders": 2999,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 9605,
+          "advancedSteps": 4249,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 180.013,
+        "heap_used_mb": 5.604,
+        "playing": true,
+        "index": 4500,
+        "source_timestamp_s": 180.04,
+        "playingRenders": 4500,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 13206,
+          "advancedSteps": 5750,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 240.01,
+        "heap_used_mb": 5.642,
+        "playing": true,
+        "index": 6000,
+        "source_timestamp_s": 240.04,
+        "playingRenders": 6000,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 16806,
+          "advancedSteps": 7250,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 300.007,
+        "heap_used_mb": 5.625,
+        "playing": true,
+        "index": 7500,
+        "source_timestamp_s": 300.04,
+        "playingRenders": 7500,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 20406,
+          "advancedSteps": 8750,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 360.003,
+        "heap_used_mb": 5.632,
+        "playing": true,
+        "index": 8999,
+        "source_timestamp_s": 360,
+        "playingRenders": 8999,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 24006,
+          "advancedSteps": 10249,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 420.003,
+        "heap_used_mb": 5.529,
+        "playing": true,
+        "index": 10499,
+        "source_timestamp_s": 420,
+        "playingRenders": 10499,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 27605,
+          "advancedSteps": 11749,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 480.002,
+        "heap_used_mb": 5.612,
+        "playing": true,
+        "index": 11999,
+        "source_timestamp_s": 480,
+        "playingRenders": 11999,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 31205,
+          "advancedSteps": 13249,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 540.004,
+        "heap_used_mb": 5.428,
+        "playing": true,
+        "index": 13499,
+        "source_timestamp_s": 540,
+        "playingRenders": 13499,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 34805,
+          "advancedSteps": 14749,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 600.014,
+        "heap_used_mb": 5.552,
+        "playing": true,
+        "index": 15000,
+        "source_timestamp_s": 600.04,
+        "playingRenders": 15000,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 38406,
+          "advancedSteps": 16250,
+          "maxLagS": 0.030800000000013483,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 3,
+          "activeMatchId": "metrica_game_1",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      }
+    ],
+    "transitions_tail": [
+      {
+        "index": 14991,
+        "period": 1,
+        "ts": 599.68,
+        "wallMs": 644759,
+        "playing": true
+      },
+      {
+        "index": 14992,
+        "period": 1,
+        "ts": 599.72,
+        "wallMs": 644792,
+        "playing": true
+      },
+      {
+        "index": 14993,
+        "period": 1,
+        "ts": 599.76,
+        "wallMs": 644825,
+        "playing": true
+      },
+      {
+        "index": 14994,
+        "period": 1,
+        "ts": 599.8,
+        "wallMs": 644875,
+        "playing": true
+      },
+      {
+        "index": 14995,
+        "period": 1,
+        "ts": 599.84,
+        "wallMs": 644909,
+        "playing": true
+      },
+      {
+        "index": 14996,
+        "period": 1,
+        "ts": 599.88,
+        "wallMs": 644959,
+        "playing": true
+      },
+      {
+        "index": 14997,
+        "period": 1,
+        "ts": 599.92,
+        "wallMs": 644991,
+        "playing": true
+      },
+      {
+        "index": 14998,
+        "period": 1,
+        "ts": 599.96,
+        "wallMs": 645024,
+        "playing": true
+      },
+      {
+        "index": 14999,
+        "period": 1,
+        "ts": 600,
+        "wallMs": 645076,
+        "playing": true
+      },
+      {
+        "index": 15000,
+        "period": 1,
+        "ts": 600.04,
+        "wallMs": 645110,
+        "playing": true
+      }
+    ]
+  },
+  "errors": {
+    "console_errors": [],
+    "exceptions": [],
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "gate_evaluation": {
+    "manual_steps_exact": true,
+    "realtime_1x_zero_skips": true,
+    "realtime_1x_zero_duplicates": true,
+    "realtime_1x_zero_buffering_pauses": true,
+    "realtime_1x_zero_lag_pauses": true,
+    "realtime_1x_wall_within_1pct": true,
+    "speed_0_5x_zero_skips": true,
+    "speed_2_0x_zero_skips": true,
+    "buffer_bounded": true,
+    "zero_runtime_errors": true
+  }
+}

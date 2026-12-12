@@ -1,0 +1,180 @@
+{
+  "admitted": false,
+  "anchor_key": "synth_042_dense_reachable_01|1|1030",
+  "backend_mode": "optimized",
+  "checkpoint_ledger": {
+    "acknowledged_evaluation_events": {},
+    "durable_journal_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_042\\runtime\\benchmark_final_042\\dense\\artifacts\\acknowledged_events.jsonl",
+    "durable_journal_sha256": "25df8532d3a3b6ceaf72d68ee716e70553a61517a34bbfd89bd3776ecb69b068",
+    "entry_count": 2,
+    "head_sha256": "2e381dc78a63ef2800351bc1b5ae71b1a3f10ab7e0ebc03e94cdaba8acc015e2",
+    "in_flight_events_at_termination": "not acknowledged; no completion guarantee",
+    "max_events": 100000,
+    "max_line_bytes": 1048576,
+    "max_total_bytes": 67108864,
+    "tamper_detected": false,
+    "tamper_error": null,
+    "total_bytes": 461
+  },
+  "horizons": {
+    "1/1": {
+      "admitted": false,
+      "anchor_key": "synth_042_dense_reachable_01|1|1030",
+      "evaluation": null,
+      "evaluation_state": "NOT_STARTED",
+      "horizon_s": "1/1",
+      "incomplete": false,
+      "plan_universe_complete": false,
+      "plan_universe_state": "NOT_YET_GENERATED",
+      "real_source_blocked": true,
+      "reason_codes": [
+        "INVALID_HOLDER_ID:None"
+      ],
+      "stage_timings_s": {},
+      "status": "REJECTED_PREFIX"
+    },
+    "2/1": {
+      "admitted": false,
+      "anchor_key": "synth_042_dense_reachable_01|1|1030",
+      "evaluation": null,
+      "evaluation_state": "NOT_STARTED",
+      "horizon_s": "2/1",
+      "incomplete": false,
+      "plan_universe_complete": false,
+      "plan_universe_state": "NOT_YET_GENERATED",
+      "real_source_blocked": true,
+      "reason_codes": [
+        "INVALID_HOLDER_ID:None"
+      ],
+      "stage_timings_s": {},
+      "status": "REJECTED_PREFIX"
+    },
+    "2/5": {
+      "admitted": false,
+      "anchor_key": "synth_042_dense_reachable_01|1|1030",
+      "evaluation": null,
+      "evaluation_state": "NOT_STARTED",
+      "horizon_s": "2/5",
+      "incomplete": false,
+      "plan_universe_complete": false,
+      "plan_universe_state": "NOT_YET_GENERATED",
+      "real_source_blocked": true,
+      "reason_codes": [
+        "INVALID_HOLDER_ID:None"
+      ],
+      "stage_timings_s": {},
+      "status": "REJECTED_PREFIX"
+    }
+  },
+  "incomplete": false,
+  "limits": {
+    "ipc_max_events": 100000,
+    "ipc_max_line_bytes": 1048576,
+    "ipc_max_total_bytes": 67108864,
+    "max_anchors": 10,
+    "max_block_checks_per_horizon": 1152,
+    "max_candidates": 64,
+    "max_pair_checks_per_horizon": 576,
+    "peak_memory_cap_bytes": 2147483648,
+    "per_anchor_walltime_cap_s": 60.0,
+    "pilot_max_pairs_per_method": 17280,
+    "pilot_max_relaxed_blocks": 34560,
+    "total_walltime_cap_s": 1800.0,
+    "workers": 1
+  },
+  "observed_resources": {
+    "anchor_walltime_s": 0.6632917000679299,
+    "cap_detail": null,
+    "cap_reason": null,
+    "job_active_processes_at_exit": 0,
+    "job_peak_memory_bytes": 66420736,
+    "job_peak_process_memory_bytes": 65130496,
+    "logical_bytes_read": 15688,
+    "storage_io_stats": null,
+    "terminated_by_watchdog": false,
+    "worker_exit_code": 0,
+    "worker_peak_private_bytes": 64217088,
+    "worker_peak_working_set_bytes": 41627648,
+    "worker_pid": 38556,
+    "worker_spawned": true
+  },
+  "prefix_summary": null,
+  "real_source_blocked": true,
+  "reason_codes": [
+    "INVALID_HOLDER_ID:None"
+  ],
+  "resource_policy": {
+    "anchor_clock_start": "before_storage_access_shared_across_all_horizons_and_both_methods",
+    "automatic_retries": 0,
+    "clock_source": "monotonic",
+    "ipc_policy": {
+      "full_raw_data_forbidden": true,
+      "max_events": 100000,
+      "max_line_bytes": 1048576,
+      "max_total_bytes": 67108864,
+      "pickle_forbidden": true,
+      "transport": "bounded_utf8_jsonl_over_stdio_pipe"
+    },
+    "memory_enforcement": {
+      "enforced_metric": "Process-tree private committed memory (JobMemoryLimit / ProcessMemoryLimit) enforced by the OS kernel at allocation time, combined with parent polling of WorkingSetSize and PrivateUsage via K32GetProcessMemoryInfo and QueryInformationJobObject.",
+      "fail_closed_when_unavailable": true,
+      "hard_os_limit_flags": [
+        "JOB_OBJECT_LIMIT_JOB_MEMORY",
+        "JOB_OBJECT_LIMIT_PROCESS_MEMORY",
+        "JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE"
+      ],
+      "limitations": "Windows JobMemoryLimit enforces private commit charge (PagefileUsage/PrivateUsage) across the job process tree rather than physical WorkingSetSize directly; shared file-backed pages are not charged against JobMemoryLimit, so the supervisory parent additionally monitors WorkingSetSize and terminates the worker if WorkingSetSize exceeds peak_memory_cap_bytes. Non-Windows or failed Job Object creation/assignment fails closed.",
+      "os_mechanism": "win32_job_object_extended_limit_plus_parent_process_memory_info",
+      "parent_poll_metrics": [
+        "WorkingSetSize",
+        "PrivateUsage",
+        "PeakJobMemoryUsed"
+      ]
+    },
+    "pilot_clock_start": "before_first_anchor_shared_across_all_anchors",
+    "schema_version": "rton.empirical.phase1_041.resource_policy.v1",
+    "supervision_model": "windows_spawn_subprocess_plus_parent_watchdog",
+    "termination_scope": "own_worker_job_object_only_never_process_wide",
+    "worker_concurrency": 1
+  },
+  "schema_version": "rton.empirical.phase1_042.runtime.v1",
+  "sibling_verification": {
+    "candidates": {
+      "ready_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_041\\candidates\\READY_041.json",
+      "ready_sha256": "a43fd1732341fe8cdacb20e0a68d88e869a902f3dc791dfd7abf413463711010",
+      "sibling": "candidates",
+      "status": "READY",
+      "target_file": "v3/rton/empirical/phase1_041/candidates/optimized_041.py",
+      "verified_files_sha256": {
+        "v3/rton/empirical/phase1_041/candidates/DELIVERY_CANDIDATES_041.md": "a5bfeb368113a0dc4c8f3433a15eb0c41a3464084adbb57b45e350eab038f91c",
+        "v3/rton/empirical/phase1_041/candidates/__init__.py": "d3995b84d97d794371aa726a6959753b7efd50da78aa6f2ace409481e3a43999",
+        "v3/rton/empirical/phase1_041/candidates/benchmark_candidates_041.py": "88d6422b6352465f5d2889361fc343fadcd25360ee98ce69e6f40c14b635fdba",
+        "v3/rton/empirical/phase1_041/candidates/evidence_041/benchmark_report_041.json": "27e70ab83c753e1045dbd106129ebcb713e60f7619fef915a80a7b783481dde7",
+        "v3/rton/empirical/phase1_041/candidates/evidence_041/benchmark_report_041.md": "44a5d941509c44e53c0ea947e13074d962677477decdcd66d70464ef06d84a34",
+        "v3/rton/empirical/phase1_041/candidates/evidence_041/pytest_041.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "v3/rton/empirical/phase1_041/candidates/evidence_041/pytest_041.txt": "000bd0fdc074b3bdb454a5a99196008ff67109463b0788d97cfcaaa3ddd6f437",
+        "v3/rton/empirical/phase1_041/candidates/optimized_041.py": "5295c57659c69a8e5026c2cb02ca3d85f9afda09db26c2a9f80c62cb8a3ece7e",
+        "v3/rton/empirical/phase1_041/candidates/test_optimized_041.py": "b6cbf386262159b10ef0c61cc2c79527f122a8bb340551883ce0fef121e8d3dd"
+      }
+    },
+    "evaluation": {
+      "ready_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_041\\evaluation\\READY_041.json",
+      "ready_sha256": "fecb98369cbaa4d21e3676b58e68ecbc34857e9a638f55bb6c65f877bb34a72e",
+      "sibling": "evaluation",
+      "status": "READY",
+      "target_file": "v3/rton/empirical/phase1_041/evaluation/optimized_041.py",
+      "verified_files_sha256": {
+        "v3/rton/empirical/phase1_041/evaluation/DELIVERY_EVALUATION_041.md": "1567b3fc9e07c20d6e6e7d1cd41138e06009cabf4b6f77dd4e4176d63850edfb",
+        "v3/rton/empirical/phase1_041/evaluation/__init__.py": "bca613452092f152267db8dab1c08eecf4c8a12352147d0bde5e042d4b0f7bb0",
+        "v3/rton/empirical/phase1_041/evaluation/evidence_041/profile_041_stdout.txt": "2090b7a1d0c44ea70a08ea70e4b54cafe5bf70a3f5629c3df1f88e1fe4c9870b",
+        "v3/rton/empirical/phase1_041/evaluation/evidence_041/profile_and_benchmark_041.json": "b4e039380663284a1986eaa9a778576269427427a062f24650f03fada3ede9ad",
+        "v3/rton/empirical/phase1_041/evaluation/evidence_041/profile_and_benchmark_041.md": "41fc850d2ab561d4b0cc1ee7c7007c0842fce01e804b209c6aa4f3e989e66710",
+        "v3/rton/empirical/phase1_041/evaluation/evidence_041/pytest_optimized_041.txt": "435b984c0adfde2621565dbede1a86285da28723777736a21cd5e6bcaddd4386",
+        "v3/rton/empirical/phase1_041/evaluation/optimized_041.py": "a7a31369d8bb9b1f0b0b1dac65d33a985f0ed7027ac69c59b42979c10aaf9374",
+        "v3/rton/empirical/phase1_041/evaluation/profile_041.py": "0c5e55a4618378072900876ae893a405780c880bac563e9adb60871d414a667a",
+        "v3/rton/empirical/phase1_041/evaluation/test_optimized_041.py": "e31d1cc58befc67c39fcfb5fe12c8cf38e31664888fe16682a8ec4525fd9f2f8"
+      }
+    }
+  },
+  "status": "REJECTED_PREFIX"
+}

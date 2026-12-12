@@ -1,0 +1,1236 @@
+{
+  "cohort": "assumption_conditional_context_unknown",
+  "context": {
+    "conditional_tier": "idsse_partial_context_grounded",
+    "explicit_assumptions": {
+      "assumed_active_ball": false,
+      "assumed_ground_ball": false,
+      "assumed_stable_11v11_from_prefix": true,
+      "assumption_conditional": true,
+      "conditional_tier": "idsse_partial_context_grounded",
+      "direction_neutral_euclidean": true,
+      "holder_assumption_status": "authoritative_control_absent_hypothetical_only",
+      "hypothetical_holder_rule": "Causal prefix proximity only; authoritative possession absent in tracking."
+    },
+    "holder_evidence": {
+      "assumption_status": "authoritative_control_absent_hypothetical_only",
+      "candidate_player_id": "home_01",
+      "candidate_team_id": "home",
+      "distance_to_ball_m": 0.2,
+      "evidence_code": "HOLDER_PROXIMAL_PREFIX_EVIDENCE",
+      "exact_distance_sq_m2": "1/25",
+      "leakage_free": true,
+      "margin_to_second_m": 54.809090157900265,
+      "prefix_proximal_frames": 8
+    },
+    "observed_evidence": {
+      "ball_in_play_status": "active",
+      "ball_xy_valid": true,
+      "ball_z_m_rational": "3/25",
+      "ball_z_status": "ground_confirmed",
+      "kinematics_api_version": "rton.kinematics.quality.v1",
+      "kinematics_certified_trajectory": false,
+      "kinematics_diagnostic_only": true,
+      "pitch_status": "provider_documented",
+      "prefix_identity_stable": true,
+      "source_kind": "synthetic_fixture",
+      "visible_away_count": 11,
+      "visible_home_count": 11
+    },
+    "prefix_quality": {
+      "certified_trajectory": false,
+      "diagnostic_only": true,
+      "gross_step_flagged": false,
+      "kinematics_window_samples": 8,
+      "max_observed_speed_mps": 0.5,
+      "prefix_complete": true,
+      "prefix_frame_count": 8,
+      "prefix_max_gap_s": 0.04,
+      "prefix_quality_ok": true,
+      "prefix_start_timestamp_s": 99.72,
+      "quality_reason_codes": [
+        "OK"
+      ],
+      "silent_opponent_drop_occurred": false
+    },
+    "state": {
+      "actual_active_count_confirmed": false,
+      "attack_direction_status": "unknown",
+      "ball_in_play_status": "active",
+      "ball_xy_valid": true,
+      "ball_z_m": 0.12,
+      "ball_z_status": "ground_confirmed",
+      "on_pitch_provenance": "unknown_assumed_from_stable_observed_22_prefix",
+      "pitch_dimensions_m": [
+        105.0,
+        68.0
+      ],
+      "pitch_status": "provider_documented",
+      "prefix_identity_stable": true,
+      "roster_membership_status": "unknown",
+      "substitution_or_overlap_flag": false,
+      "visible_away_count": 11,
+      "visible_home_count": 11
+    }
+  },
+  "cutoff_s": "100/1",
+  "eligibility": "ELIGIBLE",
+  "frames": [
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "10/1",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "5743/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "4743/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "4943/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "5143/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "5343/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "5543/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "5743/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "4743/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "4943/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "5143/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "5343/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "49/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "3443/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "3643/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "3843/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "4043/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "4243/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "3243/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "3443/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "3643/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "3843/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "4043/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "12493",
+      "t_s": "2493/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "10/1",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "2872/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "2372/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "2472/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "2572/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "2672/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "2772/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "2872/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "2372/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "2472/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "2572/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "2672/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "49/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "1722/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "1822/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "1922/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "2022/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "2122/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "1622/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "1722/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "1822/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "1922/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "2022/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "12494",
+      "t_s": "2494/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "10/1",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "1149/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "949/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "989/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "1029/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "1069/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "1109/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "1149/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "949/10",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "989/10",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "1029/10",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "1069/10",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "49/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "689/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "729/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "769/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "809/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "849/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "649/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "689/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "729/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "769/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "809/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "12495",
+      "t_s": "499/5"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "10/1",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "2873/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "2373/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "2473/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "2573/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "2673/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "2773/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "2873/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "2373/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "2473/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "2573/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "2673/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "49/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "1723/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "1823/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "1923/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "2023/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "2123/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "1623/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "1723/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "1823/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "1923/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "2023/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "12496",
+      "t_s": "2496/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "10/1",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "5747/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "4747/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "4947/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "5147/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "5347/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "5547/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "5747/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "4747/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "4947/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "5147/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "5347/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "49/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "3447/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "3647/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "3847/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "4047/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "4247/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "3247/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "3447/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "3647/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "3847/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "4047/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "12497",
+      "t_s": "2497/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "10/1",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "2874/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "2374/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "2474/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "2574/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "2674/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "2774/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "2874/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "2374/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "2474/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "2574/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "2674/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "49/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "1724/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "1824/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "1924/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "2024/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "2124/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "1624/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "1724/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "1824/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "1924/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "2024/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "12498",
+      "t_s": "2498/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "10/1",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "5749/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "4749/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "4949/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "5149/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "5349/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "5549/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "5749/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "4749/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "4949/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "5149/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "5349/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "49/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "3449/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "3649/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "3849/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "4049/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "4249/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "3249/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "3449/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "3649/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "3849/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "4049/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "12499",
+      "t_s": "2499/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "10/1",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "115/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "95/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "99/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "103/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "107/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "111/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "115/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "95/1",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "99/1",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "103/1",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "107/1",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "49/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "69/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "73/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "77/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "81/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "85/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "65/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "69/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "73/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "77/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "81/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "12500",
+      "t_s": "100/1"
+    }
+  ],
+  "holder_id": "home_01",
+  "match_id": "synth_idsse_like_01",
+  "period": "1",
+  "reason_codes": [
+    "ELIGIBLE_ASSUMPTION_CONDITIONAL_IDSSE_PARTIAL",
+    "ROSTER_MEMBERSHIP_UNKNOWN",
+    "ATTACK_DIRECTION_UNKNOWN",
+    "HOLDER_PROXIMAL_PREFIX_EVIDENCE",
+    "HORIZON_NOT_EVALUATED_ONLINE"
+  ],
+  "roster": {
+    "away_01": "away",
+    "away_02": "away",
+    "away_03": "away",
+    "away_04": "away",
+    "away_05": "away",
+    "away_06": "away",
+    "away_07": "away",
+    "away_08": "away",
+    "away_09": "away",
+    "away_10": "away",
+    "away_11": "away",
+    "home_01": "home",
+    "home_02": "home",
+    "home_03": "home",
+    "home_04": "home",
+    "home_05": "home",
+    "home_06": "home",
+    "home_07": "home",
+    "home_08": "home",
+    "home_09": "home",
+    "home_10": "home",
+    "home_11": "home"
+  },
+  "schema_version": "rton.empirical.prefix.v1",
+  "source_frame_id": "12500",
+  "source_kind": "synthetic_fixture",
+  "source_provenance": {
+    "contract_version": "v2-001b.1",
+    "events_exposed": false,
+    "future_information_used": false,
+    "io_bounds": {
+      "bytes_read_window": 19945,
+      "events_exposed": false,
+      "frames_returned": 8,
+      "future_frames_exposed": false,
+      "index_bytes_read": 5467,
+      "max_exposed_period": 1,
+      "max_exposed_source_frame_id": 12500,
+      "max_exposed_timestamp_s": 100.0,
+      "max_exposed_timestamp_s_rational": "100/1",
+      "peak_rss_bytes": 0,
+      "read_calls": 8,
+      "read_elapsed_ms": 26.888,
+      "read_ranges": [
+        [
+          0,
+          1819
+        ],
+        [
+          1819,
+          3638
+        ],
+        [
+          3638,
+          5441
+        ],
+        [
+          5441,
+          7260
+        ],
+        [
+          7260,
+          9079
+        ],
+        [
+          9079,
+          10898
+        ],
+        [
+          10898,
+          12717
+        ],
+        [
+          12717,
+          14478
+        ]
+      ],
+      "requested_ranges": [
+        [
+          0,
+          1819
+        ],
+        [
+          1819,
+          3638
+        ],
+        [
+          3638,
+          5441
+        ],
+        [
+          5441,
+          7260
+        ],
+        [
+          7260,
+          9079
+        ],
+        [
+          9079,
+          10898
+        ],
+        [
+          10898,
+          12717
+        ],
+        [
+          12717,
+          14478
+        ]
+      ],
+      "seek_calls": 8,
+      "whole_match_loaded": false
+    },
+    "license_status": "synthetic_fixture_internal_only",
+    "match_fingerprint_sha256": "3522ba4d4000dfddc49475109221bd70f3f210702928c098bbfaafafe4d158f2",
+    "observation_encoding_is_physical_truth": false,
+    "official_checksum_verified": false,
+    "pitch_status": "provider_documented",
+    "provider": "idsse",
+    "raw_sha256": [
+      [
+        "example_idsse_cond_home.synthetic",
+        "c15f5f8080497d3f7f6f0fc8f3c3c46af2cc7a5bc507fed0856fae4baa892fbd"
+      ],
+      [
+        "example_idsse_cond_away.synthetic",
+        "1f10e837ff7e98ae74484f884a657638095c9245d2d0769ed4dfd371bf71df07"
+      ],
+      [
+        "example_idsse_cond_events.synthetic",
+        "32b1cba9565c2fc25c301507222ccb13e9125626ff41855cfeeef4d32262053d"
+      ]
+    ],
+    "read_backend": "bounded_indexed_sidecar_slice",
+    "source_kind": "synthetic_fixture"
+  }
+}

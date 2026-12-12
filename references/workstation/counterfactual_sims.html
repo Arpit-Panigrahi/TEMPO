@@ -1,0 +1,688 @@
+<!-- TEMPO - Counterfactual Sims -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed":"#001c37","surface":"#10141a","error-container":"#93000a","on-secondary":"#003259","on-primary-fixed-variant":"#00513a","surface-variant":"#31353c","primary-container":"#16e0a6","on-error-container":"#ffdad6","surface-container-lowest":"#0a0e14","on-surface-variant":"#bacac0","on-secondary-fixed-variant":"#00497e","tertiary":"#ffd9dc","error":"#ffb4ab","surface-bright":"#353940","on-tertiary-fixed":"#400011","on-tertiary-container":"#a2113c","primary-fixed":"#4efec1","on-primary-container":"#005e43","surface-container-highest":"#31353c","on-background":"#dfe2eb","inverse-on-surface":"#2d3137","outline":"#84948b","on-tertiary-fixed-variant":"#910032","secondary-fixed-dim":"#a0caff","on-primary":"#003827","surface-dim":"#10141a","secondary-container":"#3694ec","surface-tint":"#18e1a7","primary-fixed-dim":"#18e1a7","on-surface":"#dfe2eb","on-secondary-container":"#002b4e","surface-container-low":"#181c22","outline-variant":"#3b4a42","primary":"#4dfdc1","background":"#10141a","inverse-surface":"#dfe2eb","tertiary-container":"#ffb1ba","on-error":"#690005","surface-container":"#1c2026","secondary-fixed":"#d2e4ff","on-tertiary":"#670021","surface-container-high":"#262a31","on-primary-fixed":"#002115","tertiary-fixed-dim":"#ffb2bb","tertiary-fixed":"#ffd9dc","inverse-primary":"#006c4e","secondary":"#a0caff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter-desktop":"12px","panel-padding":"12px","space-2xl":"32px","space-xxs":"2px","space-sm":"8px","space-xs":"4px","space-xl":"24px","space-lg":"16px","space-md":"12px","gutter-mobile":"8px"},"fontFamily":{"body-sm":["Manrope"],"body-md":["Manrope"],"label-code-lg":["JetBrains Mono"],"headline-lg":["Space Grotesk"],"body-lg":["Manrope"],"headline-md":["Space Grotesk"],"headline-xl":["Space Grotesk"],"label-code-sm":["JetBrains Mono"],"label-code-md":["JetBrains Mono"]},"fontSize":{"body-sm":["11px",{"lineHeight":"16px","fontWeight":"500"}],"body-md":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-code-lg":["13px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-lg":["15px",{"lineHeight":"22px","fontWeight":"400"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-code-sm":["9px",{"lineHeight":"12px","letterSpacing":"0.06em","fontWeight":"600"}],"label-code-md":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-50 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex items-center gap-space-md"><img alt="Brand logo. - Primary color: #16e0a6
+- Font: spaceGrotesk
+- Mode: dark
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WRItxX77liWvxRpTPoHFa4eq2FY0vD4_w9K-KNTd34VFc_aI37Q5YbSXC-JzXtczTCKgMPVv0iOxQE_GI-yHIXlmJR6_OBryy6igHJ78Vi5P-YPweFWX2Lv5QfgFu3sHHfje7a-_1jPRnkRPpNQfrENC4Qdx5etGtWQdQO7udfCWttmVHQnAv1CgyjIc9v7cLDBytNVMYDeMWitNgtbwJzT_7pGnFVUOeup_VbOTe3nPFSQhS-Ess-w3o"/><div class="flex items-center gap-space-sm"><span class="font-headline-md text-headline-md tracking-wider text-on-surface font-bold uppercase">TEMPO</span><span class="px-space-xs py-space-xxs rounded bg-surface-container-high text-on-surface-variant font-label-code-sm text-label-code-sm tracking-widest border border-outline-variant/40 uppercase">PRO MATCH INTEL</span></div></div><div class="hidden md:flex items-center gap-space-sm px-space-md py-space-xs rounded bg-surface-container text-on-surface-variant"><span class="material-symbols-outlined text-primary text-[16px]">sports_soccer</span><span class="font-label-code-md text-label-code-md tracking-wide text-on-surface">Premier League · Matchday 23</span><span class="text-outline-variant">|</span><span class="font-headline-md text-body-md font-semibold text-primary">Arsenal 1–0 Liverpool</span></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container-low border border-outline-variant/30"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-code-md text-label-code-md text-on-surface tracking-wide">59:55 Telemetry Invariant</span></div><button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container text-on-surface font-label-code-md text-label-code-md hover:bg-surface-container-high hover:text-primary transition-colors border border-outline-variant/40"><span class="material-symbols-outlined text-[16px]">download</span><span>Export Report</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest z-40 flex flex-col justify-between p-space-md border-r border-outline-variant/20 overflow-y-auto"><div class="space-y-space-xl"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-widest">MATCH ANALYSIS</div><nav class="flex flex-col gap-space-xxs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="domino-moments" href="#"><span class="material-symbols-outlined text-[18px]">flare</span><span>Domino Moments</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="pitch-canvas-structure" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Pitch Canvas &amp; Structure</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="team-rest-defence" href="#"><span class="material-symbols-outlined text-[18px]">shield</span><span>Team Rest-Defence</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-xs transition-all bg-primary-container text-on-primary-container font-semibold rounded" data-path="counterfactual-sims" href="#"><span class="material-symbols-outlined text-[18px]">alt_route</span><span>Counterfactual Sims</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-widest">OPERATIONAL HUB</div><nav class="flex flex-col gap-space-xxs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="matches" href="#"><span class="material-symbols-outlined text-[18px]">sports</span><span>Matches</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="teams-squads" href="#"><span class="material-symbols-outlined text-[18px]">groups</span><span>Teams &amp; Squads</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="players-telemetry" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span>Players &amp; Telemetry</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="post-match-dossier" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span>Post-Match Dossier</span></a></nav></div></div><div class="space-y-space-sm pt-space-md border-t border-outline-variant/20"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="search-match-catalog" href="#"><span class="material-symbols-outlined text-[18px]">search</span><span>Search match catalog</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-primary hover:bg-surface-container hover:text-primary-fixed transition-all font-body-md text-body-md" data-path="ask-tempo-tactical-ai" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span><span>Ask TEMPO Tactical AI</span></a><div class="px-space-sm py-space-xs rounded bg-surface-container-low border border-outline-variant/30 flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span class="font-label-code-sm text-label-code-sm text-on-surface-variant tracking-wider uppercase">Sync Engine</span></div><span class="font-label-code-sm text-label-code-sm text-primary font-bold">99.8% CALIBRATED</span></div></div></aside><div class="pl-64"><main class="relative pt-16 bg-surface min-h-screen w-full px-space-lg"><div class="flex flex-col w-full pb-space-2xl space-y-space-lg">
+<!-- Sub-bar Status Strip -->
+<div class="flex flex-wrap items-center justify-between gap-space-md py-space-xs px-space-md bg-surface-container-lowest rounded">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-code-sm text-label-code-sm uppercase tracking-widest text-primary font-bold">SCM Engine Online</span>
+</div>
+<span class="text-surface-variant font-label-code-sm text-label-code-sm">/</span>
+<span class="font-label-code-md text-label-code-md text-on-surface-variant">Episode CF-5955-M23</span>
+<span class="text-surface-variant font-label-code-sm text-label-code-sm">/</span>
+<span class="font-label-code-md text-label-code-md text-secondary">Pearl Structural Causal Model v4.2.1</span>
+</div>
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase">Confidence Grade:</span>
+<span class="font-label-code-md text-label-code-md text-primary font-bold">97.2% · ROBUST</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]">memory</span>
+<span class="font-label-code-sm text-label-code-sm font-semibold">TENSOR CORE SYNCHRONIZED</span>
+</div>
+</div>
+</div>
+<!-- Editorial Context Header -->
+<div class="relative bg-surface-container-low p-space-xl rounded overflow-hidden shadow-sm">
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gradient-to-br from-primary/10 via-secondary-container/5 to-transparent blur-3xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-space-xl relative z-10">
+<div class="space-y-space-sm max-w-3xl">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-space-xxs rounded bg-surface-container-high text-primary font-label-code-sm text-label-code-sm uppercase tracking-wider font-semibold">59:55 · Causal Simulation Engine</span>
+<span class="px-space-xs py-space-xxs rounded bg-surface-container-high text-on-surface-variant font-label-code-sm text-label-code-sm uppercase tracking-wider">Episode CF-5955</span>
+<span class="px-space-xs py-space-xxs rounded bg-secondary-container/20 text-secondary font-label-code-sm text-label-code-sm uppercase tracking-wider">Zone 14 Distortion Matrix</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl tracking-tight text-on-surface">
+          What if Saliba held the 18.0m defensive anchor?
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          Simulating counterfactual defensive outcome: if Saliba maintains position alongside Gabriel rather than stepping out 3.8m, the central corridor remains clamped and Darwin Núñez is guided toward the low-threat touchline corridor.
+        </p>
+</div>
+<!-- Actions Dock -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="flex items-center gap-space-xs px-space-lg py-space-sm rounded bg-primary text-on-primary font-label-code-lg text-label-code-lg font-bold hover:bg-primary-fixed transition-colors shadow-sm" id="run-mc-btn">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>Run Monte Carlo (n=500)</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded bg-surface-container text-on-surface font-label-code-md text-label-code-md hover:bg-surface-container-high hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Parameter Sandbox</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded bg-surface-container text-on-surface font-label-code-md text-label-code-md hover:bg-surface-container-high hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[16px]">ios_share</span>
+<span>Export Package</span>
+</button>
+</div>
+</div>
+<!-- Telemetry Badges Strip -->
+<div class="mt-space-lg pt-space-md grid grid-cols-2 md:grid-cols-4 gap-space-md bg-surface-container-lowest/60 p-space-md rounded">
+<div class="flex flex-col">
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-wider">Observed Line Gap</span>
+<span class="font-headline-md text-headline-md text-error font-bold">14.2m <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">(Zone 14 exposed)</span></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-wider">Simulated Line Gap</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">4.1m <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">(Anchor clamped)</span></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-wider">Causal Threat Delta</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">-90.5% <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">(0.42 → 0.04 xG)</span></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-wider">Causal Node Link</span>
+<div class="flex items-center gap-space-xs mt-space-xxs">
+<span class="px-space-xs py-space-xxs rounded bg-surface-container-high text-on-surface-variant font-label-code-sm text-label-code-sm uppercase">OBSERVED</span>
+<span class="text-on-surface-variant font-label-code-sm text-label-code-sm">→</span>
+<span class="px-space-xs py-space-xxs rounded bg-primary-container/20 text-primary font-label-code-sm text-label-code-sm uppercase font-semibold">INTERVENTION</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Dynamic Workbench: Dual Pitches (65%) + Parameter Drawer (35%) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- Left: Dual Pitch Arena (Col 1-8) -->
+<div class="xl:col-span-8 flex flex-col space-y-space-md">
+<!-- Toggle Deck & Pitch Sync Controls -->
+<div class="flex items-center justify-between px-space-md py-space-xs bg-surface-container-low rounded">
+<div class="flex items-center gap-space-md">
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-widest font-bold">SPATIAL RENDER: EMIRATES STADIUM NORTH QUADRANT</span>
+<div class="hidden sm:flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant">Optical Trajectory Ingestion 60fps</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-space-xxs rounded bg-surface-container-high text-primary font-label-code-sm text-label-code-sm tracking-wider font-semibold hover:bg-surface-bright transition-colors" id="toggle-vectors">
+            VECTORS: ON
+          </button>
+<button class="px-space-sm py-space-xxs rounded bg-surface-container-high text-on-surface-variant font-label-code-sm text-label-code-sm tracking-wider hover:bg-surface-bright transition-colors" id="toggle-shadows">
+            SHADOWS: DYNAMIC
+          </button>
+<button class="px-space-sm py-space-xxs rounded bg-primary-container/20 text-primary font-label-code-sm text-label-code-sm tracking-wider font-semibold" id="toggle-ghosts">
+            GHOST TRACE: ACTIVE
+          </button>
+</div>
+</div>
+<!-- Side-by-Side Pitch Visualizer Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<!-- Pitch 1: Observed Reality -->
+<div class="flex flex-col bg-surface-container-lowest rounded overflow-hidden shadow-sm">
+<!-- Pitch 1 Header -->
+<div class="flex items-center justify-between px-space-md py-space-xs bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-headline-md text-headline-md text-on-surface tracking-wide">OBSERVED REALITY</span>
+</div>
+<span class="font-label-code-md text-label-code-md text-error font-bold">59:55.24</span>
+</div>
+<!-- Pitch Graphic -->
+<div class="relative w-full aspect-[4/3] bg-surface-container-lowest p-space-md flex items-center justify-center overflow-hidden">
+<!-- Simulated Tactical SVG Pitch -->
+<svg class="w-full h-full text-outline-variant/30" fill="none" viewbox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+<!-- Pitch Markings -->
+<rect height="410" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" width="560" x="20" y="20"></rect>
+<!-- Halfway line -->
+<line stroke="currentColor" stroke-width="1.5" x1="20" x2="580" y1="225" y2="225"></line>
+<circle cx="300" cy="225" r="60" stroke="currentColor" stroke-width="1.5"></circle>
+<!-- Penalty Box (Defending End) -->
+<rect height="130" stroke="currentColor" stroke-width="1.5" width="300" x="150" y="20"></rect>
+<rect height="50" stroke="currentColor" stroke-width="1.5" width="160" x="220" y="20"></rect>
+<circle cx="300" cy="90" fill="currentColor" r="3"></circle>
+<path d="M 230 150 A 60 60 0 0 0 370 150" stroke="currentColor" stroke-width="1.5"></path>
+<!-- Vulnerability Heatmap Zone 14 -->
+<ellipse cx="300" cy="180" fill="rgba(255, 92, 124, 0.18)" filter="blur(14px)" rx="90" ry="45"></ellipse>
+<rect fill="rgba(255, 92, 124, 0.12)" height="60" rx="4" width="160" x="220" y="145"></rect>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="11" font-weight="600" text-anchor="middle" x="300" y="180">ZONE 14 VOID: 14.2m</text>
+<!-- Passing Vector: Mac Allister to Núñez -->
+<line stroke="#ffb4ab" stroke-dasharray="6 3" stroke-width="2" x1="390" x2="280" y1="280" y2="170"></line>
+<polygon fill="#ffb4ab" points="275,166 287,167 282,178"></polygon>
+<!-- Run vector: Núñez #9 -->
+<path d="M 250 210 Q 270 180 278 150" stroke="#ffd9dc" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="278" cy="150" fill="#ffd9dc" r="4"></circle>
+<!-- Players: Liverpool Attacking (Red/Tertiary) -->
+<!-- Núñez #9 -->
+<g transform="translate(250, 210)">
+<circle cx="0" cy="0" fill="#ffd9dc" r="11"></circle>
+<text fill="#670021" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">9</text>
+<text fill="#ffd9dc" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="-15">Núñez</text>
+</g>
+<!-- Mac Allister #10 (Ball Carrier) -->
+<g transform="translate(390, 280)">
+<circle cx="0" cy="0" fill="#ffd9dc" r="11"></circle>
+<circle cx="0" cy="0" r="16" stroke="#ffd9dc" stroke-dasharray="3 3" stroke-width="1.5"></circle>
+<text fill="#670021" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">10</text>
+<text fill="#ffd9dc" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="23">Mac Allister</text>
+<!-- Ball -->
+<circle cx="-13" cy="-11" fill="#4efec1" r="5"></circle>
+</g>
+<!-- Players: Arsenal Defending (Mint / Primary) -->
+<!-- Gabriel #6 (Anchor LCB) -->
+<g transform="translate(210, 115)">
+<circle cx="0" cy="0" fill="#16e0a6" r="11"></circle>
+<text fill="#003827" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">6</text>
+<text fill="#4dfdc1" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="-15">Gabriel</text>
+</g>
+<!-- White #4 (RB) -->
+<g transform="translate(460, 130)">
+<circle cx="0" cy="0" fill="#16e0a6" r="11"></circle>
+<text fill="#003827" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">4</text>
+<text fill="#4dfdc1" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="-15">White</text>
+</g>
+<!-- Saliba #2 (Overstepped: +3.8m forward error) -->
+<g transform="translate(350, 160)">
+<circle cx="0" cy="0" fill="#ffb4ab" r="12" stroke="#ff5c7c" stroke-width="2"></circle>
+<text fill="#690005" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">2</text>
+<text fill="#ffb4ab" font-family="Manrope" font-size="9" font-weight="700" text-anchor="middle" x="0" y="-16">Saliba (+3.8m)</text>
+<!-- Error Vector -->
+<line stroke="#ff5c7c" stroke-dasharray="2 2" stroke-width="1.5" x1="0" x2="-20" y1="0" y2="35"></line>
+</g>
+<!-- Rice #41 (Delayed Recovery) -->
+<g transform="translate(320, 240)">
+<circle cx="0" cy="0" fill="#16e0a6" r="11"></circle>
+<text fill="#003827" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">41</text>
+<text fill="#4dfdc1" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="21">Rice (+0.4s lag)</text>
+</g>
+<!-- Raya #22 GK -->
+<circle cx="300" cy="35" fill="#16e0a6" opacity="0.6" r="9"></circle>
+<text fill="#003827" font-family="JetBrains Mono" font-size="8" font-weight="bold" text-anchor="middle" x="300" y="38">22</text>
+<!-- Disjointed Rest Line Metric -->
+<line stroke="#ffb4ab" stroke-dasharray="4 3" stroke-width="1.5" x1="210" x2="350" y1="115" y2="160"></line>
+<line stroke="#ffb4ab" stroke-dasharray="4 3" stroke-width="1.5" x1="350" x2="460" y1="160" y2="130"></line>
+</svg>
+<!-- Status Floater Overlay -->
+<div class="absolute bottom-space-sm left-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md p-space-xs rounded flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-space-xxs rounded bg-error-container text-on-error-container font-label-code-sm text-label-code-sm font-bold">OUTCOME</span>
+<span class="font-body-sm text-body-sm text-on-surface">Núñez penetration unhindered</span>
+</div>
+<span class="font-label-code-md text-label-code-md text-error font-bold">xG: 0.42</span>
+</div>
+</div>
+<!-- Reality Readout Metrics -->
+<div class="p-space-md bg-surface-container-low space-y-space-xs">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Saliba Displacement Delta:</span>
+<span class="font-label-code-sm text-label-code-sm text-error font-bold">+3.8m Out-of-Line</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Decoupled Channel Width:</span>
+<span class="font-label-code-sm text-label-code-sm text-error font-bold">14.2m (Zone 14 Broken)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Passing Angle Open to Box:</span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface font-semibold">68.4° (Full Penetration)</span>
+</div>
+</div>
+</div>
+<!-- Pitch 2: Counterfactual Simulation -->
+<div class="flex flex-col bg-surface-container-lowest rounded overflow-hidden shadow-sm relative">
+<!-- Active Glow Accent Top -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-primary"></div>
+<!-- Pitch 2 Header -->
+<div class="flex items-center justify-between px-space-md py-space-xs bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-headline-md text-headline-md text-on-surface tracking-wide">COUNTERFACTUAL: do(RCB=18.0m)</span>
+</div>
+<span class="font-label-code-md text-label-code-md text-primary font-bold">SIMULATED SCENARIO</span>
+</div>
+<!-- Pitch Graphic -->
+<div class="relative w-full aspect-[4/3] bg-surface-container-lowest p-space-md flex items-center justify-center overflow-hidden">
+<!-- Simulated Tactical SVG Pitch -->
+<svg class="w-full h-full text-outline-variant/30" fill="none" viewbox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+<!-- Pitch Markings -->
+<rect height="410" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" width="560" x="20" y="20"></rect>
+<line stroke="currentColor" stroke-width="1.5" x1="20" x2="580" y1="225" y2="225"></line>
+<circle cx="300" cy="225" r="60" stroke="currentColor" stroke-width="1.5"></circle>
+<rect height="130" stroke="currentColor" stroke-width="1.5" width="300" x="150" y="20"></rect>
+<rect height="50" stroke="currentColor" stroke-width="1.5" width="160" x="220" y="20"></rect>
+<circle cx="300" cy="90" fill="currentColor" r="3"></circle>
+<path d="M 230 150 A 60 60 0 0 0 370 150" stroke="currentColor" stroke-width="1.5"></path>
+<!-- Clamped Funnel Vector & Zone 14 Protected -->
+<polygon fill="rgba(22, 224, 166, 0.1)" points="210,120 420,125 350,210 280,210"></polygon>
+<ellipse cx="300" cy="180" fill="rgba(56, 189, 248, 0.08)" filter="blur(8px)" rx="40" ry="20"></ellipse>
+<rect fill="rgba(22, 224, 166, 0.15)" height="30" rx="3" width="100" x="250" y="165"></rect>
+<text fill="#4dfdc1" font-family="JetBrains Mono" font-size="10" font-weight="600" text-anchor="middle" x="300" y="184">CORRIDOR: 4.1m CLAMP</text>
+<!-- Blocked pass vector -->
+<line stroke="#84948b" stroke-dasharray="4 3" stroke-width="1.5" x1="390" x2="330" y1="280" y2="210"></line>
+<!-- Interception cross -->
+<line stroke="#ff5c7c" stroke-width="2" x1="325" x2="335" y1="205" y2="215"></line>
+<line stroke="#ff5c7c" stroke-width="2" x1="335" x2="325" y1="205" y2="215"></line>
+<!-- Rerouted touchline vector (Forced Wide) -->
+<path d="M 250 210 Q 230 250 180 280" stroke="#a0caff" stroke-dasharray="4 4" stroke-linecap="round" stroke-width="2.5"></path>
+<polygon fill="#a0caff" points="174,284 186,282 183,272"></polygon>
+<!-- Núñez Forced Run -->
+<g transform="translate(250, 210)">
+<circle cx="0" cy="0" fill="#ffd9dc" opacity="0.8" r="11"></circle>
+<text fill="#670021" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">9</text>
+<text fill="#ffd9dc" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="-15">Núñez (Forced Wide)</text>
+</g>
+<!-- Mac Allister #10 Under Pressure -->
+<g transform="translate(390, 280)">
+<circle cx="0" cy="0" fill="#ffd9dc" opacity="0.8" r="11"></circle>
+<text fill="#670021" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">10</text>
+<text fill="#ffd9dc" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="23">Mac Allister</text>
+<circle cx="-13" cy="-11" fill="#4efec1" r="5"></circle>
+</g>
+<!-- Saliba Ghost in Original stepped position -->
+<circle cx="350" cy="160" fill="transparent" r="11" stroke="#84948b" stroke-dasharray="3 3" stroke-width="1.5"></circle>
+<text fill="#84948b" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="350" y="163">Ghost</text>
+<!-- Saliba Simulated Counterfactual (Held 18.0m Line) -->
+<g transform="translate(330, 122)">
+<circle cx="0" cy="0" fill="#16e0a6" r="12"></circle>
+<circle cx="0" cy="0" r="16" stroke="#4efec1" stroke-dasharray="2 2" stroke-width="1.5"></circle>
+<text fill="#003827" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">2</text>
+<text fill="#4efec1" font-family="Manrope" font-size="9" font-weight="700" text-anchor="middle" x="0" y="-16">Saliba (18.0m Held)</text>
+</g>
+<!-- Gabriel #6 -->
+<g transform="translate(210, 118)">
+<circle cx="0" cy="0" fill="#16e0a6" r="11"></circle>
+<text fill="#003827" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">6</text>
+<text fill="#4dfdc1" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="-15">Gabriel</text>
+</g>
+<!-- White #4 -->
+<g transform="translate(450, 126)">
+<circle cx="0" cy="0" fill="#16e0a6" r="11"></circle>
+<text fill="#003827" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">4</text>
+<text fill="#4dfdc1" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="-15">White</text>
+</g>
+<!-- Rice #41 (Optimal Interception Step -0.4s) -->
+<g transform="translate(330, 205)">
+<circle cx="0" cy="0" fill="#16e0a6" r="11"></circle>
+<circle cx="0" cy="0" r="15" stroke="#16e0a6" stroke-dasharray="2 2" stroke-width="1"></circle>
+<text fill="#003827" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="4">41</text>
+<text fill="#4dfdc1" font-family="Manrope" font-size="9" font-weight="600" text-anchor="middle" x="0" y="21">Rice (Clamped Line)</text>
+</g>
+<!-- Cohesive Flat Rest Defense Line -->
+<line stroke="#16e0a6" stroke-width="2" x1="210" x2="330" y1="118" y2="122"></line>
+<line stroke="#16e0a6" stroke-width="2" x1="330" x2="450" y1="122" y2="126"></line>
+<!-- Raya GK -->
+<circle cx="300" cy="35" fill="#16e0a6" opacity="0.6" r="9"></circle>
+<text fill="#003827" font-family="JetBrains Mono" font-size="8" font-weight="bold" text-anchor="middle" x="300" y="38">22</text>
+</svg>
+<!-- Status Floater Overlay -->
+<div class="absolute bottom-space-sm left-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md p-space-xs rounded flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-space-xxs rounded bg-primary-container text-on-primary-container font-label-code-sm text-label-code-sm font-bold">SIMULATED WIN</span>
+<span class="font-body-sm text-body-sm text-on-surface">Central passage denied, interception forced</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant">RISK REDUCTION:</span>
+<span class="font-label-code-md text-label-code-md text-primary font-bold">xG: 0.04 (-90.5%)</span>
+</div>
+</div>
+</div>
+<!-- Counterfactual Readout Metrics -->
+<div class="p-space-md bg-surface-container-low space-y-space-xs">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Saliba Anchor Deviation:</span>
+<span class="font-label-code-sm text-label-code-sm text-primary font-bold">0.0m (Cohesive 18.0m Baseline)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Central Rest Gap:</span>
+<span class="font-label-code-sm text-label-code-sm text-primary font-bold">4.1m (Hermetically Sealed)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Núñez Threat Destination:</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary font-semibold">Touchline Isolated (Pass Nullified)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tactical Micro-Scenarios Bar -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<div class="bg-surface-container-low p-space-sm rounded flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Rice Interception Arc</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-primary font-bold">78.2% Direct Claim</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">near_me</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Núñez Forced Wide Touch</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary font-bold">14.8% Turnover</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px]">shield_with_heart</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Gabriel Slide Cover</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-on-surface font-bold">7.0% Residual Clear</span>
+</div>
+</div>
+</div>
+<!-- Right: Parameter Tuning & Causal Graph Engine (Col 9-12) -->
+<div class="xl:col-span-4 flex flex-col space-y-space-md">
+<!-- Drawer Head: Parameter Sandbox Controls -->
+<div class="bg-surface-container-low rounded p-space-md space-y-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">instant_mix</span>
+<span class="font-headline-md text-headline-md text-on-surface">CAUSAL PARAMETERS</span>
+</div>
+<span class="px-space-xs py-space-xxs rounded bg-surface-container-high text-on-surface-variant font-label-code-sm text-label-code-sm uppercase">SANDBOX INTERVENTION</span>
+</div>
+<!-- Sliders Container -->
+<div class="space-y-space-md">
+<!-- Slider 1: Saliba Rest Depth Anchor -->
+<div class="space-y-space-xs bg-surface-container-lowest p-space-sm rounded">
+<div class="flex justify-between items-center">
+<label class="font-label-code-sm text-label-code-sm uppercase text-on-surface-variant tracking-wider font-semibold" for="param-depth">
+                RCB Rest Depth Anchor
+              </label>
+<span class="font-label-code-md text-label-code-md text-primary font-bold px-space-xs py-space-xxs rounded bg-primary/10" id="depth-val">18.0m (Simulated)</span>
+</div>
+<div class="relative flex items-center w-full py-space-xs">
+<input class="w-full h-1 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-[#16e0a6]" id="param-depth" max="22.0" min="14.0" step="0.2" type="range" value="18.0"/>
+</div>
+<div class="flex justify-between text-on-surface-variant font-label-code-sm text-label-code-sm">
+<span>14.0m (Deep Block)</span>
+<span class="text-error font-semibold">21.8m (Observed)</span>
+<span>22.0m (High Press)</span>
+</div>
+</div>
+<!-- Slider 2: Rice Midfield Latency -->
+<div class="space-y-space-xs bg-surface-container-lowest p-space-sm rounded">
+<div class="flex justify-between items-center">
+<label class="font-label-code-sm text-label-code-sm uppercase text-on-surface-variant tracking-wider font-semibold" for="param-rice">
+                Rice (#41) Recovery Latency
+              </label>
+<span class="font-label-code-md text-label-code-md text-secondary font-bold px-space-xs py-space-xxs rounded bg-secondary/10" id="rice-val">-0.4s (Optimal Step)</span>
+</div>
+<div class="relative flex items-center w-full py-space-xs">
+<input class="w-full h-1 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-[#a0caff]" id="param-rice" max="1.0" min="-1.0" step="0.1" type="range" value="-0.4"/>
+</div>
+<div class="flex justify-between text-on-surface-variant font-label-code-sm text-label-code-sm">
+<span>-1.0s (Pre-jump)</span>
+<span class="text-on-surface">0.0s Baseline</span>
+<span class="text-error">+1.0s (Severe Lag)</span>
+</div>
+</div>
+<!-- Slider 3: Passer Pressure Level -->
+<div class="space-y-space-xs bg-surface-container-lowest p-space-sm rounded">
+<div class="flex justify-between items-center">
+<label class="font-label-code-sm text-label-code-sm uppercase text-on-surface-variant tracking-wider font-semibold">
+                Opponent Passer Pressure (Mac Allister)
+              </label>
+<span class="font-label-code-md text-label-code-md text-primary font-bold px-space-xs py-space-xxs rounded bg-primary/10">High Press (Odegaard)</span>
+</div>
+<div class="grid grid-cols-3 gap-space-xs pt-space-xxs">
+<button class="py-space-xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-on-surface-variant hover:bg-surface-bright">Passive</button>
+<button class="py-space-xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-on-surface-variant hover:bg-surface-bright">Shadow Only</button>
+<button class="py-space-xs rounded bg-primary-container text-on-primary-container font-label-code-sm text-label-code-sm font-bold">High Harass</button>
+</div>
+</div>
+</div>
+<button class="w-full py-space-sm rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-code-md text-label-code-md tracking-wider uppercase font-bold transition-all flex items-center justify-center gap-space-xs" id="re-compute-btn">
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+<span>Re-Compute Causal Graph</span>
+</button>
+</div>
+<!-- Monte Carlo Simulation Density Card -->
+<div class="bg-surface-container-low rounded p-space-md space-y-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">equalizer</span>
+<span class="font-headline-md text-headline-md text-on-surface">MONTE CARLO PROJECTIONS</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-primary font-bold">n = 500 ITERATIONS</span>
+</div>
+<!-- SVG Distribution Bar Visualizer -->
+<div class="space-y-space-sm bg-surface-container-lowest p-space-md rounded">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Outcome Trajectory Segments</span>
+<span class="text-primary font-label-code-sm text-label-code-sm font-bold">P(Success) = 97.6%</span>
+</div>
+<!-- Multi-segment progress bar -->
+<div class="w-full h-4 bg-surface-variant rounded flex overflow-hidden">
+<div class="h-full bg-primary flex items-center justify-center" style="width: 88.4%;" title="Arsenal Possession Regained (88.4%)"></div>
+<div class="h-full bg-secondary flex items-center justify-center" style="width: 9.2%;" title="Tactical Foul / Out of Bounds (9.2%)"></div>
+<div class="h-full bg-error flex items-center justify-center" style="width: 2.4%;" title="Residual Conceded Shot (2.4%)"></div>
+</div>
+<!-- Legend Grid -->
+<div class="grid grid-cols-3 gap-space-xs pt-space-xs text-label-code-sm font-label-code-sm">
+<div class="flex items-center gap-space-xxs">
+<span class="w-2 h-2 rounded bg-primary"></span>
+<span class="text-on-surface truncate">88.4% Regained</span>
+</div>
+<div class="flex items-center gap-space-xxs">
+<span class="w-2 h-2 rounded bg-secondary"></span>
+<span class="text-on-surface truncate">9.2% Tactical Stop</span>
+</div>
+<div class="flex items-center gap-space-xxs">
+<span class="w-2 h-2 rounded bg-error"></span>
+<span class="text-on-surface truncate">2.4% Conceded</span>
+</div>
+</div>
+</div>
+<!-- Monte Carlo Distribution Histogram Visualizer (Inline SVG) -->
+<div class="bg-surface-container-lowest p-space-sm rounded">
+<div class="flex justify-between items-center mb-space-xs text-label-code-sm font-label-code-sm text-on-surface-variant">
+<span>xG Distribution Across 500 Runs</span>
+<span class="text-primary">E[xG] = 0.038</span>
+</div>
+<svg class="w-full h-20 text-on-surface" fill="none" viewbox="0 0 300 70">
+<!-- Histogram Bins -->
+<rect fill="#16e0a6" height="52" rx="1" width="16" x="10" y="8"></rect>
+<rect fill="#16e0a6" height="46" rx="1" width="16" x="30" y="14"></rect>
+<rect fill="#16e0a6" height="36" rx="1" width="16" x="50" y="24"></rect>
+<rect fill="#16e0a6" height="18" rx="1" width="16" x="70" y="42"></rect>
+<rect fill="#16e0a6" height="8" rx="1" width="16" x="90" y="52"></rect>
+<rect fill="#16e0a6" height="4" rx="1" width="16" x="110" y="56"></rect>
+<rect fill="#a0caff" height="2" rx="1" width="16" x="130" y="58"></rect>
+<rect fill="#a0caff" height="3" rx="1" width="16" x="150" y="57"></rect>
+<rect fill="#a0caff" height="2" rx="1" width="16" x="170" y="58"></rect>
+<rect fill="#ffb4ab" height="1" rx="1" width="16" x="190" y="59"></rect>
+<rect fill="#ffb4ab" height="1" rx="1" width="16" x="210" y="59"></rect>
+<rect fill="#ffb4ab" height="1" rx="1" width="16" x="230" y="59"></rect>
+<rect fill="#ffb4ab" height="0.5" rx="1" width="16" x="250" y="59.5"></rect>
+<rect fill="#ffb4ab" height="0.5" rx="1" width="16" x="270" y="59.5"></rect>
+<!-- Threshold Line (Reality baseline = 0.42) -->
+<line stroke="#ff5c7c" stroke-dasharray="2 2" stroke-width="1.5" x1="240" x2="240" y1="2" y2="60"></line>
+<text fill="#ff5c7c" font-family="JetBrains Mono" font-size="8" x="242" y="12">OBSERVED (0.42)</text>
+<!-- Baseline axis -->
+<line stroke="#3b4a42" stroke-width="1" x1="5" x2="295" y1="62" y2="62"></line>
+</svg>
+</div>
+<!-- Pearl Causal Do-Calculus Mathematical Proof -->
+<div class="p-space-sm bg-surface-container-lowest rounded space-y-space-xxs">
+<div class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-wide font-bold">
+            Pearl Do-Calculus Validation
+          </div>
+<div class="font-label-code-md text-label-code-md text-on-surface bg-surface-container-high/70 p-space-xs rounded">
+            P(Goal | do(Hold 18m)) = <span class="text-primary font-bold">0.038</span>
+</div>
+<div class="flex items-center justify-between text-label-code-sm font-label-code-sm text-on-surface-variant pt-space-xxs">
+<span>SCM Backdoor Invariant Satisfied:</span>
+<span class="text-primary font-bold">Z = {White, Rice, Speed}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Multi-Track Dynamic Scrubbing Timeline -->
+<div class="bg-surface-container-low rounded p-space-md space-y-space-md shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<!-- Play / Pause & Frame Controls -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest p-space-xxs rounded">
+<button class="p-space-xs rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" id="timeline-step-back">
+<span class="material-symbols-outlined text-[18px]">skip_previous</span>
+</button>
+<button class="px-space-md py-space-xs rounded bg-primary text-on-primary hover:bg-primary-fixed font-bold flex items-center gap-space-xs" id="timeline-play-pause">
+<span class="material-symbols-outlined text-[18px]" id="play-icon">play_arrow</span>
+<span class="font-label-code-sm text-label-code-sm uppercase tracking-wider" id="play-label">Play</span>
+</button>
+<button class="p-space-xs rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" id="timeline-step-forward">
+<span class="material-symbols-outlined text-[18px]">skip_next</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-code-lg text-label-code-lg text-primary font-bold" id="clock-display">59:55.24</span>
+<span class="text-on-surface-variant font-label-code-sm text-label-code-sm">FRAME #3595</span>
+<span class="px-space-xs py-space-xxs rounded bg-surface-container-high text-on-surface font-label-code-sm text-label-code-sm">Δt: 0.00s</span>
+</div>
+</div>
+<!-- Delta Inspector Badges -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs text-body-sm font-body-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="text-on-surface-variant">Observed Trajectory</span>
+</div>
+<div class="flex items-center gap-space-xs text-body-sm font-body-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-on-surface">Simulated Counterfactual</span>
+</div>
+<div class="flex items-center gap-space-xs text-body-sm font-body-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="text-on-surface-variant">Causal Fork Node</span>
+</div>
+</div>
+</div>
+<!-- Multi-Track Scrub Rail Container -->
+<div class="space-y-space-xs bg-surface-container-lowest p-space-md rounded">
+<!-- Track 1: Observed Event Flags -->
+<div class="relative w-full h-7 bg-surface-container flex items-center rounded px-space-xs">
+<span class="absolute left-2 font-label-code-sm text-label-code-sm uppercase text-on-surface-variant font-semibold">Track 1 · Observed</span>
+<!-- Event Markers -->
+<div class="absolute left-[38%] flex items-center gap-space-xxs px-space-xs py-space-xxs rounded bg-surface-variant text-on-surface-variant font-label-code-sm text-label-code-sm">
+<span>Mac Allister Turn</span>
+</div>
+<div class="absolute left-[62%] flex items-center gap-space-xxs px-space-xs py-space-xxs rounded bg-error/20 text-error font-label-code-sm text-label-code-sm font-bold">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+<span>Saliba Step Forward (+3.8m)</span>
+</div>
+<div class="absolute left-[84%] flex items-center gap-space-xxs px-space-xs py-space-xxs rounded bg-error-container text-on-error-container font-label-code-sm text-label-code-sm font-bold">
+<span>Núñez Shot (0.42 xG)</span>
+</div>
+</div>
+<!-- Track 2: Simulated Counterfactual Path -->
+<div class="relative w-full h-7 bg-surface-container flex items-center rounded px-space-xs">
+<span class="absolute left-2 font-label-code-sm text-label-code-sm uppercase text-primary font-semibold">Track 2 · CF Sim do(18m)</span>
+<!-- Simulation Intervention Marker -->
+<div class="absolute left-[62%] flex items-center gap-space-xxs px-space-xs py-space-xxs rounded bg-primary text-on-primary font-label-code-sm text-label-code-sm font-bold">
+<span class="material-symbols-outlined text-[12px]">alt_route</span>
+<span>Intervention: Hold Flat 18.0m</span>
+</div>
+<div class="absolute left-[80%] flex items-center gap-space-xxs px-space-xs py-space-xxs rounded bg-primary-container/30 text-primary font-label-code-sm text-label-code-sm font-bold">
+<span>Rice Tackle Intercept</span>
+</div>
+</div>
+<!-- Main Scrub Slider Bar -->
+<div class="relative w-full pt-space-xs">
+<input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-[#16e0a6]" id="timeline-scrubber" max="65" min="50" step="0.05" type="range" value="59.92"/>
+<div class="flex justify-between font-label-code-sm text-label-code-sm text-on-surface-variant pt-space-xxs">
+<span>59:50.00</span>
+<span>59:52.50</span>
+<span class="text-primary font-bold">59:55.24 (Intervention Node)</span>
+<span>59:57.50</span>
+<span>60:00.00</span>
+<span>60:05.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Behaviors -->
+<script>
+  (function initCounterfactualEngine() {
+    const depthSlider = document.getElementById('param-depth');
+    const depthVal = document.getElementById('depth-val');
+    const riceSlider = document.getElementById('param-rice');
+    const riceVal = document.getElementById('rice-val');
+    const runMcBtn = document.getElementById('run-mc-btn');
+    const reComputeBtn = document.getElementById('re-compute-btn');
+    const playPauseBtn = document.getElementById('timeline-play-pause');
+    const playIcon = document.getElementById('play-icon');
+    const playLabel = document.getElementById('play-label');
+    const scrubber = document.getElementById('timeline-scrubber');
+    const clockDisplay = document.getElementById('clock-display');
+
+    let isPlaying = false;
+    let timerId = null;
+
+    if (depthSlider && depthVal) {
+      depthSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value).toFixed(1);
+        depthVal.textContent = val + 'm (' + (val === '18.0' ? 'Optimal Held' : (val > 18.0 ? 'Extended' : 'Retracted')) + ')';
+      });
+    }
+
+    if (riceSlider && riceVal) {
+      riceSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value).toFixed(1);
+        const prefix = val > 0 ? '+' : '';
+        riceVal.textContent = prefix + val + 's ' + (val < 0 ? '(Accelerated)' : '(Delayed)');
+      });
+    }
+
+    if (playPauseBtn && playIcon && playLabel) {
+      playPauseBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          playIcon.textContent = 'pause';
+          playLabel.textContent = 'Pause';
+          timerId = setInterval(() => {
+            let current = parseFloat(scrubber.value);
+            if (current >= 65.0) {
+              current = 50.0;
+            } else {
+              current += 0.05;
+            }
+            scrubber.value = current.toFixed(2);
+            updateClock(current);
+          }, 100);
+        } else {
+          playIcon.textContent = 'play_arrow';
+          playLabel.textContent = 'Play';
+          clearInterval(timerId);
+        }
+      });
+    }
+
+    if (scrubber) {
+      scrubber.addEventListener('input', (e) => {
+        updateClock(parseFloat(e.target.value));
+      });
+    }
+
+    function updateClock(val) {
+      if (!clockDisplay) return;
+      const min = Math.floor(val);
+      const sec = Math.floor((val - min) * 60);
+      const ms = Math.floor(((val - min) * 60 - sec) * 100);
+      clockDisplay.textContent = `${min}:${sec < 10 ? '0' : ''}${sec}.${ms < 10 ? '0' : ''}${ms}`;
+    }
+
+    if (runMcBtn) {
+      runMcBtn.addEventListener('click', () => {
+        const originalText = runMcBtn.innerHTML;
+        runMcBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Running 500 Sims...</span>';
+        setTimeout(() => {
+          runMcBtn.innerHTML = originalText;
+        }, 900);
+      });
+    }
+
+    if (reComputeBtn) {
+      reComputeBtn.addEventListener('click', () => {
+        reComputeBtn.classList.add('opacity-75');
+        setTimeout(() => {
+          reComputeBtn.classList.remove('opacity-75');
+        }, 400);
+      });
+    }
+  })();
+</script></main></div></body></html>

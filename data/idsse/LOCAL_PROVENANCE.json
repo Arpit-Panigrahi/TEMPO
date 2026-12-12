@@ -1,0 +1,29 @@
+{
+  "ticket": "V2-001B-R1",
+  "match_id": "DFL-MAT-J03WMX",
+  "location_note": "Owner uploaded the 3 XMLs into repo root rather than data/idsse/; preserved in place without moving or modifying.",
+  "license": "CC BY 4.0 (DFL authorization via Bassek et al., Scientific Data 2025)",
+  "files": [
+    {
+      "filename": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "local_path": "C:\\Users\\arpit\\Desktop\\fcie\\DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 11930,
+      "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9",
+      "source_provenance": "owner-supplied local upload (repo root); official Figshare checksum unverified"
+    },
+    {
+      "filename": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "local_path": "C:\\Users\\arpit\\Desktop\\fcie\\DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 776578,
+      "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00",
+      "source_provenance": "owner-supplied local upload (repo root); official Figshare checksum unverified"
+    },
+    {
+      "filename": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "local_path": "C:\\Users\\arpit\\Desktop\\fcie\\DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 418524833,
+      "sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49",
+      "source_provenance": "owner-supplied local upload (repo root); official Figshare checksum unverified"
+    }
+  ]
+}

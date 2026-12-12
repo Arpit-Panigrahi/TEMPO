@@ -1,0 +1,987 @@
+{
+  "server_url": "http://127.0.0.1:59747",
+  "server_pid": 51820,
+  "cold_loads_ms": {
+    "metrica_game_1": 18320.595,
+    "DFL-MAT-J03WMX": 73819.488
+  },
+  "catalog_ms": 3.013,
+  "server_memory_bytes": {
+    "rss": 541794304,
+    "peak_wset": 750100480
+  },
+  "parity": {
+    "metrica_game_1": {
+      "golden_checked": 11,
+      "max_xy_err_m": 0.0,
+      "max_z_err_m": 0.0,
+      "max_time_err_s": 0.0,
+      "saw_missing_ball": true,
+      "saw_ball_z": false,
+      "saw_in_play_vals": [],
+      "boundary_chunk_truncated": true,
+      "valid_jumps_verified": [
+        "row:2",
+        "row:3",
+        "row:4"
+      ],
+      "unresolved_checks": [
+        {
+          "event_id": "row:1",
+          "status_code": 409,
+          "jump_allowed": false
+        }
+      ],
+      "events_page_ms": 101.305,
+      "events_page_bytes": 10387
+    },
+    "DFL-MAT-J03WMX": {
+      "golden_checked": 10,
+      "max_xy_err_m": 0.0,
+      "max_z_err_m": 0.0,
+      "max_time_err_s": 0.0,
+      "saw_missing_ball": false,
+      "saw_ball_z": true,
+      "saw_in_play_vals": [
+        false,
+        true
+      ],
+      "boundary_chunk_truncated": true,
+      "valid_jumps_verified": [
+        "18226500000007",
+        "18226500000008",
+        "18226500000009"
+      ],
+      "unresolved_checks": [
+        {
+          "event_id": "18226500000006",
+          "status_code": 409,
+          "anchor_status": "unsynchronized",
+          "semantic_status": "unresolved"
+        },
+        {
+          "event_id": "18226500001357",
+          "status_code": 409,
+          "anchor_status": "aligned_within_tolerance",
+          "semantic_status": "unresolved"
+        }
+      ],
+      "events_page_ms": 68.1,
+      "events_page_bytes": 12564
+    }
+  },
+  "performance": {
+    "metrica_game_1": {
+      "single_frame_100": {
+        "count": 100,
+        "min_ms": 2.483,
+        "p50_ms": 15.403,
+        "p95_ms": 24.22,
+        "max_ms": 30.456,
+        "mean_bytes": 6182
+      },
+      "chunk_100x20": {
+        "count": 20,
+        "min_ms": 20.956,
+        "p50_ms": 33.757,
+        "p95_ms": 49.261,
+        "max_ms": 59.312,
+        "mean_bytes": 585061
+      },
+      "seek_ms": 16.617,
+      "seek_status": "exact"
+    },
+    "DFL-MAT-J03WMX": {
+      "single_frame_100": {
+        "count": 100,
+        "min_ms": 1.597,
+        "p50_ms": 12.469,
+        "p95_ms": 20.737,
+        "max_ms": 26.129,
+        "mean_bytes": 7810
+      },
+      "chunk_100x20": {
+        "count": 20,
+        "min_ms": 16.979,
+        "p50_ms": 34.088,
+        "p95_ms": 117.029,
+        "max_ms": 147.747,
+        "mean_bytes": 745188
+      },
+      "seek_ms": 131.213,
+      "seek_status": "exact"
+    }
+  },
+  "targets_check": {
+    "metrica_frame_p95_lt_100ms": true,
+    "idsse_frame_p95_lt_100ms": true,
+    "metrica_chunk_p95_lt_500ms": true,
+    "idsse_chunk_p95_lt_500ms": true,
+    "peak_wset_le_1_5_gib": true
+  },
+  "samples": {
+    "health": {
+      "status": "ok",
+      "api_version": "v2-001c.1",
+      "contract_version": "v2-001b.1",
+      "catalog_count": 2,
+      "max_resident": 2,
+      "resident_matches": [],
+      "states": {
+        "metrica_game_1": "not_loaded",
+        "DFL-MAT-J03WMX": "not_loaded"
+      }
+    },
+    "catalog": {
+      "api_version": "v2-001c.1",
+      "contract_version": "v2-001b.1",
+      "matches": [
+        {
+          "match_id": "metrica_game_1",
+          "provider": "metrica",
+          "display_name": "Metrica Sample Game 1",
+          "match_date": null,
+          "competition": "Metrica Open Sample",
+          "availability": "not_loaded",
+          "error": null,
+          "validation_status": "validated_v2_001a_r1_and_v2_001b_r1",
+          "official_checksum_verified": false,
+          "pitch_provenance": "assumed_105x68_m",
+          "capabilities": {
+            "ball_z_m": false,
+            "ball_in_play": false,
+            "attack_direction": "unknown",
+            "roster_membership": "unknown",
+            "past_only_velocity": true,
+            "event_linkage": "frame_keyed"
+          },
+          "source_sha256": null,
+          "contract_version": "v2-001b.1"
+        },
+        {
+          "match_id": "DFL-MAT-J03WMX",
+          "provider": "idsse",
+          "display_name": "1. FC K\u00f6ln vs FC Bayern M\u00fcnchen",
+          "match_date": "2023-05-27",
+          "competition": "Bundesliga 2022/2023 (MD 34)",
+          "availability": "not_loaded",
+          "error": null,
+          "validation_status": "validated_v2_001b_r1",
+          "official_checksum_verified": false,
+          "pitch_provenance": "provider_documented_105x68_m",
+          "capabilities": {
+            "ball_z_m": true,
+            "ball_in_play": true,
+            "attack_direction": "unknown",
+            "roster_membership": "unknown",
+            "past_only_velocity": true,
+            "event_linkage": "iso8601_time_aligned_20ms"
+          },
+          "source_sha256": null,
+          "contract_version": "v2-001b.1"
+        }
+      ]
+    },
+    "metrica_frame_sample": {
+      "index": 0,
+      "period": 1,
+      "source_frame_id": 1,
+      "source_timestamp_s": 0.04,
+      "period_elapsed_s": 0.0,
+      "provider": "metrica",
+      "match_id": "metrica_game_1",
+      "version": "v2-001b.1",
+      "pitch_dimensions_m": [
+        105.0,
+        68.0
+      ],
+      "attacking_direction": {
+        "home": "unknown",
+        "away": "unknown"
+      },
+      "direction_provenance": {
+        "home": {
+          "kind": "unknown",
+          "evidence": null
+        },
+        "away": {
+          "kind": "unknown",
+          "evidence": null
+        }
+      },
+      "pitch_provenance": {
+        "status": "assumed",
+        "source": "caller supplied dimensions; physical dimensions unverified"
+      },
+      "roster_status": "unknown",
+      "observed_player_count": 22,
+      "possession_team": null,
+      "players": {
+        "metrica:metrica_game_1:home:Player11": {
+          "xy_m": [
+            0.0861,
+            35.19816
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "11"
+        },
+        "metrica:metrica_game_1:home:Player1": {
+          "xy_m": [
+            34.2804,
+            23.58104
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "1"
+        },
+        "metrica:metrica_game_1:home:Player2": {
+          "xy_m": [
+            35.38605,
+            34.77316
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "2"
+        },
+        "metrica:metrica_game_1:home:Player3": {
+          "xy_m": [
+            32.473349999999996,
+            43.84028
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "3"
+        },
+        "metrica:metrica_game_1:home:Player4": {
+          "xy_m": [
+            33.74385,
+            53.54184
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "4"
+        },
+        "metrica:metrica_game_1:home:Player5": {
+          "xy_m": [
+            43.148700000000005,
+            18.63948
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "5"
+        },
+        "metrica:metrica_game_1:home:Player6": {
+          "xy_m": [
+            43.782900000000005,
+            35.46676
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "6"
+        },
+        "metrica:metrica_game_1:home:Player7": {
+          "xy_m": [
+            41.08125,
+            45.866
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "7"
+        },
+        "metrica:metrica_game_1:home:Player8": {
+          "xy_m": [
+            47.6574,
+            53.60168
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "8"
+        },
+        "metrica:metrica_game_1:home:Player9": {
+          "xy_m": [
+            55.33185,
+            42.17359999999999
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "9"
+        },
+        "metrica:metrica_game_1:home:Player10": {
+          "xy_m": [
+            58.00515,
+            38.577079999999995
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "10"
+        },
+        "metrica:metrica_game_1:home:Player12": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "12"
+        },
+        "metrica:metrica_game_1:home:Player13": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "13"
+        },
+        "metrica:metrica_game_1:home:Player14": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "14"
+        },
+        "metrica:metrica_game_1:away:Player25": {
+          "xy_m": [
+            95.03444999999999,
+            35.72584
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "25"
+        },
+        "metrica:metrica_game_1:away:Player15": {
+          "xy_m": [
+            61.31265,
+            53.860079999999996
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "15"
+        },
+        "metrica:metrica_game_1:away:Player16": {
+          "xy_m": [
+            71.0409,
+            36.2372
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "16"
+        },
+        "metrica:metrica_game_1:away:Player17": {
+          "xy_m": [
+            70.6755,
+            15.996319999999997
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "17"
+        },
+        "metrica:metrica_game_1:away:Player18": {
+          "xy_m": [
+            42.82215,
+            26.163000000000004
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "18"
+        },
+        "metrica:metrica_game_1:away:Player19": {
+          "xy_m": [
+            47.7456,
+            41.67788
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "19"
+        },
+        "metrica:metrica_game_1:away:Player20": {
+          "xy_m": [
+            58.757999999999996,
+            21.913000000000004
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "20"
+        },
+        "metrica:metrica_game_1:away:Player21": {
+          "xy_m": [
+            58.00515,
+            38.577079999999995
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "21"
+        },
+        "metrica:metrica_game_1:away:Player22": {
+          "xy_m": [
+            52.57035,
+            3.8610400000000027
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "22"
+        },
+        "metrica:metrica_game_1:away:Player23": {
+          "xy_m": [
+            45.877649999999996,
+            64.59864
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "23"
+        },
+        "metrica:metrica_game_1:away:Player24": {
+          "xy_m": [
+            39.72465,
+            49.37956
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "24"
+        },
+        "metrica:metrica_game_1:away:Player26": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "26"
+        },
+        "metrica:metrica_game_1:away:Player27": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "27"
+        },
+        "metrica:metrica_game_1:away:Player28": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "28"
+        }
+      },
+      "ball": {
+        "xy_m": [
+          47.7456,
+          41.67788
+        ],
+        "velocity_mps": null,
+        "observed": true,
+        "z_m": null,
+        "source": "metrica"
+      },
+      "event_ids": [
+        "row:1",
+        "row:2"
+      ],
+      "quality_flags": {
+        "missing_team_rows": {
+          "home": false,
+          "away": false
+        },
+        "ball_conflict": false,
+        "ball_in_play": null
+      },
+      "provenance": {
+        "source_convention": "normalized_top_left",
+        "transform_version": "v2-001b.1",
+        "velocity_method": "backward_difference_consecutive_max_gap_0.25s_unclipped"
+      }
+    },
+    "idsse_frame_sample": {
+      "index": 0,
+      "period": 1,
+      "source_frame_id": 10000,
+      "source_timestamp_s": 0.0,
+      "period_elapsed_s": 0.0,
+      "provider": "idsse",
+      "match_id": "DFL-MAT-J03WMX",
+      "version": "v2-001b.1",
+      "pitch_dimensions_m": [
+        105.0,
+        68.0
+      ],
+      "attacking_direction": {
+        "home": "unknown",
+        "away": "unknown"
+      },
+      "direction_provenance": {
+        "home": {
+          "kind": "unknown",
+          "evidence": null
+        },
+        "away": {
+          "kind": "unknown",
+          "evidence": null
+        }
+      },
+      "pitch_provenance": {
+        "status": "provider_documented",
+        "source": "DFL_02_01_matchinformation Environment/@PitchX,@PitchY"
+      },
+      "roster_status": "unknown",
+      "observed_player_count": 22,
+      "possession_team": null,
+      "players": {
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX": {
+          "xy_m": [
+            59.4,
+            39.12
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "11"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0000M0": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "1"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-00012X": {
+          "xy_m": [
+            65.58,
+            20.29
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "14"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-000270": {
+          "xy_m": [
+            50.38,
+            26.91
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "27"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0002HE": {
+          "xy_m": [
+            99.87,
+            34.25
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "20"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0002BO": {
+          "xy_m": [
+            69.76,
+            54.85
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "2"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027V2": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "17"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027B6": {
+          "xy_m": [
+            72.66,
+            41.08
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "4"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0026ZI": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "3"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0028BD": {
+          "xy_m": [
+            52.94,
+            18.43
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "37"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002GBW": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "25"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002G89": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "29"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002G4A": {
+          "xy_m": [
+            62.89,
+            30.61
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "28"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002GLJ": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "19"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01BGM": {
+          "xy_m": [
+            53.9,
+            47.05
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "7"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002G0R": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "15"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01D1W": {
+          "xy_m": [
+            71.34,
+            29.509999999999998
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "24"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01DVC": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "8"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002GKO": {
+          "xy_m": [
+            63.87,
+            39.18
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "6"
+        },
+        "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01LJ2": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "47"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002DR": {
+          "xy_m": [
+            5.770000000000003,
+            34.18
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "27"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000LT": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "26"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000RP": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "13"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA": {
+          "xy_m": [
+            50.97,
+            46.68
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "25"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J00USE": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "23"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-000191": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "8"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J0117H": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "17"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G6": {
+          "xy_m": [
+            53.28,
+            33.46
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "7"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5": {
+          "xy_m": [
+            43.41,
+            32.04
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "6"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0026PM": {
+          "xy_m": [
+            52.92,
+            67.22
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "11"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU": {
+          "xy_m": [
+            52.61,
+            12.129999999999999
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "10"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J015S4": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "22"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027KL": {
+          "xy_m": [
+            36.45,
+            35.04
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "2"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G0": {
+          "xy_m": [
+            39.7,
+            15.149999999999999
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "5"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J017RE": {
+          "xy_m": [
+            31.73,
+            43.07
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "4"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01APO": {
+          "xy_m": [
+            38.7,
+            59.72
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "40"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01B8N": {
+          "xy_m": [
+            53.02,
+            44.26
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "38"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-002GIC": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "44"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-002GCR": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "42"
+        },
+        "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01N65": {
+          "xy_m": null,
+          "velocity_mps": null,
+          "observed": false,
+          "team_id": "away",
+          "on_pitch": null,
+          "shirt_number": "39"
+        }
+      },
+      "ball": {
+        "xy_m": [
+          52.68,
+          33.83
+        ],
+        "velocity_mps": null,
+        "observed": true,
+        "z_m": 0.0,
+        "source": "idsse"
+      },
+      "event_ids": [],
+      "quality_flags": {
+        "missing_team_rows": {
+          "home": false,
+          "away": false
+        },
+        "ball_conflict": false,
+        "ball_in_play": true
+      },
+      "provenance": {
+        "source_convention": "dfl_center_origin_metres",
+        "transform_version": "v2-001b.1",
+        "velocity_method": "backward_difference_consecutive_max_gap_0.25s_unclipped"
+      }
+    }
+  }
+}

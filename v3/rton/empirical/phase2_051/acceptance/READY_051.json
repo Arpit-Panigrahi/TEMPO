@@ -1,0 +1,101 @@
+{
+  "agents_md_sha256": "8d39c1fc1468598954bff7b0cad5c0e985d9fa1b2b5b66d94d363f59db99634b",
+  "api": {
+    "delivery": "DELIVERY_PHASE2_051.md",
+    "gate": "Phase2_GATE_051.json",
+    "marker_verifier": "proposal_051.verify_marker",
+    "proposal_verifier": "proposal_051.approve_request",
+    "selection_audit": "proposal_051.verify_selection"
+  },
+  "blocked_reason": "UNEXPECTED_TRACKING_LAYOUT",
+  "dependency_markers": {
+    "governance": "7818831d266be586ec1d390f08ab12a26b4a2b9c2fcede62027a09cc5c3e0027",
+    "pilot": "85d9c7bf24ea2bfbcdb06e7f26989e20b9a3e13839e797b9633b58e95408b6e2",
+    "source": "a407a0d7a80031ce4953d8bf911f9c7e6127c6d8e52244cb9862f69f558209c7"
+  },
+  "files_sha256": {
+    "DELIVERY_PHASE2_051.md": "6e473e73b4d4b00b084e82129b109d289a8c567c1403411dbbe4802921c2c4d6",
+    "PREREGISTRATION_051.md": "7d25992d16d290fb56cf123e1f766a6200f0536d940fe77ff0f6d61af1ba1c8a",
+    "Phase2_GATE_051.json": "9b188a3c5e1a52c1311b483acfb6dce1c93f7e8e096765c8d5f56bf8fb4ae56c",
+    "coverage_051.json": "218cb53b2b6c99995461650474bd3a0c8360778033bbd9fcee65474e2f96b79f",
+    "coverage_final_051.json": "96461a055dc42b40d05dc96d49ce17984728dee432badc768f04dfe796580408",
+    "delta_green_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "delta_green_051.txt": "a4bf840cacfa68a101461cd979a6b42f7eb1e277abcc05a54d45250b0e7dd868",
+    "delta_red_051.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "delta_red_051.txt": "a2a3eff2791187dc39fdb02c09b7afafa73557194349de65f2931bbdc2c51ac3",
+    "governance_verification_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "governance_verification_051.json": "fc4e53a9adb20fd3868708af1c5227b035307f83af130d8694243ad1e3f9f603",
+    "green_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "green_051.txt": "ad26dfd01506cadb4a033d40870fdd4a0a9e5affd65b91cdb9555a9881b938c2",
+    "path_green_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "path_green_051.txt": "a46b5a33277ca37b10ccefe0ad47cf44c507835b8f5ae096f16373c94c9dc9e4",
+    "path_red_051.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "path_red_051.txt": "7595405b3afdf49e1ef855034b6009ae3f1ee27809c2f175c3a71f58b6607a6b",
+    "pilot_verification_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "pilot_verification_051.json": "c7d7139e3e625b9b43e7c5e040481bc3300c4f63685a9bdb79a30d0f4d1758bc",
+    "preservation_after_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "preservation_after_051.json": "b9c6ce0c8f8f784db9cdd949596ce8d8d43554f65d56ce48a0b087f7108a452d",
+    "preservation_before_051.json": "b9c6ce0c8f8f784db9cdd949596ce8d8d43554f65d56ce48a0b087f7108a452d",
+    "preservation_verification_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "preservation_verification_051.json": "0259d3a6d58a073ebb30dc04b90a11e8dbb7cb88a075b7b6876fc35963598597",
+    "prior_seals_051.json": "45386ba8336d844edc4a27078456056ee67906ae97ddf0b985f558d25e018096",
+    "proposal_051.py": "5ba4bdece1ec39585590a0b93d16193dac23c9a950c3a0db5f05ff86ca412a68",
+    "red_051.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "red_051.txt": "77d0f5e289c228cc9f4094e7ed7cd1e8892c2aa5f4160a8101367f71c8356871",
+    "request_green_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "request_green_051.txt": "4463b96aac2863abea52f0d3b16c1850fc9dc2055af511c57aab00c5f9ba5ee0",
+    "request_red_051.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "request_red_051.txt": "90fcf683904dcbd077f8d22b7ebcb2f66153d9e62efb11cfba198e86702529a6",
+    "source_verification_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "source_verification_051.json": "1664ae099b81d44ec2975e8b74956d6f6ae495120dd062872c10b10c8c21f8c8",
+    "test_proposal_051.py": "0590a004fa1bb474973f45572a1346f484173f2f7613df88b2698080e7c6247f",
+    "trace_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "trace_051.txt": "1699329e3f406d1c7e45ac9d78df22125272ecb3bbe343f8b82f064518a9a7c9",
+    "trace_final_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "trace_final_051.txt": "d41503cbbfc77fcd8bdaaf9a87fa954b0278f4faeac25b3c5de14454bea39af8"
+  },
+  "no_writes_after_marker": true,
+  "phase1_formal_status": "PASS",
+  "real_pilot_status": "BLOCKED",
+  "schema_version": "rton.empirical.acceptance_ready.v051",
+  "status": "BLOCKED",
+  "tests": {
+    "A": {
+      "exits": {
+        "canary_051.exit": 0,
+        "direct_051.exit": 0,
+        "final_trace_051.exit": 0,
+        "integration_051.exit": 1,
+        "pre_index_051.exit": 0,
+        "publish_direct_051.exit": 2,
+        "publish_trace_051.exit": 2,
+        "red_051.exit": 2,
+        "sealed_direct_051.exit": 1,
+        "sealed_trace_051.exit": 1,
+        "trace_051.exit": 0,
+        "verified_direct_051.exit": 0,
+        "verified_trace_051.exit": 0
+      },
+      "line_coverage_percent": 85.97449908925319,
+      "passed": {
+        "direct": 26,
+        "traced": 26
+      }
+    },
+    "C": {
+      "coverage_exit": 0,
+      "coverage_percent": 85.54572271386431,
+      "evidence": "coverage_sealed.txt",
+      "pytest_exit": 0,
+      "pytest_passed": 9,
+      "synthetic_evidence": "SYNTHETIC_EVIDENCE_051.json",
+      "worker_traces": 3
+    },
+    "D": {
+      "direct_exit": 0,
+      "line_coverage_percent": 92.5,
+      "passed": 12,
+      "traced_exit": 0
+    }
+  }
+}

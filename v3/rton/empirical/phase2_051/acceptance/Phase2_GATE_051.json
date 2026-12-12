@@ -1,0 +1,134 @@
+{
+  "agents_md_sha256": "8d39c1fc1468598954bff7b0cad5c0e985d9fa1b2b5b66d94d363f59db99634b",
+  "attribution": {
+    "article_doi": "10.1038/s41597-025-04505-y",
+    "authors": "Bassek, Rein, Weber and Memmert (2025)",
+    "dataset_doi": "10.6084/m9.figshare.28196177",
+    "license": "CC BY 4.0",
+    "tracking_credit": "DFL / Sportec Solutions AG"
+  },
+  "claims": {
+    "actual_tracking_tactical_or_forecast_result": "unavailable",
+    "phase1_preservation_and_bounded_index_failure": "observed",
+    "real_possession_unchosen_success_calibration_superiority_causality_generalization": "unestablished"
+  },
+  "delivery": "DELIVERY_PHASE2_051.md",
+  "dependency_markers": {
+    "governance": "7818831d266be586ec1d390f08ab12a26b4a2b9c2fcede62027a09cc5c3e0027",
+    "pilot": "85d9c7bf24ea2bfbcdb06e7f26989e20b9a3e13839e797b9633b58e95408b6e2",
+    "source": "a407a0d7a80031ce4953d8bf911f9c7e6127c6d8e52244cb9862f69f558209c7"
+  },
+  "evidence_gaps": [
+    "UNEXPECTED_TRACKING_LAYOUT at parser offset 332 with one 65536-byte read",
+    "No verified full local digest, complete semantic checks, released index or physical window isolation",
+    "R09 BL-2 publisher evidence or an authorized local-fingerprint policy resolution is outstanding"
+  ],
+  "full_local_tracking_sha256_verified": false,
+  "gates": {
+    "governance_scope": "PASS_ONE_INDEX_PASS",
+    "per_proposal_real_admission": "UNRUN",
+    "phase1_formal_051": "PASS",
+    "phase1_technical_043": "PASS",
+    "pilot_runner": "PASS_SYNTHETIC_READINESS",
+    "preservation": "PASS",
+    "real_empirical_acceptance": "BLOCKED",
+    "real_matched_tactics": "UNRUN",
+    "real_posthoc": "UNRUN",
+    "real_selection": "UNRUN",
+    "source_admission": "BLOCKED",
+    "source_index": "BLOCKED_UNEXPECTED_TRACKING_LAYOUT"
+  },
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "independent_payload_io": {
+    "derived_hash_only_bytes": 12288,
+    "future_reads": 0,
+    "prefix_reads": 0,
+    "rank_metadata_scans": 0,
+    "raw_opens": 0
+  },
+  "index_manifest_sha256": null,
+  "match_id": "DFL-MAT-J03WMX",
+  "next_action": "Verify the event-free XML envelope and allowed non-frame structure against retained schema evidence and test the exact grammar on a fixture. Obtain fresh explicit authority for a bounded tracking pass and resolve R09 BL-2 before real admission.",
+  "preregistration_sha256": "7d25992d16d290fb56cf123e1f766a6200f0536d940fe77ff0f6d61af1ba1c8a",
+  "publisher_checksum_verified": false,
+  "real_data_certified": false,
+  "real_denominators": {
+    "approved_proposals": 0,
+    "attempted_primary_anchors": 0,
+    "candidate_pool": null,
+    "complete_nonempty_anchors": 0,
+    "complete_primary_anchors": 0,
+    "eligibility_checks": 0,
+    "eligible_pool": null,
+    "paired_forecast_windows": 0,
+    "planned_primary_max": 10,
+    "primary_frozen": null,
+    "reserve_frozen": null,
+    "reserve_promotions": 0,
+    "retries": 0
+  },
+  "schema_version": "rton.empirical.phase2_gate.v051",
+  "source_admission_sha256": null,
+  "source_attempt": {
+    "events_read": 0,
+    "parser_offset": 332,
+    "reason": "UNEXPECTED_TRACKING_LAYOUT",
+    "source_bytes": 65536,
+    "source_opens": 1,
+    "status": "BLOCKED",
+    "stream_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822"
+  },
+  "source_job": {
+    "exit": 1,
+    "job": {
+      "active_processes": 0,
+      "peak_job_memory_bytes": 770932736,
+      "peak_process_memory_bytes": 769695744,
+      "total_processes": 2,
+      "total_terminated_processes": 0
+    },
+    "timed_out": false,
+    "wall_seconds": 0.529338699998334,
+    "worker_pid": 25328
+  },
+  "status": "BLOCKED",
+  "tests": {
+    "A": {
+      "exits": {
+        "canary_051.exit": 0,
+        "direct_051.exit": 0,
+        "final_trace_051.exit": 0,
+        "integration_051.exit": 1,
+        "pre_index_051.exit": 0,
+        "publish_direct_051.exit": 2,
+        "publish_trace_051.exit": 2,
+        "red_051.exit": 2,
+        "sealed_direct_051.exit": 1,
+        "sealed_trace_051.exit": 1,
+        "trace_051.exit": 0,
+        "verified_direct_051.exit": 0,
+        "verified_trace_051.exit": 0
+      },
+      "line_coverage_percent": 85.97449908925319,
+      "passed": {
+        "direct": 26,
+        "traced": 26
+      }
+    },
+    "C": {
+      "coverage_exit": 0,
+      "coverage_percent": 85.54572271386431,
+      "evidence": "coverage_sealed.txt",
+      "pytest_exit": 0,
+      "pytest_passed": 9,
+      "synthetic_evidence": "SYNTHETIC_EVIDENCE_051.json",
+      "worker_traces": 3
+    },
+    "D": {
+      "direct_exit": 0,
+      "line_coverage_percent": 92.5,
+      "passed": 12,
+      "traced_exit": 0
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "dependencies_post_sha256": {
+    "v3/rton/empirical/acceptance/provenance_039.py": "4b8b4cf5f4ff7314d53ca0dff8d9f108b2dcfb0e3dd300cf284e27760c9f12eb",
+    "v3/rton/empirical/eligibility/__init__.py": "5d1313b8a3c3d1a5af00dcba3bf1c42d3cec441d71c8c9f48ec27a15ea8a04b4",
+    "v3/rton/empirical/eligibility/backend.py": "2faf70c9ee0fb9d889f7bd35d8605e88041d7990f8a766ebddd5900633478924",
+    "v3/rton/empirical/eligibility/fixtures.py": "b9d68d910c648313fd4f666ef31ac899255fa464451a46e3cd72ede6bdd8c09b",
+    "v3/rton/empirical/eligibility/ledger.py": "c52e6486f7c830bd5f157f10455890a0dd288357c0862b916ba8bc042e7244c2",
+    "v3/rton/empirical/eligibility/rationals.py": "737ab98a016967c079b4c9349e24f62c3e8088329eb845e37ccafaa0720dd37c",
+    "v3/rton/empirical/eligibility/reader.py": "498237e7b708cf8336ca5878689497efcbe11a80215f5a666a4684e9be6f7fb9",
+    "v3/rton/empirical/eligibility/schemas.py": "6d455d2c62d5cdf537d11291a211c595ff181cd1ddeaf53ff90d9e14eb8cb74f",
+    "v3/rton/empirical/eligibility/test_eligibility.py": "42463b8addbdc8c87d9722b5739ed8901d09aa22b184164619a26d6f40a325d6",
+    "v3/rton/empirical/scenarios/trajectories_039.py": "733b8c7a89ab2e79976bc9d6d60803113ed9f47d00d1c4065187f8cb198a8038",
+    "v3/rton/empirical/storage/__init__.py": "c6dc8893ce8e758d79903adf95d60573d9d3f8a5c2d42c2504b44fd6948f2de1",
+    "v3/rton/empirical/storage/backend.py": "cd83b282344b08b0f9449f82ad0ccce430a512903e6c5a7c125de61986195e3a",
+    "v3/rton/empirical/storage/errors.py": "d15c82f5ba0e54beac0fcd1e0c9f62ffb07dd2be0819509b50b5f9a412caceec",
+    "v3/rton/empirical/storage/fixtures.py": "30ae47189af8881bfc70123e7b233725804bf56f53c341bbcf16625fa13dc2d6",
+    "v3/rton/empirical/storage/io_tracker.py": "c61c809bf16a80887fa518ff3a04947f55119aa593ce484b9ee9738af09417b2",
+    "v3/rton/empirical/storage/npy_slice.py": "03f0b67987bf80919ce7c127bcc4edc76dfd02ed97112d58138910ec891f62a0",
+    "v3/rton/empirical/storage/sidecar_spec.py": "3402f06af2eaea45774e9a12409a7d7d491048e8b31965c732c843ed0bfeaf60",
+    "v3/rton/empirical/storage/test_storage.py": "07beab74d8225191e7f9439c242934883d61232bdd78d41de500c3916a187d1b",
+    "v3/rton/empirical/storage/zip_stored.py": "8e80843242f87ce6a38eee272b4214d5d1554b3070d700ce24ed1571a1738ec0",
+    "v3/rton/kinematics/quality.py": "707aff44dc007266902417bfc786a521430a99b6ae6066891e2483acfccb0dbf"
+  },
+  "dependencies_pre_sha256": {
+    "v3/rton/empirical/acceptance/provenance_039.py": "4b8b4cf5f4ff7314d53ca0dff8d9f108b2dcfb0e3dd300cf284e27760c9f12eb",
+    "v3/rton/empirical/eligibility/__init__.py": "5d1313b8a3c3d1a5af00dcba3bf1c42d3cec441d71c8c9f48ec27a15ea8a04b4",
+    "v3/rton/empirical/eligibility/backend.py": "2faf70c9ee0fb9d889f7bd35d8605e88041d7990f8a766ebddd5900633478924",
+    "v3/rton/empirical/eligibility/fixtures.py": "b9d68d910c648313fd4f666ef31ac899255fa464451a46e3cd72ede6bdd8c09b",
+    "v3/rton/empirical/eligibility/ledger.py": "c52e6486f7c830bd5f157f10455890a0dd288357c0862b916ba8bc042e7244c2",
+    "v3/rton/empirical/eligibility/rationals.py": "737ab98a016967c079b4c9349e24f62c3e8088329eb845e37ccafaa0720dd37c",
+    "v3/rton/empirical/eligibility/reader.py": "498237e7b708cf8336ca5878689497efcbe11a80215f5a666a4684e9be6f7fb9",
+    "v3/rton/empirical/eligibility/schemas.py": "6d455d2c62d5cdf537d11291a211c595ff181cd1ddeaf53ff90d9e14eb8cb74f",
+    "v3/rton/empirical/eligibility/test_eligibility.py": "42463b8addbdc8c87d9722b5739ed8901d09aa22b184164619a26d6f40a325d6",
+    "v3/rton/empirical/scenarios/trajectories_039.py": "733b8c7a89ab2e79976bc9d6d60803113ed9f47d00d1c4065187f8cb198a8038",
+    "v3/rton/empirical/storage/__init__.py": "c6dc8893ce8e758d79903adf95d60573d9d3f8a5c2d42c2504b44fd6948f2de1",
+    "v3/rton/empirical/storage/backend.py": "cd83b282344b08b0f9449f82ad0ccce430a512903e6c5a7c125de61986195e3a",
+    "v3/rton/empirical/storage/errors.py": "d15c82f5ba0e54beac0fcd1e0c9f62ffb07dd2be0819509b50b5f9a412caceec",
+    "v3/rton/empirical/storage/fixtures.py": "30ae47189af8881bfc70123e7b233725804bf56f53c341bbcf16625fa13dc2d6",
+    "v3/rton/empirical/storage/io_tracker.py": "c61c809bf16a80887fa518ff3a04947f55119aa593ce484b9ee9738af09417b2",
+    "v3/rton/empirical/storage/npy_slice.py": "03f0b67987bf80919ce7c127bcc4edc76dfd02ed97112d58138910ec891f62a0",
+    "v3/rton/empirical/storage/sidecar_spec.py": "3402f06af2eaea45774e9a12409a7d7d491048e8b31965c732c843ed0bfeaf60",
+    "v3/rton/empirical/storage/test_storage.py": "07beab74d8225191e7f9439c242934883d61232bdd78d41de500c3916a187d1b",
+    "v3/rton/empirical/storage/zip_stored.py": "8e80843242f87ce6a38eee272b4214d5d1554b3070d700ce24ed1571a1738ec0",
+    "v3/rton/kinematics/quality.py": "707aff44dc007266902417bfc786a521430a99b6ae6066891e2483acfccb0dbf"
+  },
+  "dependency_drift": false,
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "owned_files_sha256": {
+    "v3/rton/empirical/eligibility/npz_bridge_040.py": "592cdbfb2b69d7d0df38585aaffc9f62492a198b589ae0bdd6f5b2c9e0a2e76d",
+    "v3/rton/empirical/eligibility/npz_bridge_evidence_040/pytest_bridge_040.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "v3/rton/empirical/eligibility/npz_bridge_evidence_040/pytest_bridge_040.txt": "23817da2a869728ec21b8b17b2ccbc5321e5b23d8497b28647806e4178aa26d0",
+    "v3/rton/empirical/eligibility/npz_bridge_evidence_040/pytest_prior_regressions.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "v3/rton/empirical/eligibility/npz_bridge_evidence_040/pytest_prior_regressions.txt": "9c8a15ef0c63420966793667a8f852c20c42b0791b94bb61c4d0942e458f4e8f",
+    "v3/rton/empirical/eligibility/npz_bridge_evidence_040/sample_npz_prefix_handoff.json": "e95d918c27e488b2d246eca2a198aa9d7aca88e2e7bb5c3f24788aade36bf0ae",
+    "v3/rton/empirical/eligibility/npz_bridge_evidence_040/sample_npz_world_bundle.json": "7fdcd9f12d8b7a35032832a12299784b5da784239581b7cbf204b25d807d8441",
+    "v3/rton/empirical/eligibility/test_npz_bridge_040.py": "95f22aaaa9b2392b5b261370905a1d18aecf5d3183ad8f4ab1524dd505cc03a1"
+  },
+  "test_runs": {
+    "bridge_suite": {
+      "command": "PYTHONDONTWRITEBYTECODE=1; python -B -m pytest v3/rton/empirical/eligibility/test_npz_bridge_040.py -v -p no:cacheprovider --basetemp=v3/rton/empirical/eligibility/_tmp_npz_bridge_040",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 8
+    },
+    "prior_regressions": {
+      "command": "PYTHONDONTWRITEBYTECODE=1; python -B -m pytest v3/rton/empirical/eligibility/test_eligibility.py v3/rton/empirical/storage/test_storage.py v3/rton/empirical/scenarios/test_trajectories_039.py v3/rton/empirical/acceptance/test_provenance_039.py -v -p no:cacheprovider --basetemp=v3/rton/empirical/eligibility/_tmp_prior_reg",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 69
+    }
+  }
+}

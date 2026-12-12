@@ -1,0 +1,7 @@
+﻿# R20 independent V2 classification review
+
+The V2 provider and oracle both trim tracking TeamId and PersonId. A case-insensitive TeamId value of ball selects the ball channel. Otherwise the static PersonId map determines roster membership and supplies the player's team slot. A differing tracking TeamId is an audited roster mismatch and does not change assignment or end parsing. A PersonId absent from the static map is excluded under the V2 nonroster rule. Label an official only with affirmative evidence. Reconcile the exclusion count against the independent historical six FrameSets.
+
+Missing or malformed identities remain distinct from well-formed nonroster identities. A ball marker with a roster PersonId is a contradictory role and requires quarantine. Duplicate identities and ambiguous measurements require separate evidence, continued structural parsing where possible, and offline resolution from the same pass before any affected release. The Type fixture documents actual schema evidence and supplies no role predicate.
+
+The retained 056 static receipt, Job and offline map match their roster seal hashes. The roster seal matches the 056 source seal. The 055 Type fixture matches both its diagnostic and roster pins. The retained static receipt records a full historical digest match and the sanitized projection records 20 slots per team on a 105 by 68 metre pitch, with outcomes excluded.

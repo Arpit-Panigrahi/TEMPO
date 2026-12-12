@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\arpit\Desktop\fcie\v3\rton\empirical\phase2_052\source\launch_052.py", line 197, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\arpit\Desktop\fcie\v3\rton\empirical\phase2_052\source\launch_052.py", line 188, in main
+    return execute_worker(request)
+  File "C:\Users\arpit\Desktop\fcie\v3\rton\empirical\phase2_052\source\launch_052.py", line 109, in execute_worker
+    mode = request['mode']
+           ~~~~~~~^^^^^^^^
+KeyError: 'mode'

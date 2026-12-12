@@ -1,0 +1,2090 @@
+[
+  {
+    "path": "v3/rton/baselines/comparator.py",
+    "pre": "5406cf5ccf99a474d11c68603085dd745df7272796487b6bf25e195d11971ba4"
+  },
+  {
+    "path": "v3/rton/baselines/DELIVERY_032.md",
+    "pre": "84acad162d593c6c017ea7112726ad511530d1928b03c71697ad0a65a707672c"
+  },
+  {
+    "path": "v3/rton/baselines/green-final.txt",
+    "pre": "6ae7c6e7a07cf02b025e9e6fd98397c7b58bfda3a4b6b70ef1bbdd5aeabf2287"
+  },
+  {
+    "path": "v3/rton/baselines/green.txt",
+    "pre": "fb57b8199da4611122f9f8ccdc5131373d35eef3f3fa60117a578e9ebdcd7b17"
+  },
+  {
+    "path": "v3/rton/baselines/oracle_test_adapter.py",
+    "pre": "5be7fa8398db982d94dca02dccbe8514fc88876298e9ec3f40315d0b467a4dee"
+  },
+  {
+    "path": "v3/rton/baselines/postflight.json",
+    "pre": "7aef705249e455dc2ee12dcf7f08391d17d0b4007a7ca8d90bb18f37ed529f2a"
+  },
+  {
+    "path": "v3/rton/baselines/preflight.json",
+    "pre": "661d02845fbf4ea50319dda31dcb43f070f4cd261688e09fc6db5a0fcf7f8f8a"
+  },
+  {
+    "path": "v3/rton/baselines/pytest.ini",
+    "pre": "ff9eb9d650e8df0e425b0719f982bebd83d076441ed3c9afc91054e71038372e"
+  },
+  {
+    "path": "v3/rton/baselines/red.txt",
+    "pre": "03a26b968dc90162eea75f114d606aca5d764b1c04b0d7b07882b2617a81ad84"
+  },
+  {
+    "path": "v3/rton/baselines/test_comparator.py",
+    "pre": "8de42a3cca6b29cd966406da46a92c2bad8f70ec46f36d8ce227284b44f60aef"
+  },
+  {
+    "path": "v3/rton/baselines/test_comparator_initial.py.snapshot",
+    "pre": "03cb5860f1408f3607ed84e3bbbf5b335eb286be909e5e2e9b0c15217f1a03df"
+  },
+  {
+    "path": "v3/rton/baselines/verified.txt",
+    "pre": "1975d1eb46f3fe5772d93df2659c45bd4bce99b00bdd0bc529556ad8b94038b8"
+  },
+  {
+    "path": "v3\\rton\\physics\\DELIVERY.md",
+    "pre": "814e549cbd01f2344cf8f528f61ff51e91bb77f03f45f7ae676351e3174fe8f7",
+    "expected": "814e549cbd01f2344cf8f528f61ff51e91bb77f03f45f7ae676351e3174fe8f7",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\physics\\initial-head.txt",
+    "pre": "8f10b8613edb8b2d8357c8204862765a01fe3fb36ac6a7585176cfb8cce7e1dc",
+    "expected": "8f10b8613edb8b2d8357c8204862765a01fe3fb36ac6a7585176cfb8cce7e1dc",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\physics\\initial-status.txt",
+    "pre": "bc1ee71df7bdaad49c61351ec278feceaa10a2132112db774aa30ed2e7536064",
+    "expected": "bc1ee71df7bdaad49c61351ec278feceaa10a2132112db774aa30ed2e7536064",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\physics\\primitives.py",
+    "pre": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715",
+    "expected": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\physics\\pytest.ini",
+    "pre": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93",
+    "expected": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\physics\\SHA256.txt",
+    "pre": "4b6a232481a24e5246a8fb29e79fcb04005a997dd6d176de5a85969a0a16fc05",
+    "expected": "4b6a232481a24e5246a8fb29e79fcb04005a997dd6d176de5a85969a0a16fc05",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\physics\\test-output.txt",
+    "pre": "11c3de4978caac34378a9fa3dddbdf782ffde3a943a5661321196e0cb502a5ff",
+    "expected": "11c3de4978caac34378a9fa3dddbdf782ffde3a943a5661321196e0cb502a5ff",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\physics\\test_primitives.py",
+    "pre": "e0c2350592ce74b8852b43933d4fedd85b7b80eb30dbb83784b0a852296a1c39",
+    "expected": "e0c2350592ce74b8852b43933d4fedd85b7b80eb30dbb83784b0a852296a1c39",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\contract_v1_1.py",
+    "pre": "da0b6087e1a6ecf2ee7cad118e0cbf474b82df284a54bf52a60096e32786d104",
+    "expected": "da0b6087e1a6ecf2ee7cad118e0cbf474b82df284a54bf52a60096e32786d104",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\DELIVERY.md",
+    "pre": "7e3694e913cd0e38eb4dd6dd93fcef6178f44a24753a6922d174b1590cd95d1d",
+    "expected": "7e3694e913cd0e38eb4dd6dd93fcef6178f44a24753a6922d174b1590cd95d1d",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\green-final.txt",
+    "pre": "d4ec2a25ee2aa57b5225f23182011a40d5429bfc505582364ffdefe64fcae523",
+    "expected": "d4ec2a25ee2aa57b5225f23182011a40d5429bfc505582364ffdefe64fcae523",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\green.txt",
+    "pre": "111702354dbd121d7d0191c360fb12c72b42b0a82e2ad9fc174b666ee36f2bcb",
+    "expected": "111702354dbd121d7d0191c360fb12c72b42b0a82e2ad9fc174b666ee36f2bcb",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\initial-head.txt",
+    "pre": "ab2011b1d940760050803faa7e4c5fd3e1c5a40d20e58b4f1de640dfde78aaa8",
+    "expected": "ab2011b1d940760050803faa7e4c5fd3e1c5a40d20e58b4f1de640dfde78aaa8",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\initial-status.txt",
+    "pre": "3a7d72f624c846062c8cac532cfe3eee8c0ac0b0c5c8561c941727b04f03b7cb",
+    "expected": "3a7d72f624c846062c8cac532cfe3eee8c0ac0b0c5c8561c941727b04f03b7cb",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\network_v1_1.py",
+    "pre": "a2fd418d93a974c2d1f7576d5c013ccdaa703bbf59610d7d6b4bfcd6361d1e53",
+    "expected": "a2fd418d93a974c2d1f7576d5c013ccdaa703bbf59610d7d6b4bfcd6361d1e53",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\red.txt",
+    "pre": "34c0460370fc317233b0349ee7b2438b9be627236c1b90f9bd037c2f258f7d58",
+    "expected": "34c0460370fc317233b0349ee7b2438b9be627236c1b90f9bd037c2f258f7d58",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\sequence.py",
+    "pre": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852",
+    "expected": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\SHA256.txt",
+    "pre": "cfd700694bff6c9efc1650c8f35afa0ec147e3f5f9080aaf4997506f86651edb",
+    "expected": "cfd700694bff6c9efc1650c8f35afa0ec147e3f5f9080aaf4997506f86651edb",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\engine\\test_sequence.py",
+    "pre": "609b33c45706289aefb374201c995f16f1cb419a02495d6f252d19086d4e6e70",
+    "expected": "609b33c45706289aefb374201c995f16f1cb419a02495d6f252d19086d4e6e70",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\baseline-tests-exit.txt",
+    "pre": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\baseline-tests.txt",
+    "pre": "7c13c67dc548b3c28bff4f68cc77119e3364cb97a93a9e516e58902c1c7b6acc",
+    "expected": "7c13c67dc548b3c28bff4f68cc77119e3364cb97a93a9e516e58902c1c7b6acc",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\certified_v1_1.py",
+    "pre": "d51e5d23107f25a2703f2e2d0a5ebe41c945975c33c1f077bf6773b3cd0d83d9",
+    "expected": "d51e5d23107f25a2703f2e2d0a5ebe41c945975c33c1f077bf6773b3cd0d83d9",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\DELIVERY-R05.md",
+    "pre": "3ada9992bf96d83d3d992ebbf5a4b24eb7d2ffced5901f77ab00b86d777ccb64",
+    "expected": "3ada9992bf96d83d3d992ebbf5a4b24eb7d2ffced5901f77ab00b86d777ccb64",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\DELIVERY-R1.md",
+    "pre": "1e115207894d6aa2fb053cd2f8a78a2f4f79e2c1177663d7daf2e634c70be875",
+    "expected": "1e115207894d6aa2fb053cd2f8a78a2f4f79e2c1177663d7daf2e634c70be875",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\preservation-R05.json",
+    "pre": "f84eb16414878382243f77cdfcad155da0f9fb22abea31d6d9168022a4aad7b3",
+    "expected": "f84eb16414878382243f77cdfcad155da0f9fb22abea31d6d9168022a4aad7b3",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\primitive-comparison.json",
+    "pre": "c939d498a3dd2318b93f4a2e92fdafcd1bd4d235d8b131febf73b9c1f1db1e62",
+    "expected": "c939d498a3dd2318b93f4a2e92fdafcd1bd4d235d8b131febf73b9c1f1db1e62",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\comparison-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\comparison-log.txt",
+    "pre": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa",
+    "expected": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\comparison.json",
+    "pre": "4effad0c0e57f148eed2b25738928fa759d51dbeb5c2a43eeac550065d26a99a",
+    "expected": "4effad0c0e57f148eed2b25738928fa759d51dbeb5c2a43eeac550065d26a99a",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\coverage-availability.txt",
+    "pre": "4a6326c6ede0a4f09963ee7ecd5ec5e3f28a5e61c92ed9812533b816cf565e38",
+    "expected": "4a6326c6ede0a4f09963ee7ecd5ec5e3f28a5e61c92ed9812533b816cf565e38",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-comparison-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-comparison-log.txt",
+    "pre": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa",
+    "expected": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-raw-cli-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-raw-cli.txt",
+    "pre": "5a95494882b1abdb5db9cff85505c9119ced1b74fbbf8cc47bc4c98df91340c6",
+    "expected": "5a95494882b1abdb5db9cff85505c9119ced1b74fbbf8cc47bc4c98df91340c6",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-tests-exit.txt",
+    "pre": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-tests.txt",
+    "pre": "14a79eb2a58ccfa5a32ba386a08c32721a1f4ebb2d717a1f04598316964e2089",
+    "expected": "14a79eb2a58ccfa5a32ba386a08c32721a1f4ebb2d717a1f04598316964e2089",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\green-exit.txt",
+    "pre": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\green.txt",
+    "pre": "d227bcb31e237425f7c5c379506463e69a80aa42d4f6826990c17de7940d098d",
+    "expected": "d227bcb31e237425f7c5c379506463e69a80aa42d4f6826990c17de7940d098d",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\green2-exit.txt",
+    "pre": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\green2.txt",
+    "pre": "c1a50d4dcdf1bf59c5ea4bb5f3b29998e8f93151238bcc5acdeb40382a34ca79",
+    "expected": "c1a50d4dcdf1bf59c5ea4bb5f3b29998e8f93151238bcc5acdeb40382a34ca79",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\pre.json",
+    "pre": "424dc590c34aaad8591df92e9be08008ed1c8ff66a358b676f5f4d1850e82950",
+    "expected": "424dc590c34aaad8591df92e9be08008ed1c8ff66a358b676f5f4d1850e82950",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\raw-cli-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\raw-cli.txt",
+    "pre": "38ade8d1bd1e83b03b39a3dd7efd737790e9f2a139f3b854c754cedf57344c78",
+    "expected": "38ade8d1bd1e83b03b39a3dd7efd737790e9f2a139f3b854c754cedf57344c78",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red-exit.txt",
+    "pre": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "expected": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red.txt",
+    "pre": "f01abc248dca4649dd5432b04dacba7027ee3a84ed1e6eeabad5a958dfcf8d40",
+    "expected": "f01abc248dca4649dd5432b04dacba7027ee3a84ed1e6eeabad5a958dfcf8d40",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red2-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red2.txt",
+    "pre": "c7b684eb74e191fc5c0498f5fe64eeb1ec9b5ff55a8b0ba97a55a4ea75a68b18",
+    "expected": "c7b684eb74e191fc5c0498f5fe64eeb1ec9b5ff55a8b0ba97a55a4ea75a68b18",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red3-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red3.txt",
+    "pre": "7ce2af291d1fc3d53c794589c8550a47ec989662cd3e87be24966bbe4cd8c30f",
+    "expected": "7ce2af291d1fc3d53c794589c8550a47ec989662cd3e87be24966bbe4cd8c30f",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\raw-cli-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\raw-cli.txt",
+    "pre": "8714069dc98c53d88f3fe2d6c4aa922bc96d48c5d3cde4b4b46798140956a322",
+    "expected": "8714069dc98c53d88f3fe2d6c4aa922bc96d48c5d3cde4b4b46798140956a322",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\SHA256-R05.json",
+    "pre": "e282b49d99eac81de0cff6af15743a3903f9d13587b264f006e9ebaec9053400",
+    "expected": "e282b49d99eac81de0cff6af15743a3903f9d13587b264f006e9ebaec9053400",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\test_contract_v1_1.py",
+    "pre": "c45195c7b944b05b9a32c7fef46de16558caddca6d597db2172626e4a038e36e",
+    "expected": "c45195c7b944b05b9a32c7fef46de16558caddca6d597db2172626e4a038e36e",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\integration\\verify_r1.py",
+    "pre": "5d4f4888b9046181ee18ce2bf7c639a635ffd0e2646d75c0930a47a16d60a700",
+    "expected": "5d4f4888b9046181ee18ce2bf7c639a635ffd0e2646d75c0930a47a16d60a700",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\oracle\\fixtures.py",
+    "pre": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+    "expected": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\oracle\\geometry.py",
+    "pre": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+    "expected": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\oracle\\integration_spec.py",
+    "pre": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+    "expected": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\oracle\\rational.py",
+    "pre": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+    "expected": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\oracle\\reference.py",
+    "pre": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+    "expected": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+    "matches": true
+  },
+  {
+    "path": "v3\\rton\\oracle\\test_oracle.py",
+    "pre": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a",
+    "expected": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a",
+    "matches": true
+  },
+  {
+    "path": "v3/rton/oracle/fixtures.py",
+    "pre": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+    "expected": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+    "matches": true
+  },
+  {
+    "path": "v3/rton/oracle/geometry.py",
+    "pre": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+    "expected": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+    "matches": true
+  },
+  {
+    "path": "v3/rton/oracle/integration_spec.py",
+    "pre": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+    "expected": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+    "matches": true
+  },
+  {
+    "path": "v3/rton/oracle/rational.py",
+    "pre": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+    "expected": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+    "matches": true
+  },
+  {
+    "path": "v3/rton/oracle/reference.py",
+    "pre": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+    "expected": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+    "matches": true
+  },
+  {
+    "path": "v3/rton/oracle/test_oracle.py",
+    "pre": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a",
+    "expected": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a",
+    "matches": true
+  },
+  {
+    "path": ".gitignore",
+    "pre": "903a92f3820f9e39a7c7a119bef6bb4e1bdd63a923ba9c8a4ae0b5699dbeeab3",
+    "expected": "903a92f3820f9e39a7c7a119bef6bb4e1bdd63a923ba9c8a4ae0b5699dbeeab3",
+    "matches": true
+  },
+  {
+    "path": "DESIGN.md",
+    "pre": "c44efb48841ac7cdfd970c5e613e6a42bd3a9ac17d88564b965c6e103acdf511",
+    "expected": "c44efb48841ac7cdfd970c5e613e6a42bd3a9ac17d88564b965c6e103acdf511",
+    "matches": true
+  },
+  {
+    "path": "FRONTEND_REPORT.md",
+    "pre": "e4f13bb7bc0b3f8b0ff9877b436cebeea811dc5ee980aa0226a820facf23304e",
+    "expected": "e4f13bb7bc0b3f8b0ff9877b436cebeea811dc5ee980aa0226a820facf23304e",
+    "matches": true
+  },
+  {
+    "path": "LICENSE",
+    "pre": "c62aa7f1b3ebd85a69809df1fce1f3537648d9f9f742b750c319f280aad4dac4",
+    "expected": "c62aa7f1b3ebd85a69809df1fce1f3537648d9f9f742b750c319f280aad4dac4",
+    "matches": true
+  },
+  {
+    "path": "PRODUCT.md",
+    "pre": "cbab2eb2d46cbbb4d0172e43637883693f7019c30aef6f061d38e3c5c8656446",
+    "expected": "cbab2eb2d46cbbb4d0172e43637883693f7019c30aef6f061d38e3c5c8656446",
+    "matches": true
+  },
+  {
+    "path": "README.md",
+    "pre": "33b85146569d1c597ecd2ef36d8f1372ccb599de51f26534ad3e859abebbc09a",
+    "expected": "33b85146569d1c597ecd2ef36d8f1372ccb599de51f26534ad3e859abebbc09a",
+    "matches": true
+  },
+  {
+    "path": "TEMPO_COMPLETE_STATE_AND_ROADMAP.md",
+    "pre": "a2cc8256e95bf36a43cd0b78fe82598114389a53fd3c908b8460392a161eb22c",
+    "expected": "a2cc8256e95bf36a43cd0b78fe82598114389a53fd3c908b8460392a161eb22c",
+    "matches": true
+  },
+  {
+    "path": "app/server.py",
+    "pre": "a2765fcb07b645d7c1ff535f4a8b814f37d13941f9d5f6de93a44a4d78437ee7",
+    "expected": "a2765fcb07b645d7c1ff535f4a8b814f37d13941f9d5f6de93a44a4d78437ee7",
+    "matches": true
+  },
+  {
+    "path": "app/static/404.html",
+    "pre": "c3f6c3741b44517f38469b7489cfe1e7df3362f74f344502a84b6e5e74286cea",
+    "expected": "c3f6c3741b44517f38469b7489cfe1e7df3362f74f344502a84b6e5e74286cea",
+    "matches": true
+  },
+  {
+    "path": "app/static/Episode07Pitch.tsx",
+    "pre": "fdc7ff335b73ab53939c882a358d3d18f8bd1d63650934c914675e950cf9ae05",
+    "expected": "fdc7ff335b73ab53939c882a358d3d18f8bd1d63650934c914675e950cf9ae05",
+    "matches": true
+  },
+  {
+    "path": "app/static/admin.html",
+    "pre": "63d24cec2fc2e0a10cedd6113dbc087b868d2225429357c930bcf8f48da7da94",
+    "expected": "63d24cec2fc2e0a10cedd6113dbc087b868d2225429357c930bcf8f48da7da94",
+    "matches": true
+  },
+  {
+    "path": "app/static/analytics.html",
+    "pre": "cdd44cc0c7c134ad3c288e57b485c237a8ddc4e52bdbac5b86530b2f833954cf",
+    "expected": "cdd44cc0c7c134ad3c288e57b485c237a8ddc4e52bdbac5b86530b2f833954cf",
+    "matches": true
+  },
+  {
+    "path": "app/static/coach.html",
+    "pre": "826b96f93a34725fbad9679c08a5e888eaf26467b74b5da3ac210f9fa44870a4",
+    "expected": "826b96f93a34725fbad9679c08a5e888eaf26467b74b5da3ac210f9fa44870a4",
+    "matches": true
+  },
+  {
+    "path": "app/static/data/episode_07_cf_frames.json",
+    "pre": "d2509a9bd1075f3e26fb99c8caa313e7b98943f2f6fed714dba40ca22f4f3280",
+    "expected": "d2509a9bd1075f3e26fb99c8caa313e7b98943f2f6fed714dba40ca22f4f3280",
+    "matches": true
+  },
+  {
+    "path": "app/static/data/episode_07_frames.json",
+    "pre": "8eed8a7beb91a52c61e8762b0ce3d2b25003cd32860e7d071186d687605342d0",
+    "expected": "8eed8a7beb91a52c61e8762b0ce3d2b25003cd32860e7d071186d687605342d0",
+    "matches": true
+  },
+  {
+    "path": "app/static/index.html",
+    "pre": "3b1b6a89cfc1169782a945117709cb8fa2ce28ba181ea3fc869c97053653a07b",
+    "expected": "3b1b6a89cfc1169782a945117709cb8fa2ce28ba181ea3fc869c97053653a07b",
+    "matches": true
+  },
+  {
+    "path": "app/static/landing.html",
+    "pre": "3aa9dba7bc8934837154e6d1c2d9c17d620b71d51e5df01f12c399363482e1dc",
+    "expected": "3aa9dba7bc8934837154e6d1c2d9c17d620b71d51e5df01f12c399363482e1dc",
+    "matches": true
+  },
+  {
+    "path": "app/static/matches.html",
+    "pre": "a7371b1efbfc6e229f85e6311e036b11e3dcd9de77e55c6df26d10d17413a80d",
+    "expected": "a7371b1efbfc6e229f85e6311e036b11e3dcd9de77e55c6df26d10d17413a80d",
+    "matches": true
+  },
+  {
+    "path": "app/static/matches.js",
+    "pre": "f9340aeccee819971b1861ebd1ec18b3647d8a7a9982cd24ae554912c0acdf4f",
+    "expected": "f9340aeccee819971b1861ebd1ec18b3647d8a7a9982cd24ae554912c0acdf4f",
+    "matches": true
+  },
+  {
+    "path": "app/static/previews/admin.jpg",
+    "pre": "643129d830934cf81a5df0c8e943eaf96c8c004c353bfe68f204454ee180a925",
+    "expected": "643129d830934cf81a5df0c8e943eaf96c8c004c353bfe68f204454ee180a925",
+    "matches": true
+  },
+  {
+    "path": "app/static/previews/analytics.jpg",
+    "pre": "1c0edee197bc19e01d28549aded1657ccbe67c494803675b06328fff6767cc05",
+    "expected": "1c0edee197bc19e01d28549aded1657ccbe67c494803675b06328fff6767cc05",
+    "matches": true
+  },
+  {
+    "path": "app/static/previews/coach.jpg",
+    "pre": "6c95aec3c3bd64009efac3eb73d11a3dba7a0dfd4023f0312c39f00fc8a60a27",
+    "expected": "6c95aec3c3bd64009efac3eb73d11a3dba7a0dfd4023f0312c39f00fc8a60a27",
+    "matches": true
+  },
+  {
+    "path": "app/static/previews/landing.jpg",
+    "pre": "04870c3a9c93b23e53077abda6d5934b50dbdc5b908096d435e43c13c9406f9a",
+    "expected": "04870c3a9c93b23e53077abda6d5934b50dbdc5b908096d435e43c13c9406f9a",
+    "matches": true
+  },
+  {
+    "path": "app/static/previews/matches.jpg",
+    "pre": "4ad991ec94cf6c006b2fa9514fd38b532f1be68842fac63ac2fb24ab990d3637",
+    "expected": "4ad991ec94cf6c006b2fa9514fd38b532f1be68842fac63ac2fb24ab990d3637",
+    "matches": true
+  },
+  {
+    "path": "app/static/previews/structure.jpg",
+    "pre": "6b100c2df82a3b78f07a0ba8a39b1f292171d3092fec6c934ec8fd9c4008dad5",
+    "expected": "6b100c2df82a3b78f07a0ba8a39b1f292171d3092fec6c934ec8fd9c4008dad5",
+    "matches": true
+  },
+  {
+    "path": "app/static/previews/warroom.jpg",
+    "pre": "1cadddf450ee6a92c61a575fe63a9ed474247204205a2f4ec656a613f8e546fc",
+    "expected": "1cadddf450ee6a92c61a575fe63a9ed474247204205a2f4ec656a613f8e546fc",
+    "matches": true
+  },
+  {
+    "path": "app/static/replay.html",
+    "pre": "bc4f20d093cb04c150cc60f0506bbdf05d6a357a28a35ae8fa80ab1fb175e71f",
+    "expected": "bc4f20d093cb04c150cc60f0506bbdf05d6a357a28a35ae8fa80ab1fb175e71f",
+    "matches": true
+  },
+  {
+    "path": "app/static/replay_adapter.js",
+    "pre": "1a6e5f7c5b83a36afa6233b71a2b41fc096b2cfea5ccb5e55c9a9397fa857969",
+    "expected": "1a6e5f7c5b83a36afa6233b71a2b41fc096b2cfea5ccb5e55c9a9397fa857969",
+    "matches": true
+  },
+  {
+    "path": "app/static/scenario_client.js",
+    "pre": "645b72e8ab58f48dbba960f1860cdae1b717a1625742de6a6601c403a94b498d",
+    "expected": "645b72e8ab58f48dbba960f1860cdae1b717a1625742de6a6601c403a94b498d",
+    "matches": true
+  },
+  {
+    "path": "app/static/structure.html",
+    "pre": "c71e728890a26b3f7850762909b7c843985f392dd122bfb13c1766a13de03be5",
+    "expected": "c71e728890a26b3f7850762909b7c843985f392dd122bfb13c1766a13de03be5",
+    "matches": true
+  },
+  {
+    "path": "app/static/studio.css",
+    "pre": "fe3540c080b780adfcf6f7ce26e5ad3e025dbde3a7f535380b1fcfd7964d0152",
+    "expected": "fe3540c080b780adfcf6f7ce26e5ad3e025dbde3a7f535380b1fcfd7964d0152",
+    "matches": true
+  },
+  {
+    "path": "app/static/studio.js",
+    "pre": "2a024f4ec19558aa5770aa2451e0837214bab4359d5a910ae07c95ee2b9be9e2",
+    "expected": "2a024f4ec19558aa5770aa2451e0837214bab4359d5a910ae07c95ee2b9be9e2",
+    "matches": true
+  },
+  {
+    "path": "app/static/tempo_core.css",
+    "pre": "9918c95b2a41ac1a77e2fa6da3e194e1eb6b85bb12735ab6df4aa88674103e35",
+    "expected": "9918c95b2a41ac1a77e2fa6da3e194e1eb6b85bb12735ab6df4aa88674103e35",
+    "matches": true
+  },
+  {
+    "path": "app/static/tempo_pitch_replay.js",
+    "pre": "0456d0df7563fd30640c0c86b6aa812a1e4a32297b021a06202b0bbe96c12fb0",
+    "expected": "0456d0df7563fd30640c0c86b6aa812a1e4a32297b021a06202b0bbe96c12fb0",
+    "matches": true
+  },
+  {
+    "path": "app/static/tempo_ui.js",
+    "pre": "a1c3dce9ae85350c4fcda86807afcf0c1325226ce71cbf5db965f15c8abb88b4",
+    "expected": "a1c3dce9ae85350c4fcda86807afcf0c1325226ce71cbf5db965f15c8abb88b4",
+    "matches": true
+  },
+  {
+    "path": "app/static/vendor/d3_soccer_pitch.js",
+    "pre": "a0ac5a035baeb3bc0af65f54800b3a5edf51b31c49c176d3a84bfc71cf766be7",
+    "expected": "a0ac5a035baeb3bc0af65f54800b3a5edf51b31c49c176d3a84bfc71cf766be7",
+    "matches": true
+  },
+  {
+    "path": "app/static/vendor/skillcorner/LICENSE",
+    "pre": "3384cc66ffd008209759af5e6328677eabded72756fb1f56f4f82e68e9b3c6eb",
+    "expected": "3384cc66ffd008209759af5e6328677eabded72756fb1f56f4f82e68e9b3c6eb",
+    "matches": true
+  },
+  {
+    "path": "app/static/vendor/skillcorner/PROVENANCE.json",
+    "pre": "4510893a14c67c89d08dfeb6fe3b1448be341a0c88b3e431ec0ce99edf6eca94",
+    "expected": "4510893a14c67c89d08dfeb6fe3b1448be341a0c88b3e431ec0ce99edf6eca94",
+    "matches": true
+  },
+  {
+    "path": "app/static/vendor/skillcorner/SkillCorner_Tracking_Viewer.html",
+    "pre": "c13f1d394db0ab1cd5ef0e0454618ae015360e755092b4581e1bde5a2fd3df1b",
+    "expected": "c13f1d394db0ab1cd5ef0e0454618ae015360e755092b4581e1bde5a2fd3df1b",
+    "matches": true
+  },
+  {
+    "path": "app/static/vendor/skillcorner/extracted.html",
+    "pre": "49dfd24edec610985206041be113763df29f9bb612ac892c77ebfbf7817d5982",
+    "expected": "49dfd24edec610985206041be113763df29f9bb612ac892c77ebfbf7817d5982",
+    "matches": true
+  },
+  {
+    "path": "app/static/vendor/skillcorner/revision.txt",
+    "pre": "ff079a890812fcb421f87a9016e345ff6a28ab4b6a099fb8fc64fc383d70e1f8",
+    "expected": "ff079a890812fcb421f87a9016e345ff6a28ab4b6a099fb8fc64fc383d70e1f8",
+    "matches": true
+  },
+  {
+    "path": "app/static/warroom.html",
+    "pre": "86bbe0722cdb165e7c81333cba521787da141731aafa5a19e9a2dad95181347a",
+    "expected": "86bbe0722cdb165e7c81333cba521787da141731aafa5a19e9a2dad95181347a",
+    "matches": true
+  },
+  {
+    "path": "app/static/workstation.css",
+    "pre": "f016849a4c2de8c71cfbc91c224cbd9e29a62c0454d9085d728347cfabf16a0a",
+    "expected": "f016849a4c2de8c71cfbc91c224cbd9e29a62c0454d9085d728347cfabf16a0a",
+    "matches": true
+  },
+  {
+    "path": "data/.gitkeep",
+    "pre": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "path": "docs/AUTONOMOUS_PHASE_LEDGER.md",
+    "pre": "90f8adee68cda4409662f243376fac7bb239acf3560c353bea8b1bf1490d5fb6",
+    "expected": "90f8adee68cda4409662f243376fac7bb239acf3560c353bea8b1bf1490d5fb6",
+    "matches": true
+  },
+  {
+    "path": "docs/DOMINO_PROSPECTIVE_CONTRACT.md",
+    "pre": "b30be07fc379fddffdc1fa950cece1ab490bb17b9cd5226fc3d0e87cd2ddf521",
+    "expected": "b30be07fc379fddffdc1fa950cece1ab490bb17b9cd5226fc3d0e87cd2ddf521",
+    "matches": true
+  },
+  {
+    "path": "docs/ENGINEERING_STATUS.md",
+    "pre": "a1ff5aecd21cb3611440f9e17b8613e3072d5217697fd0d1e7d3eb926056f844",
+    "expected": "a1ff5aecd21cb3611440f9e17b8613e3072d5217697fd0d1e7d3eb926056f844",
+    "matches": true
+  },
+  {
+    "path": "docs/FRONTEND_ACCEPTANCE.md",
+    "pre": "4bcea743e4bdbd3f8c63f333a1f5f785f3b778aa17cf9c73c42c1b83346a924c",
+    "expected": "4bcea743e4bdbd3f8c63f333a1f5f785f3b778aa17cf9c73c42c1b83346a924c",
+    "matches": true
+  },
+  {
+    "path": "docs/FRONTEND_INDUSTRIAL_AUDIT.md",
+    "pre": "66a6bdb34e8161ea9d5cde3e20cba8c68d5066e1fef8a48fefd373f7ec222b21",
+    "expected": "66a6bdb34e8161ea9d5cde3e20cba8c68d5066e1fef8a48fefd373f7ec222b21",
+    "matches": true
+  },
+  {
+    "path": "docs/MULTI_AGENT_SIM_CONTRACT.md",
+    "pre": "d9c3ed077fd5d8ff4b7a2c6398fe60fb93293de666523fc93e61dd34a62c01cd",
+    "expected": "d9c3ed077fd5d8ff4b7a2c6398fe60fb93293de666523fc93e61dd34a62c01cd",
+    "matches": true
+  },
+  {
+    "path": "docs/PHYSICS_SIMULATION_CONTRACT.md",
+    "pre": "a441738fdfed5ddccc4820abbf79e3e8d5b0596464961c45c9b396c5f2734a54",
+    "expected": "a441738fdfed5ddccc4820abbf79e3e8d5b0596464961c45c9b396c5f2734a54",
+    "matches": true
+  },
+  {
+    "path": "docs/PITCH_REPLAY_ACCEPTANCE.md",
+    "pre": "7e0249feca7207a3879532e8f241e167962ec570aca3774498106e2589a637b2",
+    "expected": "7e0249feca7207a3879532e8f241e167962ec570aca3774498106e2589a637b2",
+    "matches": true
+  },
+  {
+    "path": "docs/PREDICTIVE_EVAL_CONTRACT.md",
+    "pre": "7e5e9c3e54cdc079a434a60c97b4af5c81c16d2d24e92b19f2272c53ec37fe9a",
+    "expected": "7e5e9c3e54cdc079a434a60c97b4af5c81c16d2d24e92b19f2272c53ec37fe9a",
+    "matches": true
+  },
+  {
+    "path": "docs/RESEARCH_GAP_AND_METHODS.md",
+    "pre": "121894957073b03553e99a3e9ed69c86252c7d97f8c77f11ab3d3c2767069890",
+    "expected": "121894957073b03553e99a3e9ed69c86252c7d97f8c77f11ab3d3c2767069890",
+    "matches": true
+  },
+  {
+    "path": "docs/SCENARIO_API_CONTRACT.md",
+    "pre": "391e884597dbbb53e401266b0ac9bf64f8c63740af50cd5ef1199c7aae9e5a3b",
+    "expected": "391e884597dbbb53e401266b0ac9bf64f8c63740af50cd5ef1199c7aae9e5a3b",
+    "matches": true
+  },
+  {
+    "path": "docs/SPATIAL_ENGINE_CONTRACT.md",
+    "pre": "451f542ed2b82db355eb88e6f05da27f43bce1582d8909d6fb089f5574302b7a",
+    "expected": "451f542ed2b82db355eb88e6f05da27f43bce1582d8909d6fb089f5574302b7a",
+    "matches": true
+  },
+  {
+    "path": "docs/TACTICAL_STATE_CONTRACT.md",
+    "pre": "1c93d1e5d0a52a665073a29ed5f382e82e99e74f1c62f89a3728dabcfa79e1e0",
+    "expected": "1c93d1e5d0a52a665073a29ed5f382e82e99e74f1c62f89a3728dabcfa79e1e0",
+    "matches": true
+  },
+  {
+    "path": "docs/TEMPO_Low_Resource_Local_To_Cloud_Engineering_Guide.md",
+    "pre": "bf10dd933a15ad4ec3f37f38dc2e0b28c6eb5abfc004b7293bcf7640c61c7336",
+    "expected": "bf10dd933a15ad4ec3f37f38dc2e0b28c6eb5abfc004b7293bcf7640c61c7336",
+    "matches": true
+  },
+  {
+    "path": "docs/TEMPO_Master_Architecture_And_Tactical_Vision.md",
+    "pre": "4a10adfa446060031e721ffa83d7ae55759cd01ddcae25c8368adf8b0b9c1a85",
+    "expected": "4a10adfa446060031e721ffa83d7ae55759cd01ddcae25c8368adf8b0b9c1a85",
+    "matches": true
+  },
+  {
+    "path": "docs/TEMPO_Research_Vision_Document.md",
+    "pre": "4a10adfa446060031e721ffa83d7ae55759cd01ddcae25c8368adf8b0b9c1a85",
+    "expected": "4a10adfa446060031e721ffa83d7ae55759cd01ddcae25c8368adf8b0b9c1a85",
+    "matches": true
+  },
+  {
+    "path": "docs/WORKSTATION_ACCEPTANCE.md",
+    "pre": "ba10357a41a265c68517f17cd43c146fb6f96ea8e6838942f2e8d2193d18a4d0",
+    "expected": "ba10357a41a265c68517f17cd43c146fb6f96ea8e6838942f2e8d2193d18a4d0",
+    "matches": true
+  },
+  {
+    "path": "docs/WORLD_STATE_CONTRACT.md",
+    "pre": "ac7be62acd2e056a9a4f45b5185c4af7567998cd56929aec28aac8634c99aa33",
+    "expected": "ac7be62acd2e056a9a4f45b5185c4af7567998cd56929aec28aac8634c99aa33",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/404_desktop.png",
+    "pre": "73a14357ed14f5ce734b1f3bf65ab40f7a0ce9224fd7a6912813de1446de1140",
+    "expected": "73a14357ed14f5ce734b1f3bf65ab40f7a0ce9224fd7a6912813de1446de1140",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/404_mobile.png",
+    "pre": "974f9f1798254522cb570e9062ff1b9bb6ff37a198afd2f9825867738cae3c8b",
+    "expected": "974f9f1798254522cb570e9062ff1b9bb6ff37a198afd2f9825867738cae3c8b",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/admin_desktop.png",
+    "pre": "1da3e669e9aed41ed4c074107253ad3474f93defc6d27ff402e47166b98c1350",
+    "expected": "1da3e669e9aed41ed4c074107253ad3474f93defc6d27ff402e47166b98c1350",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/admin_mobile.png",
+    "pre": "01a313122e94b46baa5b59d7b5e1446c371a0599d4c5d7d04577e4503d090cea",
+    "expected": "01a313122e94b46baa5b59d7b5e1446c371a0599d4c5d7d04577e4503d090cea",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/analytics_desktop.png",
+    "pre": "69f7b0603c670f025b0dda0b0292c7cb3c5e5ec0505feea94838aea306aad54c",
+    "expected": "69f7b0603c670f025b0dda0b0292c7cb3c5e5ec0505feea94838aea306aad54c",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/analytics_mobile.png",
+    "pre": "c8da48f90120319aa8abd75a36eeb498d2c84149bf39c4417407845278cc9bf0",
+    "expected": "c8da48f90120319aa8abd75a36eeb498d2c84149bf39c4417407845278cc9bf0",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/coach_desktop.png",
+    "pre": "7522a69caf64fe97843f49bbd033a59db9abc87c9c3713d753e3c139526a918d",
+    "expected": "7522a69caf64fe97843f49bbd033a59db9abc87c9c3713d753e3c139526a918d",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/coach_mobile.png",
+    "pre": "20eb6596c464a7f20822187606494da6cf3490697cc237c5a8f36e0102440585",
+    "expected": "20eb6596c464a7f20822187606494da6cf3490697cc237c5a8f36e0102440585",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/landing_desktop.png",
+    "pre": "1b5ff74416e2e77cb3d742a4710a5a9f56be4b9937c76e8da79e4aac6f09d22d",
+    "expected": "1b5ff74416e2e77cb3d742a4710a5a9f56be4b9937c76e8da79e4aac6f09d22d",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/landing_mobile.png",
+    "pre": "1d37f7ac11374e04af9d06347cd5e2ea8b21a1922f986391bf5d7b2717d61dfc",
+    "expected": "1d37f7ac11374e04af9d06347cd5e2ea8b21a1922f986391bf5d7b2717d61dfc",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/matches_desktop.png",
+    "pre": "e5fd47941005abb6cb952818cf36f640436846ce70ad2f3050bb228d1a7e06de",
+    "expected": "e5fd47941005abb6cb952818cf36f640436846ce70ad2f3050bb228d1a7e06de",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/matches_mobile.png",
+    "pre": "f547b8d950fafe7eac27523430c27aa06c56710b93a12b7132c07e60af94d773",
+    "expected": "f547b8d950fafe7eac27523430c27aa06c56710b93a12b7132c07e60af94d773",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/structure_desktop.png",
+    "pre": "b6a8a6ec3e30e7ee3bdf2985622b3ee80d739df9bf09e3b73353b33c817a1266",
+    "expected": "b6a8a6ec3e30e7ee3bdf2985622b3ee80d739df9bf09e3b73353b33c817a1266",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/structure_mobile.png",
+    "pre": "b1fd144cd85a6589dc2e28a503adb38d93a5dd23eaf88856568decd419383636",
+    "expected": "b1fd144cd85a6589dc2e28a503adb38d93a5dd23eaf88856568decd419383636",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/warroom_desktop.png",
+    "pre": "9892eb877b134c59d37836afd9f9cc6c2b354f068cd0a5571473049ba42458ad",
+    "expected": "9892eb877b134c59d37836afd9f9cc6c2b354f068cd0a5571473049ba42458ad",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/after/warroom_mobile.png",
+    "pre": "4e2b39a5d52aeb2a6c4df6a5fe36a491af0104e68c4a81b6487a7d1266b8c26b",
+    "expected": "4e2b39a5d52aeb2a6c4df6a5fe36a491af0104e68c4a81b6487a7d1266b8c26b",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/404_desktop.png",
+    "pre": "277baaeb9174aacbab43514b20d36f5a05b024726d11f863b9667f1cb79ce2f7",
+    "expected": "277baaeb9174aacbab43514b20d36f5a05b024726d11f863b9667f1cb79ce2f7",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/404_mobile.png",
+    "pre": "73c017eee7cba8f65e3e7a5c17851389393314e2f2737ac48a226e97248fe64b",
+    "expected": "73c017eee7cba8f65e3e7a5c17851389393314e2f2737ac48a226e97248fe64b",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/admin_desktop.png",
+    "pre": "e392a450053986af420c99f6d48b100332e331df5fd762b97010ac54530f27c1",
+    "expected": "e392a450053986af420c99f6d48b100332e331df5fd762b97010ac54530f27c1",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/admin_mobile.png",
+    "pre": "043793fa2999b393eea92040f15756e412a09e3705948c609b7c959069e07372",
+    "expected": "043793fa2999b393eea92040f15756e412a09e3705948c609b7c959069e07372",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/analytics_desktop.png",
+    "pre": "e854b28ff105f22c07adf6df071b21b9a12d123b58fc49d4837c388e18e153a5",
+    "expected": "e854b28ff105f22c07adf6df071b21b9a12d123b58fc49d4837c388e18e153a5",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/analytics_mobile.png",
+    "pre": "d1b1244013acf4f15a3984d204cb34f7cb6561f3285645f244c8ae39ed694642",
+    "expected": "d1b1244013acf4f15a3984d204cb34f7cb6561f3285645f244c8ae39ed694642",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/coach_desktop.png",
+    "pre": "c630b8a449aa2b1883e78707b32e1ab350af7afb9a6f1a454e2b779b4190c54f",
+    "expected": "c630b8a449aa2b1883e78707b32e1ab350af7afb9a6f1a454e2b779b4190c54f",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/coach_mobile.png",
+    "pre": "8cdc06f7b0f39531f29cd3b8450c3ade20869232c08260a3d71570bb59b93f42",
+    "expected": "8cdc06f7b0f39531f29cd3b8450c3ade20869232c08260a3d71570bb59b93f42",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/landing_desktop.png",
+    "pre": "8167e9f1cb9a70edebce47abc71a6a6dc81316f21e8aa3140cd75ce8e0524754",
+    "expected": "8167e9f1cb9a70edebce47abc71a6a6dc81316f21e8aa3140cd75ce8e0524754",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/landing_mobile.png",
+    "pre": "9fab6fda3c7b2dfbc4418259148b5d87f192d904e949ff87dc046e1f165950c7",
+    "expected": "9fab6fda3c7b2dfbc4418259148b5d87f192d904e949ff87dc046e1f165950c7",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/matches_desktop.png",
+    "pre": "c05f3da65899050df799b867e78463e3b24f2ca01e8c24beaf3348c37907dbfa",
+    "expected": "c05f3da65899050df799b867e78463e3b24f2ca01e8c24beaf3348c37907dbfa",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/matches_mobile.png",
+    "pre": "95d84280a016859a2531e6ac171ce59fbe3ce67cb1e9f91cb3f3325472b776c9",
+    "expected": "95d84280a016859a2531e6ac171ce59fbe3ce67cb1e9f91cb3f3325472b776c9",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/structure_desktop.png",
+    "pre": "45a77a277ac2081eb01a9f88eedfc4f525d7dc45c327113f8750fe24c56cb82a",
+    "expected": "45a77a277ac2081eb01a9f88eedfc4f525d7dc45c327113f8750fe24c56cb82a",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/structure_mobile.png",
+    "pre": "937b47e2c403b922bbce90b997115952b62a25ce394d235a46f0a135595dd08d",
+    "expected": "937b47e2c403b922bbce90b997115952b62a25ce394d235a46f0a135595dd08d",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/warroom_desktop.png",
+    "pre": "cfaa67f7b43bc2153227e7040b91d924a56b0add68167abf3e42fa0083b24785",
+    "expected": "cfaa67f7b43bc2153227e7040b91d924a56b0add68167abf3e42fa0083b24785",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/before/warroom_mobile.png",
+    "pre": "7e5abc203f81a228b8dca723dd099bf0b1273ebcdad61c926afedee3d4b99325",
+    "expected": "7e5abc203f81a228b8dca723dd099bf0b1273ebcdad61c926afedee3d4b99325",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/pitch_replay/landing_desktop_1440x900.png",
+    "pre": "e8ed6b2e3d15ecfb6c257fa4c182a7a75770daac7bee6b7f53a23fce905a1919",
+    "expected": "e8ed6b2e3d15ecfb6c257fa4c182a7a75770daac7bee6b7f53a23fce905a1919",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/pitch_replay/matches_desktop_1440x900.png",
+    "pre": "d64812926a126e075fd93b2fc6a81e8e3ffa94f60560b6c7f0643eac9aa82b5f",
+    "expected": "d64812926a126e075fd93b2fc6a81e8e3ffa94f60560b6c7f0643eac9aa82b5f",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/pitch_replay/matches_laptop_1280x720.png",
+    "pre": "dae4da77505201b26dd338cf1626e84b6490bee3e964a0671963dc69d617cae7",
+    "expected": "dae4da77505201b26dd338cf1626e84b6490bee3e964a0671963dc69d617cae7",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/pitch_replay/matches_mobile_390x844.png",
+    "pre": "d839bf1c22d8b3a78b489bb155e2da9999ecb88c5e4ab85e78d8276240a7fd7a",
+    "expected": "d839bf1c22d8b3a78b489bb155e2da9999ecb88c5e4ab85e78d8276240a7fd7a",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/pitch_replay/matches_post_playback_1440x900.png",
+    "pre": "8d4d2008c14538b45af65505a21897dfe6413c61cb44841db585eb6ab946a066",
+    "expected": "8d4d2008c14538b45af65505a21897dfe6413c61cb44841db585eb6ab946a066",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/pitch_replay/playback_audit_report.json",
+    "pre": "67f3165e20126d79801bd90598dba51868a77ed0948cde718e2795daad18a4dc",
+    "expected": "67f3165e20126d79801bd90598dba51868a77ed0948cde718e2795daad18a4dc",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/pitch_replay/structure_desktop_1440x900.png",
+    "pre": "61d71b7c60202664ea6e90baea24455cff3307a9b2913216c6099877ab89ba1a",
+    "expected": "61d71b7c60202664ea6e90baea24455cff3307a9b2913216c6099877ab89ba1a",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/pitch_replay/warroom_desktop_1440x900.png",
+    "pre": "e841fc9033f9d91bf6ae65b3bed457a87b0f99347a428fe04d55a980152fed90",
+    "expected": "e841fc9033f9d91bf6ae65b3bed457a87b0f99347a428fe04d55a980152fed90",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/after.png",
+    "pre": "db42b7daac20cf80e78feebfc3d4f9dc9c09faf48aa2125b69d87327a93e6a64",
+    "expected": "db42b7daac20cf80e78feebfc3d4f9dc9c09faf48aa2125b69d87327a93e6a64",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/audit.json",
+    "pre": "78b4ac0063c26bb8c19d542a5d9cca0cc55819867ba53838d41674989d7a9c96",
+    "expected": "78b4ac0063c26bb8c19d542a5d9cca0cc55819867ba53838d41674989d7a9c96",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/before.png",
+    "pre": "7a336a04310dbbacca44fe9095245e1dc0463e50b2423fc2e071c14937763c2f",
+    "expected": "7a336a04310dbbacca44fe9095245e1dc0463e50b2423fc2e071c14937763c2f",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/motion-0.png",
+    "pre": "61170b0df25f4a6512154ad099db231842d28a5c048a70280bf018bd3672bda0",
+    "expected": "61170b0df25f4a6512154ad099db231842d28a5c048a70280bf018bd3672bda0",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/motion-1.png",
+    "pre": "81a44b58b315defbcef1b085244f1c8a78c26d5a7f07e9421f20f5c0b73183ad",
+    "expected": "81a44b58b315defbcef1b085244f1c8a78c26d5a7f07e9421f20f5c0b73183ad",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/motion-2.png",
+    "pre": "ff634a908ccdbcb415bc20cd9c1f810a482e85dda8b787d7f0d4d04c74306086",
+    "expected": "ff634a908ccdbcb415bc20cd9c1f810a482e85dda8b787d7f0d4d04c74306086",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/motion-3.png",
+    "pre": "7dda745b12233f33d829ed6147ba1be6b6ddd02ea3dc41608ed24143a5bd5120",
+    "expected": "7dda745b12233f33d829ed6147ba1be6b6ddd02ea3dc41608ed24143a5bd5120",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/motion-4.png",
+    "pre": "6f51287b6740aed54afa972d7c36f8affd480251b57ac8153f6d13a2f37ba939",
+    "expected": "6f51287b6740aed54afa972d7c36f8affd480251b57ac8153f6d13a2f37ba939",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/motion-5.png",
+    "pre": "056ff168ceaec15bab613f0a9ac623f1510d6993a4f3e30a12de8e7b3d571327",
+    "expected": "056ff168ceaec15bab613f0a9ac623f1510d6993a4f3e30a12de8e7b3d571327",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/motion-6.png",
+    "pre": "d4c6b4936375860d8ba583267ad75427fa0f15b6b40381427509ccad108b6d9b",
+    "expected": "d4c6b4936375860d8ba583267ad75427fa0f15b6b40381427509ccad108b6d9b",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/replay_launch_check/motion-7.png",
+    "pre": "34ccee2d0ecdec72d63c4d8df34537ef43abfd0eacf3fa68a3a1f9b4b6deee67",
+    "expected": "34ccee2d0ecdec72d63c4d8df34537ef43abfd0eacf3fa68a3a1f9b4b6deee67",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/README.md",
+    "pre": "d5455f7f79534c21e2461f28cdeac27bc6420bfd64e85abe34a037e0fa4bead5",
+    "expected": "d5455f7f79534c21e2461f28cdeac27bc6420bfd64e85abe34a037e0fa4bead5",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/after.png",
+    "pre": "db42b7daac20cf80e78feebfc3d4f9dc9c09faf48aa2125b69d87327a93e6a64",
+    "expected": "db42b7daac20cf80e78feebfc3d4f9dc9c09faf48aa2125b69d87327a93e6a64",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/audit.json",
+    "pre": "e17a9843cc57e58f06bf4ea62004e2212e49bad407d13df56e3966001ed57e3f",
+    "expected": "e17a9843cc57e58f06bf4ea62004e2212e49bad407d13df56e3966001ed57e3f",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/before.png",
+    "pre": "7a336a04310dbbacca44fe9095245e1dc0463e50b2423fc2e071c14937763c2f",
+    "expected": "7a336a04310dbbacca44fe9095245e1dc0463e50b2423fc2e071c14937763c2f",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/command-output.txt",
+    "pre": "8a93bbf01b60fe3f0288120728dae2d569d88d383a13bb021df095d3623feeb5",
+    "expected": "8a93bbf01b60fe3f0288120728dae2d569d88d383a13bb021df095d3623feeb5",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/fingerprints.json",
+    "pre": "9b9c9a12830cef094f7f3270b11850f978a9ae970ffd90693973da8dea8713b2",
+    "expected": "9b9c9a12830cef094f7f3270b11850f978a9ae970ffd90693973da8dea8713b2",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/motion-0.png",
+    "pre": "61170b0df25f4a6512154ad099db231842d28a5c048a70280bf018bd3672bda0",
+    "expected": "61170b0df25f4a6512154ad099db231842d28a5c048a70280bf018bd3672bda0",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/motion-1.png",
+    "pre": "81a44b58b315defbcef1b085244f1c8a78c26d5a7f07e9421f20f5c0b73183ad",
+    "expected": "81a44b58b315defbcef1b085244f1c8a78c26d5a7f07e9421f20f5c0b73183ad",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/motion-2.png",
+    "pre": "ff634a908ccdbcb415bc20cd9c1f810a482e85dda8b787d7f0d4d04c74306086",
+    "expected": "ff634a908ccdbcb415bc20cd9c1f810a482e85dda8b787d7f0d4d04c74306086",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/motion-3.png",
+    "pre": "7dda745b12233f33d829ed6147ba1be6b6ddd02ea3dc41608ed24143a5bd5120",
+    "expected": "7dda745b12233f33d829ed6147ba1be6b6ddd02ea3dc41608ed24143a5bd5120",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/motion-4.png",
+    "pre": "6f51287b6740aed54afa972d7c36f8affd480251b57ac8153f6d13a2f37ba939",
+    "expected": "6f51287b6740aed54afa972d7c36f8affd480251b57ac8153f6d13a2f37ba939",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/motion-5.png",
+    "pre": "461aa293df94ab98b4bc73eab7c551f09d62bb47c3eb21825c161a4cc3ea85d1",
+    "expected": "461aa293df94ab98b4bc73eab7c551f09d62bb47c3eb21825c161a4cc3ea85d1",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/motion-6.png",
+    "pre": "4c27c821902d324fa96c95c733ec6dee1327100302c9a0c984243342cc95ca73",
+    "expected": "4c27c821902d324fa96c95c733ec6dee1327100302c9a0c984243342cc95ca73",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/motion-7.png",
+    "pre": "701366a9f4e860309f28203a2dbc54aea35d7f969c991195edb27f8fe95dcdcc",
+    "expected": "701366a9f4e860309f28203a2dbc54aea35d7f969c991195edb27f8fe95dcdcc",
+    "matches": true
+  },
+  {
+    "path": "docs/audit_screenshots/skillcorner_replay/motion.gif",
+    "pre": "e1c8f243fcdef27f4ed9a0c32a824116b2ba0c0c0526b41d2cee00a4d2cdc2ce",
+    "expected": "e1c8f243fcdef27f4ed9a0c32a824116b2ba0c0c0526b41d2cee00a4d2cdc2ce",
+    "matches": true
+  },
+  {
+    "path": "docs/enterprise/FCIE_Tier1_Club_Enterprise_Architecture.md",
+    "pre": "081632ea313afad895f0acef279d52e1fe923c77fd177322ae3c3f1a45d04604",
+    "expected": "081632ea313afad895f0acef279d52e1fe923c77fd177322ae3c3f1a45d04604",
+    "matches": true
+  },
+  {
+    "path": "docs/legacy/FCIE_Master_Architecture_And_Tactical_Vision.md",
+    "pre": "4a10adfa446060031e721ffa83d7ae55759cd01ddcae25c8368adf8b0b9c1a85",
+    "expected": "4a10adfa446060031e721ffa83d7ae55759cd01ddcae25c8368adf8b0b9c1a85",
+    "matches": true
+  },
+  {
+    "path": "docs/legacy/FCIE_Research_Vision_Document.md",
+    "pre": "4a10adfa446060031e721ffa83d7ae55759cd01ddcae25c8368adf8b0b9c1a85",
+    "expected": "4a10adfa446060031e721ffa83d7ae55759cd01ddcae25c8368adf8b0b9c1a85",
+    "matches": true
+  },
+  {
+    "path": "docs/legacy/FCIE_Research_Vision_Document.md.bak",
+    "pre": "9f963fa83a1a97d1db1839974c44ddae628765d3af75fd3aa0444f43a810b29b",
+    "expected": "9f963fa83a1a97d1db1839974c44ddae628765d3af75fd3aa0444f43a810b29b",
+    "matches": true
+  },
+  {
+    "path": "docs/legacy/fcie everything md.md",
+    "pre": "ec922cedd12a926a45898bc8186862dba021b7f3d08366e9c98f4ea4f72d4807",
+    "expected": "ec922cedd12a926a45898bc8186862dba021b7f3d08366e9c98f4ea4f72d4807",
+    "matches": true
+  },
+  {
+    "path": "docs/tactics/FCIE_Football_Tactics_Masterclass_Complete.md",
+    "pre": "9378c15cb1575d85833ab203bba6e076f419dfe5af9482bbf4d4165f9b40105e",
+    "expected": "9378c15cb1575d85833ab203bba6e076f419dfe5af9482bbf4d4165f9b40105e",
+    "matches": true
+  },
+  {
+    "path": "docs/tactics/FCIE_Football_Tactics_Masterclass_Part1.md",
+    "pre": "4d9655b3c1c78244f723a09c9548734b47bb7fa389370d3b125bafb5df517a1e",
+    "expected": "4d9655b3c1c78244f723a09c9548734b47bb7fa389370d3b125bafb5df517a1e",
+    "matches": true
+  },
+  {
+    "path": "docs/tactics/FCIE_Football_Tactics_Masterclass_Part2.md",
+    "pre": "20dc6124fa642a2f98c854e9ec62dd603405db1af686f12ff26bfda1a1735967",
+    "expected": "20dc6124fa642a2f98c854e9ec62dd603405db1af686f12ff26bfda1a1735967",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/ANNOTATION_V0_1.md",
+    "pre": "275d8127fa29a277174db88294ed0762b589c35cde617f3b3df4efae5c12ec53",
+    "expected": "275d8127fa29a277174db88294ed0762b589c35cde617f3b3df4efae5c12ec53",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_001A.md",
+    "pre": "1cd7580f3e62c3714283aee7ef7b78659e7167668facdb8e7df5384450defd92",
+    "expected": "1cd7580f3e62c3714283aee7ef7b78659e7167668facdb8e7df5384450defd92",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_001B.md",
+    "pre": "566a46bba81aa20e67dc3599571b587361d37e38b0439d22760e3b71f2f73f6e",
+    "expected": "566a46bba81aa20e67dc3599571b587361d37e38b0439d22760e3b71f2f73f6e",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_001B_R1.md",
+    "pre": "e21dbc9f1473df399f0b2cd8e79993c8ede39b0246057286b2b6e7c80c634745",
+    "expected": "e21dbc9f1473df399f0b2cd8e79993c8ede39b0246057286b2b6e7c80c634745",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_001C.md",
+    "pre": "9ad372df22c6ba7de73ee7812e87ea78b248351f56b0edbc6019041b8e14fd23",
+    "expected": "9ad372df22c6ba7de73ee7812e87ea78b248351f56b0edbc6019041b8e14fd23",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_001D1.md",
+    "pre": "4ced33c8f24461c1a026d49dd8813e7863fa6919e1f9a088916dc02b3c8f0d37",
+    "expected": "4ced33c8f24461c1a026d49dd8813e7863fa6919e1f9a088916dc02b3c8f0d37",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_001D2.md",
+    "pre": "175d9f739d91235b518176c2f3d316bed7c699a40a6f0716aef0f94573d59df1",
+    "expected": "175d9f739d91235b518176c2f3d316bed7c699a40a6f0716aef0f94573d59df1",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_001D3.md",
+    "pre": "58653138b5e564fe9ef7ae73c4456ae447bc105a15575b05ed4da5b395e118b7",
+    "expected": "58653138b5e564fe9ef7ae73c4456ae447bc105a15575b05ed4da5b395e118b7",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_001E_R1.md",
+    "pre": "186fc4826dd25fb51de90b64b2029b1558137127ecba8193dbb102c665f2c663",
+    "expected": "186fc4826dd25fb51de90b64b2029b1558137127ecba8193dbb102c665f2c663",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_002A.md",
+    "pre": "635106bfa46991f69d3c57781bbe6d9c4b7e7b93ee830a54eb120221093c37a3",
+    "expected": "635106bfa46991f69d3c57781bbe6d9c4b7e7b93ee830a54eb120221093c37a3",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_002B.md",
+    "pre": "c753245f8f73ac2477e24e63b833dc96d291a648ce1855cdcde1bbc06ba4dde7",
+    "expected": "c753245f8f73ac2477e24e63b833dc96d291a648ce1855cdcde1bbc06ba4dde7",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_002C.md",
+    "pre": "371c931dfca5dcc87f5ddbdb2825aff0b1abb71d657b5dd00b5e5f83f39dcf70",
+    "expected": "371c931dfca5dcc87f5ddbdb2825aff0b1abb71d657b5dd00b5e5f83f39dcf70",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_002D.md",
+    "pre": "674dcdce8f7278654925b8f51bb842caf77dbcba85fc49aecb87eeb4955d461a",
+    "expected": "674dcdce8f7278654925b8f51bb842caf77dbcba85fc49aecb87eeb4955d461a",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_002E.md",
+    "pre": "c85ea84d59ad630a7493092c0180c6af614d25156fba66a0077f388e83255e30",
+    "expected": "c85ea84d59ad630a7493092c0180c6af614d25156fba66a0077f388e83255e30",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_002F.md",
+    "pre": "42691335f9eb781c45a517ecaf1748cd64fdfd0c53769c4c38d051ad474efb07",
+    "expected": "42691335f9eb781c45a517ecaf1748cd64fdfd0c53769c4c38d051ad474efb07",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_002G.md",
+    "pre": "7bc355715990d8c9b523ad280d6fb31d556d3b477a20a3772f940d43643c8e9e",
+    "expected": "7bc355715990d8c9b523ad280d6fb31d556d3b477a20a3772f940d43643c8e9e",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_002H.md",
+    "pre": "722fae5bb974fc06d189d65254bd2efacd8b77f587e7ee5d1c99e0a00b5ea161",
+    "expected": "722fae5bb974fc06d189d65254bd2efacd8b77f587e7ee5d1c99e0a00b5ea161",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_003P_A.md",
+    "pre": "27a6a05fc1e97af68a68f6b37f0c47de8d9a44586487748c49ec682a9345d302",
+    "expected": "27a6a05fc1e97af68a68f6b37f0c47de8d9a44586487748c49ec682a9345d302",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_003P_B.md",
+    "pre": "dde9c6648bb9657a811fbe43349e0130aa106ee45a4e7abe8d8a7be2be188b4e",
+    "expected": "dde9c6648bb9657a811fbe43349e0130aa106ee45a4e7abe8d8a7be2be188b4e",
+    "matches": true
+  },
+  {
+    "path": "docs/v2/V2_003P_R1.md",
+    "pre": "b94a683ce756db28f46b7e499530f1ef496075a2f6e2af3f7d74b2166d40c54c",
+    "expected": "b94a683ce756db28f46b7e499530f1ef496075a2f6e2af3f7d74b2166d40c54c",
+    "matches": true
+  },
+  {
+    "path": "experiments/.gitkeep",
+    "pre": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "path": "outputs/.gitkeep",
+    "pre": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "path": "pyproject.toml",
+    "pre": "5d1aa306177f8753b2b0bcbd65cbb5f068e06458a3d4e23ccfeeec10eedaf6a0",
+    "expected": "5d1aa306177f8753b2b0bcbd65cbb5f068e06458a3d4e23ccfeeec10eedaf6a0",
+    "matches": true
+  },
+  {
+    "path": "requirements.txt",
+    "pre": "3f59d11c1b66c394b1c84f842bc0bbc9ba030cdb3811f18738054931b3325b59",
+    "expected": "3f59d11c1b66c394b1c84f842bc0bbc9ba030cdb3811f18738054931b3325b59",
+    "matches": true
+  },
+  {
+    "path": "run_studio.py",
+    "pre": "4718968d46193705c6a9bd96eef3d92b0cfe22539a742e5e303307fe8ec30d67",
+    "expected": "4718968d46193705c6a9bd96eef3d92b0cfe22539a742e5e303307fe8ec30d67",
+    "matches": true
+  },
+  {
+    "path": "scripts/analyze_real_goal.py",
+    "pre": "d8537886166b6670cf82a8fa4d037757f57a73defbf1104f32c8d7647c9ae65e",
+    "expected": "d8537886166b6670cf82a8fa4d037757f57a73defbf1104f32c8d7647c9ae65e",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/__init__.py",
+    "pre": "8d047270a24de91a9444b48f25840e63fe98ddd3d3b9a519c46eda6955ba48bb",
+    "expected": "8d047270a24de91a9444b48f25840e63fe98ddd3d3b9a519c46eda6955ba48bb",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/analytics/__init__.py",
+    "pre": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/analytics/pitch_control.py",
+    "pre": "95bace9792f4cd57b50daab5fafa7bb486aa6d4a3e1b9fb22fcf1c21f1b21ed8",
+    "expected": "95bace9792f4cd57b50daab5fafa7bb486aa6d4a3e1b9fb22fcf1c21f1b21ed8",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/analytics/spatial_primitives.py",
+    "pre": "72c27179ce003965e35486e6503c366980ac579105a4cf402e45da0b036d8308",
+    "expected": "72c27179ce003965e35486e6503c366980ac579105a4cf402e45da0b036d8308",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/analytics/spatial_service.py",
+    "pre": "dc17225eadae4ca2237570b32e6f901cf0ac6b41129aa14793aa2b1668f2dbb1",
+    "expected": "dc17225eadae4ca2237570b32e6f901cf0ac6b41129aa14793aa2b1668f2dbb1",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/causal/__init__.py",
+    "pre": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/causal/domino_eval.py",
+    "pre": "30bdfe46a24ae2caf9fc904e5223b9451c267f8d03907e153826cc2a64d013d8",
+    "expected": "30bdfe46a24ae2caf9fc904e5223b9451c267f8d03907e153826cc2a64d013d8",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/causal/prospective_domino.py",
+    "pre": "f3d2db07474538d68f3b168f19f64d757a1ba6e8fb911db85bfeab1475ba2fe5",
+    "expected": "f3d2db07474538d68f3b168f19f64d757a1ba6e8fb911db85bfeab1475ba2fe5",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/causal/scenario_service.py",
+    "pre": "7c547a3d8505cad4ad0381e6115149aaee58cffd676f9b7d1a8ae0eebf96afc3",
+    "expected": "7c547a3d8505cad4ad0381e6115149aaee58cffd676f9b7d1a8ae0eebf96afc3",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/causal/scm_domino.py",
+    "pre": "266a481e9110b96427d1a863c0af363fbdba6987fa66d9db3e1c2fc4eff2e55f",
+    "expected": "266a481e9110b96427d1a863c0af363fbdba6987fa66d9db3e1c2fc4eff2e55f",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/causal/tactical_llm.py",
+    "pre": "57b32d3b2ed7ca49450a661b1a34cb01bf439c40a6b66f0af5cb08d02d66e6bf",
+    "expected": "57b32d3b2ed7ca49450a661b1a34cb01bf439c40a6b66f0af5cb08d02d66e6bf",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/data/__init__.py",
+    "pre": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/data/episode_catalog.py",
+    "pre": "a3ed82ad761693fba1e1921dcdc57197cd7f42a6b5c2d1aa1ae6d94a9cc6f64d",
+    "expected": "a3ed82ad761693fba1e1921dcdc57197cd7f42a6b5c2d1aa1ae6d94a9cc6f64d",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/data/kinematics.py",
+    "pre": "dbdba846a2afe1dd9f6374f31a4bef7295a81f05d6ee1005829abf859cf6fb11",
+    "expected": "dbdba846a2afe1dd9f6374f31a4bef7295a81f05d6ee1005829abf859cf6fb11",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/data/metrica_adapter.py",
+    "pre": "786ea14629ae438c55ead7e996bf453c03ee2e29cb60b356a7ce3fab986a4b68",
+    "expected": "786ea14629ae438c55ead7e996bf453c03ee2e29cb60b356a7ce3fab986a4b68",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/data/metrica_io.py",
+    "pre": "8bda43e9c69a1acbbd7883dcd4e28b21c78ec38d7b3b1ebc1ecb97bcd66113e2",
+    "expected": "8bda43e9c69a1acbbd7883dcd4e28b21c78ec38d7b3b1ebc1ecb97bcd66113e2",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/data/world_state.py",
+    "pre": "f78116218a8a42e74193a494c416e967329ede58e812efed7f849bc806258f63",
+    "expected": "f78116218a8a42e74193a494c416e967329ede58e812efed7f849bc806258f63",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/eval/__init__.py",
+    "pre": "f0c03cf1836846350422936b05c1d750e31f1ad82ac1051e65d4488ce46ee0ee",
+    "expected": "f0c03cf1836846350422936b05c1d750e31f1ad82ac1051e65d4488ce46ee0ee",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/eval/benchmark_stream.py",
+    "pre": "3a9452626a11a83c0b31549c464693982e9ecf46854ad714d2dcaaa918709210",
+    "expected": "3a9452626a11a83c0b31549c464693982e9ecf46854ad714d2dcaaa918709210",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/eval/predictive_causal.py",
+    "pre": "e0766b3205b2ca00d5496d8e3398d2f668aef4ea9e698e3064b9c669e1373f3c",
+    "expected": "e0766b3205b2ca00d5496d8e3398d2f668aef4ea9e698e3064b9c669e1373f3c",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/geometry/__init__.py",
+    "pre": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/geometry/pitch.py",
+    "pre": "64f9e66db97629ba97aff05d654597f11feda78ef78cd73a5abd92ebbf968a9f",
+    "expected": "64f9e66db97629ba97aff05d654597f11feda78ef78cd73a5abd92ebbf968a9f",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/security/__init__.py",
+    "pre": "75a07099f48e3e69281008b9b400ec257274284a010f96a934377553560470bf",
+    "expected": "75a07099f48e3e69281008b9b400ec257274284a010f96a934377553560470bf",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/security/audit.py",
+    "pre": "fa796b77f26bd04f669bb6081a3dd481a5fa4b914c04543167e15150e49d59f4",
+    "expected": "fa796b77f26bd04f669bb6081a3dd481a5fa4b914c04543167e15150e49d59f4",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/security/auth.py",
+    "pre": "8184a7adde1c73031314b4cad20a0eb92a5d6e49d0a4b2d4f83d1b3647bd8f88",
+    "expected": "8184a7adde1c73031314b4cad20a0eb92a5d6e49d0a4b2d4f83d1b3647bd8f88",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/security/middleware.py",
+    "pre": "8db731382e1d44c95f1adca74e4a0a53273a0836b590d78c7727a7beabe48786",
+    "expected": "8db731382e1d44c95f1adca74e4a0a53273a0836b590d78c7727a7beabe48786",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/security/rate_limiter.py",
+    "pre": "edb107bc312a9233bccc82b0e5d789d90ec3d834c58d46029968aa5b95eb6096",
+    "expected": "edb107bc312a9233bccc82b0e5d789d90ec3d834c58d46029968aa5b95eb6096",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/sim/__init__.py",
+    "pre": "1ed62db91ac442aa1fd6b5ad22091ed19adbe434ed81e88fcfd4e71b43799e48",
+    "expected": "1ed62db91ac442aa1fd6b5ad22091ed19adbe434ed81e88fcfd4e71b43799e48",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/sim/multi_agent_sim.py",
+    "pre": "0bfabc715e44182f8c1ea633954fd2f2dd0c023a520291e260c76534d9219045",
+    "expected": "0bfabc715e44182f8c1ea633954fd2f2dd0c023a520291e260c76534d9219045",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/sim/physics_sim.py",
+    "pre": "25e9fee99af8a40338499aa19d73a72b31c4602111ef04ac3367c63bc33c420b",
+    "expected": "25e9fee99af8a40338499aa19d73a72b31c4602111ef04ac3367c63bc33c420b",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/sim/trajectory_benchmark.py",
+    "pre": "f6498a7c576c0654ed0aebd348731f5e53e5d01c78faeacfa74b96cfe3d01dee",
+    "expected": "f6498a7c576c0654ed0aebd348731f5e53e5d01c78faeacfa74b96cfe3d01dee",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/tactical/__init__.py",
+    "pre": "6777e64d9964b378eb75a411956467a3c95ab5f5ad3c65730d3880ec3e1b523c",
+    "expected": "6777e64d9964b378eb75a411956467a3c95ab5f5ad3c65730d3880ec3e1b523c",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/tactical/engine.py",
+    "pre": "d8a4c19ab32398435a3a08d68ea897eb28494237b29dfe682ba0a753041ca5ec",
+    "expected": "d8a4c19ab32398435a3a08d68ea897eb28494237b29dfe682ba0a753041ca5ec",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/tactical/possession.py",
+    "pre": "29855bb0d83e36dcd8ff31824f35a962a5c0f990c54ba6eb8d109cc255e6bed6",
+    "expected": "29855bb0d83e36dcd8ff31824f35a962a5c0f990c54ba6eb8d109cc255e6bed6",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/tactical/primitives.py",
+    "pre": "f60c6fdf4568e657f51c80b284485e6c94d4ca1c3ebfa90ec81da65a758f67fe",
+    "expected": "f60c6fdf4568e657f51c80b284485e6c94d4ca1c3ebfa90ec81da65a758f67fe",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/tactical/relationship_graph.py",
+    "pre": "74672ff7afbf520d8a708dc34bec022e957ba232b5608f7ce9130200dcdde697",
+    "expected": "74672ff7afbf520d8a708dc34bec022e957ba232b5608f7ce9130200dcdde697",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/tactical/state_contract.py",
+    "pre": "d3d96ceba97ca3bd16adde9c01511e3b1dead22ee875f4bdf4461ac1fdf5d35a",
+    "expected": "d3d96ceba97ca3bd16adde9c01511e3b1dead22ee875f4bdf4461ac1fdf5d35a",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/viz/__init__.py",
+    "pre": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "path": "src/tempo/viz/pitch_plotter.py",
+    "pre": "5866fbeb5136ca4e6c831dc1c1b53659e0c27f005e4eb0ddd6d7a2c668ee1279",
+    "expected": "5866fbeb5136ca4e6c831dc1c1b53659e0c27f005e4eb0ddd6d7a2c668ee1279",
+    "matches": true
+  },
+  {
+    "path": "tests/.gitkeep",
+    "pre": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "path": "tests/conftest.py",
+    "pre": "1a6779559af5f11bf535be848ec2b61ecb7ace6df2a51dec1ee0d9ebe0318f8a",
+    "expected": "1a6779559af5f11bf535be848ec2b61ecb7ace6df2a51dec1ee0d9ebe0318f8a",
+    "matches": true
+  },
+  {
+    "path": "tests/synthetic_fixture.py",
+    "pre": "9edc667f8fffdd1f292e2ce914f9bf2e2c60e0aaaa09bc76a2bdff50c4b50653",
+    "expected": "9edc667f8fffdd1f292e2ce914f9bf2e2c60e0aaaa09bc76a2bdff50c4b50653",
+    "matches": true
+  },
+  {
+    "path": "tests/test_frontend_industrial.py",
+    "pre": "6ae6c33f335af69ccf3a1ce92d5e1dfdd1e84ca935e48f609866f2bf8200b6d2",
+    "expected": "6ae6c33f335af69ccf3a1ce92d5e1dfdd1e84ca935e48f609866f2bf8200b6d2",
+    "matches": true
+  },
+  {
+    "path": "tests/test_metrica_pipeline.py",
+    "pre": "c8fac69f26450976b438b2e635b9f338c00f79f5a6ffafb029a9e86b6de76b43",
+    "expected": "c8fac69f26450976b438b2e635b9f338c00f79f5a6ffafb029a9e86b6de76b43",
+    "matches": true
+  },
+  {
+    "path": "tests/test_multi_agent_sim.py",
+    "pre": "5f7128fea9b0de4897cff38ec05520b977bf5c53b096093966bf0d6222d26fcd",
+    "expected": "5f7128fea9b0de4897cff38ec05520b977bf5c53b096093966bf0d6222d26fcd",
+    "matches": true
+  },
+  {
+    "path": "tests/test_physics_sim.py",
+    "pre": "0bce5df19715fe7149f761c0b5bd1c5e5bc8c700b3b9d692a44365225a85106a",
+    "expected": "0bce5df19715fe7149f761c0b5bd1c5e5bc8c700b3b9d692a44365225a85106a",
+    "matches": true
+  },
+  {
+    "path": "tests/test_pitch_replay.py",
+    "pre": "0d213968be84f95f7632ee892df26a10d77d0c0e2185810badb2de6d2420c9ff",
+    "expected": "0d213968be84f95f7632ee892df26a10d77d0c0e2185810badb2de6d2420c9ff",
+    "matches": true
+  },
+  {
+    "path": "tests/test_predictive_eval.py",
+    "pre": "2d0225dc3d537c11c6fcf98ed8661a36f08551bf4fe6e3cd9c205f6e71363b7f",
+    "expected": "2d0225dc3d537c11c6fcf98ed8661a36f08551bf4fe6e3cd9c205f6e71363b7f",
+    "matches": true
+  },
+  {
+    "path": "tests/test_prospective_domino.py",
+    "pre": "4acc97eb5e835399712c2181694f8d282b057c700cbf6cee3bbe3ce49efaebbe",
+    "expected": "4acc97eb5e835399712c2181694f8d282b057c700cbf6cee3bbe3ce49efaebbe",
+    "matches": true
+  },
+  {
+    "path": "tests/test_research_benchmarks.py",
+    "pre": "74c880d740074c23ae0a127043aa3e19154f7d8750006fe6559813e1f2628a33",
+    "expected": "74c880d740074c23ae0a127043aa3e19154f7d8750006fe6559813e1f2628a33",
+    "matches": true
+  },
+  {
+    "path": "tests/test_scenario_api.py",
+    "pre": "a42d48430f7eda47304719151e3e1dc7308ef34022223d645c7e711bba37efff",
+    "expected": "a42d48430f7eda47304719151e3e1dc7308ef34022223d645c7e711bba37efff",
+    "matches": true
+  },
+  {
+    "path": "tests/test_scm_and_catalog.py",
+    "pre": "f37e237d8d3d9682c6586372ce54baabe0087ca72001a10d2092306248523e7d",
+    "expected": "f37e237d8d3d9682c6586372ce54baabe0087ca72001a10d2092306248523e7d",
+    "matches": true
+  },
+  {
+    "path": "tests/test_security_audit.py",
+    "pre": "1d419792e72d7103642e0cf56b3436a5d5567b55f57c4d82ecad4258d50c56e1",
+    "expected": "1d419792e72d7103642e0cf56b3436a5d5567b55f57c4d82ecad4258d50c56e1",
+    "matches": true
+  },
+  {
+    "path": "tests/test_skillcorner_replay.py",
+    "pre": "fe4849e30ebe59b0d50ad86b487d3c460b31ce920b1db13c7b1bf0e02c1ffd98",
+    "expected": "fe4849e30ebe59b0d50ad86b487d3c460b31ce920b1db13c7b1bf0e02c1ffd98",
+    "matches": true
+  },
+  {
+    "path": "tests/test_spatial_engine.py",
+    "pre": "8da7852423196ce08655c77a0505b80260bcbf65f6343e78431c4f6a9926cc31",
+    "expected": "8da7852423196ce08655c77a0505b80260bcbf65f6343e78431c4f6a9926cc31",
+    "matches": true
+  },
+  {
+    "path": "tests/test_tactical_graph.py",
+    "pre": "ed24ba32d103c2ee91d31c158b48d32aa25eaf64afc8d901545e3dae862afb55",
+    "expected": "ed24ba32d103c2ee91d31c158b48d32aa25eaf64afc8d901545e3dae862afb55",
+    "matches": true
+  },
+  {
+    "path": "tests/test_tactical_state.py",
+    "pre": "97bef2b0502c16ad447cb5954a7983322d18663f7b11ab768c45a76845d5e829",
+    "expected": "97bef2b0502c16ad447cb5954a7983322d18663f7b11ab768c45a76845d5e829",
+    "matches": true
+  },
+  {
+    "path": "tests/test_workstation_integration.py",
+    "pre": "1abd776e20f7a58ca25edf47d6f8c75665008a3966dc1f8b03cbf4d053031faa",
+    "expected": "1abd776e20f7a58ca25edf47d6f8c75665008a3966dc1f8b03cbf4d053031faa",
+    "matches": true
+  },
+  {
+    "path": "tests/test_world_state.py",
+    "pre": "8a93942ceec0662c86fdde04471a551f152347aade84e65b651ef44061fde5e1",
+    "expected": "8a93942ceec0662c86fdde04471a551f152347aade84e65b651ef44061fde5e1",
+    "matches": true
+  },
+  {
+    "path": "v2/api/__init__.py",
+    "pre": "4b779dbfa9195425b37e78072adebf23958dc0a3392fc214e7773c4ab96fffeb",
+    "expected": "4b779dbfa9195425b37e78072adebf23958dc0a3392fc214e7773c4ab96fffeb",
+    "matches": true
+  },
+  {
+    "path": "v2/api/__main__.py",
+    "pre": "1d4b9c1fd4367fbaa9b1902d0e8940d8170e3a02fc0f1baec0e7facc52421ea4",
+    "expected": "1d4b9c1fd4367fbaa9b1902d0e8940d8170e3a02fc0f1baec0e7facc52421ea4",
+    "matches": true
+  },
+  {
+    "path": "v2/api/app.py",
+    "pre": "6150d4547b4c508a033dd1a3663867415564c23005acf4db4ee314460eea3c59",
+    "expected": "6150d4547b4c508a033dd1a3663867415564c23005acf4db4ee314460eea3c59",
+    "matches": true
+  },
+  {
+    "path": "v2/api/science.py",
+    "pre": "22cded205c1b3889165d1ce9330101203fc274982ab3e30a98f136a481e70094",
+    "expected": "22cded205c1b3889165d1ce9330101203fc274982ab3e30a98f136a481e70094",
+    "matches": true
+  },
+  {
+    "path": "v2/data/catalog.py",
+    "pre": "b93f70c0c6b9252cddc68ac60a5c54dfc7e6b80890d2cd2ef7bb856eea6c635f",
+    "expected": "b93f70c0c6b9252cddc68ac60a5c54dfc7e6b80890d2cd2ef7bb856eea6c635f",
+    "matches": true
+  },
+  {
+    "path": "v2/data/idsse_oracle.py",
+    "pre": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612",
+    "expected": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612",
+    "matches": true
+  },
+  {
+    "path": "v2/data/integrity.py",
+    "pre": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "expected": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "matches": true
+  },
+  {
+    "path": "v2/data/providers/idsse.py",
+    "pre": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "expected": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "matches": true
+  },
+  {
+    "path": "v2/data/providers/metrica.py",
+    "pre": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3",
+    "expected": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3",
+    "matches": true
+  },
+  {
+    "path": "v2/data/raw_oracle.py",
+    "pre": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "expected": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "matches": true
+  },
+  {
+    "path": "v2/data/validate.py",
+    "pre": "63a8ff02e2df44ded05eac892f7227b33ed3bb5cd90834322d222a0be5c7c843",
+    "expected": "63a8ff02e2df44ded05eac892f7227b33ed3bb5cd90834322d222a0be5c7c843",
+    "matches": true
+  },
+  {
+    "path": "v2/features/arrival.py",
+    "pre": "2dd79a454fb3fe03f1e92c957ec0ac0541066eec8df047b145850741522d39b3",
+    "expected": "2dd79a454fb3fe03f1e92c957ec0ac0541066eec8df047b145850741522d39b3",
+    "matches": true
+  },
+  {
+    "path": "v2/features/geometry.py",
+    "pre": "b9101a9c0a93e300927148bb41efbe4858f2d4f2b38c999871eb9768966e6754",
+    "expected": "b9101a9c0a93e300927148bb41efbe4858f2d4f2b38c999871eb9768966e6754",
+    "matches": true
+  },
+  {
+    "path": "v2/features/kinematics.py",
+    "pre": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "expected": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "matches": true
+  },
+  {
+    "path": "v2/features/passing.py",
+    "pre": "f8c569ec4b62a46ca488963fc999c6ba5442b39ee165dc3e92dfffd1b54fea84",
+    "expected": "f8c569ec4b62a46ca488963fc999c6ba5442b39ee165dc3e92dfffd1b54fea84",
+    "matches": true
+  },
+  {
+    "path": "v2/features/reachability.py",
+    "pre": "757c2879a876362983ac31aeb79af7d7292a08b35078d71c86c46850aea325a6",
+    "expected": "757c2879a876362983ac31aeb79af7d7292a08b35078d71c86c46850aea325a6",
+    "matches": true
+  },
+  {
+    "path": "v2/features/relations.py",
+    "pre": "e27dd91d874ad1c58257e3258f20ed1e2b75b67bfc87abaccba11fe71853ec75",
+    "expected": "e27dd91d874ad1c58257e3258f20ed1e2b75b67bfc87abaccba11fe71853ec75",
+    "matches": true
+  },
+  {
+    "path": "v2/features/structure.py",
+    "pre": "e7a47a03b25b2f885bc0cb1790124db3e289c2ed006e08373eead62b9c6a7c7a",
+    "expected": "e7a47a03b25b2f885bc0cb1790124db3e289c2ed006e08373eead62b9c6a7c7a",
+    "matches": true
+  },
+  {
+    "path": "v2/features/temporal.py",
+    "pre": "b23a8c7304e1d180ba3aac19c0f102dec97d2e1744dcf55d6ab19056a33f9f48",
+    "expected": "b23a8c7304e1d180ba3aac19c0f102dec97d2e1744dcf55d6ab19056a33f9f48",
+    "matches": true
+  },
+  {
+    "path": "v2/research/annotation.py",
+    "pre": "19182cabe238af2d3faaf4f3a2b3a2069880116636e278620d8a2e89e94ea6fd",
+    "expected": "19182cabe238af2d3faaf4f3a2b3a2069880116636e278620d8a2e89e94ea6fd",
+    "matches": true
+  },
+  {
+    "path": "v2/research/evaluation.py",
+    "pre": "86dbbb6e54d2a894a2dcbe6f620b9079eb845b129009e69feb9e474403c177c7",
+    "expected": "86dbbb6e54d2a894a2dcbe6f620b9079eb845b129009e69feb9e474403c177c7",
+    "matches": true
+  },
+  {
+    "path": "v2/research/experiments.py",
+    "pre": "886f304a5bb06bd5bfee06c6bb4e59c48f9da7cb4bd794c98a7f58f8092becdf",
+    "expected": "886f304a5bb06bd5bfee06c6bb4e59c48f9da7cb4bd794c98a7f58f8092becdf",
+    "matches": true
+  },
+  {
+    "path": "v2/research/forecasting_baselines.py",
+    "pre": "9d73846124ddfa238488a035c63b96f23224948879c46955d5293a3ccfb7ae0c",
+    "expected": "9d73846124ddfa238488a035c63b96f23224948879c46955d5293a3ccfb7ae0c",
+    "matches": true
+  },
+  {
+    "path": "v2/research/precursor_baselines.py",
+    "pre": "9d6cab0119fe49dfe4e6aac785b93b5b5451aa3c33a677f3aef07e81f9fd0f4f",
+    "expected": "9d6cab0119fe49dfe4e6aac785b93b5b5451aa3c33a677f3aef07e81f9fd0f4f",
+    "matches": true
+  },
+  {
+    "path": "v2/research/sampling.py",
+    "pre": "1c91c794ec36fc1dc3d4e43f65080599198e58eae78b569557ba8dc2d0171e30",
+    "expected": "1c91c794ec36fc1dc3d4e43f65080599198e58eae78b569557ba8dc2d0171e30",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_api_v2.py",
+    "pre": "3232fb186ebcf9db930a23fe3014ab4f435b21ebc07b938b47aa270f6607277e",
+    "expected": "3232fb186ebcf9db930a23fe3014ab4f435b21ebc07b938b47aa270f6607277e",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_direction_003p_r1.py",
+    "pre": "981456612c592f27417f59a193185b479087a91b6f6bd4260eb96fb2adb906f0",
+    "expected": "981456612c592f27417f59a193185b479087a91b6f6bd4260eb96fb2adb906f0",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_idsse.py",
+    "pre": "8a228feafff08d40dee0fc41c8f5a02a5215f99eaefda0cf59971f0cad0c3233",
+    "expected": "8a228feafff08d40dee0fc41c8f5a02a5215f99eaefda0cf59971f0cad0c3233",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_metrica.py",
+    "pre": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "expected": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_r1.py",
+    "pre": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e",
+    "expected": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_research_002a.py",
+    "pre": "f1af35469677bdc19c945480d2e82147f64fa49ca11c9b4490ef1435eb8bdbf1",
+    "expected": "f1af35469677bdc19c945480d2e82147f64fa49ca11c9b4490ef1435eb8bdbf1",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_research_002b.py",
+    "pre": "61c90f27e401bbcb493c1b81e7f795cb96e9b6d026f4795ffd1fe9f7f8f59233",
+    "expected": "61c90f27e401bbcb493c1b81e7f795cb96e9b6d026f4795ffd1fe9f7f8f59233",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_research_002c.py",
+    "pre": "59e44f316a2740ded75b0fa43fba15379304c711c8620643d94cb6f0c19ba1cb",
+    "expected": "59e44f316a2740ded75b0fa43fba15379304c711c8620643d94cb6f0c19ba1cb",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_research_002d.py",
+    "pre": "191338c0d65bd1c5decd59fe3082aa99875e66c51592bde2ad5e51fb2b0fbdf5",
+    "expected": "191338c0d65bd1c5decd59fe3082aa99875e66c51592bde2ad5e51fb2b0fbdf5",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_research_002e.py",
+    "pre": "613a2b36b26f1d49b55fe5f07277ab05a7a0026039280c9d104706ad533e00d4",
+    "expected": "613a2b36b26f1d49b55fe5f07277ab05a7a0026039280c9d104706ad533e00d4",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_research_002f.py",
+    "pre": "b033cd72c4a335c2d43b0f314fde4805e50f44d573c3396f06ed17956c6641be",
+    "expected": "b033cd72c4a335c2d43b0f314fde4805e50f44d573c3396f06ed17956c6641be",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_research_002g.py",
+    "pre": "442bbd21b36fe92cf163bf788a7cfedeba9184121909708dd5bfa1790b12d46c",
+    "expected": "442bbd21b36fe92cf163bf788a7cfedeba9184121909708dd5bfa1790b12d46c",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_research_002h.py",
+    "pre": "2246690c4f77b3d77dcce63cc003ee7e3e95d4c04b3fab5489fd74104bfdb739",
+    "expected": "2246690c4f77b3d77dcce63cc003ee7e3e95d4c04b3fab5489fd74104bfdb739",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_science_003p.py",
+    "pre": "db2a60f120f9840231243b7fb67566dc5fc315d801bdfeb1a8fac3e80e4edb4c",
+    "expected": "db2a60f120f9840231243b7fb67566dc5fc315d801bdfeb1a8fac3e80e4edb4c",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_science_web_003p.py",
+    "pre": "a44663869abb58a235890a4a93cc97a462ce8374ee4063da9b72c4371d51d386",
+    "expected": "a44663869abb58a235890a4a93cc97a462ce8374ee4063da9b72c4371d51d386",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_snapshot_003p.py",
+    "pre": "987f39d3aa570892c2b1b08103ec925c8b2407ea94c8a300ec3a4e527e196a4b",
+    "expected": "987f39d3aa570892c2b1b08103ec925c8b2407ea94c8a300ec3a4e527e196a4b",
+    "matches": true
+  },
+  {
+    "path": "v2/tests/test_web_v2.py",
+    "pre": "1cd54c6b1183ba939d426cdaa378a97bc8ee3ca0a6b675d3552cd7522a14bb21",
+    "expected": "1cd54c6b1183ba939d426cdaa378a97bc8ee3ca0a6b675d3552cd7522a14bb21",
+    "matches": true
+  },
+  {
+    "path": "v2/web/analysis_controller.js",
+    "pre": "ccd49047cb683fe824d8b94d843f9a4af7c9feda938ad893766b8d5561ec1a6b",
+    "expected": "ccd49047cb683fe824d8b94d843f9a4af7c9feda938ad893766b8d5561ec1a6b",
+    "matches": true
+  },
+  {
+    "path": "v2/web/app.js",
+    "pre": "2d2f9ef5642c35517d5cac2e71312d7f6d0d951d211e59e2a689b0c688eff584",
+    "expected": "2d2f9ef5642c35517d5cac2e71312d7f6d0d951d211e59e2a689b0c688eff584",
+    "matches": true
+  },
+  {
+    "path": "v2/web/direction_context.js",
+    "pre": "34fbaf5be1ae74349d5c82a20ecf8fa7cb51d693d8c668785103d3e0939c37b1",
+    "expected": "34fbaf5be1ae74349d5c82a20ecf8fa7cb51d693d8c668785103d3e0939c37b1",
+    "matches": true
+  },
+  {
+    "path": "v2/web/event_nav.js",
+    "pre": "bc22321338135de3c9a327208cc8014c6344a7643188748a5ec87248161ddcbf",
+    "expected": "bc22321338135de3c9a327208cc8014c6344a7643188748a5ec87248161ddcbf",
+    "matches": true
+  },
+  {
+    "path": "v2/web/frame_buffer.js",
+    "pre": "abca29f899591ae37c9a02d6ed9bfefcbadcd6721bb6882b1386774dbb983a29",
+    "expected": "abca29f899591ae37c9a02d6ed9bfefcbadcd6721bb6882b1386774dbb983a29",
+    "matches": true
+  },
+  {
+    "path": "v2/web/index.html",
+    "pre": "395bd3fa5f5f13e3278ed779d425b0aa08ed5e6eccfc0a815de57b94c71ededf",
+    "expected": "395bd3fa5f5f13e3278ed779d425b0aa08ed5e6eccfc0a815de57b94c71ededf",
+    "matches": true
+  },
+  {
+    "path": "v2/web/pitch_geometry.js",
+    "pre": "6268ff40b0a765aeeb88742e650247179570f1ad60e0cb14a5e121d53f80be94",
+    "expected": "6268ff40b0a765aeeb88742e650247179570f1ad60e0cb14a5e121d53f80be94",
+    "matches": true
+  },
+  {
+    "path": "v2/web/pitch_renderer.js",
+    "pre": "2afb608c532c8ac66432ca92d638ae781e752cfa19217560604541cff0c45645",
+    "expected": "2afb608c532c8ac66432ca92d638ae781e752cfa19217560604541cff0c45645",
+    "matches": true
+  },
+  {
+    "path": "v2/web/playback_clock.js",
+    "pre": "eafdb7009c0d19c0cc70b99d2fbf908db7d87364ff12d7c740f253fa009836fa",
+    "expected": "eafdb7009c0d19c0cc70b99d2fbf908db7d87364ff12d7c740f253fa009836fa",
+    "matches": true
+  },
+  {
+    "path": "v2/web/science_layer.js",
+    "pre": "c12a4c456a023cc48789e4b7f336389ab4c3e94323188e1e10027b4e83af33ee",
+    "expected": "c12a4c456a023cc48789e4b7f336389ab4c3e94323188e1e10027b4e83af33ee",
+    "matches": true
+  },
+  {
+    "path": "v2/web/styles.css",
+    "pre": "3e4d19655b7b5a11b63ff6b5b00231314980463d9e7851f994795f4e6a1ddd39",
+    "expected": "3e4d19655b7b5a11b63ff6b5b00231314980463d9e7851f994795f4e6a1ddd39",
+    "matches": true
+  }
+]

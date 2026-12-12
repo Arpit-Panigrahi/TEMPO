@@ -1,0 +1,19 @@
+{
+  "preservation_050.py": {
+    "covered": 42,
+    "executable": 43,
+    "missing": [
+      53
+    ],
+    "percent": 97.67441860465117
+  },
+  "seals_050.py": {
+    "covered": 65,
+    "executable": 67,
+    "missing": [
+      48,
+      81
+    ],
+    "percent": 97.01492537313433
+  }
+}

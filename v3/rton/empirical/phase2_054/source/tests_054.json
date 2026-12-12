@@ -1,0 +1,17 @@
+{
+  "diagnostic_job_exit": 0,
+  "initial_green": {
+    "exit": 0,
+    "tests": 5
+  },
+  "red": {
+    "exit": 1,
+    "reason": "Diagnostic module missing at collection",
+    "tests": 0
+  },
+  "traced_green": {
+    "exit": 0,
+    "output": "10 passed in 1.98s",
+    "tests": 10
+  }
+}

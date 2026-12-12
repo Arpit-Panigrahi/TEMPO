@@ -1,0 +1,3460 @@
+--- before/app/static/matches.html
++++ before_codex/app/static/matches.html
+@@ -384,7 +384,7 @@
+        ========================================================================== */
+     .app {
+       margin-left: var(--sidebar-w);
+-      padding: calc(var(--topbar-h) + 26px) 30px 42px;
++      padding: calc(var(--topbar-h) + 12px) 26px 32px;
+       min-height: 100vh;
+     }
+ 
+@@ -397,8 +397,8 @@
+       display: flex;
+       justify-content: space-between;
+       align-items: flex-end;
+-      gap: 20px;
+-      margin-bottom: 20px;
++      gap: 16px;
++      margin-bottom: 10px;
+     }
+ 
+     .breadcrumbs {
+@@ -421,10 +421,10 @@
+ 
+     .head-subtitle {
+       color: var(--muted);
+-      font-size: 13px;
+-      margin: 6px 0 0;
++      font-size: 12.5px;
++      margin: 3px 0 0;
+       max-width: 660px;
+-      line-height: 1.5;
++      line-height: 1.45;
+     }
+ 
+     .head-tools {
+@@ -468,9 +468,9 @@
+       display: flex;
+       align-items: center;
+       gap: 16px;
+-      min-height: 84px;
+-      padding: 14px 18px;
+-      margin-bottom: 20px;
++      min-height: 64px;
++      padding: 10px 16px;
++      margin-bottom: 12px;
+       background: var(--surface);
+       border: 1px solid var(--line);
+       border-radius: var(--radius);
+@@ -602,9 +602,9 @@
+       display: grid;
+       grid-template-columns: repeat(3, minmax(0, 1fr));
+       gap: 0;
+-      margin: 0 0 20px;
++      margin: 0 0 14px;
+       border-bottom: 1px solid var(--line-soft);
+-      padding: 0 2px 16px;
++      padding: 0 2px 12px;
+     }
+ 
+     .metric {
+@@ -660,12 +660,13 @@
+     }
+ 
+     .panel-header {
+-      min-height: 54px;
++      min-height: 46px;
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+-      gap: 12px;
+-      padding: 12px 16px;
++      flex-wrap: wrap;
++      gap: 10px;
++      padding: 9px 14px;
+       border-bottom: 1px solid var(--line-soft);
+       background: rgba(14, 20, 28, 0.4);
+     }
+@@ -687,7 +688,9 @@
+     .panel-header-right {
+       display: flex;
+       align-items: center;
++      flex-wrap: wrap;
+       gap: 7px;
++      max-width: 100%;
+     }
+ 
+     .segmented {
+@@ -725,7 +728,7 @@
+       align-items: center;
+       justify-content: space-between;
+       gap: 10px;
+-      padding: 9px 15px;
++      padding: 6px 14px;
+       border-bottom: 1px solid var(--line-soft);
+       background: #0e141a;
+     }
+@@ -773,18 +776,116 @@
+ 
+     .field-wrap {
+       position: relative;
+-      padding: 8px 12px 2px;
+-      background: #0b1116;
+-      background-image: radial-gradient(ellipse at 50% 50%, rgba(46, 160, 67, 0.04), transparent 75%);
++      padding: 8px 10px 8px;
++      background: #161616;
+     }
+ 
+     #pitchCanvas {
+       display: block;
+       width: 100%;
+       height: auto;
+-      aspect-ratio: 1.59;
++      aspect-ratio: 105 / 68;
+       cursor: crosshair;
+       outline: none;
++      border-radius: 6px;
++    }
++
++    .pitch-hud-pill {
++      position: absolute;
++      top: 14px;
++      left: 50%;
++      transform: translateX(-50%);
++      z-index: 4;
++      background: rgba(15, 15, 15, 0.84);
++      backdrop-filter: blur(6px);
++      border: 1px solid #2e2e2e;
++      padding: 0 11px;
++      height: 26px;
++      border-radius: 13px;
++      display: flex;
++      align-items: center;
++      gap: 10px;
++      font-size: 11.5px;
++      pointer-events: none;
++      line-height: 1;
++      white-space: nowrap;
++      max-width: calc(100% - 28px);
++      overflow: hidden;
++    }
++    .pitch-hud-pill .hud-clock {
++      font-family: var(--mono);
++      font-size: 12px;
++      font-weight: 600;
++      font-variant-numeric: tabular-nums;
++      color: #ecebe4;
++    }
++    .pitch-hud-pill .hud-meta,
++    .pitch-hud-pill .hud-ball {
++      color: #b8b8b2;
++      font-size: 11px;
++      font-family: var(--mono);
++    }
++    .pitch-hud-pill .hud-ball:empty {
++      display: none;
++    }
++    .pitch-hud-pill .hud-meta::before,
++    .pitch-hud-pill .hud-ball::before {
++      content: "";
++      display: inline-block;
++      width: 1px;
++      height: 10px;
++      background: #3a3a3a;
++      margin-right: 10px;
++      vertical-align: -1px;
++    }
++
++    .pitch-transport {
++      display: flex;
++      align-items: center;
++      gap: 8px;
++      flex-wrap: wrap;
++      padding: 10px 14px;
++      border-top: 1px solid var(--line-soft);
++      background: #0f1210;
++    }
++    .pitch-transport .transport-btn {
++      width: 34px;
++      height: 34px;
++      font-size: 13px;
++    }
++    .pitch-transport .transport-btn.play {
++      background: #32fe6b;
++      border-color: #32fe6b;
++      color: #111111;
++    }
++    .pitch-transport .transport-btn.play:hover:not(:disabled) {
++      filter: brightness(1.06);
++      background: #32fe6b;
++      border-color: #32fe6b;
++    }
++    .pitch-scrubber-wrap {
++      flex: 1 1 180px;
++      display: flex;
++      align-items: center;
++      gap: 8px;
++      min-width: 150px;
++    }
++    .pitch-scrubber {
++      width: 100%;
++      accent-color: #32fe6b;
++      cursor: pointer;
++    }
++    .pitch-time-badge {
++      font: 600 11px var(--mono);
++      font-variant-numeric: tabular-nums;
++      color: #ecebe4;
++      white-space: nowrap;
++    }
++    .pitch-time-end {
++      font: 500 10.5px var(--mono);
++      font-variant-numeric: tabular-nums;
++      color: var(--muted);
++      white-space: nowrap;
+     }
+ 
+     .field-hud {
+@@ -2090,14 +2191,15 @@
+     }
+     @media (max-width: 600px) {
+       .toast-region {
+-        top: calc(var(--topbar-h) + 8px);
+-        bottom: auto;
++        bottom: 12px;
++        top: auto;
+         left: 12px;
+         right: 12px;
+         max-width: none;
+         pointer-events: none;
+       }
+       .segmented { flex-shrink: 0; }
++      .pitch-hud-pill { font-size: 10.5px; gap: 6px; padding: 0 8px; height: 24px; }
+     }
+   </style>
+ </head>
+@@ -2275,14 +2377,14 @@
+         </div>
+         <div class="scoreline" aria-label="Episode matchup">
+           <div class="team">
+-            <span class="team-badge" style="background:#2EA043;color:#0B0F14;font-weight:700">DEF</span>
++            <span class="team-badge" id="matchDefBadge" style="background:#7acbff;color:#0B0F14;font-weight:700">DEF</span>
+             <span id="matchDefTeamLabel">Defending Team</span>
+           </div>
+           <div class="score">
+             <span id="matchScoreLabel" style="font-size:13px;letter-spacing:0.04em;">LOADING</span>
+           </div>
+           <div class="team">
+-            <span class="team-badge" style="background:#F85149;color:#FFFFFF;font-weight:700">ATT</span>
++            <span class="team-badge" id="matchAttBadge" style="background:#32fe6b;color:#0B0F14;font-weight:700">ATT</span>
+             <span id="matchAttTeamLabel">Attacking Team</span>
+           </div>
+         </div>
+@@ -2335,7 +2437,8 @@
+                 <button class="segment" data-mode="compare">What-if</button>
+                 <button class="segment" data-mode="sequence">Sequence</button>
+               </div>
+-              <button class="btn btn-sm" id="fullscreenPitchBtn" title="Expand pitch">
++              <a class="btn btn-sm" id="focusedReplayLink" href="/replay" title="Open focused full-screen tracking viewer">Tracking view ↗</a>
++              <button class="btn btn-sm" id="fullscreenPitchBtn" title="Expand pitch" aria-label="Expand pitch to fullscreen">
+                 <svg class="icon"><use href="#i-expand"/></svg>
+               </button>
+             </div>
+@@ -2347,30 +2450,65 @@
+               <button class="layer-btn active" data-layer="players">
+                 <span class="layer-dot"></span>Players
+               </button>
++              <button class="layer-btn active" data-layer="labels">
++                <span class="layer-dot" style="background:#ecebe4"></span>Labels
++              </button>
+               <button class="layer-btn active" data-layer="movement">
+-                <span class="layer-dot" style="background:var(--blue)"></span>Movement
++                <span class="layer-dot" style="background:#7acbff"></span>Trails
+               </button>
+               <button class="layer-btn active" data-layer="channels">
+                 <span class="layer-dot" style="background:var(--red)"></span>Space
+               </button>
+               <button class="layer-btn" data-layer="control">
+-                <span class="layer-dot" style="background:#48bb78"></span>Pitch control
++                <span class="layer-dot" style="background:#32fe6b"></span>Pitch control
+               </button>
+-              <button class="layer-btn" data-layer="line">
++              <button class="layer-btn" data-layer="voronoi">
++                <span class="layer-dot" style="background:#32fe6b"></span>Voronoi
++              </button>
++              <button class="layer-btn active" data-layer="line">
+                 <span class="layer-dot" style="background:#e2e8f0"></span>Defensive line
+               </button>
+             </div>
+           </div>
+ 
+           <div class="field-wrap" id="pitchContainer">
++            <div class="pitch-hud-pill" id="pitchHud" role="status" aria-live="off">
++              <span class="hud-clock" id="pitchHudClock">--:--</span>
++              <span class="hud-meta" id="pitchHudMeta">Period — · Frame —</span>
++              <span class="hud-ball" id="pitchHudBall"></span>
++            </div>
+             <canvas id="pitchCanvas" width="1200" height="750" role="img" aria-label="Tactical pitch reconstruction. Click players to inspect coordinates."></canvas>
+           </div>
+ 
++          <div class="pitch-transport" aria-label="Replay transport controls">
++            <button class="transport-btn" id="stepBackBtn" title="Step 1 frame back (Left Arrow)" aria-label="Step 1 frame back" disabled>
++              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
++            </button>
++            <button class="transport-btn play" id="playTimelineBtn" title="Play or pause replay (Space)" aria-label="Play or pause replay" disabled>
++              <svg class="icon"><use href="#i-play"/></svg>
++            </button>
++            <button class="transport-btn" id="stepForwardBtn" title="Step 1 frame forward (Right Arrow)" aria-label="Step 1 frame forward" disabled>
++              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5M13 17l5-5-5-5"/></svg>
++            </button>
++            <select id="replaySpeedSelect" class="btn btn-sm" style="background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:4px 7px;font:600 11px var(--mono);cursor:pointer;" aria-label="Playback speed" disabled>
++              <option value="0.25">0.25×</option>
++              <option value="0.5">0.5×</option>
++              <option value="1.0" selected>1.0×</option>
++              <option value="1.5">1.5×</option>
++              <option value="2.0">2.0×</option>
++            </select>
++            <div class="pitch-scrubber-wrap">
++              <span class="pitch-time-badge" id="timelineCurrentTime">—</span>
++              <input type="range" id="pitchScrubber" class="pitch-scrubber" min="0" max="0" value="0" aria-label="Replay frame scrubber" disabled/>
++              <span class="pitch-time-end" id="pitchTimeEnd">—</span>
++            </div>
++          </div>
++
+           <div class="field-hud">
+-            <div class="hud-item"><span class="hud-swatch red"></span>Candidate Root Defender</div>
++            <div class="hud-item"><span class="hud-swatch" style="background:#32fe6b;border-radius:50%"></span><span id="hudHomeLegend">Home</span></div>
++            <div class="hud-item"><span class="hud-swatch" style="background:#7acbff;border-radius:50%"></span><span id="hudAwayLegend">Away</span></div>
++            <div class="hud-item"><span class="hud-swatch red"></span>Candidate Root</div>
+             <div class="hud-item"><span class="hud-swatch grey"></span>Backline Chain</div>
+-            <div class="hud-item"><span class="hud-swatch blue"></span>Movement Vector</div>
+-            <div class="hud-item"><span class="hud-swatch red" style="border-radius:1px"></span>Max Backline Gap</div>
+           </div>
+ 
+           <div class="pitch-foot">
+@@ -2507,31 +2645,12 @@
+             </div>
+           </div>
+           <div class="timeline-controls">
+-            <button class="transport-btn" id="previousMomentBtn" title="Previous moment" aria-label="Previous moment">
++            <button class="transport-btn" id="previousMomentBtn" title="Previous key moment" aria-label="Previous key moment">
+               <svg class="icon"><use href="#i-prev"/></svg>
+             </button>
+-            <button class="transport-btn" id="stepBackBtn" title="Step 1 frame back (Left Arrow)" aria-label="Step 1 frame back">
+-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
+-            </button>
+-            <button class="transport-btn play" id="playTimelineBtn" title="Preview timeline (Space)" aria-label="Preview timeline">
+-              <svg class="icon"><use href="#i-play"/></svg>
+-            </button>
+-            <button class="transport-btn" id="stepForwardBtn" title="Step 1 frame forward (Right Arrow)" aria-label="Step 1 frame forward">
+-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5M13 17l5-5-5-5"/></svg>
+-            </button>
+-            <button class="transport-btn" id="nextMomentBtn" title="Next moment" aria-label="Next moment">
++            <button class="transport-btn" id="nextMomentBtn" title="Next key moment" aria-label="Next key moment">
+               <svg class="icon"><use href="#i-next"/></svg>
+             </button>
+-            <div class="speed-control-group" style="display:inline-flex;align-items:center;margin-left:6px;">
+-              <select id="replaySpeedSelect" class="btn btn-sm" style="background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:3px 6px;font:600 11px var(--mono);cursor:pointer;" aria-label="Playback speed">
+-                <option value="0.25">0.25×</option>
+-                <option value="0.5">0.5×</option>
+-                <option value="1.0" selected>1.0×</option>
+-                <option value="1.5">1.5×</option>
+-                <option value="2.0">2.0×</option>
+-              </select>
+-            </div>
+-            <span class="current-time" id="timelineCurrentTime">—</span>
+           </div>
+         </div>
+ 
+@@ -2777,7 +2896,6 @@
+     </div>
+   </div>
+ 
+-  <a href="/replay" id="upstreamReplayLink" style="position:fixed;right:24px;bottom:24px;z-index:9999;padding:14px 22px;background:#b7ff45;color:#102000;font-weight:800;border-radius:6px">Open new pitch-first replay ?</a>
+   <!-- Notification Toast Container -->
+   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+ 
+@@ -2786,6 +2904,7 @@
+        ======================================================================== -->
+   <script src="/static/tempo_ui.js"></script>
+   <script src="/static/vendor/d3_soccer_pitch.js"></script>
++  <script src="/static/skillcorner_replay_core.js"></script>
+   <script src="/static/tempo_pitch_replay.js"></script>
+   <script src="/static/scenario_client.js"></script>
+   <script src="/static/matches.js"></script>
+--- before/app/static/matches.js
++++ before_codex/app/static/matches.js
+@@ -66,9 +66,11 @@
+     replay: null,
+     layers: {
+       players: true,
++      labels: true,
+       movement: true,
+       channels: true,
+       control: false,
++      voronoi: false,
+       line: true
+     }
+   };
+@@ -86,11 +88,14 @@
+       initialSpeed: state.playSpeed,
+       layers: {
+         players: state.layers.players,
++        labels: state.layers.labels,
+         tactical: state.layers.channels || state.layers.line,
+         gapCorridor: state.layers.channels,
+         offsideLine: state.layers.line,
+         control: state.layers.control,
++        voronoi: state.layers.voronoi,
+         trails: state.layers.movement,
++        ballTrail: state.layers.movement,
+         lines: true,
+         turfStripes: true,
+         inspector: true
+@@ -303,11 +308,14 @@
+     if (!canvas || !c) return;
+     if (state.replay) {
+       state.replay.layers.players = state.layers.players;
++      state.replay.layers.labels = state.layers.labels;
+       state.replay.layers.tactical = state.layers.channels || state.layers.line;
+       state.replay.layers.gapCorridor = state.layers.channels;
+       state.replay.layers.offsideLine = state.layers.line;
+       state.replay.layers.control = state.layers.control;
++      state.replay.layers.voronoi = state.layers.voronoi;
+       state.replay.layers.trails = state.layers.movement;
++      state.replay.layers.ballTrail = state.layers.movement;
+       state.replay.counterfactualMode = (state.mode === 'compare');
+       state.replay.mode = (state.mode === 'sequence') ? 'sequence' : 'full';
+       state.replay.activeScenario = state.activeScenario;
+@@ -775,12 +783,44 @@
+     const clock = $('#matchClock');
+     const clockLabel = $('#matchClockLabel');
+     const frameTimeSec = (ep.times_sec && ep.times_sec[ctx.f] !== undefined) ? ep.times_sec[ctx.f] : null;
++    const endTimeSec = (ep.times_sec && ep.times_sec.length) ? ep.times_sec[ep.times_sec.length - 1] : null;
++    const sourceFrameId = (Array.isArray(ep.source_frame_ids) && ctx.f < ep.source_frame_ids.length)
++      ? ep.source_frame_ids[ctx.f]
++      : ctx.f;
++    const periodVal = (Array.isArray(ep.periods) && ctx.f < ep.periods.length)
++      ? ep.periods[ctx.f]
++      : (ep.period || 1);
++    const ballValid = Array.isArray(ep.ball_xy_valid)
++      ? (ep.ball_xy_valid[ctx.f] === true && isFiniteCoord(ctx.ballPt))
++      : isFiniteCoord(ctx.ballPt);
++
+     if (clock) clock.textContent = frameTimeSec !== null ? fmtClock(frameTimeSec) : `Frame ${ctx.f}`;
+     if (clockLabel) clockLabel.textContent = `Optical Frame ${ctx.f} / ${state.totalFrames}`;
++
++    const pitchHudClock = $('#pitchHudClock');
++    const pitchHudMeta = $('#pitchHudMeta');
++    const pitchHudBall = $('#pitchHudBall');
++    if (pitchHudClock) pitchHudClock.textContent = frameTimeSec !== null ? fmtClock(frameTimeSec) : `Frame ${ctx.f}`;
++    if (pitchHudMeta) pitchHudMeta.textContent = `Period ${periodVal} · Frame ${sourceFrameId}`;
++    if (pitchHudBall) pitchHudBall.textContent = ballValid ? '' : 'Ball missing - hidden';
+ 
+     const timelineCurrentTime = $('#timelineCurrentTime');
+     if (timelineCurrentTime && frameTimeSec !== null) {
+       timelineCurrentTime.textContent = fmtClock(frameTimeSec);
++    }
++    const pitchTimeEnd = $('#pitchTimeEnd');
++    if (pitchTimeEnd) {
++      pitchTimeEnd.textContent = endTimeSec !== null ? fmtClock(endTimeSec) : '—';
++    }
++    const scrubber = $('#pitchScrubber');
++    if (scrubber) {
++      scrubber.max = String(Math.max(0, state.totalFrames - 1));
++      scrubber.value = String(ctx.f);
++    }
++
++    const focusedLink = $('#focusedReplayLink');
++    if (focusedLink && state.activeEpisodeId) {
++      focusedLink.setAttribute('href', `/replay?episode=${encodeURIComponent(state.activeEpisodeId)}&frame=${ctx.f}`);
+     }
+ 
+     const playhead = $('#trackPlayhead');
+@@ -801,7 +841,7 @@
+       ctx.backlineIndices.forEach(idx => {
+         const pt = (idx === ctx.causalIdx && activePt)
+           ? activePt
+-          : ((state.mode === 'compare' && ctx.cfCoords && isFiniteCoord(ctx.cfCoords[idx])) ? ctx.cfCoords[idx] : ctx.defCoords[idx]);
++          : ((state.mode === 'compare' && ctx.cfFrame && isFiniteCoord(ctx.cfFrame[idx])) ? ctx.cfFrame[idx] : ctx.defCoords[idx]);
+         const jersey = ctx.defJerseys[idx] || String(idx);
+         const tr = document.createElement('tr');
+         const distBall = (isFiniteCoord(pt) && isFiniteCoord(ctx.ballPt))
+@@ -1008,6 +1048,20 @@
+     if (defLabel) defLabel.textContent = `${defTeam} Defense`;
+     const attLabel = $('#matchAttTeamLabel');
+     if (attLabel) attLabel.textContent = `${attTeam} Attack`;
++    const defBadge = $('#matchDefBadge');
++    const attBadge = $('#matchAttBadge');
++    if (defBadge) {
++      defBadge.style.background = defTeam.toLowerCase() === 'home' ? '#32fe6b' : '#7acbff';
++      defBadge.style.color = '#111111';
++    }
++    if (attBadge) {
++      attBadge.style.background = attTeam.toLowerCase() === 'home' ? '#32fe6b' : '#7acbff';
++      attBadge.style.color = '#111111';
++    }
++    const hudHome = $('#hudHomeLegend');
++    const hudAway = $('#hudAwayLegend');
++    if (hudHome) hudHome.textContent = attTeam.toLowerCase() === 'home' ? 'Home (Attack)' : 'Home (Defense)';
++    if (hudAway) hudAway.textContent = attTeam.toLowerCase() === 'away' ? 'Away (Attack)' : 'Away (Defense)';
+     const scoreLabel = $('#matchScoreLabel');
+     if (scoreLabel && data.meta) {
+       scoreLabel.textContent = data.meta.is_goal ? 'GOAL EVENT' : (data.meta.subtype || 'SHOT EVENT');
+@@ -1155,6 +1209,7 @@
+         chip.addEventListener('click', () => {
+           stopPlayback();
+           state.currentFrame = km.frameIdx;
++          if (state.replay) state.replay.seek(km.frameIdx);
+           ribbon.querySelectorAll('.event-chip').forEach(c => c.classList.remove('active'));
+           chip.classList.add('active');
+           updateTelemetry();
+@@ -1178,6 +1233,7 @@
+           ev.stopPropagation();
+           stopPlayback();
+           state.currentFrame = km.frameIdx;
++          if (state.replay) state.replay.seek(km.frameIdx);
+           updateTelemetry();
+           drawPitch();
+         });
+@@ -1334,8 +1390,17 @@
+     }
+   }
+ 
++  function setReplayTransportReady(ready) {
++    ['#playTimelineBtn', '#stepBackBtn', '#stepForwardBtn', '#replaySpeedSelect', '#pitchScrubber', '#previousMomentBtn', '#nextMomentBtn']
++      .forEach(sel => {
++        const el = $(sel);
++        if (el) el.disabled = !ready;
++      });
++  }
++
+   async function loadEpisode(id) {
+     stopPlayback();
++    setReplayTransportReady(false);
+     const errBanner = $('#matchesErrorBanner');
+     const errText = $('#matchesErrorText');
+     if (errBanner) errBanner.style.display = 'none';
+@@ -1344,16 +1409,23 @@
+       const res = await fetch(`/api/episode/${encodeURIComponent(id)}`, signal ? { signal } : undefined);
+       if (!res.ok) throw new Error('HTTP ' + res.status);
+       const data = await res.json();
++      if (data.episode_id && data.episode_id !== id) {
++        throw new Error('Episode payload mismatch.');
++      }
+       state.data = data;
+       state.activeEpisodeId = data.episode_id || id;
+-      state.totalFrames = data.total_frames || 0;
++      state.totalFrames = data.total_frames || (Array.isArray(data.times_sec) ? data.times_sec.length : 0);
+       state.currentFrame = data.domino_frame_idx !== undefined ? data.domino_frame_idx : 0;
+       state.customDefenderPos = null;
+       state.pcSurfaceCache = {};
+       state.activeScenario = null;
++      state.mode = 'tactical';
++      $$('.segment[data-mode]').forEach(b => b.classList.toggle('active', b.getAttribute('data-mode') === 'tactical'));
+ 
+       initPitchReplay();
+       if (state.replay) {
++        state.replay.counterfactualMode = false;
++        state.replay.mode = 'full';
+         state.replay.setData(data);
+         state.replay.seek(state.currentFrame);
+       }
+@@ -1368,12 +1440,19 @@
+       populateEpisodeNarrative(data);
+       fitCanvas();
+       updateTelemetry();
++      setReplayTransportReady(state.totalFrames > 0);
+       toast('Episode loaded', data.meta ? data.meta.label : state.activeEpisodeId);
+       fetchEpisodeTacticalAndVideoStatus(state.activeEpisodeId);
+       await restoreActiveScenarioForEpisode(state.activeEpisodeId);
+     } catch (e) {
+       if (e && e.name === 'AbortError') return;
+       console.error('Error loading episode:', e);
++      state.data = null;
++      state.totalFrames = 0;
++      if (state.replay) state.replay.setData(null);
++      setReplayTransportReady(false);
++      const pitchHudMeta = $('#pitchHudMeta');
++      if (pitchHudMeta) pitchHudMeta.textContent = 'Replay unavailable';
+       const findingTitle = $('#findingTitle');
+       const findingCopy = $('#findingCopy');
+       const selLabel = $('#canvasSelection');
+@@ -1399,16 +1478,30 @@
+         el.textContent = String(state.episodes.length);
+       });
+ 
++      const errBanner = $('#matchesErrorBanner');
++      if (errBanner) errBanner.style.display = 'none';
+       const select = $('#episodeSelect');
+       if (select) {
+         select.textContent = '';
+-        state.episodes.forEach(ep => {
+-          const opt = document.createElement('option');
+-          opt.value = ep.id;
+-          opt.textContent = ep.label;
+-          select.appendChild(opt);
+-        });
+-        select.addEventListener('change', e => loadEpisode(e.target.value));
++        if (!state.episodes.length) {
++          const emptyOpt = document.createElement('option');
++          emptyOpt.value = '';
++          emptyOpt.textContent = 'No episodes available';
++          select.appendChild(emptyOpt);
++          select.disabled = true;
++        } else {
++          state.episodes.forEach(ep => {
++            const opt = document.createElement('option');
++            opt.value = ep.id;
++            opt.textContent = ep.label;
++            select.appendChild(opt);
++          });
++          select.disabled = false;
++        }
++        if (!select.dataset.boundChange) {
++          select.dataset.boundChange = '1';
++          select.addEventListener('change', e => loadEpisode(e.target.value));
++        }
+       }
+ 
+       const urlParams = new URLSearchParams(window.location.search);
+@@ -1420,6 +1513,9 @@
+       if (targetEp) {
+         await loadEpisode(targetEp);
+       } else {
++        setReplayTransportReady(false);
++        const pitchHudMeta = $('#pitchHudMeta');
++        if (pitchHudMeta) pitchHudMeta.textContent = 'No episodes available';
+         const findingTitle = $('#findingTitle');
+         const eventsList = $('#eventsList');
+         const shownEl = $('#eventsShownCount');
+@@ -1429,6 +1525,17 @@
+       }
+     } catch (err) {
+       console.error('Init workstation failed:', err);
++      setReplayTransportReady(false);
++      const select = $('#episodeSelect');
++      if (select) select.disabled = true;
++      const pitchHudMeta = $('#pitchHudMeta');
++      if (pitchHudMeta) pitchHudMeta.textContent = 'Episode catalog unavailable';
++      const errBanner = $('#matchesErrorBanner');
++      const errText = $('#matchesErrorText');
++      if (errBanner && errText) {
++        errText.textContent = `Could not load episode catalog (${err.message || 'request error'}).`;
++        errBanner.style.display = 'flex';
++      }
+       const findingTitle = $('#findingTitle');
+       const eventsList = $('#eventsList');
+       const shownEl = $('#eventsShownCount');
+@@ -1551,6 +1658,19 @@
+         const threatF = state.data.threat_frame_idx ?? Math.max(0, state.totalFrames - 1);
+         state.currentFrame = state.currentFrame < dominoF ? dominoF : threatF;
+         if (state.replay) state.replay.seek(state.currentFrame);
++        updateTelemetry();
++        drawPitch();
++      });
++    }
++
++    const scrubber = $('#pitchScrubber');
++    if (scrubber) {
++      scrubber.addEventListener('input', e => {
++        if (!state.data) return;
++        const nextFrame = parseInt(e.target.value, 10) || 0;
++        stopPlayback();
++        state.currentFrame = nextFrame;
++        if (state.replay) state.replay.seek(nextFrame);
+         updateTelemetry();
+         drawPitch();
+       });
+@@ -1825,7 +1945,11 @@
+     const retryBtn = $('#matchesRetryBtn');
+     if (retryBtn) {
+       retryBtn.addEventListener('click', () => {
+-        const target = state.activeEpisodeId || ($('#episodeSelect') && $('#episodeSelect').value) || 'ep_07_goal_player10';
++        if (!state.episodes.length) {
++          initWorkstation();
++          return;
++        }
++        const target = state.activeEpisodeId || ($('#episodeSelect') && $('#episodeSelect').value);
+         if (target) loadEpisode(target);
+         else initWorkstation();
+       });
+@@ -1853,15 +1977,26 @@
+       }
+       if (e.key === 'ArrowLeft' && !editable) {
+         e.preventDefault();
+-        state.currentFrame = Math.max(0, state.currentFrame - 1);
+-        updateTelemetry();
+-        drawPitch();
++        if (state.replay) {
++          state.replay.step(-1);
++        } else {
++          stopPlayback();
++          state.currentFrame = Math.max(0, Math.floor(state.currentFrame) - 1);
++          updateTelemetry();
++          drawPitch();
++        }
+       }
+       if (e.key === 'ArrowRight' && !editable) {
+         e.preventDefault();
+-        state.currentFrame = Math.min(Math.max(0, state.totalFrames - 1), state.currentFrame + 1);
+-        updateTelemetry();
+-        drawPitch();
++        if (state.replay) {
++          state.replay.step(1);
++        } else {
++          stopPlayback();
++          const maxF = Math.max(0, state.totalFrames - 1);
++          state.currentFrame = Math.min(maxF, Math.floor(state.currentFrame) + 1);
++          updateTelemetry();
++          drawPitch();
++        }
+       }
+       if (e.key === 'f' && !e.ctrlKey && !e.metaKey && !editable) {
+         const fsBtnEl = $('#fullscreenPitchBtn');
+@@ -1884,6 +2019,7 @@
+   // Expose workstation client interface for inspection and programmatic testing
+   window.TempoMatchCenter = {
+     getState: () => state,
++    loadEpisode,
+     initPitchReplay,
+     togglePlayback,
+     startPlayback,
+--- before/app/static/replay.html
++++ before_codex/app/static/replay.html
+@@ -373,6 +373,7 @@
+ </style>
+ 
+ <style>
++header{min-height:56px;height:auto;padding:8px 18px}
+ aside#sidePanel,aside#playersPanel{display:none}
+ body.layers aside#sidePanel,body.layers aside#playersPanel{display:block}
+ #closeFileBtn{display:none!important}
+@@ -528,6 +529,7 @@
+   <div id="progressText">Loading file…</div>
+ </div>
+ 
++<script src="/static/skillcorner_replay_core.js"></script>
+ <script>
+ (function(){
+   "use strict";
+@@ -1169,6 +1171,9 @@
+ 
+   function getTransform(){
+     var W = els.pitchCanvas.width, H = els.pitchCanvas.height;
++    if(window.SkillCornerReplayCore){
++      return window.SkillCornerReplayCore.getCenteredTransform(W, H, state.pitchLength, state.pitchWidth, 0.06);
++    }
+     var margin = 0.06 * Math.min(W,H);
+     var scale = Math.min((W - margin*2)/state.pitchLength, (H - margin*2)/state.pitchWidth);
+     return { ox: W/2, oy: H/2, scale: scale };
+@@ -1178,6 +1183,10 @@
+ 
+   function buildPitchCache(){
+     var W = els.pitchCanvas.width, H = els.pitchCanvas.height;
++    if(window.SkillCornerReplayCore){
++      pitchCache = window.SkillCornerReplayCore.buildPitchCache(W, H, state.pitchLength, state.pitchWidth, { marginFrac: 0.06 });
++      return;
++    }
+     var oc = document.createElement("canvas");
+     oc.width = W; oc.height = H;
+     var c = oc.getContext("2d");
+@@ -1287,6 +1296,9 @@
+ 
+   // returns [{id, poly}] — poly is the pitch-clipped Voronoi cell (in pitch metres) for each point
+   function computeVoronoiCells(points){
++    if(window.SkillCornerReplayCore){
++      return window.SkillCornerReplayCore.computeVoronoiCells(points, state.pitchLength, state.pitchWidth);
++    }
+     var cells = [];
+     for(var i=0;i<points.length;i++){
+       var pi = points[i];
+--- before/app/static/replay_adapter.js
++++ before_codex/app/static/replay_adapter.js
+@@ -10,6 +10,9 @@
+   const params = new URLSearchParams(location.search);
+   const valid = (point, flag) => flag === true && Array.isArray(point) && point.length >= 2 && point.slice(0, 2).every(Number.isFinite);
+   function adapt(ep) {
++    if (typeof window !== 'undefined' && window.SkillCornerReplayCore && typeof window.SkillCornerReplayCore.adaptEpisodeToSkillCorner === 'function') {
++      return window.SkillCornerReplayCore.adaptEpisodeToSkillCorner(ep);
++    }
+     const length = ep.pitch_dims.length, width = ep.pitch_dims.width;
+     const players = ['home', 'away'].flatMap(team => ep[team + '_player_ids'].map((id, i) => ({id, team_id: team, number: ep[team + '_jerseys'][i], short_name: id})).filter(p => p.id));
+     const frames = ep.times_sec.map((time, i) => ({
+--- /dev/null
++++ before_codex/app/static/skillcorner_replay_core.js
+@@ -0,0 +1,548 @@
++/**
++ * TEMPO — Shared SkillCorner-Derived Pitch Replay Core
++ * Single shared renderer, coordinate transform, Voronoi space-control,
++ * and canonical TEMPO episode adapter used by Match Center (/matches),
++ * focused /replay, and compatible workstation views.
++ *
++ * Adapted from SkillCorner/opendata Tracking Viewer (MIT License, rev 4340d2745728).
++ */
++(function (root, factory) {
++  if (typeof define === 'function' && define.amd) {
++    define([], factory);
++  } else if (typeof module === 'object' && module.exports) {
++    module.exports = factory();
++  } else {
++    root.SkillCornerReplayCore = factory();
++  }
++}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
++  'use strict';
++
++  var PALETTE = {
++    bg: '#161616',
++    panel: '#0f0f0f',
++    turfA: '#141414',
++    turfB: '#191919',
++    pitchLine: 'rgba(236, 234, 228, 0.9)',
++    teamA: '#32fe6b',      // Home (SkillCorner green)
++    teamB: '#7acbff',      // Away (SkillCorner sky blue)
++    ref: '#cdcbc4',
++    unassigned: '#56564f',
++    ballFill: '#ecebe4',
++    ballStroke: '#111111',
++    labelFill: 'rgba(236, 234, 228, 0.92)',
++    causalRisk: '#FF3B30',
++    causalHeld: '#C9F0B1',
++    causalHaloRisk: 'rgba(248, 81, 73, 0.45)',
++    causalHaloHeld: 'rgba(201, 240, 181, 0.45)'
++  };
++
++  function isFiniteCoord(pt) {
++    return Array.isArray(pt) && pt.length >= 2 && Number.isFinite(pt[0]) && Number.isFinite(pt[1]);
++  }
++
++  function isValidPointFlag(pt, flag) {
++    return flag === true && isFiniteCoord(pt);
++  }
++
++  function lerp(a, b, t) {
++    return a + (b - a) * t;
++  }
++
++  function parseTimestamp(str) {
++    if (!str) return null;
++    var parts = String(str).split(':');
++    if (parts.length < 2) return null;
++    var h = parseInt(parts[0], 10) || 0;
++    var m = parseInt(parts[1], 10) || 0;
++    var sec = parseFloat(parts[2] || '0');
++    if (isNaN(sec)) sec = 0;
++    return h * 3600 + m * 60 + sec;
++  }
++
++  function fmtClock(sec) {
++    if (sec == null || !Number.isFinite(sec)) return '--:--';
++    var clamped = Math.max(0, sec);
++    var m = Math.floor(clamped / 60);
++    var s = clamped - m * 60;
++    return String(m).padStart(2, '0') + ':' + s.toFixed(1).padStart(4, '0');
++  }
++
++  function fmtClockShort(sec) {
++    if (sec == null || !Number.isFinite(sec)) return '--:--';
++    var clamped = Math.max(0, sec);
++    var m = Math.floor(clamped / 60);
++    var s = Math.floor(clamped - m * 60);
++    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
++  }
++
++  /**
++   * Centered SkillCorner transform: x in [-L/2, L/2], y in [-W/2, W/2], origin="lower".
++   */
++  function getCenteredTransform(widthPx, heightPx, pitchLength, pitchWidth, marginFrac) {
++    var W = Math.max(1, Number(widthPx) || 720);
++    var H = Math.max(1, Number(heightPx) || 466);
++    var L = Number(pitchLength) > 0 ? Number(pitchLength) : 105.0;
++    var Wd = Number(pitchWidth) > 0 ? Number(pitchWidth) : 68.0;
++    var mf = typeof marginFrac === 'number' && marginFrac >= 0 ? marginFrac : 0.06;
++    var margin = mf * Math.min(W, H);
++    var scale = Math.min((W - margin * 2) / L, (H - margin * 2) / Wd);
++    var ox = W / 2;
++    var oy = H / 2;
++    return {
++      ox: ox,
++      oy: oy,
++      scale: scale,
++      L: L,
++      Wd: Wd,
++      W: W,
++      H: H,
++      toPx: function (x, y) { return [ox + x * scale, oy - y * scale]; },
++      fromPx: function (px, py) { return [(px - ox) / scale, (oy - py) / scale]; }
++    };
++  }
++
++  /**
++   * Normalized [0..L] x [0..W] bounds aligned pixel-for-pixel with getCenteredTransform.
++   */
++  function getNormalizedBounds(widthPx, heightPx, pitchLength, pitchWidth, marginFrac) {
++    var tr = getCenteredTransform(widthPx, heightPx, pitchLength, pitchWidth, marginFrac);
++    var fw = tr.L * tr.scale;
++    var fh = tr.Wd * tr.scale;
++    var padX = tr.ox - fw / 2;
++    var padY = tr.oy - fh / 2;
++    return {
++      L: tr.L,
++      W_m: tr.Wd,
++      W: tr.W,
++      H: tr.H,
++      padX: padX,
++      padY: padY,
++      fw: fw,
++      fh: fh,
++      scale: tr.scale,
++      tr: tr,
++      toX: function (x) { return padX + (x / tr.L) * fw; },
++      toY: function (y) { return padY + ((tr.Wd - y) / tr.Wd) * fh; },
++      fromX: function (px) { return Math.max(0, Math.min(tr.L, ((px - padX) / fw) * tr.L)); },
++      fromY: function (py) { return Math.max(0, Math.min(tr.Wd, tr.Wd - ((py - padY) / fh) * tr.Wd)); }
++    };
++  }
++
++  /**
++   * Renders the SkillCorner turf stripes and FIFA regulation pitch markings onto a 2D context.
++   */
++  function drawPitchField(c, widthPx, heightPx, pitchLength, pitchWidth, options) {
++    var opts = options || {};
++    var tr = getCenteredTransform(widthPx, heightPx, pitchLength, pitchWidth, opts.marginFrac);
++    var L = tr.L;
++    var Wd = tr.Wd;
++    var toPx = tr.toPx;
++
++    c.save();
++    if (opts.fillBackground !== false) {
++      c.fillStyle = opts.bgColor || PALETTE.bg;
++      c.fillRect(0, 0, tr.W, tr.H);
++    }
++
++    // 12 vertical mowing stripes matching SkillCorner Tracking Viewer
++    var stripes = 12;
++    for (var i = 0; i < stripes; i++) {
++      c.fillStyle = (i % 2 === 0) ? (opts.turfA || PALETTE.turfA) : (opts.turfB || PALETTE.turfB);
++      var x0 = -L / 2 + i * (L / stripes);
++      var p0 = toPx(x0, Wd / 2);
++      var p1 = toPx(x0 + L / stripes, -Wd / 2);
++      c.fillRect(p0[0], p0[1], p1[0] - p0[0] + 0.5, p1[1] - p0[1]);
++    }
++
++    c.strokeStyle = opts.lineColor || PALETTE.pitchLine;
++    c.lineWidth = Math.max(1.2, tr.scale * 0.03);
++    c.lineCap = 'round';
++
++    function rectM(x, y, w, h) {
++      var a = toPx(x - w / 2, y + h / 2);
++      var b = toPx(x + w / 2, y - h / 2);
++      c.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
++    }
++    function lineM(x1, y1, x2, y2) {
++      var a = toPx(x1, y1);
++      var b = toPx(x2, y2);
++      c.beginPath();
++      c.moveTo(a[0], a[1]);
++      c.lineTo(b[0], b[1]);
++      c.stroke();
++    }
++    function circleM(x, y, r, a0, a1) {
++      var center = toPx(x, y);
++      c.beginPath();
++      c.ellipse(center[0], center[1], r * tr.scale, r * tr.scale, 0, a0 || 0, a1 || Math.PI * 2);
++      c.stroke();
++    }
++
++    // Outer boundary & halfway line
++    rectM(0, 0, L, Wd);
++    lineM(0, Wd / 2, 0, -Wd / 2);
++
++    // Center circle & spot
++    circleM(0, 0, 9.15);
++    c.fillStyle = opts.lineColor || PALETTE.pitchLine;
++    var cs = toPx(0, 0);
++    c.beginPath();
++    c.arc(cs[0], cs[1], Math.max(1.8, tr.scale * 0.05), 0, Math.PI * 2);
++    c.fill();
++
++    [-1, 1].forEach(function (side) {
++      var gx = side * L / 2;
++      var dir = -side;
++      // Penalty area (40.32m x 16.5m) & Goal area (18.32m x 5.5m)
++      rectM(gx + dir * 16.5 / 2, 0, 16.5, 40.32);
++      rectM(gx + dir * 5.5 / 2, 0, 5.5, 18.32);
++      // Penalty spot (11m)
++      var sp = toPx(gx + dir * 11, 0);
++      c.beginPath();
++      c.arc(sp[0], sp[1], Math.max(1.8, tr.scale * 0.05), 0, Math.PI * 2);
++      c.fill();
++      // Goal frame behind line (2.4m x 7.32m)
++      var ga = toPx(gx, 3.66);
++      var gb = toPx(gx + dir * 2.4, -3.66);
++      c.strokeRect(
++        Math.min(ga[0], gb[0]),
++        Math.min(ga[1], gb[1]),
++        Math.abs(gb[0] - ga[0]) || 2,
++        Math.abs(gb[1] - ga[1])
++      );
++      // Penalty D-arc (radius 9.15m)
++      var ang = side > 0 ? [Math.PI * 0.72, Math.PI * 1.28] : [-Math.PI * 0.28, Math.PI * 0.28];
++      circleM(gx + dir * 11, 0, 9.15, ang[0], ang[1]);
++      // Corner arcs (1.0m radius)
++      [1, -1].forEach(function (cs2) {
++        var ca = toPx(gx, cs2 * Wd / 2);
++        var mid = toPx(0, 0);
++        var a1 = (mid[0] >= ca[0]) ? 0 : Math.PI;
++        var a2 = (mid[1] >= ca[1]) ? Math.PI / 2 : -Math.PI / 2;
++        var d = a2 - a1;
++        while (d > Math.PI) d -= Math.PI * 2;
++        while (d < -Math.PI) d += Math.PI * 2;
++        c.beginPath();
++        c.arc(ca[0], ca[1], Math.max(2.5, tr.scale * 1), a1, a1 + d, d < 0);
++        c.stroke();
++      });
++    });
++
++    c.restore();
++    return tr;
++  }
++
++  function buildPitchCache(widthPx, heightPx, pitchLength, pitchWidth, options) {
++    if (typeof document === 'undefined') return null;
++    var oc = document.createElement('canvas');
++    oc.width = Math.max(1, Math.round(widthPx));
++    oc.height = Math.max(1, Math.round(heightPx));
++    var c = oc.getContext('2d');
++    if (c) drawPitchField(c, oc.width, oc.height, pitchLength, pitchWidth, options);
++    return oc;
++  }
++
++  // ---------- Voronoi Space-Control (Half-Plane Clipping) ----------
++  function pitchRectPoly(L, Wd) {
++    return [
++      { x: -L / 2, y: -Wd / 2 },
++      { x: L / 2, y: -Wd / 2 },
++      { x: L / 2, y: Wd / 2 },
++      { x: -L / 2, y: Wd / 2 }
++    ];
++  }
++
++  function clipHalfPlane(poly, mx, my, nx, ny) {
++    var out = [];
++    var n = poly.length;
++    if (!n) return out;
++    for (var i = 0; i < n; i++) {
++      var cur = poly[i];
++      var prev = poly[(i + n - 1) % n];
++      var curD = (cur.x - mx) * nx + (cur.y - my) * ny;
++      var prevD = (prev.x - mx) * nx + (prev.y - my) * ny;
++      var curIn = curD <= 1e-9;
++      var prevIn = prevD <= 1e-9;
++      if (curIn !== prevIn) {
++        var t = prevD / (prevD - curD);
++        out.push({ x: prev.x + (cur.x - prev.x) * t, y: prev.y + (cur.y - prev.y) * t });
++      }
++      if (curIn) out.push(cur);
++    }
++    return out;
++  }
++
++  function computeVoronoiCells(points, pitchLength, pitchWidth) {
++    var L = Number(pitchLength) > 0 ? Number(pitchLength) : 105.0;
++    var Wd = Number(pitchWidth) > 0 ? Number(pitchWidth) : 68.0;
++    var cells = [];
++    for (var i = 0; i < points.length; i++) {
++      var pi = points[i];
++      var poly = pitchRectPoly(L, Wd);
++      for (var j = 0; j < points.length && poly.length; j++) {
++        if (j === i) continue;
++        var pj = points[j];
++        var nx = pj.x - pi.x;
++        var ny = pj.y - pi.y;
++        if (nx === 0 && ny === 0) continue;
++        var mx = (pi.x + pj.x) / 2;
++        var my = (pi.y + pj.y) / 2;
++        poly = clipHalfPlane(poly, mx, my, nx, ny);
++      }
++      cells.push({ id: pi.id, team: pi.team, poly: poly });
++    }
++    return cells;
++  }
++
++  function polygonArea(poly) {
++    var area = 0;
++    var n = poly.length;
++    for (var i = 0; i < n; i++) {
++      var a = poly[i];
++      var b = poly[(i + 1) % n];
++      area += a.x * b.y - b.x * a.y;
++    }
++    return Math.abs(area) / 2;
++  }
++
++  function drawVoronoiCells(ctx, cells, toPxFn, colorForCellFn) {
++    if (!ctx || !Array.isArray(cells)) return { aArea: 0, bArea: 0 };
++    var aArea = 0;
++    var bArea = 0;
++    ctx.save();
++    for (var i = 0; i < cells.length; i++) {
++      var c = cells[i];
++      if (!c.poly || c.poly.length < 3) continue;
++      var col = colorForCellFn(c);
++      ctx.beginPath();
++      for (var k = 0; k < c.poly.length; k++) {
++        var px = toPxFn(c.poly[k].x, c.poly[k].y);
++        if (k === 0) ctx.moveTo(px[0], px[1]);
++        else ctx.lineTo(px[0], px[1]);
++      }
++      ctx.closePath();
++      ctx.fillStyle = col;
++      ctx.globalAlpha = 0.22;
++      ctx.fill();
++      ctx.strokeStyle = col;
++      ctx.globalAlpha = 0.85;
++      ctx.lineWidth = 1.2;
++      ctx.stroke();
++      if (c.team === 'A') aArea += polygonArea(c.poly);
++      else if (c.team === 'B') bArea += polygonArea(c.poly);
++    }
++    ctx.restore();
++    return { aArea: aArea, bArea: bArea };
++  }
++
++  // ---------- Entity & Trail Drawing ----------
++  function drawBallTrail(ctx, ballPts, toPxFn, lineWidth) {
++    if (!ctx || !Array.isArray(ballPts)) return;
++    ctx.save();
++    for (var bi = 0; bi < ballPts.length - 1; bi++) {
++      if (!ballPts[bi] || !ballPts[bi + 1]) continue;
++      var ba = toPxFn(ballPts[bi].x, ballPts[bi].y);
++      var bb = toPxFn(ballPts[bi + 1].x, ballPts[bi + 1].y);
++      ctx.strokeStyle = PALETTE.ballFill;
++      ctx.globalAlpha = 0.34 * (1 - bi / ballPts.length);
++      ctx.lineWidth = lineWidth || 1.2;
++      ctx.beginPath();
++      ctx.moveTo(ba[0], ba[1]);
++      ctx.lineTo(bb[0], bb[1]);
++      ctx.stroke();
++    }
++    ctx.restore();
++  }
++
++  function drawPlayerDisc(ctx, px, py, opts) {
++    var o = opts || {};
++    var r = o.radius || 7;
++    var fill = o.fillColor || PALETTE.teamA;
++    var detected = o.detected !== false;
++    var selected = Boolean(o.selected);
++    var isCausal = Boolean(o.isCausal);
++    var isWide = Boolean(o.isWide);
++
++    ctx.save();
++    ctx.globalAlpha = o.alpha != null ? o.alpha : (detected ? 1 : 0.55);
++
++    if (isCausal) {
++      ctx.beginPath();
++      ctx.arc(px, py, r + 5, 0, Math.PI * 2);
++      ctx.strokeStyle = isWide ? PALETTE.causalHaloRisk : PALETTE.causalHaloHeld;
++      ctx.lineWidth = 2.5;
++      ctx.stroke();
++    }
++
++    ctx.beginPath();
++    ctx.arc(px, py, r, 0, Math.PI * 2);
++    ctx.fillStyle = fill;
++    ctx.fill();
++    ctx.lineWidth = isCausal ? 2.2 : 1.5;
++    ctx.strokeStyle = isCausal
++      ? (isWide ? PALETTE.causalRisk : PALETTE.causalHeld)
++      : (detected ? 'rgba(236, 234, 228, 0.85)' : 'rgba(236, 234, 228, 0.35)');
++    if (!detected) ctx.setLineDash([2, 2]);
++    ctx.stroke();
++    ctx.setLineDash([]);
++
++    if (selected) {
++      ctx.globalAlpha = 1;
++      ctx.beginPath();
++      ctx.arc(px, py, r + 6, 0, Math.PI * 2);
++      ctx.strokeStyle = PALETTE.ballFill;
++      ctx.lineWidth = 2;
++      ctx.stroke();
++    }
++
++    if (o.label != null && o.label !== '') {
++      ctx.globalAlpha = o.alpha != null ? Math.max(0.75, o.alpha) : 1;
++      ctx.font = '600 ' + Math.max(9.5, r * 1.15) + "px 'Cascadia Mono', 'IBM Plex Mono', ui-monospace, monospace";
++      ctx.fillStyle = PALETTE.labelFill;
++      ctx.textAlign = 'center';
++      ctx.textBaseline = 'alphabetic';
++      ctx.fillText(String(o.label), px, py - r - 5);
++    }
++
++    if (o.tag) {
++      ctx.globalAlpha = 1;
++      ctx.font = '700 8.5px ui-monospace, monospace';
++      ctx.fillStyle = isWide ? '#FF7B72' : PALETTE.causalHeld;
++      ctx.textAlign = 'center';
++      ctx.textBaseline = 'top';
++      ctx.fillText(o.tag, px, py + r + 4);
++    }
++
++    ctx.restore();
++  }
++
++  function drawBall(ctx, bx, by, radius, detected) {
++    var r = Math.max(3, radius || 3.5);
++    ctx.save();
++    ctx.globalAlpha = detected === false ? 0.5 : 1;
++    ctx.beginPath();
++    ctx.arc(bx, by, r, 0, Math.PI * 2);
++    ctx.fillStyle = PALETTE.ballFill;
++    ctx.fill();
++    ctx.lineWidth = 1.3;
++    ctx.strokeStyle = PALETTE.ballStroke;
++    ctx.stroke();
++    ctx.restore();
++  }
++
++  // ---------- Canonical TEMPO Episode Adapter ----------
++  function computeFpsFromFrames(frames, fallbackFps) {
++    var fallback = Number(fallbackFps) > 0 ? Number(fallbackFps) : 25;
++    if (!Array.isArray(frames) || frames.length < 2) return fallback;
++    var deltas = [];
++    var lastT = null;
++    for (var i = 0; i < frames.length; i++) {
++      var t = frames[i] && typeof frames[i].t === 'number' && Number.isFinite(frames[i].t) ? frames[i].t : null;
++      if (t != null) {
++        if (lastT != null) {
++          var d = t - lastT;
++          if (d > 0 && d < 1) deltas.push(d);
++        }
++        lastT = t;
++      } else {
++        lastT = null;
++      }
++    }
++    if (!deltas.length) return fallback;
++    deltas.sort(function (a, b) { return a - b; });
++    var median = deltas[Math.floor(deltas.length / 2)];
++    return median > 0 ? Math.round((1 / median) * 100) / 100 : fallback;
++  }
++
++  function adaptEpisodeToSkillCorner(ep, options) {
++    var opts = options || {};
++    var length = (ep.pitch_dims && ep.pitch_dims.length) || 105.0;
++    var width = (ep.pitch_dims && ep.pitch_dims.width) || 68.0;
++    var homeIds = ep.home_player_ids || [];
++    var awayIds = ep.away_player_ids || [];
++    var homeJerseys = ep.home_jerseys || [];
++    var awayJerseys = ep.away_jerseys || [];
++
++    var players = [];
++    homeIds.forEach(function (id, i) {
++      if (id) players.push({ id: id, team_id: 'home', number: homeJerseys[i], short_name: id });
++    });
++    awayIds.forEach(function (id, i) {
++      if (id) players.push({ id: id, team_id: 'away', number: awayJerseys[i], short_name: id });
++    });
++
++    var times = ep.times_sec || [];
++    var sourceIds = ep.source_frame_ids || [];
++    var periods = ep.periods || [];
++    var frames = times.map(function (time, i) {
++      var framePlayers = [];
++      ['home', 'away'].forEach(function (team) {
++        var coordsRow = (ep[team + '_coords'] && ep[team + '_coords'][i]) || [];
++        var validRow = (ep[team + '_xy_valid'] && ep[team + '_xy_valid'][i]) || [];
++        var idRow = ep[team + '_player_ids'] || [];
++        for (var j = 0; j < coordsRow.length; j++) {
++          var pt = coordsRow[j];
++          var isValid = opts.trustFiniteWithoutMask ? isFiniteCoord(pt) : isValidPointFlag(pt, validRow[j]);
++          if (isValid && idRow[j]) {
++            framePlayers.push({
++              id: idRow[j],
++              x: pt[0] - length / 2,
++              y: pt[1] - width / 2,
++              detected: true
++            });
++          }
++        }
++      });
++      var ballPt = ep.ball_coords && ep.ball_coords[i];
++      var ballValid = opts.trustFiniteWithoutMask
++        ? isFiniteCoord(ballPt)
++        : isValidPointFlag(ballPt, ep.ball_xy_valid && ep.ball_xy_valid[i]);
++      return {
++        frame: sourceIds[i] !== undefined ? sourceIds[i] : i,
++        t: time,
++        tStr: Number.isFinite(time) ? time.toFixed(2) + ' s' : '--:--',
++        period: periods[i] !== undefined ? periods[i] : (ep.period || 1),
++        players: framePlayers,
++        ball: ballValid ? { x: ballPt[0] - length / 2, y: ballPt[1] - width / 2, detected: true } : null,
++        possPlayer: null,
++        possGroup: null
++      };
++    });
++
++    return {
++      frames: frames,
++      match: {
++        id: ep.match_id || null,
++        home_team: { id: 'home', name: 'Home' },
++        away_team: { id: 'away', name: 'Away' },
++        pitch_length: length,
++        pitch_width: width,
++        players: players
++      }
++    };
++  }
++
++  return {
++    PALETTE: PALETTE,
++    isFiniteCoord: isFiniteCoord,
++    isValidPointFlag: isValidPointFlag,
++    lerp: lerp,
++    parseTimestamp: parseTimestamp,
++    fmtClock: fmtClock,
++    fmtClockShort: fmtClockShort,
++    getCenteredTransform: getCenteredTransform,
++    getNormalizedBounds: getNormalizedBounds,
++    drawPitchField: drawPitchField,
++    buildPitchCache: buildPitchCache,
++    pitchRectPoly: pitchRectPoly,
++    clipHalfPlane: clipHalfPlane,
++    computeVoronoiCells: computeVoronoiCells,
++    polygonArea: polygonArea,
++    drawVoronoiCells: drawVoronoiCells,
++    drawBallTrail: drawBallTrail,
++    drawPlayerDisc: drawPlayerDisc,
++    drawBall: drawBall,
++    computeFpsFromFrames: computeFpsFromFrames,
++    adaptEpisodeToSkillCorner: adaptEpisodeToSkillCorner
++  };
++}));
+--- before/app/static/structure.html
++++ before_codex/app/static/structure.html
+@@ -628,6 +628,7 @@
+ 
+   <script src="/static/tempo_ui.js"></script>
+   <script src="/static/vendor/d3_soccer_pitch.js"></script>
++  <script src="/static/skillcorner_replay_core.js"></script>
+   <script>
+     // --------------------------------------------------------------------------
+     // TEMPO Dynamic Structural Topology & Geometric Invariant Calculator
+@@ -702,11 +703,15 @@
+       return Math.abs(area) / 2;
+     }
+ 
+-    // Coordinate conversion (dynamic pitch_dims, origin="lower" matched to 45,30..1005,650)
++    // Coordinate conversion (dynamic pitch_dims, origin="lower" matched to SkillCornerReplayCore)
+     function toCanvas(x, y) {
+       const dims = topoState.activeEpisode && topoState.activeEpisode.pitch_dims;
+       const L = (dims && typeof dims.length === "number" && dims.length > 0) ? dims.length : 105.0;
+       const W = (dims && typeof dims.width === "number" && dims.width > 0) ? dims.width : 68.0;
++      if (window.SkillCornerReplayCore && typeof window.SkillCornerReplayCore.getNormalizedBounds === "function") {
++        const b = window.SkillCornerReplayCore.getNormalizedBounds(1050, 680, L, W, 0.044);
++        return { px: b.toX(x), py: b.toY(y) };
++      }
+       const px = 45 + (x / L) * 960;
+       const py = 30 + ((W - y) / W) * 620;
+       return { px, py };
+@@ -718,8 +723,9 @@
+       c.fillStyle = "#0B0F14";
+       c.fillRect(0, 0, w, h);
+ 
+-      const L = 105.0;
+-      const W = 68.0;
++      const dims = topoState.activeEpisode && topoState.activeEpisode.pitch_dims;
++      const L = (dims && typeof dims.length === "number" && dims.length > 0) ? dims.length : 105.0;
++      const W = (dims && typeof dims.width === "number" && dims.width > 0) ? dims.width : 68.0;
+       const bounds = {
+         L: L,
+         W_m: W,
+@@ -731,7 +737,11 @@
+         toY: y => 30 + ((W - y) / W) * 620
+       };
+ 
+-      if (window.D3SoccerPitch && typeof window.D3SoccerPitch.drawPitchMarkings === "function") {
++      if (window.SkillCornerReplayCore && typeof window.SkillCornerReplayCore.drawPitchField === "function") {
++        window.SkillCornerReplayCore.drawPitchField(c, w || 1050, h || 680, L, W, {
++          marginFrac: 0.044
++        });
++      } else if (window.D3SoccerPitch && typeof window.D3SoccerPitch.drawPitchMarkings === "function") {
+         window.D3SoccerPitch.drawTurfStripes(c, bounds, {
+           numStripes: 10,
+           stripeColor1: "rgba(46, 160, 67, 0.022)",
+--- before/app/static/tempo_pitch_replay.js
++++ before_codex/app/static/tempo_pitch_replay.js
+@@ -1,111 +1,94 @@
+ /**
+  * TEMPO Machine Football — Unified Tactical Pitch Replay Engine
+- * 
+- * Provides high-DPR Canvas rendering, FIFA regulation pitch geometry
+- * (vendored via D3SoccerPitch), sub-frame 25 FPS linear visual interpolation,
+- * refresh-rate-independent clock manager, interactive player inspection,
+- * tactical overlays, and pitch control heatmap integration.
++ *
++ * Uses SkillCornerReplayCore for approved SkillCorner-style pitch geometry,
++ * turf stripes, Voronoi space-control, filled player discs, and crisp match ball,
++ * combined with sub-frame linear interpolation between adjacent valid samples,
++ * strict missing-gap safety, tactical/scenario overlays, and interactive inspection.
+  */
+ 
+ (function (root, factory) {
+   if (typeof define === 'function' && define.amd) {
+-    define(['./vendor/d3_soccer_pitch'], factory);
++    define(['./vendor/d3_soccer_pitch', './skillcorner_replay_core'], factory);
+   } else if (typeof module === 'object' && module.exports) {
+     var d3Pitch = null;
+-    try {
+-      d3Pitch = require('./vendor/d3_soccer_pitch');
+-    } catch (e) {
+-      // optional in non-bundled node
+-    }
+-    module.exports = factory(d3Pitch);
++    var scCore = null;
++    try { d3Pitch = require('./vendor/d3_soccer_pitch'); } catch (_e) {}
++    try { scCore = require('./skillcorner_replay_core'); } catch (_e) {}
++    module.exports = factory(d3Pitch, scCore);
+   } else {
+-    root.TempoPitchReplay = factory(root.D3SoccerPitch);
++    root.TempoPitchReplay = factory(root.D3SoccerPitch, root.SkillCornerReplayCore);
+   }
+-})(typeof self !== 'undefined' ? self : this, function (D3SoccerPitch) {
++}(typeof self !== 'undefined' ? self : this, function (D3SoccerPitch, SkillCornerReplayCore) {
+   'use strict';
+ 
+   function isFiniteCoord(pt) {
+     return Array.isArray(pt) && pt.length >= 2 && Number.isFinite(pt[0]) && Number.isFinite(pt[1]);
+   }
+ 
++  function isValidPoint(pt, validFlag) {
++    if (validFlag === false) return false;
++    return isFiniteCoord(pt);
++  }
++
+   function lerp(a, b, t) {
+     return a + (b - a) * t;
+   }
+ 
+-  function formatTime(sec) {
+-    if (typeof sec !== 'number' || !Number.isFinite(sec)) return '--:--';
+-    var totalSeconds = Math.max(0, Math.floor(sec));
+-    var mins = Math.floor(totalSeconds / 60);
+-    var remainingSecs = totalSeconds % 60;
+-    var fraction = Math.floor((sec - Math.floor(sec)) * 10);
+-    return (
+-      (mins < 10 ? '0' : '') + mins + ':' +
+-      (remainingSecs < 10 ? '0' : '') + remainingSecs + '.' + fraction
+-    );
+-  }
+-
+-  /**
+-   * TempoPitchReplay Constructor
+-   * @param {Object} options Configuration options
+-   */
+   function TempoPitchReplay(options) {
+     var opts = options || {};
+     this.canvas = opts.canvas || null;
+     this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+     this.data = opts.data || null;
+ 
+-    // Pitch Dimensions in meters (FIFA default 105 x 68)
+     this.pitchDims = {
+       length: (opts.pitchDims && opts.pitchDims.length) || 105.0,
+       width: (opts.pitchDims && opts.pitchDims.width) || 68.0
+     };
+ 
+-    // Playback state
+     this.isPlaying = false;
+     this.currentFrame = typeof opts.initialFrame === 'number' ? opts.initialFrame : 0;
+     this.playSpeed = typeof opts.initialSpeed === 'number' ? opts.initialSpeed : 1.0;
+     this.fps = (opts.data && opts.data.fps) || 25;
+     this.animId = null;
+     this.lastTick = 0;
+-    this.mode = opts.mode || 'full'; // 'full' or 'sequence'
++    this.mode = opts.mode || 'full';
+     this.loopBounds = { start: 0, end: 0 };
+ 
+-    // Display & Layer Toggles
+     this.layers = Object.assign({
+       lines: true,
+       turfStripes: true,
+-      control: true,
++      control: false,
++      voronoi: false,
+       tactical: true,
+       gapCorridor: true,
+       offsideLine: true,
+-      convexHull: false,
+-      passingVectors: false,
+       trails: true,
++      ballTrail: true,
++      labels: true,
+       players: true,
+       ball: true,
+       inspector: true,
+       zone14: false
+     }, opts.layers || {});
+ 
+-    // Interactive State
+-    this.selectedPlayer = null; // { team: 'att'|'def', index: number }
++    this.selectedPlayer = null;
+     this.hoveredPlayer = null;
+     this.dragTarget = null;
+-    this.customPositions = {}; // { [defIndex]: [x, y] }
+-    this.customDefenderPos = null; // active drag pos for causal defender
++    this.customPositions = {};
++    this.customDefenderPos = null;
+     this.counterfactualMode = Boolean(opts.counterfactualMode);
+     this.activeScenario = null;
+ 
+-    // Heatmap Cache
+     this.pcSurfaceCache = {};
+-
+-    // Callbacks
++    this._pitchCache = null;
++    this._pitchCacheKey = '';
++
+     this.onFrameChange = typeof opts.onFrameChange === 'function' ? opts.onFrameChange : null;
+     this.onPlayerSelect = typeof opts.onPlayerSelect === 'function' ? opts.onPlayerSelect : null;
+     this.onDefenderDrag = typeof opts.onDefenderDrag === 'function' ? opts.onDefenderDrag : null;
+     this.onPlaybackStateChange = typeof opts.onPlaybackStateChange === 'function' ? opts.onPlaybackStateChange : null;
+ 
+-    // Bound handlers for clean cleanup
+     this._handlePointerDown = this._onPointerDown.bind(this);
+     this._handlePointerMove = this._onPointerMove.bind(this);
+     this._handlePointerUp = this._onPointerUp.bind(this);
+@@ -115,16 +98,44 @@
+       this.initEvents();
+       this.resize();
+     }
++    if (this.data) {
++      this.setData(this.data);
++    }
+   }
+ 
++  TempoPitchReplay.prototype.usesSkillCornerCore = function () {
++    return Boolean(SkillCornerReplayCore);
++  };
++
++  TempoPitchReplay.prototype._deriveFps = function (data) {
++    if (!data) return 25;
++    if (typeof data.fps === 'number' && Number.isFinite(data.fps) && data.fps > 0) return data.fps;
++    if (SkillCornerReplayCore && Array.isArray(data.times_sec) && data.times_sec.length >= 2) {
++      var frames = data.times_sec.map(function (t) { return { t: t }; });
++      return SkillCornerReplayCore.computeFpsFromFrames(frames, 25);
++    }
++    return 25;
++  };
++
+   TempoPitchReplay.prototype.setData = function (data) {
++    this.pause();
+     this.data = data;
++    this.selectedPlayer = null;
++    this.hoveredPlayer = null;
++    this.dragTarget = null;
++    this.customPositions = {};
++    this.customDefenderPos = null;
++    this.activeScenario = null;
++    this.pcSurfaceCache = {};
++    this._pitchCache = null;
++    this._pitchCacheKey = '';
++
+     if (data) {
+       if (data.pitch_dims && typeof data.pitch_dims.length === 'number') {
+         this.pitchDims.length = data.pitch_dims.length;
+         this.pitchDims.width = data.pitch_dims.width || 68.0;
+       }
+-      this.fps = data.fps || 25;
++      this.fps = this._deriveFps(data);
+       var totalFrames = this.getTotalFrames();
+       this.loopBounds.start = data.domino_frame_idx ?? 0;
+       this.loopBounds.end = data.threat_frame_idx ?? Math.max(0, totalFrames - 1);
+@@ -132,8 +143,6 @@
+         this.currentFrame = 0;
+       }
+     }
+-    this.customPositions = {};
+-    this.customDefenderPos = null;
+     this.render();
+     this._notifyFrameChange(false);
+   };
+@@ -150,74 +159,38 @@
+   TempoPitchReplay.prototype.getBounds = function () {
+     var L = this.pitchDims.length;
+     var W_m = this.pitchDims.width;
+-    if (!this.canvas) {
+-      return {
+-        L: L, W_m: W_m, W: 720, H: 450, padX: 30, padY: 30, fw: 660, fh: 390,
+-        toX: function (x) { return x; },
+-        toY: function (y) { return y; },
+-        fromX: function (x) { return x; },
+-        fromY: function (y) { return y; }
+-      };
+-    }
+-
+-    var W = Math.max(300, this.canvas.clientWidth || this.canvas.width || 720);
+-    // Aspect ratio 105 / 68 ~ 1.544; maintain pitch proportion
+-    var pitchRatio = L / W_m;
+-    var H = W / pitchRatio;
+-
+-    // Padding for goals, labels, out-of-bounds space (approx 4.5% horizontal, 7.5% vertical)
++    var W = this.canvas ? Math.max(300, this.canvas.clientWidth || this.canvas.width || 720) : 720;
++    var H = W / (L / W_m);
++    if (SkillCornerReplayCore) {
++      return SkillCornerReplayCore.getNormalizedBounds(W, H, L, W_m, 0.06);
++    }
+     var padX = W * 0.045;
+     var padY = H * 0.075;
+     var fw = W - 2 * padX;
+     var fh = H - 2 * padY;
+-
+     return {
+-      L: L,
+-      W_m: W_m,
+-      W: W,
+-      H: H,
+-      padX: padX,
+-      padY: padY,
+-      fw: fw,
+-      fh: fh,
+-      toX: function (x) {
+-        return padX + (x / L) * fw;
+-      },
+-      toY: function (y) {
+-        // Football Y=0 is bottom touchline in metric space, canvas Y=0 is top
+-        return padY + ((W_m - y) / W_m) * fh;
+-      },
+-      fromX: function (px) {
+-        return Math.max(0, Math.min(L, ((px - padX) / fw) * L));
+-      },
+-      fromY: function (py) {
+-        return Math.max(0, Math.min(W_m, W_m - ((py - padY) / fh) * W_m));
+-      }
++      L: L, W_m: W_m, W: W, H: H, padX: padX, padY: padY, fw: fw, fh: fh,
++      scale: fw / L,
++      toX: function (x) { return padX + (x / L) * fw; },
++      toY: function (y) { return padY + ((W_m - y) / W_m) * fh; },
++      fromX: function (px) { return Math.max(0, Math.min(L, ((px - padX) / fw) * L)); },
++      fromY: function (py) { return Math.max(0, Math.min(W_m, W_m - ((py - padY) / fh) * W_m)); }
+     };
+   };
+ 
+   TempoPitchReplay.prototype.resize = function () {
+     if (!this.canvas || !this.ctx) return;
+     var bounds = this.getBounds();
+-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
++    var dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+     this.canvas.width = Math.round(bounds.W * dpr);
+     this.canvas.height = Math.round(bounds.H * dpr);
+     this.canvas.style.height = bounds.H + 'px';
+     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
++    this._pitchCache = null;
++    this._pitchCacheKey = '';
+     this.render();
+   };
+ 
+-  /**
+-   * Sub-frame Visual Interpolation
+-   * Calculates smoothly interpolated positions for players and ball between
+-   * adjacent valid frames (f0, f1).
+-   *
+-   * STRICT INTEGRITY RULE:
+-   * - Only interpolate between adjacent VALID observations during continuous replay.
+-   * - On seek, step, or pause, snap to exact discrete sample (alpha = 0).
+-   * - Never interpolate through missing/null frames (do not invent coordinates).
+-   * - Never attach the ball to the nearest player.
+-   */
+   TempoPitchReplay.prototype.getInterpolatedContext = function (frameFloat, isContinuousPlayback) {
+     if (!this.data) return null;
+     var ep = this.data;
+@@ -229,32 +202,53 @@
+     var f1 = Math.min(totalFrames - 1, f0 + 1);
+     var alpha = (isContinuousPlayback && f1 > f0) ? (clampedF - f0) : 0.0;
+ 
+-    // Team mappings
+-    var attIsHome = (ep.attacking_team || 'Home') === 'Home';
+-    var attCoords0 = (attIsHome ? (ep.home_coords || ep.att_tracking) : (ep.away_coords || ep.att_tracking))?.[f0] || [];
+-    var attCoords1 = (attIsHome ? (ep.home_coords || ep.att_tracking) : (ep.away_coords || ep.att_tracking))?.[f1] || [];
+-    var defCoords0 = (attIsHome ? (ep.away_coords || ep.def_tracking) : (ep.home_coords || ep.def_tracking))?.[f0] || [];
+-    var defCoords1 = (attIsHome ? (ep.away_coords || ep.def_tracking) : (ep.home_coords || ep.def_tracking))?.[f1] || [];
++    var attIsHome = (ep.attacking_team || 'Home').toLowerCase() === 'home';
++    var hasActiveScn = Boolean(this.counterfactualMode && this.activeScenario && this.activeScenario.episode_id === ep.episode_id);
++    var scnAtt = hasActiveScn && Array.isArray(this.activeScenario.modified_att_coords) ? this.activeScenario.modified_att_coords : null;
++    var scnDef = hasActiveScn && Array.isArray(this.activeScenario.modified_def_coords) ? this.activeScenario.modified_def_coords : null;
++
++    var baseAttFrames = attIsHome ? (ep.home_coords || ep.att_tracking) : (ep.away_coords || ep.att_tracking);
++    var baseDefFrames = attIsHome ? (ep.away_coords || ep.def_tracking) : (ep.home_coords || ep.def_tracking);
++    var attValidFrames = attIsHome ? ep.home_xy_valid : ep.away_xy_valid;
++    var defValidFrames = attIsHome ? ep.away_xy_valid : ep.home_xy_valid;
++
++    var attFrames = scnAtt || baseAttFrames;
++    var defFrames = baseDefFrames;
++
++    var attCoords0 = (attFrames && attFrames[f0]) || [];
++    var attCoords1 = (attFrames && attFrames[f1]) || [];
++    var defCoords0 = (defFrames && defFrames[f0]) || [];
++    var defCoords1 = (defFrames && defFrames[f1]) || [];
++
++    var attValid0 = (!scnAtt && attValidFrames && attValidFrames[f0]) || null;
++    var attValid1 = (!scnAtt && attValidFrames && attValidFrames[f1]) || null;
++    var defValid0 = (defValidFrames && defValidFrames[f0]) || null;
++    var defValid1 = (defValidFrames && defValidFrames[f1]) || null;
+ 
+     var attJerseys = (attIsHome ? (ep.home_jerseys || ep.att_jerseys) : (ep.away_jerseys || ep.att_jerseys)) || [];
+     var defJerseys = (attIsHome ? (ep.away_jerseys || ep.def_jerseys) : (ep.home_jerseys || ep.def_jerseys)) || [];
+-
+-    var ball0 = (ep.ball_coords || ep.ball_tracking)?.[f0] || null;
+-    var ball1 = (ep.ball_coords || ep.ball_tracking)?.[f1] || null;
+-
+-    // Interpolate attacking players
++    var attIds = (attIsHome ? ep.home_player_ids : ep.away_player_ids) || [];
++    var defIds = (attIsHome ? ep.away_player_ids : ep.home_player_ids) || [];
++
++    var ballFrames = ep.ball_coords || ep.ball_tracking;
++    var ball0 = ballFrames ? ballFrames[f0] : null;
++    var ball1 = ballFrames ? ballFrames[f1] : null;
++    var ballValid0 = ep.ball_xy_valid ? ep.ball_xy_valid[f0] : undefined;
++    var ballValid1 = ep.ball_xy_valid ? ep.ball_xy_valid[f1] : undefined;
++
++    var dt = 1.0 / this.fps;
+     var numAtt = Math.max(attCoords0.length, attCoords1.length);
+     var interpolatedAtt = [];
+     var attVelocities = [];
+     for (var i = 0; i < numAtt; i++) {
+       var p0 = attCoords0[i];
+       var p1 = attCoords1[i];
+-      if (isFiniteCoord(p0) && isFiniteCoord(p1)) {
++      var v0 = isValidPoint(p0, attValid0 ? attValid0[i] : undefined);
++      var v1 = isValidPoint(p1, attValid1 ? attValid1[i] : undefined);
++      if (v0 && v1) {
+         interpolatedAtt.push([lerp(p0[0], p1[0], alpha), lerp(p0[1], p1[1], alpha)]);
+-        var dt = (1.0 / this.fps);
+         attVelocities.push([(p1[0] - p0[0]) / dt, (p1[1] - p0[1]) / dt]);
+-      } else if (isFiniteCoord(p0)) {
+-        // Gap starting: hold sample, do not interpolate to invalid
++      } else if (v0) {
+         interpolatedAtt.push([p0[0], p0[1]]);
+         attVelocities.push([0, 0]);
+       } else {
+@@ -263,18 +257,18 @@
+       }
+     }
+ 
+-    // Interpolate defending players
+     var numDef = Math.max(defCoords0.length, defCoords1.length);
+     var interpolatedDef = [];
+     var defVelocities = [];
+     for (var j = 0; j < numDef; j++) {
+       var dp0 = defCoords0[j];
+       var dp1 = defCoords1[j];
+-      if (isFiniteCoord(dp0) && isFiniteCoord(dp1)) {
++      var dv0 = isValidPoint(dp0, defValid0 ? defValid0[j] : undefined);
++      var dv1 = isValidPoint(dp1, defValid1 ? defValid1[j] : undefined);
++      if (dv0 && dv1) {
+         interpolatedDef.push([lerp(dp0[0], dp1[0], alpha), lerp(dp0[1], dp1[1], alpha)]);
+-        var vdt = (1.0 / this.fps);
+-        defVelocities.push([(dp1[0] - dp0[0]) / vdt, (dp1[1] - dp0[1]) / vdt]);
+-      } else if (isFiniteCoord(dp0)) {
++        defVelocities.push([(dp1[0] - dp0[0]) / dt, (dp1[1] - dp0[1]) / dt]);
++      } else if (dv0) {
+         interpolatedDef.push([dp0[0], dp0[1]]);
+         defVelocities.push([0, 0]);
+       } else {
+@@ -283,14 +277,14 @@
+       }
+     }
+ 
+-    // Interpolate ball (strictly independent, no attaching to players)
+     var interpolatedBall = null;
+     var ballVelocity = null;
+-    if (isFiniteCoord(ball0) && isFiniteCoord(ball1)) {
++    var bv0 = isValidPoint(ball0, ballValid0);
++    var bv1 = isValidPoint(ball1, ballValid1);
++    if (bv0 && bv1) {
+       interpolatedBall = [lerp(ball0[0], ball1[0], alpha), lerp(ball0[1], ball1[1], alpha)];
+-      var bdt = (1.0 / this.fps);
+-      ballVelocity = [(ball1[0] - ball0[0]) / bdt, (ball1[1] - ball0[1]) / bdt];
+-    } else if (isFiniteCoord(ball0)) {
++      ballVelocity = [(ball1[0] - ball0[0]) / dt, (ball1[1] - ball0[1]) / dt];
++    } else if (bv0) {
+       interpolatedBall = [ball0[0], ball0[1]];
+       ballVelocity = [0, 0];
+     }
+@@ -300,16 +294,37 @@
+       ? ep.causal_defender_idx
+       : (backlineIndices[0] ?? -1);
+     var attackerIdx = typeof ep.lead_attacker_idx === 'number' ? ep.lead_attacker_idx : -1;
+-
+-    // Counterfactual coords if compare mode
+-    var cfFrame = (ep.cf_def_coords && ep.cf_def_coords[f0])
+-      ? ep.cf_def_coords[f0]
+-      : ((ep.cf_tracking && ep.cf_tracking[f0]) ? ep.cf_tracking[f0] : null);
++    if (attackerIdx < 0 && ep.meta && ep.meta.player) {
++      var jm = String(ep.meta.player).match(/\d+/);
++      if (jm) attackerIdx = attJerseys.findIndex(function (jr) { return String(jr) === jm[0]; });
++    }
++
++    var cfFrame0 = scnDef && scnDef[f0]
++      ? scnDef[f0]
++      : ((ep.cf_def_coords && ep.cf_def_coords[f0])
++        ? ep.cf_def_coords[f0]
++        : ((ep.cf_tracking && ep.cf_tracking[f0]) ? ep.cf_tracking[f0] : null));
++    var cfFrame1 = scnDef && scnDef[f1]
++      ? scnDef[f1]
++      : ((ep.cf_def_coords && ep.cf_def_coords[f1]) ? ep.cf_def_coords[f1] : null);
++    var cfFrame = cfFrame0;
++    if (cfFrame0 && cfFrame1 && alpha > 0) {
++      cfFrame = cfFrame0.map(function (pt0, k) {
++        var pt1 = cfFrame1[k];
++        if (isFiniteCoord(pt0) && isFiniteCoord(pt1)) {
++          return [lerp(pt0[0], pt1[0], alpha), lerp(pt0[1], pt1[1], alpha)];
++        }
++        return isFiniteCoord(pt0) ? pt0 : null;
++      });
++    }
+ 
+     return {
+       f: f0,
+       frameFloat: clampedF,
+       alpha: alpha,
++      sourceFrameId: Array.isArray(ep.source_frame_ids) && f0 < ep.source_frame_ids.length ? ep.source_frame_ids[f0] : f0,
++      period: Array.isArray(ep.periods) && f0 < ep.periods.length ? ep.periods[f0] : (ep.period || 1),
++      attIsHome: attIsHome,
+       timeSec: (ep.times_sec && ep.times_sec[f0] !== undefined)
+         ? (alpha > 0 && ep.times_sec[f1] !== undefined
+           ? lerp(ep.times_sec[f0], ep.times_sec[f1], alpha)
+@@ -323,136 +338,155 @@
+       ballVelocity: ballVelocity,
+       attJerseys: attJerseys,
+       defJerseys: defJerseys,
++      attIds: attIds,
++      defIds: defIds,
+       backlineIndices: backlineIndices,
+       causalIdx: causalIdx,
+       attackerIdx: attackerIdx,
+       cfFrame: cfFrame,
+       rawAttCoords: attCoords0,
+       rawDefCoords: defCoords0,
+-      rawBallCoord: ball0
++      rawBallCoord: bv0 ? ball0 : null
+     };
+   };
+ 
+-  /**
+-   * Main Render Method
+-   */
++  TempoPitchReplay.prototype._ensurePitchCache = function (bounds) {
++    var dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
++    var key = Math.round(bounds.W) + 'x' + Math.round(bounds.H) + ':' + bounds.L + 'x' + bounds.W_m + '@' + dpr + ':' + (this.layers.turfStripes ? 1 : 0) + ':' + (this.layers.lines ? 1 : 0);
++    if (this._pitchCache && this._pitchCacheKey === key) return this._pitchCache;
++    if (SkillCornerReplayCore && typeof document !== 'undefined') {
++      var oc = SkillCornerReplayCore.buildPitchCache(
++        Math.round(bounds.W * dpr),
++        Math.round(bounds.H * dpr),
++        bounds.L,
++        bounds.W_m,
++        { marginFrac: 0.06 }
++      );
++      this._pitchCache = oc;
++      this._pitchCacheKey = key;
++      return oc;
++    }
++    return null;
++  };
++
+   TempoPitchReplay.prototype.render = function () {
+     if (!this.canvas || !this.ctx) return;
+     var bounds = this.getBounds();
+     var ctx = this.ctx;
+     var W = bounds.W;
+     var H = bounds.H;
+-    var padX = bounds.padX;
+-    var padY = bounds.padY;
+-    var fw = bounds.fw;
+-    var fh = bounds.fh;
+-    var toX = bounds.toX;
+-    var toY = bounds.toY;
+-
+-    // Clear canvas
++
+     ctx.clearRect(0, 0, W, H);
+ 
+-    // 1. Grass Background
+-    ctx.fillStyle = '#080E09';
+-    ctx.fillRect(0, 0, W, H);
+-
+-    // Pitch Turf Area with subtle border glow
+-    ctx.fillStyle = '#0B130D';
+-    ctx.fillRect(padX, padY, fw, fh);
+-
+-    // Mowing Striping Bands
+-    if (this.layers.turfStripes) {
+-      if (D3SoccerPitch && typeof D3SoccerPitch.drawTurfStripes === 'function') {
+-        D3SoccerPitch.drawTurfStripes(ctx, bounds, {
+-          numStripes: 10,
+-          stripeColor1: 'rgba(46, 160, 67, 0.022)',
+-          stripeColor2: 'rgba(46, 160, 67, 0.052)'
+-        });
+-      } else {
+-        for (var s = 0; s < 10; s++) {
+-          ctx.fillStyle = s % 2 === 0 ? 'rgba(46, 160, 67, 0.022)' : 'rgba(46, 160, 67, 0.052)';
+-          ctx.fillRect(padX + (s * fw) / 10, padY, fw / 10 + 0.5, fh);
+-        }
+-      }
+-    }
+-
+-    // Get Interpolated Tracking Context
++    var cache = this._ensurePitchCache(bounds);
++    if (cache) {
++      ctx.drawImage(cache, 0, 0, W, H);
++    } else if (SkillCornerReplayCore) {
++      SkillCornerReplayCore.drawPitchField(ctx, W, H, bounds.L, bounds.W_m, { marginFrac: 0.06 });
++    } else if (D3SoccerPitch && typeof D3SoccerPitch.drawPitchMarkings === 'function') {
++      ctx.fillStyle = '#141414';
++      ctx.fillRect(0, 0, W, H);
++      D3SoccerPitch.drawPitchMarkings(ctx, bounds, {
++        lineColor: 'rgba(236, 234, 228, 0.9)',
++        lineWidth: 1.3,
++        goalColor: 'rgba(236, 234, 228, 0.9)'
++      });
++    }
++
+     var trackCtx = this.getInterpolatedContext(this.currentFrame, this.isPlaying);
+-
+-    // 2. Pitch Control Heatmap (Under pitch lines & players)
+-    if (this.layers.control && trackCtx && this.data && this.data.episode_id) {
+-      this._renderPitchControl(ctx, bounds, trackCtx);
+-    }
+-
+-    // 3. Regulation Pitch Markings (D3SoccerPitch geometry)
+-    if (this.layers.lines) {
+-      if (D3SoccerPitch && typeof D3SoccerPitch.drawPitchMarkings === 'function') {
+-        D3SoccerPitch.drawPitchMarkings(ctx, bounds, {
+-          lineColor: 'rgba(230, 237, 243, 0.32)',
+-          lineWidth: 1.3,
+-          goalColor: 'rgba(230, 237, 243, 0.45)'
+-        });
+-      } else {
+-        this._fallbackDrawPitchMarkings(ctx, bounds);
+-      }
+-    }
+-
+     if (!trackCtx) return;
+ 
+-    // Apply Active Defender Position Override (e.g. dragging or custom)
+     var activeCausalPt = this._getActiveCausalPos(trackCtx);
+     var factualCausalPt = (trackCtx.causalIdx >= 0 && isFiniteCoord(trackCtx.defCoords[trackCtx.causalIdx]))
+       ? trackCtx.defCoords[trackCtx.causalIdx]
+       : null;
+ 
+-    // Compute Backline Metrics
+     var backlinePts = [];
+     trackCtx.backlineIndices.forEach(function (idx) {
+       var pt = (idx === trackCtx.causalIdx && isFiniteCoord(activeCausalPt))
+         ? activeCausalPt
+-        : (this.customPositions[idx] || trackCtx.defCoords[idx]);
++        : (this.customPositions[idx] || (this.counterfactualMode && trackCtx.cfFrame && isFiniteCoord(trackCtx.cfFrame[idx]) ? trackCtx.cfFrame[idx] : trackCtx.defCoords[idx]));
+       if (isFiniteCoord(pt)) {
+         backlinePts.push({ idx: idx, x: pt[0], y: pt[1] });
+       }
+     }, this);
+-
+     backlinePts.sort(function (a, b) { return a.y - b.y; });
+     var gapInfo = this._computeBacklineGap(backlinePts);
+ 
+-    // 4. Tactical Overlays
++    // Optional Voronoi space-control layer (under PPCF/overlays/players)
++    if (this.layers.voronoi && SkillCornerReplayCore) {
++      this._renderVoronoi(ctx, bounds, trackCtx, activeCausalPt);
++    }
++
++    // Backend PPCF Pitch Control Heatmap
++    if (this.layers.control && this.data && this.data.episode_id) {
++      this._renderPitchControl(ctx, bounds, trackCtx);
++    }
++
++    // Tactical Overlays (Def chain, max gap corridor, DEF LINE, Zone 14)
+     if (this.layers.tactical) {
+       this._renderTacticalOverlays(ctx, bounds, trackCtx, backlinePts, gapInfo);
+     }
+ 
+-    // 5. Player Movement Trails
+-    if (this.layers.trails && this.isPlaying) {
+-      this._renderMovementTrails(ctx, bounds, trackCtx);
+-    }
+-
+-    // 6. Players
++    // Movement & Ball Trails (strictly valid samples, never bridges missing ball)
++    if (this.layers.trails || this.layers.ballTrail) {
++      this._renderMovementAndBallTrails(ctx, bounds, trackCtx);
++    }
++
++    // Players (SkillCorner filled discs + crisp labels + causal ring)
+     if (this.layers.players) {
+       this._renderPlayers(ctx, bounds, trackCtx, activeCausalPt, factualCausalPt, gapInfo);
+     }
+ 
+-    // 7. Ball (Topmost layer, high contrast white fill with dark outline)
++    // Match Ball (Crisp SkillCorner white ball on topmost layer; hidden when null)
+     if (this.layers.ball && isFiniteCoord(trackCtx.ballCoord)) {
+       this._renderBall(ctx, bounds, trackCtx.ballCoord);
+     }
+ 
+-    // 8. Player Selection Halo & Inspector Tooltip
++    // Selection Halo & Inspector Telemetry Card
+     if (this.layers.inspector && (this.selectedPlayer || this.hoveredPlayer)) {
+       this._renderInspector(ctx, bounds, trackCtx);
+     }
+   };
+ 
++  TempoPitchReplay.prototype._renderVoronoi = function (ctx, bounds, trackCtx, activeCausalPt) {
++    var L = bounds.L;
++    var Wd = bounds.W_m;
++    var pts = [];
++    var homeTeamChar = trackCtx.attIsHome ? 'A' : 'B';
++    var awayTeamChar = trackCtx.attIsHome ? 'B' : 'A';
++
++    trackCtx.attCoords.forEach(function (pt, idx) {
++      if (!isFiniteCoord(pt)) return;
++      pts.push({ id: 'att:' + idx, team: homeTeamChar, x: pt[0] - L / 2, y: pt[1] - Wd / 2 });
++    });
++    trackCtx.defCoords.forEach(function (pt, idx) {
++      var currPt = (idx === trackCtx.causalIdx && isFiniteCoord(activeCausalPt))
++        ? activeCausalPt
++        : (this.customPositions[idx] || (this.counterfactualMode && trackCtx.cfFrame && isFiniteCoord(trackCtx.cfFrame[idx]) ? trackCtx.cfFrame[idx] : pt));
++      if (!isFiniteCoord(currPt)) return;
++      pts.push({ id: 'def:' + idx, team: awayTeamChar, x: currPt[0] - L / 2, y: currPt[1] - Wd / 2 });
++    }, this);
++
++    if (pts.length < 2) return;
++    var cells = SkillCornerReplayCore.computeVoronoiCells(pts, L, Wd);
++    SkillCornerReplayCore.drawVoronoiCells(
++      ctx,
++      cells,
++      function (cx, cy) { return [bounds.toX(cx + L / 2), bounds.toY(cy + Wd / 2)]; },
++      function (c) {
++        return c.team === 'A' ? SkillCornerReplayCore.PALETTE.teamA : SkillCornerReplayCore.PALETTE.teamB;
++      }
++    );
++  };
++
+   TempoPitchReplay.prototype._renderPitchControl = function (ctx, bounds, trackCtx) {
+     if (isFiniteCoord(this.customDefenderPos)) {
+-      // PPCF pause indicator during drag
+       ctx.save();
+-      ctx.fillStyle = 'rgba(13, 15, 12, 0.85)';
++      ctx.fillStyle = 'rgba(15, 15, 15, 0.88)';
+       ctx.fillRect(bounds.padX + 10, bounds.padY + 10, 275, 20);
+-      ctx.fillStyle = '#D97706';
+-      ctx.font = "600 10px 'JetBrains Mono', monospace";
++      ctx.fillStyle = '#E3B341';
++      ctx.font = "600 10px 'Cascadia Mono', monospace";
+       ctx.fillText('PPCF paused during manual position preview', bounds.padX + 16, bounds.padY + 24);
+       ctx.restore();
+       return;
+@@ -483,10 +517,10 @@
+           var py = bounds.padY + bounds.fh - (r + 1) * cellH;
+           var px = bounds.padX + col * cellW;
+           if (p >= 0.55) {
+-            ctx.fillStyle = 'rgba(248, 81, 73, ' + Math.min(0.32, (p - 0.5) * 0.6) + ')';
++            ctx.fillStyle = 'rgba(248, 81, 73, ' + Math.min(0.30, (p - 0.5) * 0.58) + ')';
+             ctx.fillRect(px, py, cellW + 0.5, cellH + 0.5);
+           } else if (p <= 0.45) {
+-            ctx.fillStyle = 'rgba(46, 160, 67, ' + Math.min(0.28, (0.5 - p) * 0.5) + ')';
++            ctx.fillStyle = 'rgba(50, 254, 107, ' + Math.min(0.24, (0.5 - p) * 0.45) + ')';
+             ctx.fillRect(px, py, cellW + 0.5, cellH + 0.5);
+           }
+         }
+@@ -505,6 +539,7 @@
+     fetch('/api/pitch_control/' + encodeURIComponent(epId) + '/' + f + '?' + qs)
+       .then(function (res) { return res.ok ? res.json() : null; })
+       .then(function (json) {
++        if (!self.data || self.data.episode_id !== epId) return;
+         if (!json || json.available === false || !Array.isArray(json.ppcf)) {
+           self.pcSurfaceCache[key] = { status: 'unavailable', ppcf: null };
+         } else {
+@@ -514,7 +549,7 @@
+             attAreaM2: json.att_area_m2,
+             defAreaM2: json.def_area_m2
+           };
+-          if (!self.isPlaying && self.currentFrame === f) {
++          if (!self.isPlaying && Math.floor(self.currentFrame) === f) {
+             self.render();
+           }
+         }
+@@ -528,22 +563,20 @@
+     var toX = bounds.toX;
+     var toY = bounds.toY;
+ 
+-    // 1. Backline Chain Link
+-    if (backlinePts.length >= 2) {
++    if (this.layers.offsideLine && backlinePts.length >= 2) {
+       ctx.save();
+       ctx.beginPath();
+       ctx.moveTo(toX(backlinePts[0].x), toY(backlinePts[0].y));
+       for (var i = 1; i < backlinePts.length; i++) {
+         ctx.lineTo(toX(backlinePts[i].x), toY(backlinePts[i].y));
+       }
+-      ctx.strokeStyle = 'rgba(46, 160, 67, 0.65)';
+-      ctx.lineWidth = 1.6;
++      ctx.strokeStyle = 'rgba(201, 240, 181, 0.55)';
++      ctx.lineWidth = 1.5;
+       ctx.setLineDash([4, 4]);
+       ctx.stroke();
+       ctx.restore();
+     }
+ 
+-    // 2. Max Gap Corridor Highlight
+     if (this.layers.gapCorridor && gapInfo && gapInfo.pairA && gapInfo.pairB && gapInfo.maxGap !== null) {
+       var pA = gapInfo.pairA;
+       var pB = gapInfo.pairB;
+@@ -554,16 +587,15 @@
+       var isWide = gapInfo.maxGap > 6.5;
+ 
+       ctx.save();
+-      ctx.fillStyle = isWide ? 'rgba(248, 81, 73, 0.15)' : 'rgba(46, 160, 67, 0.12)';
+-      ctx.strokeStyle = isWide ? '#F85149' : '#2EA043';
+-      ctx.lineWidth = 1.8;
++      ctx.fillStyle = isWide ? 'rgba(248, 81, 73, 0.16)' : 'rgba(50, 254, 107, 0.12)';
++      ctx.strokeStyle = isWide ? '#F85149' : '#32fe6b';
++      ctx.lineWidth = 1.6;
+ 
+       ctx.beginPath();
+       ctx.moveTo(cAx, cAy);
+       ctx.lineTo(cBx, cBy);
+       ctx.stroke();
+ 
+-      // Shaded corridor channel polygon
+       var perpX = -(cBy - cAy) * 0.25;
+       var perpY = (cBx - cAx) * 0.25;
+       ctx.beginPath();
+@@ -574,25 +606,28 @@
+       ctx.closePath();
+       ctx.fill();
+ 
+-      // Gap Label
+       var midX = (cAx + cBx) / 2;
+       var midY = (cAy + cBy) / 2;
+-      ctx.fillStyle = isWide ? '#FF7B72' : '#7EE787';
+-      ctx.font = "bold 10px 'JetBrains Mono', monospace";
++      ctx.fillStyle = 'rgba(15, 15, 15, 0.85)';
++      ctx.strokeStyle = isWide ? '#F85149' : '#32fe6b';
++      ctx.lineWidth = 1;
++      ctx.fillRect(midX - 38, midY - 19, 76, 16);
++      ctx.strokeRect(midX - 38, midY - 19, 76, 16);
++      ctx.fillStyle = isWide ? '#FF7B72' : '#C9F0B1';
++      ctx.font = "bold 9.5px 'Cascadia Mono', monospace";
+       ctx.textAlign = 'center';
+-      ctx.textBaseline = 'bottom';
+-      ctx.fillText('GAP ' + gapInfo.maxGap.toFixed(1) + 'm', midX, midY - 6);
++      ctx.textBaseline = 'middle';
++      ctx.fillText('GAP ' + gapInfo.maxGap.toFixed(1) + 'm', midX, midY - 11);
+       ctx.restore();
+     }
+ 
+-    // 3. Offside Reference Line (Second deepest defender)
+     if (this.layers.offsideLine && backlinePts.length > 0) {
+       var sortedX = backlinePts.map(function (p) { return p.x; }).sort(function (a, b) { return b - a; });
+       var offsideX = sortedX[1] !== undefined ? sortedX[1] : sortedX[0];
+       var offPx = toX(offsideX);
+ 
+       ctx.save();
+-      ctx.strokeStyle = 'rgba(88, 166, 255, 0.55)';
++      ctx.strokeStyle = 'rgba(122, 203, 255, 0.55)';
+       ctx.lineWidth = 1.3;
+       ctx.setLineDash([5, 4]);
+       ctx.beginPath();
+@@ -600,13 +635,12 @@
+       ctx.lineTo(offPx, bounds.padY + bounds.fh);
+       ctx.stroke();
+ 
+-      ctx.fillStyle = '#58A6FF';
+-      ctx.font = "600 9.5px 'JetBrains Mono', monospace";
+-      ctx.fillText('DEF LINE ' + offsideX.toFixed(1) + 'm', offPx + 5, bounds.padY + 14);
++      ctx.fillStyle = '#7acbff';
++      ctx.font = "600 9.5px 'Cascadia Mono', monospace";
++      ctx.fillText('DEF LINE ' + offsideX.toFixed(1) + 'm', Math.min(bounds.padX + bounds.fw - 95, offPx + 5), bounds.padY + 14);
+       ctx.restore();
+     }
+ 
+-    // 4. Zone 14 Aperture Box (Hazard zone outside penalty arc)
+     if (this.layers.zone14) {
+       ctx.save();
+       var z14X1 = toX(68.6);
+@@ -617,200 +651,198 @@
+       var zMinY = Math.min(z14Y1, z14Y2);
+       var zW = Math.abs(z14X2 - z14X1);
+       var zH = Math.abs(z14Y2 - z14Y1);
+-
+-      ctx.fillStyle = 'rgba(88, 166, 255, 0.08)';
++      ctx.fillStyle = 'rgba(122, 203, 255, 0.08)';
+       ctx.fillRect(zMinX, zMinY, zW, zH);
+-      ctx.strokeStyle = 'rgba(88, 166, 255, 0.35)';
++      ctx.strokeStyle = 'rgba(122, 203, 255, 0.35)';
+       ctx.lineWidth = 1.2;
+       ctx.setLineDash([4, 4]);
+       ctx.strokeRect(zMinX, zMinY, zW, zH);
+-
+-      ctx.fillStyle = '#58A6FF';
+-      ctx.font = "600 9.5px 'JetBrains Mono', monospace";
++      ctx.fillStyle = '#7acbff';
++      ctx.font = "600 9.5px 'Cascadia Mono', monospace";
+       ctx.textAlign = 'center';
+       ctx.fillText('ZONE 14', zMinX + zW / 2, zMinY + 16);
+       ctx.restore();
+     }
+   };
+ 
+-  TempoPitchReplay.prototype._renderMovementTrails = function (ctx, bounds, trackCtx) {
++  TempoPitchReplay.prototype._renderMovementAndBallTrails = function (ctx, bounds, trackCtx) {
+     if (!this.data) return;
+     var ep = this.data;
+     var toX = bounds.toX;
+     var toY = bounds.toY;
+     var f = trackCtx.f;
+-    var attIsHome = (ep.attacking_team || 'Home') === 'Home';
+-    var attFrames = attIsHome ? (ep.home_coords || ep.att_tracking) : (ep.away_coords || ep.att_tracking);
+-    var defFrames = attIsHome ? (ep.away_coords || ep.def_tracking) : (ep.home_coords || ep.def_tracking);
+-
+-    ctx.save();
+-    for (var step = 1; step <= 3; step++) {
+-      var prevF = Math.max(0, f - step * 2);
+-      var alpha = (4 - step) * 0.12;
+-
+-      // Causal Defender Trail
+-      if (trackCtx.causalIdx >= 0 && defFrames && defFrames[prevF]) {
+-        var ptDef = defFrames[prevF][trackCtx.causalIdx];
+-        if (isFiniteCoord(ptDef)) {
+-          ctx.beginPath();
+-          ctx.arc(toX(ptDef[0]), toY(ptDef[1]), 5, 0, Math.PI * 2);
+-          ctx.fillStyle = 'rgba(88, 166, 255, ' + alpha + ')';
+-          ctx.fill();
++    var trailCount = 12;
++
++    if (this.layers.ballTrail && Array.isArray(ep.ball_coords)) {
++      var ballPts = [];
++      for (var k = 0; k < trailCount; k++) {
++        var bf = f - k;
++        if (bf < 0) break;
++        var bpt = ep.ball_coords[bf];
++        var bv = ep.ball_xy_valid ? ep.ball_xy_valid[bf] : true;
++        ballPts.push(isValidPoint(bpt, bv) ? { x: bpt[0], y: bpt[1] } : null);
++      }
++      if (SkillCornerReplayCore) {
++        SkillCornerReplayCore.drawBallTrail(
++          ctx,
++          ballPts,
++          function (x, y) { return [toX(x), toY(y)]; },
++          Math.max(1.1, bounds.scale * 0.14)
++        );
++      }
++    }
++
++    if (this.layers.trails) {
++      var attFrames = trackCtx.attIsHome ? (ep.home_coords || ep.att_tracking) : (ep.away_coords || ep.att_tracking);
++      var defFrames = trackCtx.attIsHome ? (ep.away_coords || ep.def_tracking) : (ep.home_coords || ep.def_tracking);
++      var attCol = trackCtx.attIsHome ? '#32fe6b' : '#7acbff';
++      var defCol = trackCtx.attIsHome ? '#7acbff' : '#32fe6b';
++
++      ctx.save();
++      for (var step = 1; step <= 4; step++) {
++        var prevF = Math.max(0, f - step * 2);
++        var alpha = (5 - step) * 0.08;
++        if (trackCtx.causalIdx >= 0 && defFrames && defFrames[prevF]) {
++          var ptDef = defFrames[prevF][trackCtx.causalIdx];
++          if (isFiniteCoord(ptDef)) {
++            ctx.globalAlpha = alpha;
++            ctx.beginPath();
++            ctx.arc(toX(ptDef[0]), toY(ptDef[1]), 4.5, 0, Math.PI * 2);
++            ctx.fillStyle = defCol;
++            ctx.fill();
++          }
+         }
+-      }
+-
+-      // Striker / Lead Attacker Trail
+-      if (trackCtx.attackerIdx >= 0 && attFrames && attFrames[prevF]) {
+-        var ptAtt = attFrames[prevF][trackCtx.attackerIdx];
+-        if (isFiniteCoord(ptAtt)) {
+-          ctx.beginPath();
+-          ctx.arc(toX(ptAtt[0]), toY(ptAtt[1]), 5, 0, Math.PI * 2);
+-          ctx.fillStyle = 'rgba(248, 81, 73, ' + alpha + ')';
+-          ctx.fill();
++        if (trackCtx.attackerIdx >= 0 && attFrames && attFrames[prevF]) {
++          var ptAtt = attFrames[prevF][trackCtx.attackerIdx];
++          if (isFiniteCoord(ptAtt)) {
++            ctx.globalAlpha = alpha;
++            ctx.beginPath();
++            ctx.arc(toX(ptAtt[0]), toY(ptAtt[1]), 4.5, 0, Math.PI * 2);
++            ctx.fillStyle = attCol;
++            ctx.fill();
++          }
+         }
+       }
+-    }
+-    ctx.restore();
++      ctx.restore();
++    }
+   };
+ 
+   TempoPitchReplay.prototype._renderPlayers = function (ctx, bounds, trackCtx, activeCausalPt, factualCausalPt, gapInfo) {
+     var toX = bounds.toX;
+     var toY = bounds.toY;
+     var isWide = gapInfo && gapInfo.maxGap !== null && gapInfo.maxGap > 6.5;
+-
+-    // Attacking Players (Red discs)
++    var radius = Math.max(5.0, Math.min(9.0, bounds.scale * 0.88));
++    var homeCol = SkillCornerReplayCore ? SkillCornerReplayCore.PALETTE.teamA : '#32fe6b';
++    var awayCol = SkillCornerReplayCore ? SkillCornerReplayCore.PALETTE.teamB : '#7acbff';
++    var attFill = trackCtx.attIsHome ? homeCol : awayCol;
++    var defFill = trackCtx.attIsHome ? awayCol : homeCol;
++    var hasFocus = Boolean(this.selectedPlayer);
++
++    // Attacking Players
+     trackCtx.attCoords.forEach(function (pt, idx) {
+       if (!isFiniteCoord(pt)) return;
+       var px = toX(pt[0]);
+       var py = toY(pt[1]);
+       var jersey = trackCtx.attJerseys[idx] || String(idx + 1);
+-      var isLead = (idx === trackCtx.attackerIdx);
+-
+-      ctx.save();
+-      ctx.beginPath();
+-      ctx.arc(px, py, isLead ? 8.5 : 7.5, 0, Math.PI * 2);
+-      ctx.fillStyle = '#2A1016';
+-      ctx.fill();
+-      ctx.strokeStyle = isLead ? '#FF7B72' : '#F85149';
+-      ctx.lineWidth = isLead ? 2.2 : 1.8;
+-      ctx.stroke();
+-
+-      ctx.fillStyle = '#FFFFFF';
+-      ctx.font = "bold 8.5px 'JetBrains Mono', monospace";
+-      ctx.textAlign = 'center';
+-      ctx.textBaseline = 'middle';
+-      ctx.fillText(jersey, px, py);
+-
+-      if (isLead) {
+-        ctx.fillStyle = '#FF7B72';
+-        ctx.font = "600 8.5px 'JetBrains Mono', monospace";
+-        ctx.fillText('ATT #' + jersey, px, py - 13);
+-      }
+-      ctx.restore();
+-    });
+-
+-    // Defending Players (Green discs, Causal highlighted)
++      var isSel = hasFocus && this.selectedPlayer.team === 'att' && this.selectedPlayer.index === idx;
++      var alpha = hasFocus && !isSel ? 0.45 : 1.0;
++
++      if (SkillCornerReplayCore) {
++        SkillCornerReplayCore.drawPlayerDisc(ctx, px, py, {
++          radius: isSel ? radius * 1.25 : radius,
++          fillColor: attFill,
++          label: this.layers.labels || isSel ? jersey : '',
++          selected: isSel,
++          alpha: alpha
++        });
++      } else {
++        ctx.save();
++        ctx.beginPath();
++        ctx.arc(px, py, radius, 0, Math.PI * 2);
++        ctx.fillStyle = attFill;
++        ctx.fill();
++        ctx.strokeStyle = 'rgba(236, 234, 228, 0.85)';
++        ctx.lineWidth = 1.5;
++        ctx.stroke();
++        ctx.restore();
++      }
++    }, this);
++
++    // Defending Players
+     trackCtx.defCoords.forEach(function (pt, idx) {
+       var isCausal = (idx === trackCtx.causalIdx);
+       var currPt = (isCausal && isFiniteCoord(activeCausalPt))
+         ? activeCausalPt
+-        : (this.customPositions[idx] || pt);
++        : (this.customPositions[idx] || (this.counterfactualMode && trackCtx.cfFrame && isFiniteCoord(trackCtx.cfFrame[idx]) ? trackCtx.cfFrame[idx] : pt));
+       if (!isFiniteCoord(currPt)) return;
+ 
+       var px = toX(currPt[0]);
+       var py = toY(currPt[1]);
+       var jersey = trackCtx.defJerseys[idx] || String(idx + 1);
+-
+-      ctx.save();
+-      if (isCausal) {
+-        // Counterfactual displacement dashed connector
+-        if ((isFiniteCoord(this.customDefenderPos) || this.counterfactualMode) && isFiniteCoord(factualCausalPt)) {
+-          var fpx = toX(factualCausalPt[0]);
+-          var fpy = toY(factualCausalPt[1]);
+-          ctx.strokeStyle = 'rgba(248, 81, 73, 0.55)';
+-          ctx.lineWidth = 1.4;
+-          ctx.setLineDash([3, 3]);
+-          ctx.beginPath();
+-          ctx.moveTo(fpx, fpy);
+-          ctx.lineTo(px, py);
+-          ctx.stroke();
+-          ctx.setLineDash([]);
+-
+-          ctx.beginPath();
+-          ctx.arc(fpx, fpy, 6, 0, Math.PI * 2);
+-          ctx.fillStyle = 'rgba(248, 81, 73, 0.2)';
+-          ctx.fill();
+-          ctx.stroke();
+-        }
+-
+-        // Causal Defender Outer Halo Ring
++      var isSel = hasFocus && this.selectedPlayer.team === 'def' && this.selectedPlayer.index === idx;
++      var alpha = hasFocus && !isSel && !isCausal ? 0.45 : 1.0;
++
++      if (isCausal && (isFiniteCoord(this.customDefenderPos) || this.counterfactualMode) && isFiniteCoord(factualCausalPt)) {
++        var fpx = toX(factualCausalPt[0]);
++        var fpy = toY(factualCausalPt[1]);
++        ctx.save();
++        ctx.strokeStyle = 'rgba(248, 81, 73, 0.65)';
++        ctx.lineWidth = 1.4;
++        ctx.setLineDash([3, 3]);
+         ctx.beginPath();
+-        ctx.arc(px, py, 13, 0, Math.PI * 2);
+-        ctx.strokeStyle = isWide ? 'rgba(248, 81, 73, 0.45)' : 'rgba(201, 240, 181, 0.45)';
+-        ctx.lineWidth = 2.5;
++        ctx.moveTo(fpx, fpy);
++        ctx.lineTo(px, py);
+         ctx.stroke();
+-
+-        // Main Disc
++        ctx.setLineDash([]);
+         ctx.beginPath();
+-        ctx.arc(px, py, 8.5, 0, Math.PI * 2);
+-        ctx.fillStyle = isWide ? '#2A1016' : '#0F2416';
++        ctx.arc(fpx, fpy, radius * 0.8, 0, Math.PI * 2);
++        ctx.fillStyle = 'rgba(248, 81, 73, 0.25)';
+         ctx.fill();
+-        ctx.strokeStyle = isWide ? '#FF3B30' : '#C9F0B1';
+-        ctx.lineWidth = 2.2;
+         ctx.stroke();
+-
+-        ctx.fillStyle = '#FFFFFF';
+-        ctx.font = "bold 9px 'JetBrains Mono', monospace";
+-        ctx.textAlign = 'center';
+-        ctx.textBaseline = 'middle';
+-        ctx.fillText(jersey, px, py);
+-
+-        ctx.fillStyle = isWide ? '#FF7B72' : '#C9F0B1';
+-        ctx.font = "bold 9px 'JetBrains Mono', monospace";
+-        ctx.fillText('DEF #' + jersey + (isWide ? ' [RISK]' : ' [HELD]'), px, py - 16);
++        ctx.restore();
++      }
++
++      if (SkillCornerReplayCore) {
++        SkillCornerReplayCore.drawPlayerDisc(ctx, px, py, {
++          radius: isSel ? radius * 1.25 : (isCausal ? radius * 1.12 : radius),
++          fillColor: defFill,
++          label: this.layers.labels || isSel || isCausal ? jersey : '',
++          selected: isSel,
++          isCausal: isCausal,
++          isWide: isWide,
++          tag: isCausal ? ('DEF #' + jersey + (isWide ? ' [RISK]' : ' [HELD]')) : '',
++          alpha: alpha
++        });
+       } else {
+-        // Standard Defender
++        ctx.save();
+         ctx.beginPath();
+-        ctx.arc(px, py, 7.5, 0, Math.PI * 2);
+-        ctx.fillStyle = '#0D2316';
++        ctx.arc(px, py, radius, 0, Math.PI * 2);
++        ctx.fillStyle = defFill;
+         ctx.fill();
+-        ctx.strokeStyle = '#2EA043';
+-        ctx.lineWidth = 1.8;
++        ctx.strokeStyle = isCausal ? (isWide ? '#FF3B30' : '#C9F0B1') : 'rgba(236, 234, 228, 0.85)';
++        ctx.lineWidth = isCausal ? 2.2 : 1.5;
+         ctx.stroke();
+-
+-        ctx.fillStyle = '#E6EDF3';
+-        ctx.font = "bold 8.5px 'JetBrains Mono', monospace";
+-        ctx.textAlign = 'center';
+-        ctx.textBaseline = 'middle';
+-        ctx.fillText(jersey, px, py);
+-      }
+-      ctx.restore();
++        ctx.restore();
++      }
+     }, this);
+   };
+ 
+-  /**
+-   * Match Ball Rendering:
+-   * Crisp white fill (#FFFFFF) with sharp dark contrast stroke (#111827, 1.5px).
+-   * Rendered on topmost layer so it is never occluded or smudged.
+-   */
+   TempoPitchReplay.prototype._renderBall = function (ctx, bounds, ballPt) {
+     var bx = bounds.toX(ballPt[0]);
+     var by = bounds.toY(ballPt[1]);
+-
++    var br = Math.max(3.0, Math.min(5.0, bounds.scale * 0.42));
++    if (SkillCornerReplayCore) {
++      SkillCornerReplayCore.drawBall(ctx, bx, by, br, true);
++      return;
++    }
+     ctx.save();
+     ctx.beginPath();
+-    ctx.arc(bx, by, 4.5, 0, Math.PI * 2);
+-    ctx.fillStyle = '#FFFFFF';
++    ctx.arc(bx, by, br, 0, Math.PI * 2);
++    ctx.fillStyle = '#ecebe4';
+     ctx.fill();
+-    ctx.strokeStyle = '#111827';
+-    ctx.lineWidth = 1.5;
++    ctx.strokeStyle = '#111111';
++    ctx.lineWidth = 1.3;
+     ctx.stroke();
+-
+-    // Subtle inner specular tick
+-    ctx.beginPath();
+-    ctx.arc(bx - 1.2, by - 1.2, 1.2, 0, Math.PI * 2);
+-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+-    ctx.fill();
+     ctx.restore();
+   };
+ 
+@@ -818,7 +850,11 @@
+     var target = this.selectedPlayer || this.hoveredPlayer;
+     if (!target) return;
+ 
+-    var coords = (target.team === 'att' ? trackCtx.attCoords : trackCtx.defCoords)[target.index];
++    var coords = target.team === 'att'
++      ? trackCtx.attCoords[target.index]
++      : ((target.index === trackCtx.causalIdx && isFiniteCoord(this.customDefenderPos))
++        ? this.customDefenderPos
++        : (this.customPositions[target.index] || (this.counterfactualMode && trackCtx.cfFrame && isFiniteCoord(trackCtx.cfFrame[target.index]) ? trackCtx.cfFrame[target.index] : trackCtx.defCoords[target.index])));
+     if (!isFiniteCoord(coords)) return;
+ 
+     var px = bounds.toX(coords[0]);
+@@ -833,22 +869,20 @@
+     }
+ 
+     ctx.save();
+-    // Selection Halo Ring
+     ctx.beginPath();
+     ctx.arc(px, py, 14, 0, Math.PI * 2);
+-    ctx.strokeStyle = '#38BDF8';
++    ctx.strokeStyle = '#ecebe4';
+     ctx.lineWidth = 2.0;
+     ctx.stroke();
+ 
+-    // Floating telemetry pill
+     var label = (target.team === 'att' ? 'ATT #' : 'DEF #') + jersey + '  ' + speed + '  dist ' + distToBall;
+-    ctx.font = "600 10px 'JetBrains Mono', monospace";
++    ctx.font = "600 10px 'Cascadia Mono', monospace";
+     var tw = ctx.measureText(label).width;
+     var pillX = Math.max(bounds.padX + 5, Math.min(bounds.padX + bounds.fw - tw - 16, px - tw / 2 - 8));
+-    var pillY = py > bounds.padY + 45 ? py - 26 : py + 22;
+-
+-    ctx.fillStyle = 'rgba(11, 15, 20, 0.92)';
+-    ctx.strokeStyle = '#38BDF8';
++    var pillY = py > bounds.padY + 45 ? py - 28 : py + 24;
++
++    ctx.fillStyle = 'rgba(15, 15, 15, 0.92)';
++    ctx.strokeStyle = '#ecebe4';
+     ctx.lineWidth = 1;
+     ctx.fillRect(pillX, pillY - 12, tw + 16, 20);
+     ctx.strokeRect(pillX, pillY - 12, tw + 16, 20);
+@@ -891,36 +925,6 @@
+     return isFiniteCoord(trackCtx.defCoords[trackCtx.causalIdx]) ? trackCtx.defCoords[trackCtx.causalIdx] : null;
+   };
+ 
+-  TempoPitchReplay.prototype._fallbackDrawPitchMarkings = function (ctx, bounds) {
+-    var padX = bounds.padX;
+-    var padY = bounds.padY;
+-    var fw = bounds.fw;
+-    var fh = bounds.fh;
+-
+-    ctx.save();
+-    ctx.strokeStyle = 'rgba(230, 237, 243, 0.32)';
+-    ctx.lineWidth = 1.3;
+-
+-    ctx.strokeRect(padX, padY, fw, fh);
+-    ctx.beginPath();
+-    ctx.moveTo(padX + fw / 2, padY);
+-    ctx.lineTo(padX + fw / 2, padY + fh);
+-    ctx.stroke();
+-
+-    ctx.beginPath();
+-    ctx.arc(padX + fw / 2, padY + fh / 2, fh * 0.1345, 0, Math.PI * 2);
+-    ctx.stroke();
+-
+-    ctx.strokeRect(padX, padY + fh * 0.2035, fw * 0.157, fh * 0.593);
+-    ctx.strokeRect(padX + fw * 0.843, padY + fh * 0.2035, fw * 0.157, fh * 0.593);
+-    ctx.strokeRect(padX, padY + fh * 0.365, fw * 0.052, fh * 0.27);
+-    ctx.strokeRect(padX + fw * 0.948, padY + fh * 0.365, fw * 0.052, fh * 0.27);
+-    ctx.restore();
+-  };
+-
+-  /**
+-   * Playback Controls
+-   */
+   TempoPitchReplay.prototype.play = function () {
+     if (this.isPlaying || !this.data) return;
+     this.isPlaying = true;
+@@ -929,7 +933,7 @@
+ 
+     function loop(now) {
+       if (!self.isPlaying) return;
+-      var dt = (now - self.lastTick) / 1000;
++      var dt = Math.min(0.1, Math.max(0, (now - self.lastTick) / 1000));
+       self.lastTick = now;
+ 
+       var frameDelta = dt * self.fps * self.playSpeed;
+@@ -957,16 +961,16 @@
+   };
+ 
+   TempoPitchReplay.prototype.pause = function () {
++    var wasPlaying = this.isPlaying;
+     this.isPlaying = false;
+     if (this.animId) {
+       cancelAnimationFrame(this.animId);
+       this.animId = null;
+     }
+-    // Snap to exact discrete frame on pause
+     this.currentFrame = Math.floor(this.currentFrame);
+     this.render();
+     this._notifyFrameChange(false);
+-    if (this.onPlaybackStateChange) this.onPlaybackStateChange(false);
++    if (wasPlaying && this.onPlaybackStateChange) this.onPlaybackStateChange(false);
+   };
+ 
+   TempoPitchReplay.prototype.togglePlay = function () {
+@@ -983,8 +987,8 @@
+     if (totalFrames <= 0) return;
+     var nextF = Math.floor(this.currentFrame) + (deltaFrames || 1);
+     if (this.mode === 'sequence') {
+-      if (nextF > self.loopBounds.end) nextF = self.loopBounds.start;
+-      if (nextF < self.loopBounds.start) nextF = self.loopBounds.end;
++      if (nextF > this.loopBounds.end) nextF = this.loopBounds.start;
++      if (nextF < this.loopBounds.start) nextF = this.loopBounds.end;
+     } else {
+       if (nextF >= totalFrames) nextF = 0;
+       if (nextF < 0) nextF = totalFrames - 1;
+@@ -1017,14 +1021,13 @@
+     }
+   };
+ 
+-  /**
+-   * Pointer & Keyboard Interactions
+-   */
+   TempoPitchReplay.prototype.initEvents = function () {
+     if (!this.canvas) return;
+     this.canvas.addEventListener('pointerdown', this._handlePointerDown);
+     this.canvas.addEventListener('pointermove', this._handlePointerMove);
+-    window.addEventListener('pointerup', this._handlePointerUp);
++    if (typeof window !== 'undefined' && window.addEventListener) {
++      window.addEventListener('pointerup', this._handlePointerUp);
++    }
+     this.canvas.addEventListener('keydown', this._handleKeyDown);
+     this.canvas.setAttribute('tabindex', '0');
+   };
+@@ -1036,7 +1039,9 @@
+       this.canvas.removeEventListener('pointermove', this._handlePointerMove);
+       this.canvas.removeEventListener('keydown', this._handleKeyDown);
+     }
+-    window.removeEventListener('pointerup', this._handlePointerUp);
++    if (typeof window !== 'undefined' && window.removeEventListener) {
++      window.removeEventListener('pointerup', this._handlePointerUp);
++    }
+   };
+ 
+   TempoPitchReplay.prototype._findPlayerAt = function (canvasX, canvasY) {
+@@ -1047,11 +1052,10 @@
+     var toY = bounds.toY;
+     var hitRadius = 14;
+ 
+-    // Check Defending players
+     for (var i = 0; i < trackCtx.defCoords.length; i++) {
+       var pt = (i === trackCtx.causalIdx && isFiniteCoord(this.customDefenderPos))
+         ? this.customDefenderPos
+-        : (this.customPositions[i] || trackCtx.defCoords[i]);
++        : (this.customPositions[i] || (this.counterfactualMode && trackCtx.cfFrame && isFiniteCoord(trackCtx.cfFrame[i]) ? trackCtx.cfFrame[i] : trackCtx.defCoords[i]));
+       if (isFiniteCoord(pt)) {
+         var dx = toX(pt[0]) - canvasX;
+         var dy = toY(pt[1]) - canvasY;
+@@ -1061,7 +1065,6 @@
+       }
+     }
+ 
+-    // Check Attacking players
+     for (var j = 0; j < trackCtx.attCoords.length; j++) {
+       var apt = trackCtx.attCoords[j];
+       if (isFiniteCoord(apt)) {
+@@ -1083,11 +1086,16 @@
+ 
+     var hit = this._findPlayerAt(cx, cy);
+     if (hit) {
+-      this.selectedPlayer = hit;
++      var sameSelection = this.selectedPlayer && this.selectedPlayer.team === hit.team && this.selectedPlayer.index === hit.index;
++      this.selectedPlayer = sameSelection ? null : hit;
+       if (hit.team === 'def') {
+         this.dragTarget = hit;
+       }
+-      if (this.onPlayerSelect) this.onPlayerSelect(hit);
++      if (this.onPlayerSelect) this.onPlayerSelect(this.selectedPlayer);
++      this.render();
++    } else if (this.selectedPlayer) {
++      this.selectedPlayer = null;
++      if (this.onPlayerSelect) this.onPlayerSelect(null);
+       this.render();
+     }
+   };
+@@ -1117,7 +1125,8 @@
+     }
+ 
+     var hover = this._findPlayerAt(cx, cy);
+-    if (hover !== this.hoveredPlayer) {
++    if ((hover && !this.hoveredPlayer) || (!hover && this.hoveredPlayer) ||
++        (hover && this.hoveredPlayer && (hover.team !== this.hoveredPlayer.team || hover.index !== this.hoveredPlayer.index))) {
+       this.hoveredPlayer = hover;
+       this.canvas.style.cursor = hover ? (hover.team === 'def' ? 'grab' : 'pointer') : 'default';
+       this.render();
+@@ -1135,21 +1144,27 @@
+   TempoPitchReplay.prototype._onKeyDown = function (e) {
+     if (e.code === 'Space') {
+       e.preventDefault();
++      e.stopPropagation();
+       this.togglePlay();
+     } else if (e.code === 'ArrowLeft') {
+       e.preventDefault();
++      e.stopPropagation();
+       this.step(-1);
+     } else if (e.code === 'ArrowRight') {
+       e.preventDefault();
++      e.stopPropagation();
+       this.step(1);
+     } else if (e.code === 'Home') {
+       e.preventDefault();
++      e.stopPropagation();
+       this.seek(0);
+     } else if (e.key === '[') {
++      e.stopPropagation();
+       var speeds = [0.25, 0.5, 1.0, 1.5, 2.0];
+       var idx = speeds.indexOf(this.playSpeed);
+       if (idx > 0) this.setSpeed(speeds[idx - 1]);
+     } else if (e.key === ']') {
++      e.stopPropagation();
+       var speedsUp = [0.25, 0.5, 1.0, 1.5, 2.0];
+       var sIdx = speedsUp.indexOf(this.playSpeed);
+       if (sIdx >= 0 && sIdx < speedsUp.length - 1) this.setSpeed(speedsUp[sIdx + 1]);
+@@ -1157,4 +1172,4 @@
+   };
+ 
+   return TempoPitchReplay;
+-});
++}));
+--- before/app/static/warroom.html
++++ before_codex/app/static/warroom.html
+@@ -660,6 +660,7 @@
+ 
+   <script src="/static/tempo_ui.js"></script>
+   <script src="/static/vendor/d3_soccer_pitch.js"></script>
++  <script src="/static/skillcorner_replay_core.js"></script>
+   <script src="/static/scenario_client.js"></script>
+   <script>
+     // --------------------------------------------------------------------------
+@@ -705,26 +706,34 @@
+       return (dims && typeof dims[key] === "number" && dims[key] > 0) ? dims[key] : fallback;
+     }
+ 
+-    // Coordinate conversion (origin="lower" consistent with matches.js & structure.html)
++    // Coordinate conversion (origin="lower" consistent with SkillCornerReplayCore & matches.js)
+     function toCanvas(x, y) {
++      const L = getPitchDim("length", 105.0);
++      const W = getPitchDim("width", 68.0);
++      if (window.SkillCornerReplayCore && typeof window.SkillCornerReplayCore.getNormalizedBounds === "function") {
++        const b = window.SkillCornerReplayCore.getNormalizedBounds(1050, 680, L, W, 0.044);
++        return { px: b.toX(x), py: b.toY(y) };
++      }
+       const padX = 45;
+       const padY = 30;
+       const pitchW = 960;
+       const pitchH = 620;
+-      const L = getPitchDim("length", 105.0);
+-      const W = getPitchDim("width", 68.0);
+       const px = padX + (x / L) * pitchW;
+       const py = padY + ((W - y) / W) * pitchH;
+       return { px, py };
+     }
+ 
+     function fromCanvas(px, py) {
++      const L = getPitchDim("length", 105.0);
++      const W = getPitchDim("width", 68.0);
++      if (window.SkillCornerReplayCore && typeof window.SkillCornerReplayCore.getNormalizedBounds === "function") {
++        const b = window.SkillCornerReplayCore.getNormalizedBounds(1050, 680, L, W, 0.044);
++        return { x: b.fromX(px), y: b.fromY(py) };
++      }
+       const padX = 45;
+       const padY = 30;
+       const pitchW = 960;
+       const pitchH = 620;
+-      const L = getPitchDim("length", 105.0);
+-      const W = getPitchDim("width", 68.0);
+       const x = Math.max(0, Math.min(L, ((px - padX) / pitchW) * L));
+       const y = Math.max(0, Math.min(W, W - ((py - padY) / pitchH) * W));
+       return { x, y };
+@@ -748,7 +757,11 @@
+         toY: y => 30 + ((W - y) / W) * 620
+       };
+ 
+-      if (window.D3SoccerPitch && typeof window.D3SoccerPitch.drawPitchMarkings === "function") {
++      if (window.SkillCornerReplayCore && typeof window.SkillCornerReplayCore.drawPitchField === "function") {
++        window.SkillCornerReplayCore.drawPitchField(c, 1050, 680, L, W, {
++          marginFrac: 0.044
++        });
++      } else if (window.D3SoccerPitch && typeof window.D3SoccerPitch.drawPitchMarkings === "function") {
+         window.D3SoccerPitch.drawTurfStripes(c, bounds, {
+           numStripes: 10,
+           stripeColor1: "rgba(46, 160, 67, 0.022)",
+--- before/docs/PITCH_REPLAY_ACCEPTANCE.md
++++ before_codex/docs/PITCH_REPLAY_ACCEPTANCE.md
+@@ -1,10 +1,15 @@
+ # TEMPO Pitch Replay Replacement & Visualizer Industrialization — Acceptance Document
+ 
+-**Status:** Run 11 rejected by owner; historical test evidence below is not visual acceptance. Additive SkillCorner preview pending owner approval.  
+-**Date:** 2026-11-30  
++**Status:** Run 11 rejected by owner; historical test evidence below is not visual acceptance. Owner explicitly adopted the additive SkillCorner-style replay into Match Center (`/matches`) on 2026-12-12 (`product_readiness_062`); final integrated visual acceptance remains pending owner inspection.  
++**Date:** 2026-11-30 (Historical Run 11) / 2026-12-12 (Integrated Replay Adoption)  
+ **Harness / Environment:** Local Isolated FastAPI, Windows Python 3.14.0, Node.js v22.21.0, Chrome 158.0.8127.37  
+ **Test Suite Result:** 89 passed, 1 warning (exit 0)  
+-**Chrome CDP Playback Stream:** 1,212 frames / 10.09s (120.1 visual FPS), 0 console errors  
++**Chrome CDP Playback Stream:** 1,212 frames / 10.09s (120.1 visual FPS), 0 console errors
++
++> **Historical Preservation & Adoption Update (2026-12-12):**  
++> - **Historical Run 11 verdict preserved:** Run 11 rejection and all historical Run 11 tables/metrics below remain untouched and are *not* retroactively reclassified as visual acceptance.  
++> - **New owner directive (`product_readiness_062`):** Owner explicitly approved adopting the additive SkillCorner-style `/replay` presentation/interaction as TEMPO's main product pitch replay in Match Center (`/matches`), unified via shared `app/static/skillcorner_replay_core.js` across `TempoPitchReplay` (`/matches`, `/coach`), `/replay` (backward-compatible focused view), `/warroom`, and `/structure`.  
++> - **Pending gate:** Final integrated visual acceptance in Match Center on actual owner match data remains pending owner inspection.    
+ 
+ ---
+ 
+--- /dev/null
++++ before_codex/tests/test_integrated_replay_062.py
+@@ -0,0 +1,60 @@
++"""TDD tests for unified SkillCorner replay integration across Match Center and focused /replay."""
++
++from __future__ import annotations
++
++import json
++import subprocess
++import sys
++from pathlib import Path
++
++ROOT_DIR = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT_DIR / "src"))
++sys.path.insert(0, str(ROOT_DIR))
++
++from fastapi.testclient import TestClient
++
++
++def test_shared_skillcorner_core_and_replay_routes():
++    """Verify shared skillcorner_replay_core.js exists, passes syntax, and integrates cleanly across routes."""
++    static_dir = ROOT_DIR / "app" / "static"
++    core_path = static_dir / "skillcorner_replay_core.js"
++    assert core_path.exists(), "Shared skillcorner_replay_core.js must exist"
++
++    for rel in (
++        "app/static/skillcorner_replay_core.js",
++        "app/static/tempo_pitch_replay.js",
++        "app/static/replay_adapter.js",
++        "app/static/matches.js",
++        "app/static/scenario_client.js",
++    ):
++        res = subprocess.run(["node", "--check", str(ROOT_DIR / rel)], capture_output=True, text=True)
++        assert res.returncode == 0, f"node --check failed for {rel}: {res.stderr}"
++
++    matches_html = (static_dir / "matches.html").read_text(encoding="utf-8")
++    replay_html = (static_dir / "replay.html").read_text(encoding="utf-8")
++    warroom_html = (static_dir / "warroom.html").read_text(encoding="utf-8")
++    structure_html = (static_dir / "structure.html").read_text(encoding="utf-8")
++
++    # Main Match Center no longer pushes an experimental floating replay link
++    assert 'id="upstreamReplayLink"' not in matches_html
++    assert 'id="focusedReplayLink"' in matches_html
++    assert "/static/skillcorner_replay_core.js" in matches_html
++    assert "/static/skillcorner_replay_core.js" in replay_html
++    assert "/static/skillcorner_replay_core.js" in warroom_html
++    assert "/static/skillcorner_replay_core.js" in structure_html
++
++    # Focused /replay keeps narrow-safe header wrapping (no fixed 56px clipping)
++    assert "min-height:56px" in replay_html or "min-height: 56px" in replay_html
++
++    from app.server import app
++    client = TestClient(app)
++    assert client.get("/static/skillcorner_replay_core.js").status_code == 200
++    for route in ("/matches", "/replay", "/warroom", "/structure", "/coach"):
++        assert client.get(route).status_code == 200
++
++
++def test_node_integrated_replay_regressions():
++    """Run Node TDD regression suite for shared core, Match Center replay, scenarios, and stale fetch guards."""
++    script = ROOT_DIR / "v3/rton/empirical/product_readiness_062/integrated_replay_regression.cjs"
++    res = subprocess.run(["node", "--test", str(script)], cwd=str(ROOT_DIR), capture_output=True, text=True)
++    assert res.returncode == 0, f"Node regression failed:\n{res.stdout}\n{res.stderr}"
+--- /dev/null
++++ before_codex/v3/rton/empirical/product_readiness_062/integrated_replay_regression.cjs
+@@ -0,0 +1,556 @@
++// Targeted TDD regression suite for unified SkillCorner replay integration across Match Center & Replay.
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const test = require('node:test');
++const vm = require('node:vm');
++
++const staticDir = path.resolve(__dirname, '../../../../app/static');
++const readStatic = (name) => fs.readFileSync(path.join(staticDir, name), 'utf8');
++
++function makeSyntheticEpisode(id, attackingTeam = 'Home') {
++  return {
++    episode_id: id,
++    match_id: 'metrica_game_1',
++    period: attackingTeam === 'Home' ? 2 : 1,
++    fps: 25,
++    total_frames: 4,
++    domino_frame_idx: 1,
++    threat_frame_idx: 3,
++    lead_time_sec: 0.08,
++    attacking_team: attackingTeam,
++    defending_team: attackingTeam === 'Home' ? 'Away' : 'Home',
++    direction_flipped: attackingTeam === 'Away',
++    pitch_dims: { length: 105.0, width: 68.0 },
++    times_sec: [10.0, 10.04, 10.08, 10.12],
++    source_frame_ids: [250, 251, 252, 253],
++    periods: [attackingTeam === 'Home' ? 2 : 1, attackingTeam === 'Home' ? 2 : 1, attackingTeam === 'Home' ? 2 : 1, attackingTeam === 'Home' ? 2 : 1],
++    home_player_ids: ['m:home:1', 'm:home:10'],
++    away_player_ids: ['m:away:11', 'm:away:21'],
++    home_jerseys: ['1', '10'],
++    away_jerseys: ['11', '21'],
++    home_coords: [
++      [[10, 34], [80, 30]],
++      [[11, 34], [82, 32]],
++      [[12, 34], null],
++      [[13, 34], [86, 36]],
++    ],
++    away_coords: [
++      [[98, 34], [85, 34]],
++      [[98, 34], [84, 34]],
++      [[98, 34], [85, 35]],
++      [[98, 34], [86, 36]],
++    ],
++    home_xy_valid: [[true, true], [true, true], [true, false], [true, true]],
++    away_xy_valid: [[true, true], [true, true], [true, true], [true, true]],
++    ball_coords: [[80, 30], [82, 32], null, [86, 36]],
++    ball_xy_valid: [true, true, false, true],
++    cf_def_coords: [
++      [[98, 34], [88, 34]],
++      [[98, 34], [88, 34]],
++      [[98, 34], [88, 34]],
++      [[98, 34], [88, 34]],
++    ],
++    backline_indices: [1],
++    causal_defender_idx: 1,
++    causal_defender_jersey: '21',
++    causal_defender_player_id: attackingTeam === 'Home' ? 'm:away:21' : 'm:home:10',
++    actual_gap_width_m: 8.5,
++    cf_gap_width_m: 6.2,
++    shot_zone_ppcf_actual: 0.45,
++    shot_zone_ppcf_cf: 0.31,
++    shot_zone_delta_ppcf: 0.14,
++    risk_reduction_pct: 31.1,
++    danger_space_actual_m2: 120.0,
++    danger_space_cf_m2: 95.0,
++    danger_space_delta_m2: 25.0,
++    meta: { id, label: `00:10 - GOAL (${attackingTeam})`, team: attackingTeam, is_goal: true },
++    cf_dossier: { executive_summary: 'Synthetic summary.' },
++  };
++}
++
++test('SkillCornerReplayCore provides shared coordinate transform, pitch rendering, Voronoi, and canonical adapter', () => {
++  const core = require(path.join(staticDir, 'skillcorner_replay_core.js'));
++  assert.equal(typeof core.getCenteredTransform, 'function');
++  assert.equal(typeof core.getNormalizedBounds, 'function');
++  assert.equal(typeof core.adaptEpisodeToSkillCorner, 'function');
++  assert.equal(typeof core.computeFpsFromFrames, 'function');
++  assert.equal(typeof core.computeVoronoiCells, 'function');
++  assert.equal(typeof core.fmtClock, 'function');
++
++  // Verify exact pixel alignment between centered SkillCorner coords and normalized [0..L, 0..W] coords
++  const tr = core.getCenteredTransform(1050, 680, 105, 68, 0.06);
++  const b = core.getNormalizedBounds(1050, 680, 105, 68, 0.06);
++  for (const [xm, ym] of [[0, 0], [52.5, 34], [105, 68], [86.5, 22.3]]) {
++    const [cx, cy] = tr.toPx(xm - 52.5, ym - 34);
++    assert(Math.abs(cx - b.toX(xm)) < 1e-6, `X mismatch at ${xm}: ${cx} vs ${b.toX(xm)}`);
++    assert(Math.abs(cy - b.toY(ym)) < 1e-6, `Y mismatch at ${ym}: ${cy} vs ${b.toY(ym)}`);
++  }
++
++  // Verify canonical episode adaptation preserves missing ball, missing players, FPS, and both teams
++  const epHome = makeSyntheticEpisode('ep_home', 'Home');
++  const adapted = core.adaptEpisodeToSkillCorner(epHome);
++  assert.equal(adapted.frames.length, 4);
++  assert.equal(adapted.frames[0].frame, 250);
++  assert.equal(adapted.frames[0].t, 10.0);
++  assert.deepEqual(adapted.frames[0].ball, { x: 80 - 52.5, y: 30 - 34, detected: true });
++  assert.equal(adapted.frames[2].ball, null);
++  assert.equal(adapted.frames[2].players.length, 3); // home player 10 invalid at frame 2
++  assert.equal(core.computeFpsFromFrames(adapted.frames), 25);
++
++  // Verify away-attacking direction preserves canonical coordinates and team assignment
++  const epAway = makeSyntheticEpisode('ep_away', 'Away');
++  const adaptedAway = core.adaptEpisodeToSkillCorner(epAway);
++  assert.equal(adaptedAway.match.players.find((p) => p.id === 'm:away:21').team_id, 'away');
++  assert.equal(adaptedAway.match.players.find((p) => p.id === 'm:home:10').team_id, 'home');
++});
++
++test('TempoPitchReplay uses SkillCornerReplayCore, supports activeScenario coords, and resets cross-episode state', () => {
++  const core = require(path.join(staticDir, 'skillcorner_replay_core.js'));
++  const TempoPitchReplay = require(path.join(staticDir, 'tempo_pitch_replay.js'));
++  const ep = makeSyntheticEpisode('ep_scn', 'Home');
++  const replay = new TempoPitchReplay({ data: ep });
++
++  assert.equal(replay.usesSkillCornerCore(), true);
++
++  // Scenario modified_def_coords and modified_att_coords take precedence in counterfactualMode
++  replay.counterfactualMode = true;
++  replay.activeScenario = {
++    episode_id: 'ep_scn',
++    scenario_id: 'scn_000000000000000000000001',
++    modified_def_coords: [
++      [[98, 34], [91.5, 31.0]],
++      [[98, 34], [91.5, 31.0]],
++      [[98, 34], [91.5, 31.0]],
++      [[98, 34], [91.5, 31.0]],
++    ],
++    modified_att_coords: [
++      [[10, 34], [79.0, 29.0]],
++      [[11, 34], [81.0, 31.0]],
++      [[12, 34], [83.0, 33.0]],
++      [[13, 34], [85.0, 35.0]],
++    ],
++  };
++
++  const ctx = replay.getInterpolatedContext(1, false);
++  assert.deepEqual(ctx.cfFrame[1], [91.5, 31.0]);
++  assert.deepEqual(ctx.attCoords[1], [81.0, 31.0]);
++
++  // Gap integrity: frame 2 ball is null, never interpolated or invented
++  const gapCtx = replay.getInterpolatedContext(1.5, true);
++  assert.deepEqual(gapCtx.ballCoord, [82, 32]); // held at f0=1, not extrapolated to null
++  const missingCtx = replay.getInterpolatedContext(2.0, true);
++  assert.equal(missingCtx.ballCoord, null);
++
++  // Sequence mode step wraps cleanly without throwing on self.loopBounds
++  replay.mode = 'sequence';
++  replay.seek(3);
++  replay.step(1);
++  assert.equal(replay.currentFrame, ep.domino_frame_idx);
++
++  // Switching episode clears prior scenario, custom positions, selection, and PPCF cache
++  replay.selectedPlayer = { team: 'def', index: 1 };
++  replay.customDefenderPos = [90, 30];
++  replay.pcSurfaceCache['ep_scn:1:0:base'] = { status: 'ready', ppcf: [[0.5]] };
++  replay.setData(makeSyntheticEpisode('ep_next', 'Away'));
++  assert.equal(replay.selectedPlayer, null);
++  assert.equal(replay.customDefenderPos, null);
++  assert.equal(replay.activeScenario, null);
++  assert.deepEqual(replay.pcSurfaceCache, {});
++  assert.equal(core.PALETTE.teamA, '#32fe6b');
++});
++
++test('Match Center integration removes floating experimental banner, integrates SkillCorner transport, and prevents double loops', () => {
++  const matchesHtml = readStatic('matches.html');
++  const matchesJs = readStatic('matches.js');
++
++  assert.doesNotMatch(matchesHtml, /id="upstreamReplayLink"/);
++  assert.match(matchesHtml, /src="\/static\/skillcorner_replay_core\.js"/);
++  assert.match(matchesHtml, /id="focusedReplayLink"/);
++  assert.match(matchesHtml, /id="pitchHud"/);
++  assert.match(matchesHtml, /id="pitchScrubber"/);
++  assert.match(matchesHtml, /data-layer="voronoi"/);
++  assert.match(matchesHtml, /id="stepBackBtn"/);
++  assert.match(matchesHtml, /id="playTimelineBtn"/);
++  assert.match(matchesHtml, /id="stepForwardBtn"/);
++  assert.match(matchesHtml, /id="replaySpeedSelect"/);
++
++  // Check Match Center uses TempoPitchReplay without duplicating requestAnimationFrame loops when replay is active
++  const eventTarget = () => {
++    const handlers = new Map();
++    return {
++      addEventListener(name, fn) { handlers.set(name, [...(handlers.get(name) || []), fn]); },
++      async fire(name, ev = {}) {
++        for (const fn of handlers.get(name) || []) await fn(ev);
++      },
++    };
++  };
++  const elements = new Map();
++  const makeEl = (id) => {
++    const el = {
++      ...eventTarget(),
++      id,
++      tagName: 'DIV',
++      style: {},
++      classList: {
++        _set: new Set(),
++        add(c) { this._set.add(c); },
++        remove(c) { this._set.delete(c); },
++        toggle(c, force) {
++          if (force === undefined) {
++            if (this._set.has(c)) this._set.delete(c); else this._set.add(c);
++          } else if (force) this._set.add(c);
++          else this._set.delete(c);
++        },
++        contains(c) { return this._set.has(c); },
++      },
++      attributes: new Map(),
++      dataset: {},
++      children: [],
++      attributes: new Map(),
++    dataset: {},
++    textContent: '',
++      innerHTML: '',
++      value: '',
++      disabled: false,
++      clientWidth: 720,
++      width: 720,
++      height: 466,
++      setAttribute(k, v) { this.attributes.set(k, String(v)); },
++      getAttribute(k) { return this.attributes.get(k) ?? null; },
++      append(...nodes) { this.children.push(...nodes); },
++      appendChild(node) { this.children.push(node); },
++      querySelectorAll() { return []; },
++      getBoundingClientRect: () => ({ left: 0, top: 0, width: 720, height: 466 }),
++      getContext: () => new Proxy({}, { get: (t, k) => k === 'measureText' ? () => ({ width: 40 }) : () => {} }),
++    };
++    return el;
++  };
++  const getEl = (id) => {
++    if (!elements.has(id)) elements.set(id, makeEl(id));
++    return elements.get(id);
++  };
++  const docTarget = eventTarget();
++  const pendingFetches = [];
++  const win = {
++    ...eventTarget(),
++    location: { search: '?episode=ep_1', href: 'http://local.test/matches?episode=ep_1', toString() { return this.href; } },
++    history: { replaceState() {} },
++    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
++    devicePixelRatio: 1,
++    TempoScenarioClient: require(path.join(staticDir, 'scenario_client.js')),
++    TempoUI: require(path.join(staticDir, 'tempo_ui.js')),
++  };
++  win.document = {
++    ...docTarget,
++    activeElement: { tagName: 'BODY', isContentEditable: false },
++    createElement: (tag) => makeEl(tag),
++    createTextNode: (txt) => ({ textContent: String(txt) }),
++    querySelector(sel) {
++      if (sel.startsWith('#')) return getEl(sel.slice(1));
++      return null;
++    },
++    querySelectorAll() { return []; },
++    getElementById: (id) => getEl(id),
++  };
++  let rafCount = 0;
++  const ctx = vm.createContext({
++    window: win,
++    self: win,
++    document: win.document,
++    URL,
++    URLSearchParams,
++    AbortController,
++    Blob: function () {},
++    performance: { now: () => 0 },
++    requestAnimationFrame: () => ++rafCount,
++    cancelAnimationFrame() {},
++    setTimeout: () => 0,
++    fetch: (url, opts) => new Promise((resolve) => pendingFetches.push({ url, opts, resolve })),
++    D3SoccerPitch: require(path.join(staticDir, 'vendor/d3_soccer_pitch.js')),
++    console,
++  });
++  vm.runInContext(readStatic('skillcorner_replay_core.js'), ctx, { filename: path.join(staticDir, 'skillcorner_replay_core.js') });
++  vm.runInContext(readStatic('tempo_pitch_replay.js'), ctx, { filename: path.join(staticDir, 'tempo_pitch_replay.js') });
++  ctx.SkillCornerReplayCore = win.SkillCornerReplayCore;
++  ctx.TempoPitchReplay = win.TempoPitchReplay;
++  vm.runInContext(matchesJs, ctx, { filename: path.join(staticDir, 'matches.js') });
++  win.fire('DOMContentLoaded');
++
++  const ep1 = makeSyntheticEpisode('ep_1', 'Home');
++  const ep2 = makeSyntheticEpisode('ep_2', 'Away');
++  assert.equal(pendingFetches[0].url, '/api/episodes');
++  pendingFetches[0].resolve({ ok: true, status: 200, json: async () => ({ episodes: [{ id: 'ep_1', label: 'Ep 1' }, { id: 'ep_2', label: 'Ep 2' }] }) });
++
++  return new Promise((r) => setImmediate(r)).then(async () => {
++    const epReq = pendingFetches.find((f) => f.url === '/api/episode/ep_1');
++    assert(epReq);
++    epReq.resolve({ ok: true, status: 200, json: async () => ep1 });
++    await new Promise((r) => setImmediate(r));
++    await new Promise((r) => setImmediate(r));
++
++    const st = win.TempoMatchCenter.getState();
++    assert.equal(st.activeEpisodeId, 'ep_1');
++    assert(st.replay, 'TempoPitchReplay instance must be active');
++    assert.equal(getEl('pitchHudBall').textContent, '');
++
++    // Step to missing-ball frame 2 -> HUD indicates Ball missing - hidden
++    st.replay.seek(2);
++    assert.match(getEl('pitchHudBall').textContent, /Ball missing - hidden/i);
++    assert.match(getEl('pitchHudMeta').textContent, /Frame 252/);
++
++    // Play invokes exactly one RAF loop (owned by TempoPitchReplay, no duplicate loop in matches.js)
++    const beforeRaf = rafCount;
++    win.TempoMatchCenter.startPlayback();
++    assert.equal(rafCount - beforeRaf, 1);
++    win.TempoMatchCenter.stopPlayback();
++
++    // Verify stale episode fetch abort when switching rapidly
++    const pA = win.TempoMatchCenter.loadEpisode('ep_2');
++    const f2 = pendingFetches.at(-1);
++    assert.equal(f2.url, '/api/episode/ep_2');
++    assert.equal(f2.opts.signal.aborted, false);
++    const pB = win.TempoMatchCenter.loadEpisode('ep_1');
++    assert.equal(f2.opts.signal.aborted, true);
++    f2.resolve({ ok: true, status: 200, json: async () => ep2 });
++    pendingFetches.at(-1).resolve({ ok: true, status: 200, json: async () => ep1 });
++    await Promise.all([pA, pB]);
++    assert.equal(win.TempoMatchCenter.getState().activeEpisodeId, 'ep_1');
++
++    // Scrubber input while playing stops playback cleanly and seeks to the target value
++    win.TempoMatchCenter.startPlayback();
++    const scrubber = getEl('pitchScrubber');
++    await scrubber.fire('input', { target: { value: '1' } });
++    assert.equal(win.TempoMatchCenter.getState().replay.currentFrame, 1);
++    assert.equal(win.TempoMatchCenter.getState().replay.isPlaying, false);
++  });
++});
++
++test('Match Center empty catalog and 503 failure recover cleanly via matchesRetryBtn', async () => {
++  const matchesJs = readStatic('matches.js');
++  const handlers = (t) => {
++    const map = new Map();
++    return {
++      addEventListener(n, fn) { map.set(n, [...(map.get(n) || []), fn]); },
++      async fire(n, ev = {}) { for (const fn of map.get(n) || []) await fn(ev); },
++    };
++  };
++  const els = new Map();
++  const makeEl = (id) => ({
++    ...handlers(),
++    id,
++    tagName: 'DIV',
++    style: {},
++    classList: {
++      _s: new Set(),
++      add(c) { this._s.add(c); },
++      remove(c) { this._s.delete(c); },
++      toggle(c, f) { if (f === undefined) (this._s.has(c) ? this._s.delete(c) : this._s.add(c)); else if (f) this._s.add(c); else this._s.delete(c); },
++      contains(c) { return this._s.has(c); },
++    },
++    attributes: new Map(),
++    dataset: {},
++    textContent: '',
++    innerHTML: '',
++    value: '',
++    disabled: false,
++    clientWidth: 720,
++    width: 720,
++    height: 466,
++    setAttribute() {},
++    getAttribute() { return null; },
++    append() {},
++    appendChild() {},
++    querySelectorAll() { return []; },
++    getBoundingClientRect: () => ({ left: 0, top: 0, width: 720, height: 466 }),
++    getContext: () => new Proxy({}, { get: (_t, k) => k === 'measureText' ? () => ({ width: 20 }) : () => {} }),
++  });
++  const getEl = (id) => { if (!els.has(id)) els.set(id, makeEl(id)); return els.get(id); };
++  const fetches = [];
++  const win = {
++    ...handlers(),
++    location: { search: '', href: 'http://local.test/matches', toString() { return this.href; } },
++    history: { replaceState() {} },
++    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
++    devicePixelRatio: 1,
++    TempoScenarioClient: require(path.join(staticDir, 'scenario_client.js')),
++    TempoUI: require(path.join(staticDir, 'tempo_ui.js')),
++    document: {
++      ...handlers(),
++      activeElement: { tagName: 'BODY', isContentEditable: false },
++      createElement: (t) => makeEl(t),
++      createTextNode: (t) => ({ textContent: String(t) }),
++      querySelector: (s) => s.startsWith('#') ? getEl(s.slice(1)) : null,
++      querySelectorAll: () => [],
++      getElementById: (id) => getEl(id),
++    },
++  };
++  const ctx = vm.createContext({
++    window: win, self: win, document: win.document, URL, URLSearchParams, AbortController,
++    Blob: function () {}, performance: { now: () => 0 }, requestAnimationFrame: () => 1,
++    cancelAnimationFrame() {}, setTimeout: () => 0, console,
++    fetch: (url, opts) => new Promise((resolve) => fetches.push({ url, opts, resolve })),
++    D3SoccerPitch: require(path.join(staticDir, 'vendor/d3_soccer_pitch.js')),
++  });
++  vm.runInContext(readStatic('skillcorner_replay_core.js'), ctx);
++  vm.runInContext(readStatic('tempo_pitch_replay.js'), ctx);
++  ctx.SkillCornerReplayCore = win.SkillCornerReplayCore;
++  ctx.TempoPitchReplay = win.TempoPitchReplay;
++  vm.runInContext(matchesJs, ctx);
++
++  await win.fire('DOMContentLoaded');
++  // 1) Initial 503 catalog failure shows retry banner
++  fetches[0].resolve({ ok: false, status: 503, json: async () => ({ detail: 'Catalog down' }) });
++  await new Promise((r) => setImmediate(r));
++  await new Promise((r) => setImmediate(r));
++  assert.equal(getEl('matchesErrorBanner').style.display, 'flex');
++  assert.match(getEl('matchesErrorText').textContent, /503|Catalog down|Failed/i);
++  assert.equal(getEl('playTimelineBtn').disabled, true);
++
++  // 2) Retry returns empty catalog -> banner hides and empty-catalog state is announced with transport disabled
++  await getEl('matchesRetryBtn').fire('click');
++  fetches[1].resolve({ ok: true, status: 200, json: async () => ({ episodes: [] }) });
++  await new Promise((r) => setImmediate(r));
++  await new Promise((r) => setImmediate(r));
++  assert.equal(getEl('matchesErrorBanner').style.display, 'none');
++  assert.equal(getEl('episodeSelect').disabled, true);
++  assert.match(getEl('pitchHudMeta').textContent, /No episodes available/i);
++  assert.match(getEl('findingTitle').textContent, /No indexed episodes available/i);
++
++  // 3) Retry via direct catalog reload / episode failure & retry recovers cleanly
++  await getEl('matchesRetryBtn').fire('click');
++  fetches[2].resolve({ ok: true, status: 200, json: async () => ({ episodes: [{ id: 'ep_ok', label: 'Ok' }] }) });
++  await new Promise((r) => setImmediate(r));
++  await new Promise((r) => setImmediate(r));
++  const epReq = fetches.find((f) => f.url === '/api/episode/ep_ok');
++  assert(epReq);
++  epReq.resolve({ ok: true, status: 200, json: async () => makeSyntheticEpisode('ep_ok', 'Home') });
++  await new Promise((r) => setImmediate(r));
++  await new Promise((r) => setImmediate(r));
++  assert.equal(getEl('matchesErrorBanner').style.display, 'none');
++  assert.equal(getEl('episodeSelect').disabled, false);
++  assert.equal(getEl('playTimelineBtn').disabled, false);
++  assert.equal(win.TempoMatchCenter.getState().activeEpisodeId, 'ep_ok');
++});
++
++test('SkillCornerReplayCore derives data-driven FPS without inventing missing samples or ball data', () => {
++  const core = require(path.join(staticDir, 'skillcorner_replay_core.js'));
++  const frames10Hz = [
++    { frame: 0, t: 0.0, players: [], ball: null },
++    { frame: 1, t: 0.1, players: [], ball: null },
++    { frame: 2, t: 0.2, players: [], ball: null },
++  ];
++  assert.equal(core.computeFpsFromFrames(frames10Hz), 10);
++  assert.equal(core.computeFpsFromFrames([{ frame: 0, t: 0, players: [], ball: null }]), 25);
++
++  // Missing sample in ball_coords or ball_xy_valid=false stays null across adaptation
++  const ep = makeSyntheticEpisode('ep_gap', 'Away');
++  ep.fps = 10;
++  ep.times_sec = [0.0, 0.1, 0.2, 0.3];
++  ep.ball_xy_valid = [false, true, false, false];
++  ep.ball_coords = [[80, 30], [82, 32], [84, 34], null];
++  const adapted = core.adaptEpisodeToSkillCorner(ep);
++  assert.equal(core.computeFpsFromFrames(adapted.frames), 10);
++  assert.equal(adapted.frames[0].ball, null);
++  assert.deepEqual(adapted.frames[1].ball, { x: 82 - 52.5, y: 32 - 34, detected: true });
++  assert.equal(adapted.frames[2].ball, null);
++  assert.equal(adapted.frames[3].ball, null);
++});
++
++test('SkillCornerReplayCore drawing primitives, Voronoi space-control, and TempoPitchReplay draw cycle execute cleanly', () => {
++  const core = require(path.join(staticDir, 'skillcorner_replay_core.js'));
++  const TempoPitchReplay = require(path.join(staticDir, 'tempo_pitch_replay.js'));
++
++  assert.equal(core.lerp(10, 20, 0.25), 12.5);
++  assert.equal(core.parseTimestamp('00:01:30.5'), 90.5);
++  assert.equal(core.parseTimestamp('invalid'), null);
++  assert.equal(core.fmtClock(null), '--:--');
++  assert.equal(core.fmtClock(72.3), '01:12.3');
++  assert.equal(core.fmtClockShort(null), '--:--');
++  assert.equal(core.fmtClockShort(72.9), '01:12');
++
++  const drawOps = [];
++  const makeCtx = () => new Proxy({}, {
++    get(_t, k) {
++      if (k === 'measureText') return () => ({ width: 24 });
++      return (...args) => { drawOps.push(String(k)); return args; };
++    },
++    set(_t, _k, _v) { return true; },
++  });
++  const ctx = makeCtx();
++
++  const tr = core.drawPitchField(ctx, 720, 466, 105, 68, { marginFrac: 0.06 });
++  assert.equal(tr.W, 720);
++  const cells = core.computeVoronoiCells([
++    { id: 'h1', team: 'A', x: -10, y: 0 },
++    { id: 'a1', team: 'B', x: 10, y: 0 },
++  ], 105, 68);
++  assert.equal(cells.length, 2);
++  const areas = core.drawVoronoiCells(ctx, cells, tr.toPx, (c) => (c.team === 'A' ? core.PALETTE.teamA : core.PALETTE.teamB));
++  assert(Math.abs(areas.aArea + areas.bArea - 105 * 68) < 1e-3, 'Voronoi areas should partition pitch area');
++
++  core.drawBallTrail(ctx, [{ x: -5, y: 0 }, null, { x: 0, y: 1 }, { x: 2, y: 2 }], tr.toPx, 1.4);
++  core.drawPlayerDisc(ctx, 200, 200, { radius: 8, fillColor: core.PALETTE.teamA, detected: false, selected: true, isCausal: true, isWide: true, label: '10', tag: 'CAUSAL' });
++  core.drawPlayerDisc(ctx, 240, 220, { radius: 8, fillColor: core.PALETTE.teamB, detected: true, isCausal: true, isWide: false, label: '21' });
++  core.drawBall(ctx, 300, 210, 4, true);
++  core.drawBall(ctx, 310, 210, 4, false);
++  assert(drawOps.includes('fillRect') && drawOps.includes('arc'));
++
++  const fakeCanvas = {
++    width: 720,
++    height: 466,
++    clientWidth: 720,
++    style: {},
++    parentElement: { clientWidth: 720 },
++    getContext: () => ctx,
++    setAttribute() {},
++    addEventListener() {},
++    removeEventListener() {},
++    getBoundingClientRect: () => ({ left: 0, top: 0, width: 720, height: 466 }),
++  };
++  const replay = new TempoPitchReplay({
++    canvas: fakeCanvas,
++    data: makeSyntheticEpisode('ep_draw', 'Home'),
++    layers: { voronoi: true, labels: true, ghost: true, ballTrail: true, danger: true, passing: true, corridor: true },
++  });
++  replay.counterfactualMode = true;
++  replay.selectedPlayer = { team: 'def', index: 1 };
++  replay.resize();
++  replay.render();
++  // Frame 2 has missing ball and missing home player 10 -> render cleanly without inventing coords
++  replay.seek(2);
++  replay.render();
++
++  // Exercise transport + keyboard shortcuts on canvas with stopPropagation preserved
++  let prevented = 0;
++  let stopped = 0;
++  const keyEv = (code, key) => ({ code, key, preventDefault: () => { prevented++; }, stopPropagation: () => { stopped++; } });
++  const prevRaf = global.requestAnimationFrame;
++  const prevCancel = global.cancelAnimationFrame;
++  let animCb = null;
++  global.requestAnimationFrame = (cb) => { animCb = cb; return 42; };
++  global.cancelAnimationFrame = () => {};
++  try {
++    replay.setSpeed(1.5);
++    assert.equal(replay.playSpeed, 1.5);
++    replay._onKeyDown(keyEv('BracketLeft', '['));
++    assert.equal(replay.playSpeed, 1.0);
++    replay._onKeyDown(keyEv('BracketRight', ']'));
++    assert.equal(replay.playSpeed, 1.5);
++    replay._onKeyDown(keyEv('Space', ' '));
++    assert.equal(replay.isPlaying, true);
++    if (animCb) animCb(performance.now() + 20);
++    replay._onKeyDown(keyEv('Space', ' '));
++    assert.equal(replay.isPlaying, false);
++    replay._onKeyDown(keyEv('ArrowRight', 'ArrowRight'));
++    replay._onKeyDown(keyEv('ArrowLeft', 'ArrowLeft'));
++    replay._onKeyDown(keyEv('Home', 'Home'));
++    assert.equal(replay.currentFrame, 0);
++    replay.seekTime(0.08);
++    assert(prevented >= 4 && stopped >= 6);
++  } finally {
++    global.requestAnimationFrame = prevRaf;
++    global.cancelAnimationFrame = prevCancel;
++  }
++  replay.destroy();
++});

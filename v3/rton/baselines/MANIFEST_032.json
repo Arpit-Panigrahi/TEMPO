@@ -1,0 +1,62 @@
+[
+  {
+    "path": "v3/rton/baselines/comparator.py",
+    "pre_sha256": null,
+    "post_sha256": "5406cf5ccf99a474d11c68603085dd745df7272796487b6bf25e195d11971ba4"
+  },
+  {
+    "path": "v3/rton/baselines/DELIVERY_032.md",
+    "pre_sha256": null,
+    "post_sha256": "84acad162d593c6c017ea7112726ad511530d1928b03c71697ad0a65a707672c"
+  },
+  {
+    "path": "v3/rton/baselines/green-final.txt",
+    "pre_sha256": null,
+    "post_sha256": "6ae7c6e7a07cf02b025e9e6fd98397c7b58bfda3a4b6b70ef1bbdd5aeabf2287"
+  },
+  {
+    "path": "v3/rton/baselines/green.txt",
+    "pre_sha256": null,
+    "post_sha256": "fb57b8199da4611122f9f8ccdc5131373d35eef3f3fa60117a578e9ebdcd7b17"
+  },
+  {
+    "path": "v3/rton/baselines/oracle_test_adapter.py",
+    "pre_sha256": null,
+    "post_sha256": "5be7fa8398db982d94dca02dccbe8514fc88876298e9ec3f40315d0b467a4dee"
+  },
+  {
+    "path": "v3/rton/baselines/postflight.json",
+    "pre_sha256": null,
+    "post_sha256": "7aef705249e455dc2ee12dcf7f08391d17d0b4007a7ca8d90bb18f37ed529f2a"
+  },
+  {
+    "path": "v3/rton/baselines/preflight.json",
+    "pre_sha256": null,
+    "post_sha256": "661d02845fbf4ea50319dda31dcb43f070f4cd261688e09fc6db5a0fcf7f8f8a"
+  },
+  {
+    "path": "v3/rton/baselines/pytest.ini",
+    "pre_sha256": null,
+    "post_sha256": "ff9eb9d650e8df0e425b0719f982bebd83d076441ed3c9afc91054e71038372e"
+  },
+  {
+    "path": "v3/rton/baselines/red.txt",
+    "pre_sha256": null,
+    "post_sha256": "03a26b968dc90162eea75f114d606aca5d764b1c04b0d7b07882b2617a81ad84"
+  },
+  {
+    "path": "v3/rton/baselines/test_comparator.py",
+    "pre_sha256": null,
+    "post_sha256": "8de42a3cca6b29cd966406da46a92c2bad8f70ec46f36d8ce227284b44f60aef"
+  },
+  {
+    "path": "v3/rton/baselines/test_comparator_initial.py.snapshot",
+    "pre_sha256": null,
+    "post_sha256": "03cb5860f1408f3607ed84e3bbbf5b335eb286be909e5e2e9b0c15217f1a03df"
+  },
+  {
+    "path": "v3/rton/baselines/verified.txt",
+    "pre_sha256": null,
+    "post_sha256": "1975d1eb46f3fe5772d93df2659c45bd4bce99b00bdd0bc529556ad8b94038b8"
+  }
+]

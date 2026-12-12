@@ -1,0 +1,60 @@
+{
+  "browser": {
+    "data": "synthetic",
+    "exit": 0,
+    "external_requests": 0,
+    "runtime_exceptions": 0,
+    "version": "Chrome/158.0.8127.108"
+  },
+  "cpu_latency": "Retained 062 sweep pass",
+  "files_sha256": {
+    "INTEGRATED_REPLAY.md": "a412bb392c5d4e132bf1285ca7b043a527ec5fb16a47188fc0fcff9d59226b56",
+    "codex_checks/benchmark_parity_061.json": "6016ec1bab1e9b76cc2a3704c8a82c163600e0cb38a45e975d88c05129ebd79f",
+    "codex_checks/browser_final_r2/matches_after_desktop.png": "b9a1ec78edeffcee0abb0986e4f85514a96d4c6ebdfc60a99215a944ed1b1a29",
+    "codex_checks/browser_final_r2/matches_after_narrow.png": "4f7acb455aafb6252fff8b6eab4215d7c01886a7b596f65ad177e6ea929399e2",
+    "codex_checks/browser_final_r2/matches_after_transport_desktop.png": "53f9a1d57ba856d0931a7641cb548ecfb7447ebc90d0efa2488072eab81f2f6f",
+    "codex_checks/browser_final_r2/replay_after_desktop.png": "87abec981d21539fb331702d514608e9bea5fabb95098b294b75d0069d55df70",
+    "codex_checks/browser_final_r2/replay_after_narrow.png": "9fc6906d6d5fa5c0eb67bf56389e8431d0c88f6dc3cd046641e59d6edac3a363",
+    "codex_checks/browser_final_r2/results.json": "da2e353a8e72185860601cd10aefeed23edde83fc027633fa72863d96a20f838",
+    "codex_checks/browser_final_r2/structure_after_desktop.png": "576299cde9aba33efcc224d7858051674b9f6169e0cb75029dc2ca0ef85baa42",
+    "codex_checks/browser_final_r2/warroom_after_desktop.png": "df0d01b8de1483e5ef5ea8516d7718a5da9f9c1b71dc8976793110040855e1da",
+    "codex_checks/dossier_final.txt": "f12dd9eb1c625dadcf9f28c646e5743c3b940167b53a0990fdb796ff76b2c16d",
+    "codex_checks/implementation_r2.diff": "25e94b75c1cd9ea7c9350b23c660179cdc6f659b8f433bdcd0a7f7a8737d9b85",
+    "codex_checks/independent_review.md": "c6b9a5c6d2c46d68f2cdd6acd6d74bd226b76076aa6bd74086197804e42f14d4",
+    "codex_checks/integration.diff": "4e2e07d6b9dfebdefcf57743117be972f39f33c5bf0552fe61d86e13691761b6",
+    "codex_checks/js_coverage_final.txt": "113102cedba346522c94641651812efa2292176d42bd06ae45272b59a8c34279",
+    "codex_checks/preservation_final.json": "4f281cd9c41287b3983fc41783641de97f6f27b1ef926ca7dfbb951b40eb8a50",
+    "codex_checks/pytest_final.txt": "2e14bda258afeef93bb254afad2a4982cd76785748765f08e8c90d168ffc9a30",
+    "latency_062.json": "82935c04c2a15aa50f98bedd475b37edeac3f19e27534fa1a9af7e436b7226f2",
+    "successor_mapping_r2.json": "519256224d82b413827d1397bfc89ffd0452f91ee2efd08fbd1265abb01b14ab"
+  },
+  "head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "historical_run_11": "REJECTED",
+  "independent_codex_review": "PASS",
+  "integrated_owner_visual": "PENDING",
+  "node": {
+    "dossier_exit": 0,
+    "exit": 0,
+    "passed": 25,
+    "renderer_coverage": {
+      "branch_pct": 69.06,
+      "function_pct": 92.06,
+      "line_pct": 87.08
+    }
+  },
+  "owner_replay_adoption": "APPROVED",
+  "phase061_receipt_byte_parity": true,
+  "phase5_empirical_validation": "BLOCKED_SINGLE_EMPIRICAL_MATCH",
+  "pytest": {
+    "deselected": 1,
+    "exit": 0,
+    "passed": 19,
+    "utf8_mode": true,
+    "warnings": 1
+  },
+  "schema": "tempo.integrated_replay_gate.062.v1",
+  "scientific_pins_verified": 91,
+  "scope": "Scoped engineering and synthetic browser verification",
+  "source_revision": 2,
+  "status": "PASS"
+}

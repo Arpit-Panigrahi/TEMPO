@@ -1,0 +1,11 @@
+{
+  "scope": "adapter_050.py",
+  "covered": 221,
+  "executable": 223,
+  "percent": 99.10313901345292,
+  "missing": [
+    242,
+    264
+  ],
+  "pytest_exit": 0
+}

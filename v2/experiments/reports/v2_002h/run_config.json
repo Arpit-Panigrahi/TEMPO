@@ -1,0 +1,70 @@
+{
+  "experiment_id": "V2_002H_001",
+  "ticket": "V2-002H",
+  "claim_status": "exploratory",
+  "config": {
+    "model_version": "v2-002h.forecasting.1",
+    "output_class": "ASSUMPTION_CONDITIONAL",
+    "horizon_steps_at_25hz": [
+      {
+        "horizon_s": 0.4,
+        "step_offset": 10
+      },
+      {
+        "horizon_s": 1.0,
+        "step_offset": 25
+      },
+      {
+        "horizon_s": 2.0,
+        "step_offset": 50
+      }
+    ],
+    "horizon_time_tolerance_s": 0.04,
+    "max_frame_gap_s": 0.25,
+    "accel_cap_mps2": 3.0,
+    "nominal_vmax_mps": 7.0,
+    "reactive_params": {
+      "separation_radius_m": 4.0,
+      "separation_gain_mps2": 2.0,
+      "velocity_damping_per_s": 0.5,
+      "role_policy": "symmetric_no_roles_predicted_state_only"
+    },
+    "integration_method": "semi_implicit_euler_native_cadence_with_lipschitz_speed_ball_projection",
+    "proximity_violation_m": 1.0,
+    "intervention_gate_status": "BLOCKED_INSUFFICIENT_CORPUS_AND_LABELS"
+  },
+  "intervention_gate": "BLOCKED_INSUFFICIENT_CORPUS_AND_LABELS",
+  "blueprint_sha256": "9e8af02165c87de8859792a3ab5ab3a4bc251faab1f0a20eb36fd932580800c0",
+  "dataset_manifest": {
+    "metrica_home_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+      "size_bytes": 32782961,
+      "sha256": "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364"
+    },
+    "metrica_away_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+      "size_bytes": 32782073,
+      "sha256": "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618"
+    },
+    "metrica_events_csv": {
+      "path": "data/metrica/Sample_Game_1_RawEventsData.csv",
+      "size_bytes": 139446,
+      "sha256": "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05"
+    },
+    "idsse_matchinfo_xml": {
+      "path": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 11930,
+      "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9"
+    },
+    "idsse_events_xml": {
+      "path": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 776578,
+      "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00"
+    },
+    "idsse_positions_xml": {
+      "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 418524833,
+      "sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "reachable": {
+    "index_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_042\\acceptance\\evidence\\bench_fixture_042\\reachable\\bench042_reachable_11v11.npz_index.json",
+    "match_id": "synth_042_bench_reachable_01",
+    "match_fingerprint_sha256": "31bdcbbb8b32483cb9ee010c704761b2c22e71042facc8ee93710e1069628466"
+  },
+  "dense_far": {
+    "index_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_042\\acceptance\\evidence\\bench_fixture_042\\dense_far\\bench042_dense_far_11v11.npz_index.json",
+    "match_id": "synth_042_bench_dense_far_01",
+    "match_fingerprint_sha256": "21baaf0ff577458868c258383e8d06f7297918220fd374783fcc93cdd0d3b510"
+  },
+  "dense_close": {
+    "index_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_042\\acceptance\\evidence\\bench_fixture_042\\dense_close\\bench042_dense_close_11v11.npz_index.json",
+    "match_id": "synth_042_bench_dense_close_01",
+    "match_fingerprint_sha256": "225ef03eb5a523ea5c4649eba5b76de580669e5141851fc0ec1e4deb93d7fb4f"
+  }
+}

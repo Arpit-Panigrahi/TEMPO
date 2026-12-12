@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "v2/tests",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=v2/experiments/reports/v2_001b/pytest_final"
+  ],
+  "exit_code": 0,
+  "runtime_s": 2.3500608999747783,
+  "stdout": "..............................................                           [100%]\n46 passed in 1.37s\n",
+  "stderr": ""
+}

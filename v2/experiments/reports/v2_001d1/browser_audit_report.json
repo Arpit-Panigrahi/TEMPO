@@ -1,0 +1,112 @@
+{
+  "base_url": "http://127.0.0.1:61407",
+  "matches_tested": [
+    "DFL-MAT-J03WMX",
+    "metrica_game_1"
+  ],
+  "screenshots": [
+    "v2\\experiments\\reports\\v2_001d1\\screenshots\\idsse_1920x1080.png",
+    "v2\\experiments\\reports\\v2_001d1\\screenshots\\idsse_1440x900_second_half.png",
+    "v2\\experiments\\reports\\v2_001d1\\screenshots\\metrica_missing_ball_1440x900.png",
+    "v2\\experiments\\reports\\v2_001d1\\screenshots\\metrica_1280x720.png",
+    "v2\\experiments\\reports\\v2_001d1\\screenshots\\metrica_tablet_820x1180.png"
+  ],
+  "layout_checks": {
+    "idsse_1920x1080": {
+      "scrollWidth": 1905,
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "pitchRatioW": 0.5671875,
+      "pitchRatioH": 0.6527777777777778,
+      "bodyFontPx": 17,
+      "clockFontPx": 26,
+      "playBtnW": 124,
+      "playBtnH": 44,
+      "primaryClock": "00:00.00",
+      "clockCaption": "First half \u00b7 Paused \u00b7 Source clock: 0.00 s",
+      "ballState": "52.68 m, 33.83 m",
+      "ballZ": "0.00 m",
+      "ballPlay": "In play",
+      "direction": "Attacking direction: unknown",
+      "playerSelected": "#2 (DFL-OBJ-0002BO)",
+      "playerPos": "69.76 m, 54.85 m"
+    },
+    "idsse_1440x900_second_half": {
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "primaryClock": "00:00.00",
+      "clockCaption": "Second half \u00b7 Paused \u00b7 Source clock: 3930.76 s",
+      "orientationPill": "View flipped \u2014 display only; attacking direction: unknown",
+      "frameId": "100000 (canonical #70708)",
+      "ballZ": "0.00 m",
+      "ballPlay": "In play",
+      "after_next_frame": "10001 (canonical #1)",
+      "after_prev_frame": "10000 (canonical #0)",
+      "h2_last_frame": {
+        "clock": "50:10.32",
+        "frame": "175258 (canonical #145966)"
+      }
+    },
+    "metrica_missing_ball_1440x900": {
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "primaryClock": "00:24.64",
+      "clockCaption": "First half \u00b7 Paused \u00b7 Source clock: 24.68 s",
+      "ballState": "Not available",
+      "ballZ": "Not supplied by this feed",
+      "ballPlay": "Not supplied by this feed",
+      "ballWarnVisible": true,
+      "ballWarnText": "Ball position unavailable in this frame.",
+      "pitchProv": "Assumed standard pitch: 105 m \u00d7 68 m (unverified)",
+      "playerFactsHiddenAfterSwitch": true
+    },
+    "metrica_1280x720": {
+      "scrollWidth": 1265,
+      "innerWidth": 1280,
+      "pitchRatioW": 0.5625,
+      "pitchRatioH": 0.6472222222222223
+    },
+    "metrica_tablet_820x1180": {
+      "scrollWidth": 820,
+      "innerWidth": 820
+    },
+    "zoom_200pct_640w": {
+      "scrollWidth": 640,
+      "innerWidth": 640
+    }
+  },
+  "playback_60s": {
+    "DFL-MAT-J03WMX": {
+      "wall_elapsed_s": 61.01,
+      "start_frame": "10000 (canonical #0)",
+      "end_frame": "11525 (canonical #1525)",
+      "end_clock": "01:01.00",
+      "chunk_request_count": 8,
+      "metrics": {
+        "LayoutCount": 1555,
+        "JSHeapUsedSize": 6106508,
+        "JSHeapTotalSize": 8388608
+      }
+    },
+    "metrica_game_1": {
+      "wall_elapsed_s": 61.022,
+      "start_frame": "617 (canonical #616)",
+      "end_frame": "2142 (canonical #2141)",
+      "end_clock": "01:25.64",
+      "chunk_request_count": 8,
+      "metrics": {
+        "LayoutCount": 3106,
+        "JSHeapUsedSize": 5407584,
+        "JSHeapTotalSize": 7340032
+      }
+    }
+  },
+  "first_load_ms": 293.74,
+  "network_summary": {
+    "total_requests": 31,
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "console_errors": [],
+  "runtime_exceptions": []
+}

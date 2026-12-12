@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>TEMPO — Team Rest-Defence &amp; Tactical Sandbox</title>
+  
+  <meta property="og:title" content="TEMPO — Team Rest-Defence &amp; Tactical Sandbox"/>
+  <meta property="og:description" content="Interactive tactical whiteboard and rest-defence counterfactual simulation sandbox."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D0F0C'/><circle cx='16' cy='16' r='6' fill='%23C9F0B1'/></svg>"/>
+
+  <!-- Fonts: System offline-first stack via /static/tempo_core.css -->
+  <link rel="stylesheet" href="/static/tempo_core.css"/>
+
+  <style>
+    /* Tactical War Room page layout & whiteboard controls */
+    .moment-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    .moment-picker select {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font: 600 12px var(--mono);
+      cursor: pointer;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .head-left { max-width: 900px; min-width: 0; }
+    .badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .head-title {
+      font: 700 clamp(21px, 2vw, 27px)/1.2 var(--display);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .head-desc { color: var(--muted); font-size: 13.5px; line-height: 1.55; max-width: 74ch; }
+    .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .pitch-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .pitch-toolbar {
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tool-btn-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .tool-btn {
+      padding: 5px 10px;
+      border-radius: 5px;
+      font: 500 11px var(--mono);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .tool-btn:hover { color: var(--text); border-color: var(--line-strong); }
+    .tool-btn.active {
+      background: var(--accent-subtle);
+      border-color: rgba(201, 240, 181, 0.42);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .layer-checks {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font: 11px var(--mono);
+      color: var(--muted);
+    }
+    .layer-check-label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .layer-check-label input { accent-color: var(--accent); }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 105 / 68;
+      background: #080A08;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .canvas-stage canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      cursor: grab;
+    }
+    .canvas-stage canvas:active { cursor: grabbing; }
+
+    .canvas-footer {
+      padding: 8px 14px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font: 11px var(--mono);
+      color: var(--muted);
+    }
+
+    .inspector-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .card-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-title {
+      font: 600 12px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .preset-btn {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      text-align: left;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--line-strong); background: var(--surface-3); }
+    .preset-btn.active { background: var(--accent-subtle); border-color: rgba(201, 240, 181, 0.45); }
+    .preset-name { font: 600 12px var(--mono); color: var(--text); margin-bottom: 2px; }
+    .preset-btn.active .preset-name { color: var(--accent); }
+    .preset-desc { font: 10.5px var(--mono); color: var(--muted); }
+
+    .def-chips-row { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .def-chip {
+      padding: 5px 10px;
+      border-radius: 5px;
+      font: 600 11px var(--mono);
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .def-chip:hover { color: var(--text); }
+    .def-chip.active { background: var(--accent-subtle); border-color: rgba(201, 240, 181, 0.45); color: var(--accent); }
+
+    .slider-group { display: flex; flex-direction: column; gap: 10px; font: 11.5px var(--mono); }
+    .slider-row { display: flex; flex-direction: column; gap: 5px; }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); }
+    .slider-head strong { color: var(--text); }
+    .slider-group input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .coord-num-input {
+      width: 78px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 4px 6px;
+      font: 600 11.5px var(--mono);
+      color: var(--text);
+      text-align: right;
+    }
+    .displacement-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 11px;
+      gap: 8px;
+    }
+
+    .telemetry-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      text-align: center;
+      padding: 10px 0;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 12px;
+    }
+    .kpi-block-label { font: 500 10px var(--mono); text-transform: uppercase; color: var(--quiet); margin-bottom: 2px; }
+    .kpi-block-val { font: 700 15px/1.2 var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
+
+    .scenario-result-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 6px;
+      font: 11.5px/1.45 var(--mono);
+    }
+    .scenario-kv { display: flex; justify-content: space-between; gap: 8px; }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: var(--z-toast);
+      pointer-events: none;
+      max-width: min(380px, calc(100vw - 24px));
+    }
+    .toast {
+      background: var(--surface-3);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font: 500 12px var(--font);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1280px) {
+      .workbench-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .preset-grid { grid-template-columns: 1fr; }
+      .telemetry-kpis { grid-template-columns: 1fr; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainWorkspace">Skip to main content</a>
+
+  <!-- Inline SVG Sprite for Clean Rendering (Zero External Fonts) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10l4-3ZM3.5 9.5 8 10m8 0 4.5-.5M9.5 15l-2 4m7-4 2 4M12 7V3"/></symbol>
+    <symbol id="i-pitch" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 8h3v8H3m18-8h-3v8h3M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-7"/><circle cx="19" cy="6" r="1"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  </svg>
+
+  <!-- ========================================================================
+       TOPBAR NAVIGATION
+       ======================================================================== -->
+  <header class="topbar">
+    <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open navigation">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    
+    <a class="brand" href="/" aria-label="TEMPO home">
+      <svg class="brand-logo-svg" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="6" fill="#0D0F0C" stroke="#363B32" stroke-width="1"/>
+        <path d="M7 9H21M14 9V20" stroke="#C9F0B1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="9" r="2.2" fill="#FFFFFF"/>
+        <circle cx="21" cy="9" r="1.5" fill="#C9F0B1"/>
+      </svg>
+      <div>
+        <div class="brand-name">TEMPO</div>
+        <div class="brand-sub">MATCH INTELLIGENCE</div>
+      </div>
+    </a>
+
+    <div class="topbar-context">
+      <span>Workspace</span>
+      <span class="context-sep">/</span>
+      <strong>Rest-defence</strong>
+      <span class="context-sep">/</span>
+      <span class="muted" id="crumbMatchTitle">Episode 07 (60:00 Goal)</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="top-actions">
+      <div class="moment-picker">
+        <span class="eyebrow">Moment:</span>
+        <select id="warroomEpisodeSelect" aria-label="Select match moment">
+          <!-- Dynamically populated -->
+        </select>
+      </div>
+
+      <a href="/matches" class="btn btn-sm" id="warroomMatchesLink">
+        <span>Match Center</span>
+      </a>
+
+      <button id="applyWarRoomBtn" class="btn btn-sm btn-primary" title="Evaluate scenario via backend API and open in Match Center">
+        <svg class="icon"><use href="#i-send"/></svg>
+        <span>Apply to Match Center</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SIDEBAR NAVIGATION
+       ======================================================================== -->
+  <aside class="sidebar" id="sidebar" aria-label="Workspace Navigation">
+    <div class="side-group">
+      <div class="side-label eyebrow">Workstation</div>
+      <nav class="side-nav" aria-label="Primary routes">
+        <a class="side-link" href="/matches">
+          <svg class="icon"><use href="#i-ball"/></svg>
+          <span>Match Center</span>
+          <span class="side-count">—</span>
+        </a>
+        <a class="side-link" href="/structure">
+          <svg class="icon"><use href="#i-pitch"/></svg>
+          <span>Structure &amp; Topology</span>
+        </a>
+        <a class="side-link active" href="/warroom" aria-current="page">
+          <svg class="icon"><use href="#i-users"/></svg>
+          <span>Tactical War Room</span>
+        </a>
+        <a class="side-link" href="/analytics">
+          <svg class="icon"><use href="#i-chart"/></svg>
+          <span>Counterfactuals</span>
+        </a>
+        <a class="side-link" href="/coach">
+          <svg class="icon"><use href="#i-spark"/></svg>
+          <span>Coach Copilot</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-group">
+      <div class="side-label eyebrow">System</div>
+      <nav class="side-nav" aria-label="System routes">
+        <a class="side-link" href="/">
+          <svg class="icon"><use href="#i-pitch"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="side-link" href="/admin">
+          <svg class="icon"><use href="#i-shield"/></svg>
+          <span>Admin Vault</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-bottom">
+      <div class="workspace-status">
+        <span class="status-dot"></span>
+        <span>Simulation Engine Ready</span>
+      </div>
+      <div class="side-status-meta">METRICA GAME 1 · PHASE 10R</div>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ========================================================================
+       MAIN APP WORKSPACE
+       ======================================================================== -->
+  <main class="app" id="mainWorkspace">
+    <div class="page">
+      <div id="warroomErrorBanner" class="status-banner error" style="display:none;" role="alert">
+        <span id="warroomErrorText">Failed to evaluate scenario.</span>
+        <button id="warroomRetryBtn" class="btn btn-sm" type="button">Dismiss</button>
+      </div>
+
+      <!-- Page Header -->
+      <header class="page-head">
+        <div class="head-left">
+          <div class="badge-row">
+            <span class="badge badge-danger" id="warroomExposureBadge">
+              <span class="status-dot danger"></span>
+              <span id="warroomCanvasId">EPISODE</span>
+            </span>
+          </div>
+          <h1 class="head-title" id="warroomHeadlineTitle">
+            Loading candidate backline geometry…
+          </h1>
+          <p class="head-desc" id="warroomHeadlineDesc">
+            Adjust target defender coordinates on the pitch or via keyboard numeric controls, select Fixed-Context, Physics-v1, or Reactive Multi-Agent-v1 simulation, preview feasibility and PPCF deltas here, or apply directly to Match Center.
+          </p>
+        </div>
+
+        <div class="head-actions">
+          <button id="undoWarRoomBtn" class="btn btn-sm" type="button" title="Undo last coordinate edit (Ctrl+Z)" disabled>
+            <span>Undo Edit</span>
+          </button>
+          <button id="snapOptimalWarRoomBtn" class="btn btn-sm" type="button">
+            <svg class="icon positive"><use href="#i-gps"/></svg>
+            <span>Snap to Fixed-Context CF</span>
+          </button>
+          <button id="resetWarRoomBtn" class="btn btn-sm" type="button">
+            <svg class="icon muted"><use href="#i-reset"/></svg>
+            <span>Reset to Observed</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workbench Grid: Pitch Section (Left) & Inspector (Right) -->
+      <div class="workbench-grid">
+        
+        <!-- Pitch Canvas Section -->
+        <section class="pitch-section">
+          <!-- Toolbar -->
+          <div class="pitch-toolbar">
+            <div class="tool-btn-group" role="toolbar" aria-label="Whiteboard tools">
+              <span class="eyebrow" style="margin-right:2px;">Tool:</span>
+              <button id="wbToolMove" class="tool-btn active">Move</button>
+              <button id="wbToolArrow" class="tool-btn">Arrow</button>
+              <button id="wbToolPen" class="tool-btn">Pen</button>
+              <button id="wbToolClear" class="tool-btn danger">Clear</button>
+            </div>
+
+            <div class="layer-checks">
+              <label class="layer-check-label">
+                <input type="checkbox" id="wbToggleDefLine" checked/>
+                <span>Def Chain</span>
+              </label>
+              <label class="layer-check-label">
+                <input type="checkbox" id="wbToggleOffside" checked/>
+                <span>Backline Ref Plane</span>
+              </label>
+              <label class="layer-check-label">
+                <input type="checkbox" id="wbToggleCorridor" checked/>
+                <span>Void Corridor</span>
+              </label>
+              <label class="layer-check-label">
+                <input type="checkbox" id="wbToggleShield" checked/>
+                <span>Selection Halo</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pitch Canvas Stage -->
+          <div class="canvas-stage" id="warroomStage">
+            <canvas id="warroomPitchCanvas" width="1050" height="680" aria-label="Interactive tactical rest-defence pitch canvas"></canvas>
+          </div>
+
+          <!-- Footer Status Strip -->
+          <div class="canvas-footer">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="status-dot"></span>
+              <span id="warroomLiveStatusText">Loading defensive chain geometry…</span>
+            </div>
+            <span class="mono">Drag players to preview backline spacing</span>
+          </div>
+        </section>
+
+        <!-- Inspector Column -->
+        <aside class="inspector-col">
+          
+          <!-- Tactical Presets Card -->
+          <article class="card-panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg class="icon"><use href="#i-tune"/></svg>
+                <span>Tactical Presets</span>
+              </div>
+              <span class="badge">Pre-Computed</span>
+            </div>
+            <div class="preset-grid">
+              <button class="preset-btn active" id="presetScmOptimal">
+                <div class="preset-name positive">Fixed-Context CF</div>
+                <div class="preset-desc">Backend Anchor Hold</div>
+              </button>
+              <button class="preset-btn" id="presetActualError">
+                <div class="preset-name danger">Observed Tracking</div>
+                <div class="preset-desc">Candidate Frame Positions</div>
+              </button>
+              <button class="preset-btn" id="presetHighLine">
+                <div class="preset-name" style="color:var(--blue);">High Line (-4m)</div>
+                <div class="preset-desc">Geometric Preview</div>
+              </button>
+              <button class="preset-btn" id="presetLowBlock">
+                <div class="preset-name">Deep Line (+4m)</div>
+                <div class="preset-desc">Geometric Preview</div>
+              </button>
+            </div>
+            <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label for="warroomSimMode" class="eyebrow" style="display:block;margin-bottom:4px;">Simulation Engine</label>
+                <select id="warroomSimMode" aria-label="Simulation engine" style="width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:600 11.5px var(--font);">
+                  <option value="fixed_context_target_position">Fixed-Context SCM</option>
+                  <option value="physics_target_position">Physics-v1 Pursuit</option>
+                  <option value="reactive_target_position">Reactive Multi-Agent-v1</option>
+                </select>
+              </div>
+              <div>
+                <label for="warroomPolicyMode" class="eyebrow" style="display:block;margin-bottom:4px;">Defender Policy</label>
+                <select id="warroomPolicyMode" aria-label="Defender policy" style="width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:600 11.5px var(--font);">
+                  <option value="reactive_balanced_cover">Balanced Cover</option>
+                  <option value="reactive_aggressive_press">Aggressive Press</option>
+                </select>
+              </div>
+              <div>
+                <label for="warroomHorizon" class="eyebrow" style="display:block;margin-bottom:4px;">Horizon (s)</label>
+                <input id="warroomHorizon" type="number" min="0.5" max="15.0" step="0.5" value="4.0" class="coord-num-input" style="width:100%;text-align:left;" aria-label="Simulation horizon seconds"/>
+              </div>
+              <div>
+                <label for="warroomSeed" class="eyebrow" style="display:block;margin-bottom:4px;">Deterministic Seed</label>
+                <input id="warroomSeed" type="number" min="0" max="99999" step="1" value="42" class="coord-num-input" style="width:100%;text-align:left;" aria-label="Deterministic simulation seed"/>
+              </div>
+            </div>
+          </article>
+
+          <!-- Active Backline Defender & Coordinate Sliders -->
+          <article class="card-panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg class="icon"><use href="#i-users"/></svg>
+                <span>Active Backline Defender</span>
+              </div>
+              <span class="badge badge-accent" id="selectedDefRole">—</span>
+            </div>
+            
+            <div class="def-chips-row" id="warroomDefenderChips">
+              <!-- Populated dynamically from episode backline_indices -->
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="warroomInputX">X (Depth m):</label>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <input type="number" id="warroomInputX" class="coord-num-input" min="0.0" max="105.0" step="0.1" value="90.0" aria-label="Target X coordinate in meters"/>
+                    <strong class="mono" id="warroomCoordXVal">—</strong>
+                  </div>
+                </div>
+                <input type="range" id="warroomSliderX" min="0.0" max="105.0" step="0.1" value="90.0" aria-label="Target X coordinate slider"/>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="warroomInputY">Y (Lateral m):</label>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <input type="number" id="warroomInputY" class="coord-num-input" min="0.0" max="68.0" step="0.1" value="34.0" aria-label="Target Y coordinate in meters"/>
+                    <strong class="mono" id="warroomCoordYVal">—</strong>
+                  </div>
+                </div>
+                <input type="range" id="warroomSliderY" min="0.0" max="68.0" step="0.1" value="34.0" aria-label="Target Y coordinate slider"/>
+              </div>
+
+              <div class="displacement-row">
+                <span class="muted">Displacement vs Observed:</span>
+                <strong class="mono positive" id="warroomDeltaDisplay">ΔX: 0.0m | ΔY: 0.0m</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Live Geometric Audit & In-Page Backend Scenario Evaluation -->
+          <article class="card-panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg class="icon"><use href="#i-shield"/></svg>
+                <span>Backline Geometry &amp; Backend Evaluation</span>
+              </div>
+              <span class="badge" id="warroomThreatBadge">Geometric Preview</span>
+            </div>
+
+            <div class="telemetry-kpis">
+              <div>
+                <div class="kpi-block-label">Max Backline Gap</div>
+                <div class="kpi-block-val" id="warroomGapDisplay">—</div>
+              </div>
+              <div>
+                <div class="kpi-block-label">Defender Depth</div>
+                <div class="kpi-block-val" id="warroomLineDisplay">—</div>
+              </div>
+              <div>
+                <div class="kpi-block-label">Episode Shot PPCF</div>
+                <div class="kpi-block-val" id="warroomThreatDisplay">—</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <button id="evaluateScenarioBtn" class="btn btn-sm" type="button" style="flex:1;">
+                <span>Evaluate Scenario Preview</span>
+              </button>
+            </div>
+
+            <div id="warroomScenarioOutput" class="scenario-result-box" style="display:none;" aria-live="polite">
+              <div class="scenario-kv"><span class="muted">Scenario ID:</span><strong id="scnOutId">—</strong></div>
+              <div class="scenario-kv"><span class="muted">Simulation Status:</span><strong id="scnOutStatus">—</strong></div>
+              <div class="scenario-kv"><span class="muted">Feasible / Reachable:</span><strong id="scnOutFeas">—</strong></div>
+              <div class="scenario-kv"><span class="muted">Policy Mode:</span><strong id="scnOutPolicy">—</strong></div>
+              <div class="scenario-kv"><span class="muted">Shot-Zone PPCF:</span><strong id="scnOutPpcf">—</strong></div>
+              <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
+                <a id="scnOutMatchLink" class="btn btn-sm btn-primary" href="/matches" style="flex:1;">Open in Match Center ↗</a>
+                <a id="scnOutCoachLink" class="btn btn-sm" href="/coach">Ask Coach AI</a>
+              </div>
+            </div>
+
+            <div style="font-size:12px;line-height:1.55;color:var(--muted);margin-top:10px;" id="warroomAiText">
+              Loading episode geometric metrics…
+            </div>
+          </article>
+
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast-container">
+    <div class="toast" id="warroomToast">
+      <svg class="icon positive"><use href="#i-shield"/></svg>
+      <span id="toastMsg">Intervention configuration applied</span>
+    </div>
+  </div>
+
+  <script src="/static/tempo_ui.js"></script>
+  <script src="/static/vendor/d3_soccer_pitch.js"></script>
+  <script src="/static/scenario_client.js"></script>
+  <script>
+    // --------------------------------------------------------------------------
+    // TEMPO Tactical Sandbox & Draggable Rest-Defence Engine
+    // --------------------------------------------------------------------------
+    const sbState = {
+      episodes: [],
+      activeEpisode: null,
+      selectedDefIdx: 7, // Default: Defender #21
+      activeTool: "move", // "move" | "arrow" | "pen"
+      isDragging: false,
+      dragOffset: { x: 0, y: 0 },
+      drawings: [], // array of { type: 'arrow'|'pen', points }
+      currentDrawing: null,
+      customPositions: {}, // Map of { [idx]: { x, y } }
+      initialPositions: {},
+      toggles: {
+        defLine: true,
+        offside: true,
+        corridor: true,
+        shield: true
+      }
+    };
+
+    const canvas = document.getElementById("warroomPitchCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function setupCanvasDPI() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const cssWidth = rect.width || 1050;
+      const cssHeight = rect.height || 680;
+      
+      canvas.width = Math.round(cssWidth * dpr);
+      canvas.height = Math.round(cssHeight * dpr);
+      
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(canvas.width / 1050, canvas.height / 680);
+    }
+
+    function getPitchDim(key, fallback) {
+      const dims = sbState.activeEpisode && sbState.activeEpisode.pitch_dims;
+      return (dims && typeof dims[key] === "number" && dims[key] > 0) ? dims[key] : fallback;
+    }
+
+    // Coordinate conversion (origin="lower" consistent with matches.js & structure.html)
+    function toCanvas(x, y) {
+      const padX = 45;
+      const padY = 30;
+      const pitchW = 960;
+      const pitchH = 620;
+      const L = getPitchDim("length", 105.0);
+      const W = getPitchDim("width", 68.0);
+      const px = padX + (x / L) * pitchW;
+      const py = padY + ((W - y) / W) * pitchH;
+      return { px, py };
+    }
+
+    function fromCanvas(px, py) {
+      const padX = 45;
+      const padY = 30;
+      const pitchW = 960;
+      const pitchH = 620;
+      const L = getPitchDim("length", 105.0);
+      const W = getPitchDim("width", 68.0);
+      const x = Math.max(0, Math.min(L, ((px - padX) / pitchW) * L));
+      const y = Math.max(0, Math.min(W, W - ((py - padY) / pitchH) * W));
+      return { x, y };
+    }
+
+    function drawPitchField(c) {
+      c.save();
+      c.fillStyle = "#0B0F14";
+      c.fillRect(0, 0, 1050, 680);
+
+      const L = getPitchDim("length", 105.0);
+      const W = getPitchDim("width", 68.0);
+      const bounds = {
+        L: L,
+        W_m: W,
+        padX: 45,
+        padY: 30,
+        fw: 960,
+        fh: 620,
+        toX: x => 45 + (x / L) * 960,
+        toY: y => 30 + ((W - y) / W) * 620
+      };
+
+      if (window.D3SoccerPitch && typeof window.D3SoccerPitch.drawPitchMarkings === "function") {
+        window.D3SoccerPitch.drawTurfStripes(c, bounds, {
+          numStripes: 10,
+          stripeColor1: "rgba(46, 160, 67, 0.022)",
+          stripeColor2: "rgba(46, 160, 67, 0.052)"
+        });
+        window.D3SoccerPitch.drawPitchMarkings(c, bounds, {
+          lineColor: "rgba(230, 237, 243, 0.35)",
+          lineWidth: 1.5,
+          goalColor: "rgba(230, 237, 243, 0.45)"
+        });
+      } else {
+        // Stripes fallback
+        c.fillStyle = "#0E141B";
+        for (let i = 0; i < 10; i++) {
+          if (i % 2 === 0) c.fillRect(45 + (i * 96), 30, 96, 620);
+        }
+
+        c.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        c.lineWidth = 1.6;
+
+        c.strokeRect(45, 30, 960, 620);
+
+        // Halfway line & center circle
+        c.beginPath();
+        c.moveTo(525, 30);
+        c.lineTo(525, 650);
+        c.stroke();
+
+        c.beginPath();
+        c.arc(525, 340, 85, 0, Math.PI * 2);
+        c.stroke();
+
+        // Penalty boxes
+        c.strokeRect(45, 166, 158, 348);
+        c.strokeRect(45, 244, 53, 192);
+        c.strokeRect(847, 166, 158, 348);
+        c.strokeRect(952, 244, 53, 192);
+      }
+
+      c.restore();
+    }
+
+    function isFinitePt(pt) {
+      return Array.isArray(pt) && pt.length >= 2 && Number.isFinite(pt[0]) && Number.isFinite(pt[1]);
+    }
+
+    function getWarRoomTeams(ep) {
+      const attIsHome = (ep.attacking_team || "Home") === "Home";
+      const f = ep.domino_frame_idx ?? 0;
+      const attCoords = (attIsHome ? ep.home_coords : ep.away_coords)?.[f] || [];
+      const defCoords = (attIsHome ? ep.away_coords : ep.home_coords)?.[f] || [];
+      const attJerseys = (attIsHome ? ep.home_jerseys : ep.away_jerseys) || [];
+      const defJerseys = (attIsHome ? ep.away_jerseys : ep.home_jerseys) || [];
+      const cfFrame = (ep.cf_def_coords && ep.cf_def_coords[f]) ? ep.cf_def_coords[f] : [];
+      const ballCoord = (ep.ball_coords && ep.ball_coords[f]) || null;
+      const backlineIndices = Array.isArray(ep.backline_indices) ? ep.backline_indices : [];
+      const causalIdx = typeof ep.causal_defender_idx === "number" ? ep.causal_defender_idx : (backlineIndices[0] ?? -1);
+      return { f, attCoords, defCoords, attJerseys, defJerseys, cfFrame, ballCoord, backlineIndices, causalIdx };
+    }
+
+    function computeWarRoomGap(backlinePts) {
+      if (backlinePts.length < 2) return null;
+      let maxGap = -1;
+      for (let i = 0; i < backlinePts.length - 1; i++) {
+        const d = Math.hypot(backlinePts[i + 1].x - backlinePts[i].x, backlinePts[i + 1].y - backlinePts[i].y);
+        if (d > maxGap) maxGap = d;
+      }
+      return maxGap >= 0 ? maxGap : null;
+    }
+
+    function renderWarRoom() {
+      const ep = sbState.activeEpisode;
+      if (!ep || !canvas || !ctx) return;
+
+      setupCanvasDPI();
+      drawPitchField(ctx);
+
+      const { attCoords, defCoords, attJerseys, defJerseys, ballCoord, backlineIndices } = getWarRoomTeams(ep);
+      const backlinePts = [];
+
+      backlineIndices.forEach(idx => {
+        const pt = sbState.customPositions[idx] || defCoords[idx];
+        if (isFinitePt(pt)) {
+          backlinePts.push({ idx, x: pt[0], y: pt[1] });
+        }
+      });
+
+      backlinePts.sort((a, b) => a.y - b.y);
+
+      // 1. Def Chain Line
+      if (sbState.toggles.defLine && backlinePts.length >= 2) {
+        ctx.save();
+        ctx.beginPath();
+        const startC = toCanvas(backlinePts[0].x, backlinePts[0].y);
+        ctx.moveTo(startC.px, startC.py);
+        for (let i = 1; i < backlinePts.length; i++) {
+          const ptC = toCanvas(backlinePts[i].x, backlinePts[i].y);
+          ctx.lineTo(ptC.px, ptC.py);
+        }
+        ctx.strokeStyle = "rgba(46, 160, 67, 0.7)";
+        ctx.lineWidth = 2.0;
+        ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2. Second-deepest defender reference line
+      if (sbState.toggles.offside && backlinePts.length > 0) {
+        const sortedX = backlinePts.map(p => p.x).sort((a, b) => b - a);
+        const lineX = sortedX[1] !== undefined ? sortedX[1] : sortedX[0];
+        const cLine = toCanvas(lineX, 34.0);
+        ctx.save();
+        ctx.strokeStyle = "rgba(88, 166, 255, 0.5)";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(cLine.px, 30);
+        ctx.lineTo(cLine.px, 650);
+        ctx.stroke();
+
+        ctx.fillStyle = "#58A6FF";
+        ctx.font = "600 10px 'JetBrains Mono', monospace";
+        ctx.fillText(`DEF LINE: ${lineX.toFixed(1)}m`, cLine.px + 5, 45);
+        ctx.restore();
+      }
+
+      // 3. Max Backline Gap
+      const maxGap = computeWarRoomGap(backlinePts);
+      if (sbState.toggles.corridor && maxGap !== null && backlinePts.length >= 2) {
+        let pairA = backlinePts[0], pairB = backlinePts[1], bestD = -1;
+        for (let i = 0; i < backlinePts.length - 1; i++) {
+          const d = Math.hypot(backlinePts[i + 1].x - backlinePts[i].x, backlinePts[i + 1].y - backlinePts[i].y);
+          if (d > bestD) { bestD = d; pairA = backlinePts[i]; pairB = backlinePts[i + 1]; }
+        }
+        const cA = toCanvas(pairA.x, pairA.y);
+        const cB = toCanvas(pairB.x, pairB.y);
+        ctx.save();
+        ctx.fillStyle = maxGap > 6.5 ? "rgba(248, 81, 73, 0.14)" : "rgba(46, 160, 67, 0.12)";
+        ctx.fillRect(Math.min(cA.px, cB.px), Math.min(cA.py, cB.py) - 10, Math.abs(cA.px - cB.px) + 30, Math.abs(cA.py - cB.py) + 20);
+        ctx.fillStyle = maxGap > 6.5 ? "#F85149" : "#2EA043";
+        ctx.font = "bold 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(`MAX GAP: ${maxGap.toFixed(1)}m`, (cA.px + cB.px) / 2, (cA.py + cB.py) / 2 - 12);
+        ctx.restore();
+      }
+
+      // 4. Draw Attackers
+      attCoords.forEach((pt, idx) => {
+        if (!isFinitePt(pt)) return;
+        const cAtt = toCanvas(pt[0], pt[1]);
+        const jersey = attJerseys[idx] || String(idx + 1);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cAtt.px, cAtt.py, 9, 0, Math.PI * 2);
+        ctx.fillStyle = "#2A1016";
+        ctx.fill();
+        ctx.strokeStyle = "#F85149";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.fillStyle = "#F85149";
+        ctx.font = "bold 9px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(String(jersey), cAtt.px, cAtt.py + 3);
+        ctx.restore();
+      });
+
+      // 5. Draw Backline Defenders
+      backlinePts.forEach(p => {
+        const c = toCanvas(p.x, p.y);
+        const isSelected = (p.idx === sbState.selectedDefIdx);
+        const jersey = defJerseys[p.idx] || String(p.idx + 1);
+
+        if (sbState.toggles.shield && isSelected) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(c.px, c.py, 28, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(46, 160, 67, 0.15)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(46, 160, 67, 0.5)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(c.px, c.py, 12, 0, Math.PI * 2);
+        ctx.fillStyle = "#0D2316";
+        ctx.fill();
+        ctx.strokeStyle = isSelected ? "#FFFFFF" : "#2EA043";
+        ctx.lineWidth = isSelected ? 2.5 : 1.8;
+        ctx.stroke();
+
+        ctx.fillStyle = isSelected ? "#FFFFFF" : "#2EA043";
+        ctx.font = "bold 10px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(String(jersey), c.px, c.py + 3.5);
+        ctx.restore();
+      });
+
+      // Ball (Crisp white match ball with dark outline)
+      if (isFinitePt(ballCoord)) {
+        const cb = toCanvas(ballCoord[0], ballCoord[1]);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cb.px, cb.py, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 6. Draw Whiteboard Markings
+      sbState.drawings.forEach(d => {
+        if (d.type === "arrow" && d.from && d.to) {
+          drawArrow(ctx, d.from.px, d.from.py, d.to.px, d.to.py);
+        } else if (d.type === "pen" && d.points.length > 1) {
+          ctx.save();
+          ctx.strokeStyle = "#58A6FF";
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(d.points[0].px, d.points[0].py);
+          for (let i = 1; i < d.points.length; i++) ctx.lineTo(d.points[i].px, d.points[i].py);
+          ctx.stroke();
+          ctx.restore();
+        }
+      });
+
+      if (sbState.currentDrawing) {
+        const d = sbState.currentDrawing;
+        if (d.type === "arrow" && d.from && d.to) {
+          drawArrow(ctx, d.from.px, d.from.py, d.to.px, d.to.py);
+        } else if (d.type === "pen" && d.points.length > 1) {
+          ctx.save();
+          ctx.strokeStyle = "#58A6FF";
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(d.points[0].px, d.points[0].py);
+          for (let i = 1; i < d.points.length; i++) ctx.lineTo(d.points[i].px, d.points[i].py);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      updateWarRoomTelemetry(backlinePts);
+    }
+
+    function drawArrow(c, fromX, fromY, toX, toY) {
+      const headlen = 10;
+      const angle = Math.atan2(toY - fromY, toX - fromX);
+      c.save();
+      c.strokeStyle = "#2EA043";
+      c.lineWidth = 2.2;
+      c.beginPath();
+      c.moveTo(fromX, fromY);
+      c.lineTo(toX, toY);
+      c.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+      c.moveTo(toX, toY);
+      c.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+      c.stroke();
+      c.restore();
+    }
+
+    function updateWarRoomTelemetry(backlinePts) {
+      const ep = sbState.activeEpisode;
+      if (!ep) return;
+      const { defCoords, defJerseys } = getWarRoomTeams(ep);
+      const selIdx = sbState.selectedDefIdx;
+      const selPt = sbState.customPositions[selIdx] || defCoords[selIdx] || null;
+      const initPt = sbState.initialPositions[selIdx] || selPt;
+      const gap = computeWarRoomGap(backlinePts);
+      const jersey = defJerseys[selIdx] || String(selIdx);
+
+      const gapDisplay = document.getElementById("warroomGapDisplay");
+      const lineDisplay = document.getElementById("warroomLineDisplay");
+      const threatDisplay = document.getElementById("warroomThreatDisplay");
+      const threatBadge = document.getElementById("warroomThreatBadge");
+      const deltaDisplay = document.getElementById("warroomDeltaDisplay");
+      const coordXVal = document.getElementById("warroomCoordXVal");
+      const coordYVal = document.getElementById("warroomCoordYVal");
+      const sliderX = document.getElementById("warroomSliderX");
+      const sliderY = document.getElementById("warroomSliderY");
+      const inputX = document.getElementById("warroomInputX");
+      const inputY = document.getElementById("warroomInputY");
+      const liveStatus = document.getElementById("warroomLiveStatusText");
+      const aiText = document.getElementById("warroomAiText");
+
+      if (gapDisplay) {
+        gapDisplay.textContent = gap !== null ? `${gap.toFixed(1)}m` : "Unavailable";
+        gapDisplay.className = (gap !== null && gap > 6.5) ? "kpi-block-val danger" : "kpi-block-val positive";
+      }
+      if (lineDisplay) lineDisplay.textContent = isFinitePt(selPt) ? `${selPt[0].toFixed(1)}m` : "—";
+      if (threatDisplay) {
+        threatDisplay.textContent = `${ep.shot_zone_ppcf_actual.toFixed(3)} -> ${ep.shot_zone_ppcf_cf.toFixed(3)}`;
+      }
+      if (threatBadge) {
+        threatBadge.textContent = "Geometric Preview Only";
+      }
+      if (deltaDisplay && isFinitePt(selPt) && isFinitePt(initPt)) {
+        const dx = selPt[0] - initPt[0];
+        const dy = selPt[1] - initPt[1];
+        deltaDisplay.textContent = `ΔX: ${(dx >= 0 ? "+" : "") + dx.toFixed(1)}m | ΔY: ${(dy >= 0 ? "+" : "") + dy.toFixed(1)}m`;
+      }
+      if (isFinitePt(selPt)) {
+        if (coordXVal) coordXVal.textContent = `${selPt[0].toFixed(1)}m`;
+        if (coordYVal) coordYVal.textContent = `${selPt[1].toFixed(1)}m`;
+        if (sliderX && document.activeElement !== sliderX) sliderX.value = selPt[0].toFixed(1);
+        if (sliderY && document.activeElement !== sliderY) sliderY.value = selPt[1].toFixed(1);
+        if (inputX && document.activeElement !== inputX) inputX.value = selPt[0].toFixed(1);
+        if (inputY && document.activeElement !== inputY) inputY.value = selPt[1].toFixed(1);
+      }
+      if (liveStatus) {
+        liveStatus.textContent = isFinitePt(selPt)
+          ? `${ep.defending_team} #${jersey} at x=${selPt[0].toFixed(1)}m, y=${selPt[1].toFixed(1)}m · Max backline 2D gap: ${gap !== null ? gap.toFixed(1) + "m" : "unavailable"}`
+          : "Selected defender coordinates unavailable.";
+      }
+      if (aiText) {
+        aiText.textContent = `Episode baseline shot-zone PPCF: ${ep.shot_zone_ppcf_actual.toFixed(3)} observed vs ${ep.shot_zone_ppcf_cf.toFixed(3)} fixed-context CF (unreactive opponents). Dragging updates preview geometry; click Apply to Match Center to run the selected simulation engine.`;
+      }
+    }
+
+    const undoStack = [];
+    const undoBtn = document.getElementById("undoWarRoomBtn");
+    function pushUndoSnapshot() {
+      const ep = sbState.activeEpisode;
+      if (!ep) return;
+      const idx = sbState.selectedDefIdx;
+      const { defCoords } = getWarRoomTeams(ep);
+      const pt = sbState.customPositions[idx] || defCoords[idx];
+      if (!isFinitePt(pt)) return;
+      undoStack.push({ idx, pt: [pt[0], pt[1]] });
+      if (undoStack.length > 30) undoStack.shift();
+      if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    }
+    function popUndoSnapshot() {
+      const snap = undoStack.pop();
+      if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+      if (!snap) return;
+      sbState.selectedDefIdx = snap.idx;
+      sbState.customPositions[snap.idx] = [snap.pt[0], snap.pt[1]];
+      updateSelectedDefChips();
+      renderWarRoom();
+      showToast("Reverted last defender coordinate change");
+    }
+    if (undoBtn) undoBtn.addEventListener("click", popUndoSnapshot);
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !(window.TempoUI && window.TempoUI.isEditableElement(document.activeElement))) {
+        if (undoStack.length > 0) {
+          e.preventDefault();
+          popUndoSnapshot();
+        }
+      }
+    });
+
+    canvas.addEventListener("mousedown", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * (1050 / rect.width);
+      const py = (e.clientY - rect.top) * (680 / rect.height);
+
+      if (sbState.activeTool === "move") {
+        const ep = sbState.activeEpisode;
+        if (!ep) return;
+        const { defCoords, backlineIndices } = getWarRoomTeams(ep);
+        let found = null;
+        backlineIndices.forEach(idx => {
+          const pt = sbState.customPositions[idx] || defCoords[idx];
+          if (!isFinitePt(pt)) return;
+          const c = toCanvas(pt[0], pt[1]);
+          if (Math.hypot(px - c.px, py - c.py) < 22) {
+            found = idx;
+          }
+        });
+
+        if (found !== null) {
+          sbState.selectedDefIdx = found;
+          pushUndoSnapshot();
+          sbState.isDragging = true;
+          updateSelectedDefChips();
+          renderWarRoom();
+        }
+      } else if (sbState.activeTool === "arrow") {
+        sbState.currentDrawing = { type: "arrow", from: { px, py }, to: { px, py } };
+      } else if (sbState.activeTool === "pen") {
+        sbState.currentDrawing = { type: "pen", points: [{ px, py }] };
+      }
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * (1050 / rect.width);
+      const py = (e.clientY - rect.top) * (680 / rect.height);
+
+      if (sbState.isDragging) {
+        const coords = fromCanvas(px, py);
+        sbState.customPositions[sbState.selectedDefIdx] = [coords.x, coords.y];
+        renderWarRoom();
+      } else if (sbState.currentDrawing) {
+        if (sbState.currentDrawing.type === "arrow") {
+          sbState.currentDrawing.to = { px, py };
+        } else if (sbState.currentDrawing.type === "pen") {
+          sbState.currentDrawing.points.push({ px, py });
+        }
+        renderWarRoom();
+      }
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (sbState.isDragging) sbState.isDragging = false;
+      if (sbState.currentDrawing) {
+        sbState.drawings.push(sbState.currentDrawing);
+        sbState.currentDrawing = null;
+        renderWarRoom();
+      }
+    });
+
+    function updateSelectedDefChips() {
+      const ep = sbState.activeEpisode;
+      const defJerseys = ep ? getWarRoomTeams(ep).defJerseys : [];
+      const chips = document.querySelectorAll(".def-chip");
+      chips.forEach(ch => {
+        const idx = parseInt(ch.getAttribute("data-def-idx"), 10);
+        ch.classList.toggle("active", idx === sbState.selectedDefIdx);
+      });
+      const roleBadge = document.getElementById("selectedDefRole");
+      if (roleBadge) {
+        const jersey = defJerseys[sbState.selectedDefIdx] || String(sbState.selectedDefIdx);
+        const isRoot = ep && sbState.selectedDefIdx === ep.causal_defender_idx;
+        roleBadge.textContent = isRoot ? `Candidate #${jersey}` : `Defender #${jersey}`;
+      }
+    }
+
+    const sliderX = document.getElementById("warroomSliderX");
+    const sliderY = document.getElementById("warroomSliderY");
+    const inputX = document.getElementById("warroomInputX");
+    const inputY = document.getElementById("warroomInputY");
+    function setSelectedTargetCoord(axis, rawVal, recordUndo) {
+      const ep = sbState.activeEpisode;
+      if (!ep) return;
+      const val = parseFloat(rawVal);
+      if (!Number.isFinite(val)) return;
+      const L = getPitchDim("length", 105.0);
+      const W = getPitchDim("width", 68.0);
+      if (recordUndo) pushUndoSnapshot();
+      const { defCoords } = getWarRoomTeams(ep);
+      const cur = sbState.customPositions[sbState.selectedDefIdx] || defCoords[sbState.selectedDefIdx] || [90.0, 34.0];
+      const nextX = axis === "x" ? Math.max(0.0, Math.min(L, val)) : cur[0];
+      const nextY = axis === "y" ? Math.max(0.0, Math.min(W, val)) : cur[1];
+      sbState.customPositions[sbState.selectedDefIdx] = [nextX, nextY];
+      renderWarRoom();
+    }
+    if (sliderX) {
+      sliderX.addEventListener("mousedown", pushUndoSnapshot);
+      sliderX.addEventListener("input", (e) => setSelectedTargetCoord("x", e.target.value, false));
+    }
+    if (sliderY) {
+      sliderY.addEventListener("mousedown", pushUndoSnapshot);
+      sliderY.addEventListener("input", (e) => setSelectedTargetCoord("y", e.target.value, false));
+    }
+    if (inputX) inputX.addEventListener("change", (e) => setSelectedTargetCoord("x", e.target.value, true));
+    if (inputY) inputY.addEventListener("change", (e) => setSelectedTargetCoord("y", e.target.value, true));
+
+    const presetScm = document.getElementById("presetScmOptimal");
+    const presetErr = document.getElementById("presetActualError");
+    const presetHigh = document.getElementById("presetHighLine");
+    const presetLow = document.getElementById("presetLowBlock");
+
+    function setPresetActive(btn) {
+      [presetScm, presetErr, presetHigh, presetLow].forEach(b => {
+        if (b) b.classList.remove("active");
+      });
+      if (btn) btn.classList.add("active");
+    }
+
+    if (presetScm) {
+      presetScm.addEventListener("click", () => {
+        const ep = sbState.activeEpisode;
+        if (!ep) return;
+        setPresetActive(presetScm);
+        const { cfFrame, backlineIndices } = getWarRoomTeams(ep);
+        sbState.customPositions = {};
+        backlineIndices.forEach(idx => {
+          if (cfFrame && isFinitePt(cfFrame[idx])) {
+            sbState.customPositions[idx] = [cfFrame[idx][0], cfFrame[idx][1]];
+          }
+        });
+        renderWarRoom();
+        showToast("Snapped to backend fixed-context CF coordinates");
+      });
+    }
+    if (presetErr) {
+      presetErr.addEventListener("click", () => {
+        setPresetActive(presetErr);
+        sbState.customPositions = {};
+        Object.keys(sbState.initialPositions).forEach(k => {
+          const p = sbState.initialPositions[k];
+          sbState.customPositions[k] = [p[0], p[1]];
+        });
+        renderWarRoom();
+        showToast("Reset to observed candidate-frame coordinates");
+      });
+    }
+    if (presetHigh) {
+      presetHigh.addEventListener("click", () => {
+        const ep = sbState.activeEpisode;
+        if (!ep) return;
+        setPresetActive(presetHigh);
+        const cur = sbState.customPositions[sbState.selectedDefIdx] || sbState.initialPositions[sbState.selectedDefIdx];
+        if (isFinitePt(cur)) {
+          sbState.customPositions[sbState.selectedDefIdx] = [Math.max(50.0, cur[0] - 4.0), cur[1]];
+        }
+        renderWarRoom();
+        showToast("Geometric preview: -4.0m higher line");
+      });
+    }
+    if (presetLow) {
+      presetLow.addEventListener("click", () => {
+        const ep = sbState.activeEpisode;
+        if (!ep) return;
+        setPresetActive(presetLow);
+        const cur = sbState.customPositions[sbState.selectedDefIdx] || sbState.initialPositions[sbState.selectedDefIdx];
+        if (isFinitePt(cur)) {
+          sbState.customPositions[sbState.selectedDefIdx] = [Math.min(103.0, cur[0] + 4.0), cur[1]];
+        }
+        renderWarRoom();
+        showToast("Geometric preview: +4.0m deeper line");
+      });
+    }
+
+    const tools = ["wbToolMove", "wbToolArrow", "wbToolPen", "wbToolClear"];
+    tools.forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        if (id === "wbToolClear") {
+          sbState.drawings = [];
+          renderWarRoom();
+          return;
+        }
+        document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        sbState.activeTool = id.replace("wbTool", "").toLowerCase();
+      });
+    });
+
+    const toggleMap = [
+      { id: "wbToggleDefLine", key: "defLine" },
+      { id: "wbToggleOffside", key: "offside" },
+      { id: "wbToggleCorridor", key: "corridor" },
+      { id: "wbToggleShield", key: "shield" }
+    ];
+    toggleMap.forEach(({ id, key }) => {
+      const ch = document.getElementById(id);
+      if (ch) {
+        ch.addEventListener("change", (e) => {
+          sbState.toggles[key] = e.target.checked;
+          renderWarRoom();
+        });
+      }
+    });
+
+    const resetBtn = document.getElementById("resetWarRoomBtn");
+    const snapBtn = document.getElementById("snapOptimalWarRoomBtn");
+    const evalBtn = document.getElementById("evaluateScenarioBtn");
+    const applyBtn = document.getElementById("applyWarRoomBtn");
+    const errBanner = document.getElementById("warroomErrorBanner");
+    const errText = document.getElementById("warroomErrorText");
+    const errDismiss = document.getElementById("warroomRetryBtn");
+    if (errDismiss && errBanner) errDismiss.addEventListener("click", () => { errBanner.style.display = "none"; });
+    if (resetBtn) resetBtn.addEventListener("click", () => { pushUndoSnapshot(); if (presetErr) presetErr.click(); });
+    if (snapBtn) snapBtn.addEventListener("click", () => { pushUndoSnapshot(); if (presetScm) presetScm.click(); });
+
+    const scenarioAbortSlot = window.TempoUI ? window.TempoUI.createAbortControllerSlot() : null;
+    let scenarioRequestSeq = 0;
+
+    function renderScenarioPreviewBox(body) {
+      const box = document.getElementById("warroomScenarioOutput");
+      if (!box) return;
+      const scnIdEl = document.getElementById("scnOutId");
+      const statusEl = document.getElementById("scnOutStatus");
+      const feasEl = document.getElementById("scnOutFeas");
+      const polEl = document.getElementById("scnOutPolicy");
+      const ppcfEl = document.getElementById("scnOutPpcf");
+      const mLink = document.getElementById("scnOutMatchLink");
+      const cLink = document.getElementById("scnOutCoachLink");
+
+      box.style.display = "grid";
+      if (scnIdEl) scnIdEl.textContent = body.scenario_id || "—";
+      if (statusEl) statusEl.textContent = body.simulation_status || "—";
+      if (feasEl) {
+        const pf = body.physically_feasible === false ? "no" : "yes";
+        const tr = body.target_reachable === false ? "unreachable" : "reachable";
+        feasEl.textContent = `${pf} / ${tr}`;
+      }
+      if (polEl) {
+        const cmp = body.policy_comparison && body.policy_comparison.selected_policy;
+        polEl.textContent = cmp || body.reactive_policy || body.action_type || "—";
+      }
+      if (ppcfEl && typeof body.shot_zone_ppcf_observed === "number" && typeof body.shot_zone_ppcf_scenario === "number") {
+        const d = body.shot_zone_ppcf_delta != null ? body.shot_zone_ppcf_delta : (body.shot_zone_ppcf_scenario - body.shot_zone_ppcf_observed);
+        const sign = d >= 0 ? "+" : "";
+        ppcfEl.textContent = `${body.shot_zone_ppcf_observed.toFixed(3)} -> ${body.shot_zone_ppcf_scenario.toFixed(3)} (${sign}${d.toFixed(3)})`;
+      }
+      const matchUrl = window.TempoScenarioClient.buildMatchCenterUrl(body);
+      if (mLink) mLink.href = matchUrl;
+      if (cLink && body.episode_id && body.scenario_id) {
+        cLink.href = `/coach?episode=${encodeURIComponent(body.episode_id)}&scenario_id=${encodeURIComponent(body.scenario_id)}`;
+      }
+    }
+
+    async function evaluateScenario(shouldRedirect) {
+      const ep = sbState.activeEpisode;
+      if (!ep || !window.TempoScenarioClient) return;
+      const mySeq = ++scenarioRequestSeq;
+      const signal = scenarioAbortSlot ? scenarioAbortSlot.next() : undefined;
+      if (errBanner) errBanner.style.display = "none";
+
+      const btnSpan = applyBtn ? applyBtn.querySelector("span") : null;
+      if (applyBtn) applyBtn.disabled = true;
+      if (evalBtn) evalBtn.disabled = true;
+      if (btnSpan && shouldRedirect) btnSpan.textContent = "Evaluating…";
+
+      try {
+        const selIdx = sbState.selectedDefIdx;
+        const curPt = sbState.customPositions[selIdx] || sbState.initialPositions[selIdx];
+        const initPt = sbState.initialPositions[selIdx];
+        const isNoop = Boolean(
+          curPt && initPt && Math.hypot(curPt[0] - initPt[0], curPt[1] - initPt[1]) < 1e-4
+        );
+        const simSelect = document.getElementById("warroomSimMode");
+        const polSelect = document.getElementById("warroomPolicyMode");
+        const horizonEl = document.getElementById("warroomHorizon");
+        const seedEl = document.getElementById("warroomSeed");
+        const selectedAction = simSelect ? simSelect.value : "fixed_context_target_position";
+        const selectedPolicy = polSelect ? polSelect.value : "reactive_balanced_cover";
+        const horizonVal = horizonEl ? parseFloat(horizonEl.value) : 4.0;
+        const seedVal = seedEl ? parseInt(seedEl.value, 10) : 42;
+        const reqPayload = window.TempoScenarioClient.buildScenarioRequestPayload({
+          episodeData: ep,
+          frameIdx: ep.domino_frame_idx || 0,
+          playerRosterIdx: selIdx,
+          targetXY: curPt,
+          actionType: isNoop ? "noop" : selectedAction,
+          reactivePolicy: selectedAction === "reactive_target_position" ? selectedPolicy : null,
+          horizonS: Number.isFinite(horizonVal) ? Math.max(0.5, Math.min(15.0, horizonVal)) : 4.0,
+          seed: Number.isFinite(seedVal) ? Math.max(0, seedVal) : 42
+        });
+
+        const res = await fetch("/api/scenarios/evaluate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(reqPayload),
+          signal
+        });
+        const body = await res.json().catch(() => ({}));
+        if (mySeq !== scenarioRequestSeq) return;
+        if (!res.ok) {
+          throw new Error(body.detail || `Scenario evaluation failed (HTTP ${res.status})`);
+        }
+
+        window.TempoScenarioClient.saveActiveScenarioState(window.localStorage, body);
+        renderScenarioPreviewBox(body);
+        const statusTxt = window.TempoScenarioClient.formatScenarioStatusText(body);
+        const aiText = document.getElementById("warroomAiText");
+        if (aiText) aiText.textContent = statusTxt;
+        if (shouldRedirect) {
+          showToast("Scenario saved; redirecting to Match Center…");
+          window.location.href = window.TempoScenarioClient.buildMatchCenterUrl(body);
+        } else {
+          showToast(`Evaluated ${body.scenario_id} (${body.simulation_status})`);
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        if (mySeq === scenarioRequestSeq) {
+          const msg = err && err.message ? err.message : "Scenario request error";
+          if (errBanner && errText) {
+            errText.textContent = msg;
+            errBanner.style.display = "flex";
+          }
+          showToast(msg);
+        }
+      } finally {
+        if (mySeq === scenarioRequestSeq) {
+          if (applyBtn) applyBtn.disabled = false;
+          if (evalBtn) evalBtn.disabled = false;
+          if (btnSpan) btnSpan.textContent = "Apply to Match Center";
+        }
+      }
+    }
+    if (evalBtn) evalBtn.addEventListener("click", () => evaluateScenario(false));
+    if (applyBtn) applyBtn.addEventListener("click", () => evaluateScenario(true));
+
+    function showToast(msg) {
+      const t = document.getElementById("warroomToast");
+      const m = document.getElementById("toastMsg");
+      if (t && m) {
+        m.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+    }
+
+    async function loadEpisode(id) {
+      try {
+        const res = await fetch(`/api/episode/${encodeURIComponent(id)}`);
+        if (!res.ok) throw new Error("Load error");
+        const data = await res.json();
+        sbState.activeEpisode = data;
+
+        const { defCoords, defJerseys, cfFrame, backlineIndices, causalIdx } = getWarRoomTeams(data);
+        sbState.initialPositions = {};
+        sbState.customPositions = {};
+        backlineIndices.forEach(idx => {
+          if (isFinitePt(defCoords[idx])) {
+            sbState.initialPositions[idx] = [defCoords[idx][0], defCoords[idx][1]];
+          }
+          if (cfFrame && isFinitePt(cfFrame[idx])) {
+            sbState.customPositions[idx] = [cfFrame[idx][0], cfFrame[idx][1]];
+          }
+        });
+        sbState.selectedDefIdx = causalIdx;
+
+        // Rebuild defender chips dynamically for this episode
+        const chipsRow = document.getElementById("warroomDefenderChips");
+        if (chipsRow) {
+          chipsRow.textContent = "";
+          backlineIndices.forEach(idx => {
+            const btn = document.createElement("button");
+            btn.className = "def-chip" + (idx === sbState.selectedDefIdx ? " active" : "");
+            btn.setAttribute("data-def-idx", String(idx));
+            const j = defJerseys[idx] || String(idx);
+            btn.textContent = `#${j}`;
+            btn.addEventListener("click", () => {
+              sbState.selectedDefIdx = idx;
+              updateSelectedDefChips();
+              renderWarRoom();
+            });
+            chipsRow.appendChild(btn);
+          });
+        }
+
+        const crumbTitle = document.getElementById("crumbMatchTitle");
+        const epSelect = document.getElementById("warroomEpisodeSelect");
+        const canvasIdBadge = document.getElementById("warroomCanvasId");
+        const hTitle = document.getElementById("warroomHeadlineTitle");
+        const hDesc = document.getElementById("warroomHeadlineDesc");
+        const mLink = document.getElementById("warroomMatchesLink");
+
+        if (crumbTitle && data.meta) crumbTitle.textContent = data.meta.label;
+        if (epSelect) epSelect.value = data.episode_id;
+        if (canvasIdBadge) canvasIdBadge.textContent = `${data.episode_id.toUpperCase()} · FRAME ${data.domino_frame_idx}`;
+        if (hTitle) hTitle.textContent = `${data.defending_team} Backline Sandbox · Candidate #${data.causal_defender_jersey || "N/A"}`;
+        if (hDesc && data.cf_dossier) hDesc.textContent = data.cf_dossier.executive_summary || "";
+        if (mLink) mLink.href = `/matches?episode=${encodeURIComponent(data.episode_id)}`;
+
+        updateSelectedDefChips();
+        renderWarRoom();
+      } catch (err) {
+        console.error("War room episode loading failed:", err);
+      }
+    }
+
+    async function initWarRoom() {
+      try {
+        const res = await fetch("/api/episodes");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        sbState.episodes = data.episodes || [];
+        document.querySelectorAll(".side-count").forEach(el => {
+          el.textContent = String(sbState.episodes.length);
+        });
+
+        const select = document.getElementById("warroomEpisodeSelect");
+        if (select) {
+          select.textContent = "";
+          sbState.episodes.forEach(ep => {
+            const opt = document.createElement("option");
+            opt.value = ep.id;
+            opt.textContent = ep.label;
+            select.appendChild(opt);
+          });
+          select.addEventListener("change", (e) => loadEpisode(e.target.value));
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlEp = urlParams.get("episode");
+        const initialEp = (urlEp && sbState.episodes.find(e => e.id === urlEp)) ||
+                          sbState.episodes.find(e => e.id === "ep_07_goal_player10") ||
+                          sbState.episodes[0];
+
+        if (initialEp) {
+          await loadEpisode(initialEp.id);
+        } else {
+          const liveStatus = document.getElementById("warroomLiveStatusText");
+          if (liveStatus) liveStatus.textContent = "No indexed episodes available.";
+        }
+      } catch (e) {
+        console.error("War room initialization failed:", e);
+        const liveStatus = document.getElementById("warroomLiveStatusText");
+        if (liveStatus) liveStatus.textContent = "Failed to load episode manifest.";
+      }
+    }
+
+    // Unified sidebar backdrop + Resize + Init
+    if (window.TempoUI) window.TempoUI.initSidebarNavigation();
+    window.addEventListener("DOMContentLoaded", initWarRoom);
+    window.addEventListener("resize", () => renderWarRoom());
+  </script>
+</body>
+</html>

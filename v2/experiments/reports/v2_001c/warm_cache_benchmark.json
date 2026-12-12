@@ -1,0 +1,13 @@
+{
+  "server_url": "http://127.0.0.1:62665",
+  "server_pid": 60960,
+  "warm_cache_load_ms": {
+    "metrica_game_1": 771.592,
+    "DFL-MAT-J03WMX": 7034.574
+  },
+  "resident_switch_frame_ms": 2.729,
+  "server_memory_bytes": {
+    "rss": 486699008,
+    "peak_wset": 699977728
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\Python314\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_042\\runtime\\test_events_042.py",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_042\\runtime\\test_runtime_042.py",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_042\\runtime\\test_reconstruction_042.py",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_042\\runtime\\verification_closure_042\\tmp"
+  ],
+  "exit": 0
+}

@@ -1,0 +1,777 @@
+{
+  "ticket": "V2-001E-R1",
+  "match_id": "DFL-MAT-J03WMX",
+  "criteria": {
+    "manual_step_exact_delta": 1,
+    "manual_step_max_skipped": 0,
+    "realtime_1x_duration_s": 600.0,
+    "realtime_1x_max_wall_error_pct": 1.0,
+    "realtime_1x_max_skipped_source_transitions": 0,
+    "realtime_1x_max_duplicate_renders": 0,
+    "realtime_1x_max_buffering_pauses": 0,
+    "realtime_half_2x_max_skipped_source_transitions": 0,
+    "desktop_1280x720_transport_max_bottom_px": 720.0,
+    "max_browser_chunk_count": 5,
+    "max_browser_frame_count": 1000
+  },
+  "boundary_steps": {
+    "p1": {
+      "period": 1,
+      "frame_count": 70708,
+      "first_index": 0,
+      "last_index": 70707,
+      "first_key": [
+        1,
+        10000
+      ],
+      "last_key": [
+        1,
+        80707
+      ],
+      "source_start_s": 0,
+      "source_end_s": 2828.28,
+      "observed_span_s": 2828.28,
+      "nominal_cadence_s": 0.04
+    },
+    "p2": {
+      "period": 2,
+      "frame_count": 75259,
+      "first_index": 70708,
+      "last_index": 145966,
+      "first_key": [
+        2,
+        100000
+      ],
+      "last_key": [
+        2,
+        175258
+      ],
+      "source_start_s": 3930.76,
+      "source_end_s": 6941.08,
+      "observed_span_s": 3010.3199999999997,
+      "nominal_cadence_s": 0.04
+    },
+    "p1Start": {
+      "before": 0,
+      "afterNext": 1,
+      "afterPrev": 0
+    },
+    "p1NearEnd": {
+      "before": 70706,
+      "afterNext": 70707,
+      "afterPrev": 70706
+    },
+    "p1ClampEnd": 70707,
+    "p2Start": {
+      "before": 70708,
+      "afterNext": 70709,
+      "afterPrev": 70708
+    },
+    "p2ClampEnd": 145966
+  },
+  "speed_0_5x_20s": {
+    "label": "DFL-MAT-J03WMX:0.5x",
+    "speed": 0.5,
+    "target_duration_s": 20.0,
+    "actual_wall_s": 20.028,
+    "start_index": 500,
+    "end_index": 750,
+    "index_delta": 250,
+    "source_elapsed_s": 10.0,
+    "expected_source_s": 10.014,
+    "wall_error_pct": 0.1389,
+    "playing_renders": 250,
+    "duplicate_playing_renders": 0,
+    "skipped_playing_steps": 0,
+    "buffering_pauses": 0,
+    "lag_pauses": 0,
+    "clock_stats_end": {
+      "rafTicks": 1202,
+      "advancedSteps": 250,
+      "maxLagS": 0.007449999976159916,
+      "catchupTicks": 0
+    },
+    "max_chunk_count": 5,
+    "max_frame_count": 859,
+    "heap_start_mb": 7.367,
+    "heap_end_mb": 9.032,
+    "heap_min_mb": 7.367,
+    "heap_max_mb": 9.679,
+    "samples": [
+      {
+        "elapsed_wall_s": 10.012,
+        "heap_used_mb": 9.679,
+        "playing": true,
+        "index": 624,
+        "source_timestamp_s": 24.96,
+        "playingRenders": 124,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 601,
+          "advancedSteps": 124,
+          "maxLagS": 0.007449999976159916,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 859,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 20.021,
+        "heap_used_mb": 8.848,
+        "playing": true,
+        "index": 750,
+        "source_timestamp_s": 30,
+        "playingRenders": 250,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 1202,
+          "advancedSteps": 250,
+          "maxLagS": 0.007449999976159916,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 859,
+          "inFlightCount": 0
+        },
+        "banner": null
+      }
+    ],
+    "transitions_tail": [
+      {
+        "index": 741,
+        "period": 1,
+        "ts": 29.64,
+        "wallMs": 26495,
+        "playing": true
+      },
+      {
+        "index": 742,
+        "period": 1,
+        "ts": 29.68,
+        "wallMs": 26580,
+        "playing": true
+      },
+      {
+        "index": 743,
+        "period": 1,
+        "ts": 29.72,
+        "wallMs": 26662,
+        "playing": true
+      },
+      {
+        "index": 744,
+        "period": 1,
+        "ts": 29.76,
+        "wallMs": 26745,
+        "playing": true
+      },
+      {
+        "index": 745,
+        "period": 1,
+        "ts": 29.8,
+        "wallMs": 26830,
+        "playing": true
+      },
+      {
+        "index": 746,
+        "period": 1,
+        "ts": 29.84,
+        "wallMs": 26896,
+        "playing": true
+      },
+      {
+        "index": 747,
+        "period": 1,
+        "ts": 29.88,
+        "wallMs": 26979,
+        "playing": true
+      },
+      {
+        "index": 748,
+        "period": 1,
+        "ts": 29.92,
+        "wallMs": 27063,
+        "playing": true
+      },
+      {
+        "index": 749,
+        "period": 1,
+        "ts": 29.96,
+        "wallMs": 27146,
+        "playing": true
+      },
+      {
+        "index": 750,
+        "period": 1,
+        "ts": 30,
+        "wallMs": 27229,
+        "playing": true
+      }
+    ]
+  },
+  "speed_2_0x_20s": {
+    "label": "DFL-MAT-J03WMX:2x",
+    "speed": 2.0,
+    "target_duration_s": 20.0,
+    "actual_wall_s": 20.011,
+    "start_index": 2000,
+    "end_index": 2999,
+    "index_delta": 999,
+    "source_elapsed_s": 39.96,
+    "expected_source_s": 40.022,
+    "wall_error_pct": 0.1552,
+    "playing_renders": 999,
+    "duplicate_playing_renders": 0,
+    "skipped_playing_steps": 0,
+    "buffering_pauses": 0,
+    "lag_pauses": 0,
+    "clock_stats_end": {
+      "rafTicks": 2403,
+      "advancedSteps": 1249,
+      "maxLagS": 0.03259999990463314,
+      "catchupTicks": 0
+    },
+    "max_chunk_count": 5,
+    "max_frame_count": 1000,
+    "heap_start_mb": 9.766,
+    "heap_end_mb": 6.669,
+    "heap_min_mb": 6.016,
+    "heap_max_mb": 9.766,
+    "samples": [
+      {
+        "elapsed_wall_s": 10.015,
+        "heap_used_mb": 6.016,
+        "playing": true,
+        "index": 2499,
+        "source_timestamp_s": 99.96,
+        "playingRenders": 499,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 1803,
+          "advancedSteps": 749,
+          "maxLagS": 0.03259999990463314,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 20.004,
+        "heap_used_mb": 6.486,
+        "playing": true,
+        "index": 2999,
+        "source_timestamp_s": 119.96,
+        "playingRenders": 999,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 2403,
+          "advancedSteps": 1249,
+          "maxLagS": 0.03259999990463314,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      }
+    ],
+    "transitions_tail": [
+      {
+        "index": 2990,
+        "period": 1,
+        "ts": 119.6,
+        "wallMs": 47445,
+        "playing": true
+      },
+      {
+        "index": 2991,
+        "period": 1,
+        "ts": 119.64,
+        "wallMs": 47462,
+        "playing": true
+      },
+      {
+        "index": 2992,
+        "period": 1,
+        "ts": 119.68,
+        "wallMs": 47478,
+        "playing": true
+      },
+      {
+        "index": 2993,
+        "period": 1,
+        "ts": 119.72,
+        "wallMs": 47496,
+        "playing": true
+      },
+      {
+        "index": 2994,
+        "period": 1,
+        "ts": 119.76,
+        "wallMs": 47511,
+        "playing": true
+      },
+      {
+        "index": 2995,
+        "period": 1,
+        "ts": 119.8,
+        "wallMs": 47546,
+        "playing": true
+      },
+      {
+        "index": 2996,
+        "period": 1,
+        "ts": 119.84,
+        "wallMs": 47561,
+        "playing": true
+      },
+      {
+        "index": 2997,
+        "period": 1,
+        "ts": 119.88,
+        "wallMs": 47578,
+        "playing": true
+      },
+      {
+        "index": 2998,
+        "period": 1,
+        "ts": 119.92,
+        "wallMs": 47595,
+        "playing": true
+      },
+      {
+        "index": 2999,
+        "period": 1,
+        "ts": 119.96,
+        "wallMs": 47612,
+        "playing": true
+      }
+    ]
+  },
+  "realtime_1x_600s": {
+    "label": "DFL-MAT-J03WMX:1x_600s",
+    "speed": 1.0,
+    "target_duration_s": 600.0,
+    "actual_wall_s": 600.025,
+    "start_index": 0,
+    "end_index": 15000,
+    "index_delta": 15000,
+    "source_elapsed_s": 600.0,
+    "expected_source_s": 600.025,
+    "wall_error_pct": 0.0041,
+    "playing_renders": 15000,
+    "duplicate_playing_renders": 0,
+    "skipped_playing_steps": 0,
+    "buffering_pauses": 0,
+    "lag_pauses": 0,
+    "clock_stats_end": {
+      "rafTicks": 38374,
+      "advancedSteps": 16249,
+      "maxLagS": 0.1433999999522939,
+      "catchupTicks": 11
+    },
+    "max_chunk_count": 5,
+    "max_frame_count": 1000,
+    "heap_start_mb": 6.771,
+    "heap_end_mb": 5.86,
+    "heap_min_mb": 5.86,
+    "heap_max_mb": 7.289,
+    "samples": [
+      {
+        "elapsed_wall_s": 60.008,
+        "heap_used_mb": 6.42,
+        "playing": true,
+        "index": 1499,
+        "source_timestamp_s": 59.96,
+        "playingRenders": 1499,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 6004,
+          "advancedSteps": 2748,
+          "maxLagS": 0.03259999990463314,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 120.005,
+        "heap_used_mb": 7.289,
+        "playing": true,
+        "index": 2999,
+        "source_timestamp_s": 119.96,
+        "playingRenders": 2999,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 9604,
+          "advancedSteps": 4248,
+          "maxLagS": 0.03259999990463314,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 180.004,
+        "heap_used_mb": 6.273,
+        "playing": true,
+        "index": 4499,
+        "source_timestamp_s": 179.96,
+        "playingRenders": 4499,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 13204,
+          "advancedSteps": 5748,
+          "maxLagS": 0.03259999990463314,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 240.001,
+        "heap_used_mb": 7.244,
+        "playing": true,
+        "index": 5999,
+        "source_timestamp_s": 239.96,
+        "playingRenders": 5999,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 16803,
+          "advancedSteps": 7248,
+          "maxLagS": 0.03259999990463314,
+          "catchupTicks": 0
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 300.01,
+        "heap_used_mb": 6.402,
+        "playing": true,
+        "index": 7500,
+        "source_timestamp_s": 300,
+        "playingRenders": 7500,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 20399,
+          "advancedSteps": 8749,
+          "maxLagS": 0.06709999995234739,
+          "catchupTicks": 2
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 360.01,
+        "heap_used_mb": 7.231,
+        "playing": true,
+        "index": 9000,
+        "source_timestamp_s": 360,
+        "playingRenders": 9000,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 23998,
+          "advancedSteps": 10249,
+          "maxLagS": 0.06709999995234739,
+          "catchupTicks": 2
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 420.014,
+        "heap_used_mb": 6.438,
+        "playing": true,
+        "index": 10499,
+        "source_timestamp_s": 419.96,
+        "playingRenders": 10499,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 27598,
+          "advancedSteps": 11748,
+          "maxLagS": 0.06709999995234739,
+          "catchupTicks": 2
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 480.011,
+        "heap_used_mb": 6.472,
+        "playing": true,
+        "index": 11999,
+        "source_timestamp_s": 479.96,
+        "playingRenders": 11999,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 31185,
+          "advancedSteps": 13248,
+          "maxLagS": 0.1433999999522939,
+          "catchupTicks": 9
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 540.014,
+        "heap_used_mb": 6.412,
+        "playing": true,
+        "index": 13500,
+        "source_timestamp_s": 540,
+        "playingRenders": 13500,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 34778,
+          "advancedSteps": 14749,
+          "maxLagS": 0.1433999999522939,
+          "catchupTicks": 11
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      },
+      {
+        "elapsed_wall_s": 600.012,
+        "heap_used_mb": 6.484,
+        "playing": true,
+        "index": 15000,
+        "source_timestamp_s": 600,
+        "playingRenders": 15000,
+        "duplicatePlayingRenders": 0,
+        "skippedPlayingSteps": 0,
+        "bufferingPauses": 0,
+        "lagPauses": 0,
+        "clockStats": {
+          "rafTicks": 38374,
+          "advancedSteps": 16249,
+          "maxLagS": 0.1433999999522939,
+          "catchupTicks": 11
+        },
+        "bufferStats": {
+          "generation": 4,
+          "activeMatchId": "DFL-MAT-J03WMX",
+          "activePeriod": 1,
+          "chunkCount": 5,
+          "frameCount": 1000,
+          "inFlightCount": 0
+        },
+        "banner": null
+      }
+    ],
+    "transitions_tail": [
+      {
+        "index": 14991,
+        "period": 1,
+        "ts": 599.64,
+        "wallMs": 647670,
+        "playing": true
+      },
+      {
+        "index": 14992,
+        "period": 1,
+        "ts": 599.68,
+        "wallMs": 647720,
+        "playing": true
+      },
+      {
+        "index": 14993,
+        "period": 1,
+        "ts": 599.72,
+        "wallMs": 647756,
+        "playing": true
+      },
+      {
+        "index": 14994,
+        "period": 1,
+        "ts": 599.76,
+        "wallMs": 647805,
+        "playing": true
+      },
+      {
+        "index": 14995,
+        "period": 1,
+        "ts": 599.8,
+        "wallMs": 647838,
+        "playing": true
+      },
+      {
+        "index": 14996,
+        "period": 1,
+        "ts": 599.84,
+        "wallMs": 647871,
+        "playing": true
+      },
+      {
+        "index": 14997,
+        "period": 1,
+        "ts": 599.88,
+        "wallMs": 647921,
+        "playing": true
+      },
+      {
+        "index": 14998,
+        "period": 1,
+        "ts": 599.92,
+        "wallMs": 647954,
+        "playing": true
+      },
+      {
+        "index": 14999,
+        "period": 1,
+        "ts": 599.96,
+        "wallMs": 648004,
+        "playing": true
+      },
+      {
+        "index": 15000,
+        "period": 1,
+        "ts": 600,
+        "wallMs": 648038,
+        "playing": true
+      }
+    ]
+  },
+  "errors": {
+    "console_errors": [],
+    "exceptions": [],
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "gate_evaluation": {
+    "manual_steps_exact": true,
+    "realtime_1x_zero_skips": true,
+    "realtime_1x_zero_duplicates": true,
+    "realtime_1x_zero_buffering_pauses": true,
+    "realtime_1x_zero_lag_pauses": true,
+    "realtime_1x_wall_within_1pct": true,
+    "speed_0_5x_zero_skips": true,
+    "speed_2_0x_zero_skips": true,
+    "buffer_bounded": true,
+    "zero_runtime_errors": true
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "D_event_opens": 0,
+  "D_future_reads": 0,
+  "D_prefix_reads": 0,
+  "D_rank_reads": 0,
+  "D_raw_opens": 0,
+  "blocked_reason": "TRACKING_PAYLOAD_ROLE",
+  "conditional_local_fingerprint_status": "UNSATISFIED_FULL_SOURCE_CHECK",
+  "diagnostic": {
+    "event_opens": 0,
+    "metadata_opens": 0,
+    "partial_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822",
+    "policy_sha256": "9ceab64930e7be0c931e9dad2e9aa572672e41c62629f32fdede4680401b6aed",
+    "source_bytes": 65536,
+    "source_opens": 1,
+    "source_reads": 1,
+    "status": "DIAGNOSTIC_COMPLETE",
+    "structures": [
+      {
+        "attributes": [
+          [
+            "",
+            "MessageTime"
+          ],
+          [
+            "",
+            "RequestId"
+          ],
+          [
+            "",
+            "TransmissionComplete"
+          ],
+          [
+            "",
+            "TransmissionSuspended"
+          ]
+        ],
+        "offset": 57,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "EventTime"
+          ]
+        ],
+        "offset": 225,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "MatchId"
+          ],
+          [
+            "",
+            "Type"
+          ]
+        ],
+        "offset": 279,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ],
+          [
+            "",
+            "MetaData"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "X"
+          ],
+          [
+            "",
+            "Y"
+          ]
+        ],
+        "offset": 333,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ],
+          [
+            "",
+            "MetaData"
+          ],
+          [
+            "",
+            "PitchSize"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "GameSection"
+          ],
+          [
+            "",
+            "MatchId"
+          ],
+          [
+            "",
+            "PersonId"
+          ],
+          [
+            "",
+            "TeamId"
+          ]
+        ],
+        "offset": 380,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ],
+          [
+            "",
+            "FrameSet"
+          ]
+        ]
+      },
+      {
+        "attributes": [
+          [
+            "",
+            "A"
+          ],
+          [
+            "",
+            "D"
+          ],
+          [
+            "",
+            "M"
+          ],
+          [
+            "",
+            "N"
+          ],
+          [
+            "",
+            "S"
+          ],
+          [
+            "",
+            "T"
+          ],
+          [
+            "",
+            "X"
+          ],
+          [
+            "",
+            "Y"
+          ]
+        ],
+        "offset": 483,
+        "path": [
+          [
+            "",
+            "PutDataRequest"
+          ],
+          [
+            "",
+            "Positions"
+          ],
+          [
+            "",
+            "FrameSet"
+          ],
+          [
+            "",
+            "Frame"
+          ]
+        ]
+      }
+    ],
+    "unexpected": {
+      "attributes": [
+        [
+          "",
+          "MatchId"
+        ],
+        [
+          "",
+          "Type"
+        ]
+      ],
+      "offset": 279,
+      "path": [
+        [
+          "",
+          "PutDataRequest"
+        ],
+        [
+          "",
+          "Positions"
+        ],
+        [
+          "",
+          "MetaData"
+        ]
+      ]
+    }
+  },
+  "diagnostic_element_offset": 279,
+  "diagnostic_job": {
+    "exit": 0,
+    "job": {
+      "active_processes": 0,
+      "peak_job_memory_bytes": 770592768,
+      "peak_process_memory_bytes": 769363968,
+      "total_processes": 2,
+      "total_terminated_processes": 0
+    },
+    "memory_limit_bytes": 2147483648,
+    "timed_out": false,
+    "wall_seconds": 0.7786648999899626
+  },
+  "early_marker_sha256": "ed6f02e5f1b780f2ca22745b5675968bb2904e30eeb63cc6900fbc1e33c50bd8",
+  "full_local_sha_verified": false,
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "historical_local_sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49",
+  "index": {
+    "event_opens": 0,
+    "metadata_opens": 0,
+    "parser_offset": 332,
+    "policy_sha256": "9ceab64930e7be0c931e9dad2e9aa572672e41c62629f32fdede4680401b6aed",
+    "reason": "TRACKING_PAYLOAD_ROLE",
+    "source_bytes": 65536,
+    "source_opens": 1,
+    "source_reads": 1,
+    "status": "BLOCKED",
+    "stream_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822"
+  },
+  "index_job": {
+    "exit": 1,
+    "job": {
+      "active_processes": 0,
+      "peak_job_memory_bytes": 770871296,
+      "peak_process_memory_bytes": 769646592,
+      "total_processes": 2,
+      "total_terminated_processes": 0
+    },
+    "memory_limit_bytes": 2147483648,
+    "timed_out": false,
+    "wall_seconds": 2.4847500999458134
+  },
+  "index_manifest_sha256": null,
+  "index_parser_offset": 332,
+  "match_id": "DFL-MAT-J03WMX",
+  "offline_derived_hash_only_bytes": 12288,
+  "phase1_formal_status": "PASS",
+  "phase1_oracle_previously_verified": 6,
+  "phase1_protected_entries_previously_verified": 274,
+  "pilot_marker_sha256": "18bec74a890396ad82bb903d7fca8c35128fdd0dcfd2d68eb8abb749f8963171",
+  "preregistration_sha256": "a21f21fadded270d62d2f76a61779303c9db9b11842ba5722c57e83e8a34d6e7",
+  "preservation": "PASS",
+  "publisher_checksum_verified": false,
+  "real_data_certified": false,
+  "real_denominators": {
+    "approved_proposals": 0,
+    "attempted_primary": 0,
+    "candidate_pool": null,
+    "complete_nonempty_primary": 0,
+    "complete_primary": 0,
+    "eligibility_checked": 0,
+    "eligible_pool": null,
+    "paired_forecast_windows": 0,
+    "planned_primary": 10,
+    "primary_frozen": null,
+    "reserve_frozen": null,
+    "reserve_promotions": 0,
+    "retries": 0
+  },
+  "real_forecast_metrics": null,
+  "real_matched_metrics": null,
+  "real_posthoc_status": "UNRUN",
+  "real_selection_status": "UNRUN",
+  "real_tactics_status": "UNRUN",
+  "schema_version": "rton.empirical.phase2_gate.v052",
+  "source_admission_status": "BLOCKED",
+  "source_marker_sha256": "bc1eb3ad76357fb1d6274260ad47b28f9231866ebe96df13cfb4c6d1ca5048bb",
+  "source_role_marker": "PutDataRequest/Positions/MetaData/@Type",
+  "status": "BLOCKED",
+  "strict_witness": null,
+  "tests": {
+    "independent": {
+      "exit": 0,
+      "new_changed_code_coverage": "not applicable",
+      "passed": 12,
+      "unchanged_verifier_sealed_051_coverage_percent": 92.5
+    },
+    "pilot": {
+      "coverage_percent": 97.14285714285714,
+      "exit": 0,
+      "passed": 9
+    },
+    "source": {
+      "coverage_percent": 86.44400785854617,
+      "exits": {
+        "direct_final.exit": 0,
+        "green_diagnostic.exit": 0,
+        "green_index.exit": 0,
+        "red_diagnostic.exit": 4,
+        "red_diagnostic_v2.exit": 2,
+        "red_index.exit": 2,
+        "trace_final.exit": 0
+      },
+      "passed": {
+        "direct": 32,
+        "traced": 32
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "blocked_reason": "UNVERIFIED_TRACKING_ROLE",
+  "blocked_stage": "tracking_index",
+  "event_xml_opens": 0,
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "independent_targeted_tests": {
+    "exit_code": 0,
+    "passed": 8
+  },
+  "index_approval_sha256": "73c86b39c535cc8652788d22c338e5ebd2091490682b73d1924350332c07461a",
+  "match_id": "DFL-MAT-J03WMX",
+  "measurement_exact": false,
+  "new_tracking_diagnostic_opens": 0,
+  "phase1_formal_status": "PASS",
+  "policy_sha256": "63e72a85091a7234d230e990b5f399b7d9e63c1ec5d4a602718722f05906fbdd",
+  "posthoc_status": "NOT_RUN",
+  "prior_evidence": {
+    "acceptance_ready_sha256": "e85956c5a4523c609fdfa5b33c1c2127b0a557bbf72524e79218095f6bd4d5a2",
+    "historical_sha256": {
+      "data/idsse/LOCAL_PROVENANCE.json": "8ae97b82fe3068820f5d7bd8cbeaa32a4429f900d57d312f1147608936568812",
+      "data/idsse/MANIFEST.json": "753f46d09269319b45b68c339eff5fcea36b31769d9b43794b399dea7243e13d",
+      "docs/v2/V2_001B_R1.md": "e21dbc9f1473df399f0b2cd8e79993c8ede39b0246057286b2b6e7c80c634745",
+      "v2/data/idsse_oracle.py": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612",
+      "v2/data/providers/idsse.py": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+      "v2/experiments/reports/v2_001b_r1/idsse_full_match.json": "23c9717876fafada467b0b84d09ff38067e176fcea485991388045a9c1158e6f",
+      "v3/rton/empirical/phase2_051/governance/INDEX_ALLOWLIST_051.json": "c5e1555da7c04bee0cec4c7dc703717a595ed4b841bc26dcbc2655bfbbaa5b65",
+      "v3/rton/empirical/phase2_051/governance/PHASE1_CLOSURE_051.json": "c131d6302fcc4f81e6ad6da867974c11f604e32c265bad34fd7021b730c9aca6",
+      "v3/rton/empirical/phase2_052/acceptance/DIAGNOSTIC_INDEX_POLICY_052.json": "9ceab64930e7be0c931e9dad2e9aa572672e41c62629f32fdede4680401b6aed",
+      "v3/rton/empirical/phase2_052/acceptance/Phase2_GATE_052.json": "bdd3f2a42a894043d42a88c099e9d9157879959c07f7d0ca2e1cf901d69f45b3",
+      "v3/rton/empirical/phase2_054/acceptance/Phase2_GATE_054.json": "476457214e45441497238106267f063c23044a8c6434ca430adf74a33d09175b",
+      "v3/rton/empirical/phase2_054/source/DIAGNOSTIC_054.json": "a22a8b6991c4f0d2aba2de53560e02ea7a6ded422e7cc5f646d95ea6fdc064cd",
+      "v3/rton/empirical/phase2_054/source/DIAGNOSTIC_READY_054.json": "daf1cf70395a8287dc3eb0f6ca41a7f06917cbb74da1d0f7319b2b6746136215"
+    },
+    "phase1_formal_status": "PASS",
+    "prior_scope_lapse": "R18 reviewer saw published summary outcomes. Those values are excluded from R19 review and experiments.",
+    "source_seals_sha256": {
+      "DIAGNOSTIC_READY_055.json": "2d68ff6bce6cf8b96129fb78201c8e4789c78e58cdab1faf0298afb9b4c6a5ed",
+      "READY_055.json": "421f72ae805da848a9b05a18884ec444632a966a56721e9c3fb5f661a87783ea"
+    },
+    "type_fixture_bytes": 10,
+    "type_fixture_path": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase2_055\\source\\diagnostic_attempt\\type.literal",
+    "type_fixture_sha256": "d7aa4dd5d3e23ed5dba3d55020c9929424b764dfabd39cdf3a693b00abaf447a"
+  },
+  "publisher_checksum_verified": false,
+  "real_data_certified": false,
+  "real_denominators": {
+    "approved_proposals": 0,
+    "attempted_primary": 0,
+    "checked_grid": null,
+    "complete_nonempty_primary": 0,
+    "complete_primary": 0,
+    "eligible_pool": null,
+    "excluded": null,
+    "paired_forecast_windows": 0,
+    "planned_primary": 10,
+    "reserve_promotions": 0
+  },
+  "real_forecast_metrics": null,
+  "real_forecast_missingness": null,
+  "real_matched_metrics": null,
+  "retries": 0,
+  "review_scope_lapse": "R18 reviewer saw published summary outcomes. Those values are excluded from R19 review and experiments.",
+  "reviewer_raw_opens": 0,
+  "rights": {
+    "attribution": "Deutsche Fu?ball Liga (DFL) / Sportec Solutions AG",
+    "basis": "Retained published-license records and owner-supplied local provenance",
+    "citation": "Bassek, M., Rein, R., Weber, H., & Memmert, D. (2025). An integrated dataset of spatiotemporal and event data in elite soccer. Scientific Data, 12(1), 195.",
+    "dataset_doi": "10.6084/m9.figshare.28196177",
+    "license": "CC BY 4.0",
+    "paper_doi": "10.1038/s41597-025-04505-y",
+    "publisher_checksum_verified": false,
+    "redistribution_authorized": false
+  },
+  "schema_version": 1,
+  "sealed_source_tests": {
+    "covered": 422,
+    "executable": 516,
+    "exit_code": 0,
+    "passed": 21,
+    "percent": 81.78,
+    "scope": "Parent fixture trace of all added production modules; Windows child verified live outside trace."
+  },
+  "selection_status": "NOT_RUN",
+  "source_admission_status": "WITHHELD_NO_INDEX_MANIFEST",
+  "source_evidence_sha256": {
+    "READY_056.json": "aba980ef71d2d37646fc64ad15f9cccb7eb2c23854b8c9f74862a94caf4ac66c",
+    "ROSTER_READY_056.json": "9a490a0d47c6e9e79878b41398c7f7ba1f7f3e9baf34ace441cd71b4285a194f",
+    "index_attempt_056/job.json": "c9ff74d42d4fd3ad7a9796a94401038f4fc9781693568b0a1ec52daddb3311ec",
+    "index_attempt_056/scan.json": "6905ebb61183c652cf2ef4c4fedbdffc0ed3539f2e820991166bcfec551f62ba",
+    "one_index_056.lock": "f5253426a73f097800adb1ec405eb0b97b61a4ff831e23596bfb106a44662f1b",
+    "one_static_056.lock": "405661b34a01f56a1391c04b690ab3950705776b14c4b6db7dd0f261ea89ad9e",
+    "policy_056.py": "23d4ed80fad44ab9b9e5b10ed39ee49489ecd58f03183710c01f33d49a63c882",
+    "static_attempt_056/job.json": "e934affcfdc11d379afcbd0f0619a651de4b1ff9c77f25a969fd945cb168cde0",
+    "static_attempt_056/scan.json": "c598152e5fee87d3c137b193a455bce74ef368cb1db5520c63ed378d74f4896d",
+    "verification_complete_056/coverage_056.json": "1e66028c64a18fdf6d2c22fdbab191035bda8e9bb681f24abbaca0a80839e26d"
+  },
+  "source_kind": "idsse_tracking_measurement",
+  "static": {
+    "authoritative_lineup": "unknown",
+    "bytes": 11930,
+    "counts": {
+      "away": 20,
+      "home": 20
+    },
+    "direction": "unknown",
+    "historical_local_sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9",
+    "logical_reads": 1,
+    "noncompeting_team_containers": 0,
+    "opens": 1,
+    "outcome_fields_admitted": false,
+    "pitch_m": [
+      105,
+      68
+    ],
+    "status": "ROSTER_READY"
+  },
+  "status": "BLOCKED",
+  "tactics_status": "NOT_RUN",
+  "tracking": {
+    "bytes": 418524833,
+    "full_local_sha_verified": true,
+    "full_measurement_semantics_verified": false,
+    "historical_local_sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49",
+    "index_latch_consumed": true,
+    "index_passes": 1,
+    "job_exit": 1,
+    "job_memory_limit_bytes": 2147483648,
+    "job_peak_memory_bytes": 773652480,
+    "job_timed_out": false,
+    "job_wall_seconds": 1.9616719000041485,
+    "manifest_sha256": null,
+    "opens": 1,
+    "parser_rejection_byte_offset": 482,
+    "reads": 6387
+  }
+}

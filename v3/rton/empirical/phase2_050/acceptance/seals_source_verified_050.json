@@ -1,0 +1,74 @@
+﻿{
+  "v3/rton/empirical/phase1_041/candidates/READY_041.json": {
+    "status": "PASS",
+    "marker_status": "READY",
+    "marker_sha256": "a43fd1732341fe8cdacb20e0a68d88e869a902f3dc791dfd7abf413463711010",
+    "files_checked": 9,
+    "mismatches": [],
+    "stable": true
+  },
+  "v3/rton/empirical/phase1_041/evaluation/READY_041.json": {
+    "status": "PASS",
+    "marker_status": "READY",
+    "marker_sha256": "fecb98369cbaa4d21e3676b58e68ecbc34857e9a638f55bb6c65f877bb34a72e",
+    "files_checked": 9,
+    "mismatches": [],
+    "stable": true
+  },
+  "v3/rton/empirical/phase1_041/runtime/READY_041.json": {
+    "status": "PASS",
+    "marker_status": "READY",
+    "marker_sha256": "20500fd0828d9ae79009129c8ed541d2c5158a9f17cb2660c2bb16d9731aa00d",
+    "files_checked": 32,
+    "mismatches": [],
+    "stable": true
+  },
+  "v3/rton/empirical/phase1_042/runtime/READY_042.json": {
+    "status": "PASS",
+    "marker_status": "PARTIAL",
+    "marker_sha256": "f553bfb5e14a6d891b05619ef47473f79ecce01761a9e312f278728fa8d1c907",
+    "files_checked": 227,
+    "mismatches": [],
+    "stable": true
+  },
+  "v3/rton/empirical/phase1_043/coverage/READY_043.json": {
+    "status": "PASS",
+    "marker_status": "READY",
+    "marker_sha256": "052d3dac80585724d348a97ab6b87fb3572935ba60466400c102fa2a0eb1a13b",
+    "files_checked": 376,
+    "mismatches": [],
+    "stable": true
+  },
+  "v3/rton/empirical/phase1_043/runtime/READY_043.json": {
+    "status": "PASS",
+    "marker_status": "PARTIAL",
+    "marker_sha256": "0fa04e80ab0bf2d559d093c26d5835070bfab5989cb68d5293d756f3d94dbabf",
+    "files_checked": 160,
+    "mismatches": [],
+    "stable": true
+  },
+  "v3/rton/empirical/phase1_043/acceptance/SHA256_MANIFEST_043.json": {
+    "status": "PASS",
+    "marker_status": null,
+    "marker_sha256": "9531da44f9905d00eaaf8b4d90a7627bc0904f5bf778bf796225e45d52a6f40f",
+    "files_checked": 142,
+    "mismatches": [],
+    "stable": true
+  },
+  "v3/rton/empirical/phase2_050/source/READY_050.json": {
+    "status": "PASS",
+    "marker_status": "BLOCKED",
+    "marker_sha256": "8273ef6edd698666b344a371ae6613e4c0975104deed72554a9cd20f0b52379d",
+    "files_checked": 11,
+    "mismatches": [],
+    "stable": true
+  },
+  "v3/rton/empirical/phase2_050/model/READY_050.json": {
+    "status": "BLOCKED",
+    "reason": "MISSING_MARKER"
+  },
+  "v3/rton/empirical/phase2_050/pilot/READY_050.json": {
+    "status": "BLOCKED",
+    "reason": "MISSING_MARKER"
+  }
+}

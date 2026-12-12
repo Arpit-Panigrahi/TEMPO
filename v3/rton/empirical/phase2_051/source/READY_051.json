@@ -1,0 +1,131 @@
+{
+  "api": {
+    "contract": "SOURCE_CONTRACT_051.md",
+    "index_loading": "load_index",
+    "index_methods": [
+      "rank_keys",
+      "read_prefix",
+      "read_posthoc"
+    ],
+    "index_verification": "verify_database",
+    "module": "v3.rton.empirical.phase2_051.source.index_051"
+  },
+  "blocked_reasons": [
+    "The one approved source pass failed at byte offset 332 before the tracking grammar could be verified.",
+    "Full local tracking SHA-256 and complete entity, clock and row verification unavailable.",
+    "R09 BL-2 publisher-checksum verification and independent D source and model approval outstanding."
+  ],
+  "coverage": {
+    "covered_lines": 472,
+    "executable_lines": 549,
+    "percent": 85.97449908925319,
+    "scope": [
+      "index_051.py",
+      "positions_051.py",
+      "launch_051.py"
+    ]
+  },
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "governance_sha256": "7818831d266be586ec1d390f08ab12a26b4a2b9c2fcede62027a09cc5c3e0027",
+  "index_allowlist_sha256": "c5e1555da7c04bee0cec4c7dc703717a595ed4b841bc26dcbc2655bfbbaa5b65",
+  "index_job": {
+    "exit": 1,
+    "job": {
+      "active_processes": 0,
+      "peak_job_memory_bytes": 770932736,
+      "peak_process_memory_bytes": 769695744,
+      "total_processes": 2,
+      "total_terminated_processes": 0
+    },
+    "timed_out": false,
+    "wall_seconds": 0.529338699998334,
+    "worker_pid": 25328
+  },
+  "index_manifest_sha256": null,
+  "index_scan": {
+    "events_read": 0,
+    "parser_offset": 332,
+    "reason": "UNEXPECTED_TRACKING_LAYOUT",
+    "source_bytes": 65536,
+    "source_opens": 1,
+    "status": "BLOCKED",
+    "stream_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822"
+  },
+  "match_id": "DFL-MAT-J03WMX",
+  "no_writes_after_marker": true,
+  "preopen_launch_failure": "INDEX_JOB_REQUIRED from ctypes handle type; zero source opens",
+  "publisher_checksum_verified": false,
+  "ready_scope": "Fixture-verified source code and one-shot real source failure evidence",
+  "real_data_certified": false,
+  "real_index_status": "BLOCKED_UNEXPECTED_TRACKING_LAYOUT",
+  "real_pilot_status": "BLOCKED",
+  "real_posthoc_reads": 0,
+  "real_prefix_reads": 0,
+  "real_rank_enumerations": 0,
+  "schema_version": "rton.empirical.source_ready.v051",
+  "sha256": {
+    "DELIVERY_SOURCE_051.md": "9d3e4ad2afa3ecfa941824126e402f0878fabc919f7dcdfeb334242b9aa467ae",
+    "SOURCE_CONTRACT_051.md": "fcbfaba06555b0576058c1b5844688223c81f7132e6b013483a6af7f3df55477",
+    "canary_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "canary_051.txt": "13e936f01abb30c7de8e697412f21dd9ebf183d85a96b289b0886b3d387d8845",
+    "direct_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "direct_051.txt": "0df40b6cbeac6864ba993ab2d559167d267b8c2748f7e321574e020fb3c0dfa7",
+    "final_trace_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "final_trace_051.txt": "dae1f7a8d53cc856aa44b72427cfac0bec38674c2777cb0eb097bea076b7d5c1",
+    "index_051.py": "9f355cdb58059d2962fd1e6025f9aba81199bcea887f2e12bf9b12d37728fe4b",
+    "integration_051.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "integration_051.txt": "e879e992705d0354067ea37c3403a3b9adeecb5c35a2de496c30cc3ab6d13856",
+    "launch_051.py": "226446a05bc559879051e84dfa85041b17a0c3254db91b5d464c5a0db558ca7f",
+    "measure_051.py": "dd98f6da278b556e4d8445816a73f106d70cd3685984dafc082f82e8adbbdd14",
+    "one_index_attempt_051/job.json": "0ead54c70d4bcc5253d6f7c68cddb4f514f30c2c876753013a869357112ead89",
+    "one_index_attempt_051/worker.stderr": "43e555df2424523b1a77f3178a1c227e4937cd142448b44fb2b086cd90097588",
+    "one_index_attempt_051/worker.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "one_source_pass_051.lock": "9888415fa6400e36fa2942d9ce55cb57cc5e9b56f59b369b740c1ea87e10d0e4",
+    "positions_051.py": "e0e09b970659fc0365d7ebd7e8e4eb90ed120da94a1640c5eb6de6190c4128bc",
+    "pre_index_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "pre_index_051.txt": "55346a8923fb698c9d68711d0b42eaadf359ef69b4ebc025bd38c1ccae17bb13",
+    "publish_direct_051.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "publish_direct_051.txt": "2975de2c0bbb8eb670fa762c70e66645e5159cc398c7fd343bcea5506eb028f6",
+    "publish_trace_051.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "publish_trace_051.txt": "fb79860f396436b712e2ad389d7e52bd6abbacedbb61aa20deb49e52ac4486b7",
+    "red_051.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "red_051.txt": "3211e105b9ad0e739d76cd4ea919cade1072c4ae24ce0c5d408dffb098376537",
+    "sealed_direct_051.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "sealed_direct_051.txt": "2262ce7e321965957e6c3fda18a9895c72f90d6fd4cfc67bd3333017548dedca",
+    "sealed_trace_051.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "sealed_trace_051.txt": "02dabdcf0f2ee1c39739bb1d8373cc6d76d4412f4f27372f58cfe554a91d54e1",
+    "startup_recovery_051/index/rows.sqlite": "3e96dc8e7bf3d24bf04e19046dfe84627fc962e35308cc135d4521c888bc0100",
+    "startup_recovery_051/job.json": "6aa3b17055bad10e515b9c26f00666fd0698259f5d92f99457a23a90aa8da690",
+    "startup_recovery_051/scan.json": "ca163b1ca761255f8fb7a1df9a6707d76a29cf822a25020189000fa9f2d9649c",
+    "startup_recovery_051/worker.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "startup_recovery_051/worker.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_index_051.py": "1d2acb0a605c1d3ff5bc70ab4c2e804aba0a8e8e8cdf3a9a59f77d59f1761deb",
+    "trace_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "trace_051.txt": "fff2305453d3a0199d20e5827d4d100ba86295d7773cba6dbccfd5ac197197ee",
+    "verified_direct_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "verified_direct_051.txt": "7e326554193ebb89f24c1deea70029bb506d85d4e41575cafdbc128f13ea1a91",
+    "verified_trace_051.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "verified_trace_051.txt": "3cf6a0e4c57f19f5e4ec0001a690c29ea4e149b5e70213a0d55a0a6e46d2bbbe"
+  },
+  "status": "BLOCKED",
+  "test_exits": {
+    "canary_051.exit": 0,
+    "direct_051.exit": 0,
+    "final_trace_051.exit": 0,
+    "integration_051.exit": 1,
+    "pre_index_051.exit": 0,
+    "publish_direct_051.exit": 2,
+    "publish_trace_051.exit": 2,
+    "red_051.exit": 2,
+    "sealed_direct_051.exit": 1,
+    "sealed_trace_051.exit": 1,
+    "trace_051.exit": 0,
+    "verified_direct_051.exit": 0,
+    "verified_trace_051.exit": 0
+  },
+  "tests_passed": {
+    "direct": 26,
+    "traced": 26
+  },
+  "tracking_sha256_verified": false
+}

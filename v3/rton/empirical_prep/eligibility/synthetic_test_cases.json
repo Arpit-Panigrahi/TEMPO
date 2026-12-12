@@ -1,0 +1,325 @@
+{
+  "schema_version": "rton.empirical_prep.synthetic_tests.v1",
+  "note": "Strictly synthetic metadata examples only. Zero real tracking frames, zero raw XML/CSV reads, zero actual match anchor selections.",
+  "cases": [
+    {
+      "case_id": "TC01_strict_confirmed_pass_synthetic_provider",
+      "description": "Synthetic fully documented provider with authoritative on_pitch, ground ball_z, ball_in_play=active, direction confirmed, and clean 0.28s kinematics prefix.",
+      "input_metadata": {
+        "match_id": "synth_confirmed_01",
+        "provider": "idsse",
+        "period": 1,
+        "nominal_step": 10,
+        "nominal_time_s": 50.0,
+        "anchor_source_frame_id": 1250,
+        "anchor_timestamp_s": 50.0,
+        "prefix_cutoff_timestamp_s": 50.0,
+        "pitch_status": "provider_documented",
+        "pitch_dimensions_m": [105.0, 68.0],
+        "attack_direction_status": "provider_documented",
+        "roster_membership_status": "provider_documented",
+        "visible_home_count": 11,
+        "visible_away_count": 11,
+        "actual_active_count_confirmed": true,
+        "prefix_identity_stable": true,
+        "substitution_or_overlap_flag": false,
+        "ball_xy_valid": true,
+        "ball_z_m": 0.08,
+        "ball_in_play_status": "active",
+        "prefix_complete": true,
+        "prefix_quality_ok": true,
+        "max_observed_speed_mps": 7.8,
+        "holder_distance_m": 0.45,
+        "holder_margin_to_second_m": 2.3
+      },
+      "expected_decision": {
+        "online_eligible": true,
+        "cohort_assignment": "strict_context_confirmed",
+        "conditional_tier": "none",
+        "reason_codes": [
+          "ELIGIBLE_STRICT_CONTEXT_CONFIRMED",
+          "HOLDER_PROXIMAL_PREFIX_EVIDENCE",
+          "HORIZON_NOT_EVALUATED_ONLINE"
+        ],
+        "selection_hash_input": "3504|synth_confirmed_01|1|1250"
+      }
+    },
+    {
+      "case_id": "TC02_idsse_like_strict_blocked_conditional_admitted",
+      "description": "IDSSE-like metadata: ball_z_m<=0.30, ball_in_play=active, pitch=provider_documented, clean prefix, but on_pitch=-1 (unknown) and attack_direction=unknown. Must NOT enter strict_context_confirmed; routes to assumption_conditional_context_unknown.",
+      "input_metadata": {
+        "match_id": "synth_idsse_like_01",
+        "provider": "idsse",
+        "period": 1,
+        "nominal_step": 20,
+        "nominal_time_s": 100.0,
+        "anchor_source_frame_id": 12500,
+        "anchor_timestamp_s": 100.0,
+        "prefix_cutoff_timestamp_s": 100.0,
+        "pitch_status": "provider_documented",
+        "pitch_dimensions_m": [105.0, 68.0],
+        "attack_direction_status": "unknown",
+        "roster_membership_status": "unknown",
+        "visible_home_count": 11,
+        "visible_away_count": 11,
+        "actual_active_count_confirmed": false,
+        "prefix_identity_stable": true,
+        "substitution_or_overlap_flag": false,
+        "ball_xy_valid": true,
+        "ball_z_m": 0.12,
+        "ball_in_play_status": "active",
+        "prefix_complete": true,
+        "prefix_quality_ok": true,
+        "max_observed_speed_mps": 8.4,
+        "holder_distance_m": 0.9,
+        "holder_margin_to_second_m": 1.6
+      },
+      "expected_decision": {
+        "online_eligible": true,
+        "cohort_assignment": "assumption_conditional_context_unknown",
+        "conditional_tier": "idsse_partial_context_grounded",
+        "reason_codes": [
+          "ELIGIBLE_ASSUMPTION_CONDITIONAL_IDSSE_PARTIAL",
+          "ROSTER_MEMBERSHIP_UNKNOWN",
+          "ATTACK_DIRECTION_UNKNOWN",
+          "HOLDER_PROXIMAL_PREFIX_EVIDENCE",
+          "HORIZON_NOT_EVALUATED_ONLINE"
+        ],
+        "selection_hash_input": "3504|synth_idsse_like_01|1|12500"
+      }
+    },
+    {
+      "case_id": "TC03_metrica_like_strict_blocked_conditional_admitted",
+      "description": "Metrica-like metadata: ball_xy valid, 11v11 observed stable across prefix, clean kinematics, but pitch=assumed, ball_z=unknown, ball_in_play=unknown, roster=unknown, direction=unknown.",
+      "input_metadata": {
+        "match_id": "synth_metrica_like_01",
+        "provider": "metrica",
+        "period": 2,
+        "nominal_step": 15,
+        "nominal_time_s": 2925.76,
+        "anchor_source_frame_id": 73144,
+        "anchor_timestamp_s": 2925.76,
+        "prefix_cutoff_timestamp_s": 2925.76,
+        "pitch_status": "assumed",
+        "pitch_dimensions_m": [105.0, 68.0],
+        "attack_direction_status": "unknown",
+        "roster_membership_status": "unknown",
+        "visible_home_count": 11,
+        "visible_away_count": 11,
+        "actual_active_count_confirmed": false,
+        "prefix_identity_stable": true,
+        "substitution_or_overlap_flag": false,
+        "ball_xy_valid": true,
+        "ball_z_m": null,
+        "ball_in_play_status": "unknown",
+        "prefix_complete": true,
+        "prefix_quality_ok": true,
+        "max_observed_speed_mps": 6.9,
+        "holder_distance_m": 0.65,
+        "holder_margin_to_second_m": 1.1
+      },
+      "expected_decision": {
+        "online_eligible": true,
+        "cohort_assignment": "assumption_conditional_context_unknown",
+        "conditional_tier": "metrica_full_context_assumed",
+        "reason_codes": [
+          "ELIGIBLE_ASSUMPTION_CONDITIONAL_METRICA_ASSUMED",
+          "ROSTER_MEMBERSHIP_UNKNOWN",
+          "ATTACK_DIRECTION_UNKNOWN",
+          "BALL_Z_UNKNOWN",
+          "BALL_IN_PLAY_UNKNOWN",
+          "HOLDER_PROXIMAL_PREFIX_EVIDENCE",
+          "HORIZON_NOT_EVALUATED_ONLINE"
+        ],
+        "selection_hash_input": "3504|synth_metrica_like_01|2|73144"
+      }
+    },
+    {
+      "case_id": "TC04_incomplete_roster_no_silent_drop",
+      "description": "11 home players and only 10 away players observed in prefix; must reject rather than silently dropping the missing opponent.",
+      "input_metadata": {
+        "match_id": "synth_idsse_like_01",
+        "provider": "idsse",
+        "period": 1,
+        "anchor_source_frame_id": 15000,
+        "visible_home_count": 11,
+        "visible_away_count": 10,
+        "prefix_identity_stable": false,
+        "ball_xy_valid": true,
+        "ball_z_m": 0.05,
+        "ball_in_play_status": "active",
+        "prefix_complete": false,
+        "prefix_quality_ok": false
+      },
+      "expected_decision": {
+        "online_eligible": false,
+        "cohort_assignment": "excluded_ineligible",
+        "conditional_tier": "none",
+        "reason_codes": [
+          "INCOMPLETE_ROSTER_NO_SILENT_DROP",
+          "PREFIX_MISSING_PLAYER_OBSERVATION"
+        ],
+        "selection_role": "excluded",
+        "silent_opponent_drop_occurred": false
+      }
+    },
+    {
+      "case_id": "TC05_23_players_overlap_substitution_ambiguity",
+      "description": "12 home + 11 away (23 observed players) in prefix, mirroring Metrica 23-player frames; active roster identity is ambiguous and must be excluded.",
+      "input_metadata": {
+        "match_id": "synth_metrica_like_01",
+        "provider": "metrica",
+        "period": 2,
+        "anchor_source_frame_id": 101200,
+        "visible_home_count": 12,
+        "visible_away_count": 11,
+        "roster_membership_status": "unknown",
+        "prefix_identity_stable": false,
+        "substitution_or_overlap_flag": true,
+        "ball_xy_valid": true,
+        "prefix_complete": true,
+        "prefix_quality_ok": true
+      },
+      "expected_decision": {
+        "online_eligible": false,
+        "cohort_assignment": "excluded_ineligible",
+        "reason_codes": [
+          "ROSTER_IDENTITY_UNSTABLE_OVERLAP",
+          "ROSTER_MEMBERSHIP_UNKNOWN"
+        ],
+        "selection_role": "excluded"
+      }
+    },
+    {
+      "case_id": "TC06_gross_speed_spike_rejection",
+      "description": "One defender exhibits a 37.273 m/s step inside the 0.28s trailing kinematics window; must fail closed without clipping or dropping that defender.",
+      "input_metadata": {
+        "match_id": "synth_idsse_like_01",
+        "provider": "idsse",
+        "period": 1,
+        "anchor_source_frame_id": 22000,
+        "visible_home_count": 11,
+        "visible_away_count": 11,
+        "prefix_identity_stable": true,
+        "ball_xy_valid": true,
+        "ball_z_m": 0.1,
+        "ball_in_play_status": "active",
+        "prefix_complete": true,
+        "prefix_quality_ok": false,
+        "gross_step_flagged": true,
+        "max_observed_speed_mps": 37.273
+      },
+      "expected_decision": {
+        "online_eligible": false,
+        "cohort_assignment": "excluded_ineligible",
+        "reason_codes": [
+          "KINEMATICS_GROSS_STEP_EXCEEDED"
+        ],
+        "selection_role": "excluded",
+        "silent_opponent_drop_occurred": false
+      }
+    },
+    {
+      "case_id": "TC07_future_cutoff_leakage_rejection",
+      "description": "BoundedWindowRequest specifies horizon_window_s=1.0 during caller_role=online_eligibility or returns a frame with timestamp_s > prefix_cutoff.max_timestamp_s. Must reject fail-closed.",
+      "input_window_violation": {
+        "caller_role": "online_eligibility",
+        "prefix_cutoff": {
+          "period": 1,
+          "max_source_frame_id": 5000,
+          "max_timestamp_s": 200.0,
+          "inclusive": true
+        },
+        "horizon_window_s": 1.0,
+        "include_events": true,
+        "observed_max_returned_timestamp_s": 200.4
+      },
+      "expected_decision": {
+        "window_status": "FUTURE_INPUT_DETECTED",
+        "online_eligible": false,
+        "cohort_assignment": "excluded_ineligible",
+        "reason_codes": [
+          "FUTURE_INPUT_DETECTED",
+          "EVENT_LEAKAGE_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "case_id": "TC08_online_eligible_horizon_truncated_reserve_audit",
+      "description": "Anchor is online-eligible at t = period_end - 0.80s, ranked deterministically by SHA256(3504|...) BEFORE any horizon inspection. Offline posthoc horizon check records 0.4s=True, 1.0s=False, 2.0s=False without retroactively altering online eligibility.",
+      "input_metadata": {
+        "match_id": "synth_idsse_like_01",
+        "provider": "idsse",
+        "period": 1,
+        "anchor_source_frame_id": 80687,
+        "anchor_timestamp_s": 2827.48,
+        "period_end_timestamp_s": 2828.28,
+        "ball_xy_valid": true,
+        "ball_z_m": 0.04,
+        "ball_in_play_status": "active",
+        "prefix_complete": true,
+        "prefix_quality_ok": true,
+        "visible_home_count": 11,
+        "visible_away_count": 11,
+        "prefix_identity_stable": true
+      },
+      "expected_decision": {
+        "online_eligible": true,
+        "cohort_assignment": "assumption_conditional_context_unknown",
+        "conditional_tier": "idsse_partial_context_grounded",
+        "horizon_check_stage": "offline_posthoc_checked",
+        "horizon_availability": {
+          "0.4s": { "available": true, "step_offset": 10, "period_truncated": false, "reason_code": "HORIZON_AVAILABLE" },
+          "1.0s": { "available": false, "step_offset": 25, "period_truncated": true, "reason_code": "HORIZON_PERIOD_TRUNCATED" },
+          "2.0s": { "available": false, "step_offset": 50, "period_truncated": true, "reason_code": "HORIZON_PERIOD_TRUNCATED" }
+        }
+      }
+    },
+    {
+      "case_id": "TC09_free_ball_vs_contested_holder_evidence",
+      "description": "Two subcases verifying no fabricated initial holder when ball is far from all players (free ball) or contested within ambiguity margin.",
+      "subcases": [
+        {
+          "subcase_id": "TC09a_free_ball",
+          "nearest_player_dist_m": 4.5,
+          "second_nearest_dist_m": 7.2,
+          "r_hold_max_m": 1.5,
+          "expected_holder_code": "HOLDER_NO_EVIDENCE_FREE_BALL",
+          "expected_candidate_player_id": null,
+          "expected_assumption_status": "no_holder_evidence"
+        },
+        {
+          "subcase_id": "TC09b_contested",
+          "nearest_player_dist_m": 0.6,
+          "second_nearest_dist_m": 0.7,
+          "r_hold_max_m": 1.5,
+          "delta_ambig_m": 0.5,
+          "expected_holder_code": "HOLDER_AMBIGUOUS_CONTESTED",
+          "expected_candidate_player_id": null,
+          "expected_assumption_status": "no_holder_evidence"
+        }
+      ]
+    },
+    {
+      "case_id": "TC10_airborne_and_inactive_ball_exclusion",
+      "description": "IDSSE anchor with ball_in_play=0 or ball_z_m > 0.30m must be excluded from ground-pass scenarios.",
+      "subcases": [
+        {
+          "subcase_id": "TC10a_inactive_ball",
+          "ball_in_play_status": "inactive",
+          "ball_z_m": 0.05,
+          "expected_online_eligible": false,
+          "expected_reason": "BALL_INACTIVE"
+        },
+        {
+          "subcase_id": "TC10b_airborne_ball",
+          "ball_in_play_status": "active",
+          "ball_z_m": 1.45,
+          "max_ground_ball_z_m": 0.3,
+          "expected_online_eligible": false,
+          "expected_reason": "BALL_AIRBORNE_ABOVE_MAX_Z"
+        }
+      ]
+    }
+  ]
+}

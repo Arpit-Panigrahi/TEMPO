@@ -1,0 +1,656 @@
+<!-- TEMPO - Pitch Canvas & Structure -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed":"#001c37","surface":"#10141a","error-container":"#93000a","on-secondary":"#003259","on-primary-fixed-variant":"#00513a","surface-variant":"#31353c","primary-container":"#16e0a6","on-error-container":"#ffdad6","surface-container-lowest":"#0a0e14","on-surface-variant":"#bacac0","on-secondary-fixed-variant":"#00497e","tertiary":"#ffd9dc","error":"#ffb4ab","surface-bright":"#353940","on-tertiary-fixed":"#400011","on-tertiary-container":"#a2113c","primary-fixed":"#4efec1","on-primary-container":"#005e43","surface-container-highest":"#31353c","on-background":"#dfe2eb","inverse-on-surface":"#2d3137","outline":"#84948b","on-tertiary-fixed-variant":"#910032","secondary-fixed-dim":"#a0caff","on-primary":"#003827","surface-dim":"#10141a","secondary-container":"#3694ec","surface-tint":"#18e1a7","primary-fixed-dim":"#18e1a7","on-surface":"#dfe2eb","on-secondary-container":"#002b4e","surface-container-low":"#181c22","outline-variant":"#3b4a42","primary":"#4dfdc1","background":"#10141a","inverse-surface":"#dfe2eb","tertiary-container":"#ffb1ba","on-error":"#690005","surface-container":"#1c2026","secondary-fixed":"#d2e4ff","on-tertiary":"#670021","surface-container-high":"#262a31","on-primary-fixed":"#002115","tertiary-fixed-dim":"#ffb2bb","tertiary-fixed":"#ffd9dc","inverse-primary":"#006c4e","secondary":"#a0caff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter-desktop":"12px","panel-padding":"12px","space-2xl":"32px","space-xxs":"2px","space-sm":"8px","space-xs":"4px","space-xl":"24px","space-lg":"16px","space-md":"12px","gutter-mobile":"8px"},"fontFamily":{"body-sm":["Manrope"],"body-md":["Manrope"],"label-code-lg":["JetBrains Mono"],"headline-lg":["Space Grotesk"],"body-lg":["Manrope"],"headline-md":["Space Grotesk"],"headline-xl":["Space Grotesk"],"label-code-sm":["JetBrains Mono"],"label-code-md":["JetBrains Mono"]},"fontSize":{"body-sm":["11px",{"lineHeight":"16px","fontWeight":"500"}],"body-md":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-code-lg":["13px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-lg":["15px",{"lineHeight":"22px","fontWeight":"400"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-code-sm":["9px",{"lineHeight":"12px","letterSpacing":"0.06em","fontWeight":"600"}],"label-code-md":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-50 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex items-center gap-space-md"><img alt="Brand logo. - Primary color: #16e0a6
+- Font: spaceGrotesk
+- Mode: dark
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WRItxX77liWvxRpTPoHFa4eq2FY0vD4_w9K-KNTd34VFc_aI37Q5YbSXC-JzXtczTCKgMPVv0iOxQE_GI-yHIXlmJR6_OBryy6igHJ78Vi5P-YPweFWX2Lv5QfgFu3sHHfje7a-_1jPRnkRPpNQfrENC4Qdx5etGtWQdQO7udfCWttmVHQnAv1CgyjIc9v7cLDBytNVMYDeMWitNgtbwJzT_7pGnFVUOeup_VbOTe3nPFSQhS-Ess-w3o"/><div class="flex items-center gap-space-sm"><span class="font-headline-md text-headline-md tracking-wider text-on-surface font-bold uppercase">TEMPO</span><span class="px-space-xs py-space-xxs rounded bg-surface-container-high text-on-surface-variant font-label-code-sm text-label-code-sm tracking-widest border border-outline-variant/40 uppercase">PRO MATCH INTEL</span></div></div><div class="hidden md:flex items-center gap-space-sm px-space-md py-space-xs rounded bg-surface-container text-on-surface-variant"><span class="material-symbols-outlined text-primary text-[16px]">sports_soccer</span><span class="font-label-code-md text-label-code-md tracking-wide text-on-surface">Premier League · Matchday 23</span><span class="text-outline-variant">|</span><span class="font-headline-md text-body-md font-semibold text-primary">Arsenal 1–0 Liverpool</span></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container-low border border-outline-variant/30"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-code-md text-label-code-md text-on-surface tracking-wide">59:55 Telemetry Invariant</span></div><button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container text-on-surface font-label-code-md text-label-code-md hover:bg-surface-container-high hover:text-primary transition-colors border border-outline-variant/40"><span class="material-symbols-outlined text-[16px]">download</span><span>Export Report</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest z-40 flex flex-col justify-between p-space-md border-r border-outline-variant/20 overflow-y-auto"><div class="space-y-space-xl"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-widest">MATCH ANALYSIS</div><nav class="flex flex-col gap-space-xxs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="domino-moments" href="#"><span class="material-symbols-outlined text-[18px]">flare</span><span>Domino Moments</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="pitch-canvas-structure" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Pitch Canvas &amp; Structure</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="team-rest-defence" href="#"><span class="material-symbols-outlined text-[18px]">shield</span><span>Team Rest-Defence</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="counterfactual-sims" href="#"><span class="material-symbols-outlined text-[18px]">alt_route</span><span>Counterfactual Sims</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-widest">OPERATIONAL HUB</div><nav class="flex flex-col gap-space-xxs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="matches" href="#"><span class="material-symbols-outlined text-[18px]">sports</span><span>Matches</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="teams-squads" href="#"><span class="material-symbols-outlined text-[18px]">groups</span><span>Teams &amp; Squads</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="players-telemetry" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span>Players &amp; Telemetry</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="post-match-dossier" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span>Post-Match Dossier</span></a></nav></div></div><div class="space-y-space-sm pt-space-md border-t border-outline-variant/20"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="search-match-catalog" href="#"><span class="material-symbols-outlined text-[18px]">search</span><span>Search match catalog</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-primary hover:bg-surface-container hover:text-primary-fixed transition-all font-body-md text-body-md" data-path="ask-tempo-tactical-ai" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span><span>Ask TEMPO Tactical AI</span></a><div class="px-space-sm py-space-xs rounded bg-surface-container-low border border-outline-variant/30 flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span class="font-label-code-sm text-label-code-sm text-on-surface-variant tracking-wider uppercase">Sync Engine</span></div><span class="font-label-code-sm text-label-code-sm text-primary font-bold">99.8% CALIBRATED</span></div></div></aside><div class="pl-64"><main class="relative pt-16 bg-surface min-h-screen w-full px-space-lg"><div class="flex flex-col w-full pb-space-2xl space-y-space-md text-on-surface select-none">
+<!-- Dynamic Ambient Backdrop Glow -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-48 right-12 w-80 h-80 bg-secondary/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- 1. Editorial Context Header -->
+<header class="bg-surface-container-low/95 backdrop-blur-md rounded-lg p-space-md shadow-md flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div class="space-y-space-xs max-w-4xl">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-flex items-center gap-space-xxs px-space-xs py-0.5 rounded bg-surface-container-highest text-primary font-label-code-sm text-label-code-sm font-semibold tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            59:55 TELEMETRY
+          </span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase tracking-wider">
+            In-Possession Structure · Arsenal 3-2-5 vs Liverpool 4-4-2 Mid-Block
+          </span>
+<span class="px-space-xs py-0.5 rounded bg-primary-container/20 text-primary font-label-code-sm text-label-code-sm">
+            CONFIDENCE 96.4%
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+          Asymmetric 3-2-5 structure pinning Liverpool backline.
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-3xl">
+          Ben White tucked inside as third centre-back while Zinchenko stepped into the central pivot alongside Rice, creating numerical superiority against Liverpool's two-man pressing front.
+        </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex items-center gap-space-xs self-start shrink-0 pt-space-xs">
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-code-md text-label-code-md transition-colors shadow-sm active:scale-95" id="btn-analyse-lines">
+<span class="material-symbols-outlined text-[16px] text-primary">ssid_chart</span>
+<span>Analyse lines</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-code-md text-label-code-md transition-colors shadow-sm active:scale-95" id="btn-passing-networks">
+<span class="material-symbols-outlined text-[16px] text-secondary">hub</span>
+<span>Passing networks</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-primary-container text-on-primary-container font-label-code-md text-label-code-md font-bold transition-all shadow-sm hover:brightness-110 active:scale-95" id="btn-export-shape">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export shape</span>
+</button>
+</div>
+</header>
+</div>
+<!-- Workbench Grid: Pitch (65%) & Inspector Drawer (35%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md w-full items-start">
+<!-- 2. Central Pitch Canvas Section (Col 8 / ~67%) -->
+<div class="lg:col-span-8 flex flex-col space-y-space-xs">
+<!-- Toolbar Strip -->
+<div class="bg-surface-container-low rounded-t-lg p-space-xs flex items-center justify-between gap-space-xs flex-wrap shadow-sm">
+<!-- Layer Toggles -->
+<div class="flex items-center gap-1 overflow-x-auto py-0.5" id="layer-toggles">
+<button class="layer-toggle-btn active-layer px-2.5 py-1 rounded text-label-code-sm font-label-code-sm bg-surface-container-highest text-primary flex items-center gap-1 transition-all" data-layer="hull">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            Compactness Hull
+          </button>
+<button class="layer-toggle-btn px-2.5 py-1 rounded text-label-code-sm font-label-code-sm bg-surface-container-low hover:bg-surface-container text-on-surface-variant flex items-center gap-1 transition-all" data-layer="lines">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Structural Polygons
+          </button>
+<button class="layer-toggle-btn px-2.5 py-1 rounded text-label-code-sm font-label-code-sm bg-surface-container-low hover:bg-surface-container text-on-surface-variant flex items-center gap-1 transition-all" data-layer="vectors">
+<span>Passing Vectors</span>
+</button>
+<button class="layer-toggle-btn px-2.5 py-1 rounded text-label-code-sm font-label-code-sm bg-surface-container-low hover:bg-surface-container text-on-surface-variant flex items-center gap-1 transition-all" data-layer="zone14">
+<span>Zone 14 Saturation</span>
+</button>
+<button class="layer-toggle-btn px-2.5 py-1 rounded text-label-code-sm font-label-code-sm bg-surface-container-low hover:bg-surface-container text-on-surface-variant flex items-center gap-1 transition-all" data-layer="interline">
+<span>Inter-line Distances</span>
+</button>
+</div>
+<!-- Camera Angle Switcher -->
+<div class="flex items-center bg-surface-container rounded p-0.5 shrink-0" id="camera-switcher">
+<button class="cam-btn px-2 py-0.5 rounded text-label-code-sm font-label-code-sm bg-primary text-on-primary font-bold">2D Tactical</button>
+<button class="cam-btn px-2 py-0.5 rounded text-label-code-sm font-label-code-sm text-on-surface-variant hover:text-on-surface">3D Coach</button>
+<button class="cam-btn px-2 py-0.5 rounded text-label-code-sm font-label-code-sm text-on-surface-variant hover:text-on-surface">Broadcast</button>
+</div>
+</div>
+<!-- Tactical Pitch Viewport -->
+<div class="relative w-full bg-surface-container-lowest rounded-b-lg overflow-hidden shadow-xl aspect-[105/68] max-h-[640px] flex items-center justify-center group" id="pitch-container">
+<!-- Pitch Markings SVG -->
+<svg class="w-full h-full object-contain pointer-events-none select-none" viewbox="0 0 1050 680" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="680" id="pitch-mow" patternunits="userSpaceOnUse" width="100">
+<rect fill="#0c1015" height="680" width="50"></rect>
+<rect fill="#0e1319" height="680" width="50" x="50"></rect>
+</pattern>
+<lineargradient id="overload-grad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#16e0a6" stop-opacity="0.18"></stop>
+<stop offset="100%" stop-color="#3694ec" stop-opacity="0.04"></stop>
+</lineargradient>
+<lineargradient id="restspace-grad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffb4ab" stop-opacity="0.16"></stop>
+<stop offset="100%" stop-color="#ffb4ab" stop-opacity="0.02"></stop>
+</lineargradient>
+<filter height="140%" id="glow-primary" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="3"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+</defs>
+<!-- Lawn Turf Base -->
+<rect fill="url(#pitch-mow)" height="680" width="1050"></rect>
+<!-- Tactical Pitch Bounds (105m x 68m scaled: 1m = 9.42px approx with margins: (45, 30) to (1005, 650)) -->
+<!-- Outer boundary -->
+<rect fill="none" height="620" stroke="#262e3b" stroke-dasharray="none" stroke-width="1.8" width="960" x="45" y="30"></rect>
+<!-- Halfway Line -->
+<line stroke="#262e3b" stroke-width="1.6" x1="525" x2="525" y1="30" y2="650"></line>
+<circle cx="525" cy="340" fill="none" r="85" stroke="#262e3b" stroke-width="1.6"></circle>
+<circle cx="525" cy="340" fill="#262e3b" r="3.5"></circle>
+<!-- Left Penalty Area (Arsenal Defensive End) -->
+<rect fill="none" height="348" stroke="#262e3b" stroke-width="1.6" width="158" x="45" y="166"></rect>
+<rect fill="none" height="192" stroke="#262e3b" stroke-width="1.4" width="53" x="45" y="244"></rect>
+<circle cx="150" cy="340" fill="#262e3b" r="2.5"></circle>
+<path d="M 203 285 A 85 85 0 0 1 203 395" fill="none" stroke="#262e3b" stroke-width="1.4"></path>
+<!-- Right Penalty Area (Liverpool Defensive End) -->
+<rect fill="none" height="348" stroke="#262e3b" stroke-width="1.6" width="158" x="847" y="166"></rect>
+<rect fill="none" height="192" stroke="#262e3b" stroke-width="1.4" width="53" x="952" y="244"></rect>
+<circle cx="900" cy="340" fill="#262e3b" r="2.5"></circle>
+<path d="M 847 285 A 85 85 0 0 0 847 395" fill="none" stroke="#262e3b" stroke-width="1.4"></path>
+<!-- Subtle 18-Zone Spatial Grid overlay (faint tactical guidance) -->
+<g stroke="#1a222c" stroke-dasharray="3,3" stroke-width="0.8">
+<line x1="203" x2="203" y1="30" y2="650"></line>
+<line x1="364" x2="364" y1="30" y2="650"></line>
+<line x1="686" x2="686" y1="30" y2="650"></line>
+<line x1="847" x2="847" y1="30" y2="650"></line>
+<!-- Horizontal corridor lines: flanks vs inside channels vs central -->
+<line x1="45" x2="1005" y1="154" y2="154"></line>
+<line x1="45" x2="1005" y1="278" y2="278"></line>
+<line x1="45" x2="1005" y1="402" y2="402"></line>
+<line x1="45" x2="1005" y1="526" y2="526"></line>
+</g>
+<!-- LAYER: Zone 14 Saturation Highlight (Liverpool D-Arc area) -->
+<g id="layer-elem-zone14" opacity="0.65">
+<rect fill="#3694ec" fill-opacity="0.08" height="124" rx="2" width="161" x="686" y="278"></rect>
+<text fill="#3694ec" font-family="JetBrains Mono" font-size="11" font-weight="600" opacity="0.8" text-anchor="middle" x="766" y="344">ZONE 14 (34% OCCUPANCY)</text>
+</g>
+<!-- Tactical Region Highlights: Overload & Rest-space -->
+<g id="tactical-regions">
+<!-- Left Half-Space Overload Zone (Zinchenko + Havertz + Martinelli anchor) -->
+<path d="M 520 120 L 780 140 L 750 300 L 480 260 Z" fill="url(#overload-grad)"></path>
+<!-- Vulnerability Pocket: Space behind Zinchenko -->
+<path d="M 330 180 L 470 190 L 450 320 L 310 300 Z" fill="url(#restspace-grad)"></path>
+</g>
+<!-- Inter-line Spacing Vectors & Dimensions -->
+<g id="layer-elem-interline">
+<!-- Def to Mid Line Dimension Indicator -->
+<line stroke="#4efec1" stroke-dasharray="4,2" stroke-width="1.5" x1="390" x2="540" y1="340" y2="340"></line>
+<circle cx="390" cy="340" fill="#4efec1" r="2.5"></circle>
+<circle cx="540" cy="340" fill="#4efec1" r="2.5"></circle>
+<rect fill="#0a0e14" height="20" rx="3" width="70" x="430" y="325"></rect>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="10" font-weight="600" text-anchor="middle" x="465" y="339">21.4m GAP</text>
+</g>
+<!-- Convex Hull / Compactness Polygon Layer -->
+<g id="layer-elem-hull">
+<polygon fill="#16e0a6" fill-opacity="0.06" points="320,490 310,340 330,190 530,220 780,100 810,340 760,570 560,450" stroke="#16e0a6" stroke-dasharray="4,3" stroke-width="1.8"></polygon>
+</g>
+<!-- Passing Network Active Vectors -->
+<g id="layer-elem-vectors" stroke-linecap="round">
+<!-- Saliba to White -->
+<line stroke="#a0caff" stroke-opacity="0.4" stroke-width="2.5" x1="310" x2="330" y1="340" y2="190"></line>
+<!-- Saliba to Gabriel -->
+<line stroke="#a0caff" stroke-opacity="0.5" stroke-width="3" x1="310" x2="320" y1="340" y2="490"></line>
+<!-- Saliba to Rice -->
+<line stroke="#4efec1" stroke-dasharray="6,4" stroke-opacity="0.75" stroke-width="3.5" x1="310" x2="560" y1="340" y2="450"></line>
+<!-- Rice to Zinchenko -->
+<line stroke="#4efec1" stroke-opacity="0.8" stroke-width="3" x1="560" x2="530" y1="450" y2="220"></line>
+<!-- Zinchenko to Havertz (progressive) -->
+<line stroke="#4efec1" stroke-opacity="0.9" stroke-width="4" x1="530" x2="690" y1="220" y2="230"></line>
+<!-- Havertz to Martinelli (flank release) -->
+<line stroke="#3694ec" stroke-opacity="0.6" stroke-width="2.2" x1="690" x2="780" y1="230" y2="100"></line>
+<!-- Odegaard to Saka -->
+<line stroke="#a0caff" stroke-opacity="0.5" stroke-width="2" x1="710" x2="760" y1="460" y2="570"></line>
+</g>
+<!-- Structural Triangles (Polygons) -->
+<g id="layer-elem-lines" opacity="0.7">
+<!-- Back 3 triangle -->
+<polygon fill="none" points="310,340 330,190 530,220" stroke="#2d3748" stroke-width="1"></polygon>
+<!-- Midfield link -->
+<polygon fill="none" points="530,220 560,450 710,460" stroke="#2d3748" stroke-width="1"></polygon>
+<polygon fill="none" points="530,220 690,230 810,340" stroke="#2d3748" stroke-width="1"></polygon>
+</g>
+<!-- Liverpool 4-4-2 Mid-Block Shape (Opponents in Crimson Red/Tertiary) -->
+<g id="liverpool-players">
+<!-- Front 2 (Pressing triggers) -->
+<!-- Nunez -->
+<circle cx="480" cy="290" fill="#2d0a10" r="9" stroke="#ffb4ab" stroke-width="1.5"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="480" y="293">9</text>
+<!-- Diaz / Jota -->
+<circle cx="490" cy="410" fill="#2d0a10" r="9" stroke="#ffb4ab" stroke-width="1.5"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="490" y="413">20</text>
+<!-- Midfield 4 Line -->
+<!-- Mac Allister -->
+<circle cx="620" cy="300" fill="#2d0a10" r="9" stroke="#ffb4ab" stroke-width="1.5"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="620" y="303">10</text>
+<!-- Jones / Endo -->
+<circle cx="630" cy="400" fill="#2d0a10" r="9" stroke="#ffb4ab" stroke-width="1.5"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="630" y="403">17</text>
+<!-- Diaz (LM) -->
+<circle cx="640" cy="180" fill="#2d0a10" r="9" stroke="#ffb4ab" stroke-width="1.5"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="640" y="183">7</text>
+<!-- Szoboszlai / Elliott (RM) -->
+<circle cx="645" cy="510" fill="#2d0a10" r="9" stroke="#ffb4ab" stroke-width="1.5"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="645" y="513">19</text>
+<!-- Defensive 4 Line -->
+<!-- Robertson / Gomez (LB) -->
+<circle cx="770" cy="160" fill="#2d0a10" r="9" stroke="#ffb4ab" stroke-width="1.5"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="770" y="163">2</text>
+<!-- Van Dijk (LCB) -->
+<circle cx="785" cy="290" fill="#400011" r="10" stroke="#ffb4ab" stroke-width="2"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="785" y="293">4</text>
+<!-- Konate (RCB) -->
+<circle cx="790" cy="390" fill="#400011" r="10" stroke="#ffb4ab" stroke-width="2"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="790" y="393">5</text>
+<!-- Alexander-Arnold / Bradley (RB) -->
+<circle cx="780" cy="520" fill="#2d0a10" r="9" stroke="#ffb4ab" stroke-width="1.5"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="780" y="523">66</text>
+<!-- Alisson GK -->
+<circle cx="975" cy="340" fill="#2d0a10" r="10" stroke="#ffb4ab" stroke-width="1.5"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="975" y="343">1</text>
+</g>
+<!-- ARSENAL IN-POSSESSION 3-2-5 PLAYERS -->
+<g class="cursor-pointer" id="arsenal-players">
+<!-- GK: David Raya (Deep builder) -->
+<g class="player-node" data-num="22" data-player="Raya">
+<circle cx="95" cy="340" fill="#003827" r="11" stroke="#16e0a6" stroke-width="1.5"></circle>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="95" y="344">22</text>
+<text fill="#bacac0" font-family="Manrope" font-size="9" text-anchor="middle" x="95" y="362">Raya</text>
+</g>
+<!-- Back 3: Saliba (Central), Gabriel (LCB), White (RCB tucked in) -->
+<!-- Saliba -->
+<g class="player-node" data-num="2" data-player="Saliba">
+<circle cx="310" cy="340" fill="#003827" filter="url(#glow-primary)" r="12" stroke="#16e0a6" stroke-width="2"></circle>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="310" y="344">2</text>
+<text fill="#ffffff" font-family="Manrope" font-size="10" font-weight="600" text-anchor="middle" x="310" y="364">Saliba</text>
+</g>
+<!-- Gabriel -->
+<g class="player-node" data-num="6" data-player="Gabriel">
+<circle cx="320" cy="490" fill="#003827" r="12" stroke="#16e0a6" stroke-width="2"></circle>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="320" y="494">6</text>
+<text fill="#ffffff" font-family="Manrope" font-size="10" font-weight="600" text-anchor="middle" x="320" y="514">Gabriel</text>
+</g>
+<!-- White (Tucked inside RCB) -->
+<g class="player-node" data-num="4" data-player="White">
+<circle cx="330" cy="190" fill="#003827" r="12" stroke="#16e0a6" stroke-width="2"></circle>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="330" y="194">4</text>
+<text fill="#ffffff" font-family="Manrope" font-size="10" font-weight="600" text-anchor="middle" x="330" y="214">White</text>
+</g>
+<!-- 2 Central Pivots: Zinchenko (Inverted) & Declan Rice -->
+<!-- Zinchenko (Left Pivot) -->
+<g class="player-node" data-num="35" data-player="Zinchenko">
+<circle cx="530" cy="220" fill="#003827" r="12" stroke="#16e0a6" stroke-width="2.5"></circle>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="530" y="224">35</text>
+<text fill="#4efec1" font-family="Manrope" font-size="10" font-weight="700" text-anchor="middle" x="530" y="244">Zinchenko</text>
+</g>
+<!-- Rice (Right Pivot) -->
+<g class="player-node" data-num="41" data-player="Rice">
+<circle cx="560" cy="450" fill="#003827" r="12" stroke="#16e0a6" stroke-width="2.5"></circle>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="560" y="454">41</text>
+<text fill="#4efec1" font-family="Manrope" font-size="10" font-weight="700" text-anchor="middle" x="560" y="474">Rice</text>
+</g>
+<!-- Front 5 Attacking Line -->
+<!-- Martinelli (Left Touchline Pin) -->
+<g class="player-node" data-num="11" data-player="Martinelli">
+<circle cx="780" cy="100" fill="#003827" r="12" stroke="#16e0a6" stroke-width="2"></circle>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="780" y="104">11</text>
+<text fill="#ffffff" font-family="Manrope" font-size="10" font-weight="600" text-anchor="middle" x="780" y="124">Martinelli</text>
+</g>
+<!-- Havertz (Left Half-Space Overload) -->
+<g class="player-node" data-num="29" data-player="Havertz">
+<circle cx="690" cy="230" fill="#00513a" filter="url(#glow-primary)" r="12" stroke="#4efec1" stroke-width="2"></circle>
+<text fill="#ffffff" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="690" y="234">29</text>
+<text fill="#ffffff" font-family="Manrope" font-size="10" font-weight="600" text-anchor="middle" x="690" y="254">Havertz</text>
+</g>
+<!-- Jesus (Central Striker Pinning CBs) -->
+<g class="player-node" data-num="9" data-player="Jesus">
+<circle cx="810" cy="340" fill="#003827" r="12" stroke="#16e0a6" stroke-width="2"></circle>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="810" y="344">9</text>
+<text fill="#ffffff" font-family="Manrope" font-size="10" font-weight="600" text-anchor="middle" x="810" y="364">Jesus</text>
+</g>
+<!-- Odegaard (Right Half-Space Operator) -->
+<g class="player-node" data-num="8" data-player="Odegaard">
+<circle cx="710" cy="460" fill="#00513a" r="12" stroke="#4efec1" stroke-width="2"></circle>
+<text fill="#ffffff" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="710" y="464">8</text>
+<text fill="#ffffff" font-family="Manrope" font-size="10" font-weight="600" text-anchor="middle" x="710" y="484">Ødegaard</text>
+</g>
+<!-- Saka (Right Touchline Pin) -->
+<g class="player-node" data-num="7" data-player="Saka">
+<circle cx="760" cy="570" fill="#003827" r="12" stroke="#16e0a6" stroke-width="2"></circle>
+<text fill="#4efec1" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="760" y="574">7</text>
+<text fill="#ffffff" font-family="Manrope" font-size="10" font-weight="600" text-anchor="middle" x="760" y="594">Saka</text>
+</g>
+</g>
+<!-- Floating Annotation Tags Directly on Pitch Canvas -->
+<!-- Left half space overload -->
+<g transform="translate(580, 140)">
+<rect fill="#10141a" height="26" rx="3" stroke="#16e0a6" stroke-width="1" width="180" x="0" y="0"></rect>
+<circle cx="10" cy="13" fill="#16e0a6" r="3"></circle>
+<text fill="#dfe2eb" font-family="Space Grotesk" font-size="10" font-weight="600" x="20" y="17">Left half-space overload +1</text>
+</g>
+<!-- Vulnerability Tag -->
+<g transform="translate(310, 130)">
+<rect fill="#1c2026" height="26" rx="3" stroke="#ffb4ab" stroke-width="1" width="185" x="0" y="0"></rect>
+<circle cx="10" cy="13" fill="#ffb4ab" r="3"></circle>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="9" font-weight="500" x="20" y="17">Vulnerability: Space behind Zinchenko</text>
+</g>
+</svg>
+<!-- On-Pitch Quick Controls Floating Overlay -->
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur-md rounded px-space-xs py-1 flex items-center gap-space-xs text-label-code-sm font-label-code-sm border border-outline-variant/30 text-on-surface-variant">
+<span class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">straighten</span> 38.2m Backline Spread
+          </span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface">Press Resistance: 94/100</span>
+</div>
+<div class="absolute top-3 right-3 flex items-center gap-1">
+<button class="p-1 rounded bg-surface-container-high/80 hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" id="reset-view" title="Reset Camera">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high/80 hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" id="fullscreen-view" title="Fullscreen Pitch">
+<span class="material-symbols-outlined text-[16px]">fullscreen</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 3. Right-hand Analytical Inspection Drawer (Col 4 / ~33%) -->
+<aside class="lg:col-span-4 flex flex-col space-y-space-md">
+<!-- Section 1: Geometric Invariants Card -->
+<div class="bg-surface-container-low rounded-lg overflow-hidden shadow-md">
+<div class="bg-surface-container-high/50 px-space-md py-2 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">shape_line</span>
+<h2 class="font-headline-md text-body-md font-bold uppercase tracking-wider text-on-surface">Geometric Invariants</h2>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-primary bg-primary/10 px-1.5 py-0.5 rounded font-bold">NORMALIZED</span>
+</div>
+<div class="p-space-md space-y-space-md">
+<!-- Effective Playing Area KPI Block -->
+<div class="bg-surface-container rounded-md p-space-sm space-y-space-xxs">
+<div class="flex items-center justify-between">
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant uppercase">Effective Playing Area (EPA)</span>
+<span class="font-label-code-md text-label-code-md font-bold text-primary">OPTIMAL</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-lg font-bold text-on-surface tracking-tight">1,280</span>
+<span class="font-label-code-md text-label-code-md text-on-surface-variant">m²</span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant ml-auto">Target: 1,150–1,300 m²</span>
+</div>
+<!-- Range Visualization Spark-line -->
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden flex relative">
+<div class="w-[20%] bg-surface-container-highest"></div>
+<div class="w-[60%] bg-primary/25 relative flex items-center">
+<div class="absolute left-[78%] w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></div>
+</div>
+<div class="w-[20%] bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Dimensional Metrics Grid -->
+<div class="grid grid-cols-3 gap-space-xs">
+<div class="bg-surface-container rounded p-space-xs text-center">
+<div class="font-label-code-sm text-label-code-sm text-on-surface-variant">Width</div>
+<div class="font-headline-md text-body-lg font-bold text-on-surface">54.6<span class="text-body-sm font-normal text-on-surface-variant">m</span></div>
+<div class="font-label-code-sm text-[9px] text-primary">Touchline pinned</div>
+</div>
+<div class="bg-surface-container rounded p-space-xs text-center">
+<div class="font-label-code-sm text-label-code-sm text-on-surface-variant">Depth</div>
+<div class="font-headline-md text-body-lg font-bold text-on-surface">26.2<span class="text-body-sm font-normal text-on-surface-variant">m</span></div>
+<div class="font-label-code-sm text-[9px] text-secondary">Vertical stretch</div>
+</div>
+<div class="bg-surface-container rounded p-space-xs text-center">
+<div class="font-label-code-sm text-label-code-sm text-on-surface-variant">Compactness</div>
+<div class="font-headline-md text-body-lg font-bold text-on-surface">0.48</div>
+<div class="font-label-code-sm text-[9px] text-primary">Stable ratio</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Line Synchrony & Spacing Card -->
+<div class="bg-surface-container-low rounded-lg overflow-hidden shadow-md">
+<div class="bg-surface-container-high/50 px-space-md py-2 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">compress</span>
+<h2 class="font-headline-md text-body-md font-bold uppercase tracking-wider text-on-surface">Line Synchrony &amp; Spacing</h2>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant">SYNC: 98.2%</span>
+</div>
+<div class="p-space-md space-y-space-sm">
+<!-- Backline variance bar -->
+<div class="space-y-space-xxs">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Backline Horizontal Variance</span>
+<span class="font-label-code-sm text-label-code-sm font-bold text-primary">1.2m · HIGH COHESION</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 88%;"></div>
+</div>
+<div class="flex justify-between font-label-code-sm text-[9px] text-on-surface-variant">
+<span>0.0m (Rigid)</span>
+<span>Tolerance limit: 3.5m</span>
+</div>
+</div>
+<!-- Pivot isolation rating -->
+<div class="bg-surface-container rounded p-space-sm flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="font-body-md text-body-md font-semibold text-on-surface">Pivot Isolation Index</div>
+<div class="font-label-code-sm text-label-code-sm text-on-surface-variant">Zinchenko / Rice cluster</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-code-md text-label-code-md font-bold text-primary">SAFE</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant">2 escape vectors</span>
+</div>
+</div>
+<!-- Passing channel gauge -->
+<div class="bg-surface-container rounded p-space-sm flex items-center gap-space-md">
+<!-- Inline Mini Ring SVG -->
+<svg class="w-10 h-10 shrink-0 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="82, 100" stroke-width="3.5"></path>
+</svg>
+<div class="space-y-0.5">
+<div class="font-body-md text-body-md font-semibold text-on-surface">Progression Probability</div>
+<div class="font-label-code-sm text-label-code-sm text-on-surface-variant">82% into Liverpool Half-Space</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Rest-Defence Readiness Index Card -->
+<div class="bg-surface-container-low rounded-lg overflow-hidden shadow-md">
+<div class="bg-surface-container-high/50 px-space-md py-2 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">shield</span>
+<h2 class="font-headline-md text-body-md font-bold uppercase tracking-wider text-on-surface">Rest-Defence Readiness</h2>
+</div>
+<span class="font-label-code-sm text-label-code-sm px-1.5 py-0.5 rounded bg-surface-container text-primary font-bold">3+2 FOUNDATION</span>
+</div>
+<div class="p-space-md space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="font-headline-md text-headline-md font-bold text-primary">88%</div>
+<div class="font-label-code-sm text-label-code-sm text-on-surface-variant">Direct Counter Protection</div>
+</div>
+<!-- Pill Score Tier -->
+<div class="text-right">
+<span class="px-space-sm py-1 rounded bg-primary-container text-on-primary-container font-label-code-sm text-label-code-sm font-bold tracking-wider">
+                TIER-1 STABILITY
+              </span>
+</div>
+</div>
+<!-- Responder Profile Pill -->
+<div class="bg-surface-container rounded-md p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-label-code-md font-bold">
+                41
+              </div>
+<div>
+<div class="font-body-md text-body-md font-bold text-on-surface">Declan Rice</div>
+<div class="font-label-code-sm text-label-code-sm text-on-surface-variant">Nearest Pressure Responder</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-code-md text-label-code-md font-bold text-on-surface">1.4s</div>
+<div class="font-label-code-sm text-[9px] text-on-surface-variant">Response Radius</div>
+</div>
+</div>
+<!-- Secondary Cover Pill -->
+<div class="bg-surface-container/60 rounded-md p-space-sm flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">lock</span>
+<span>Secondary Cover: Gabriel Magalhães</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-primary">2.1s closing gap</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- 4. Synchronized Match Scrubber (Bottom Navigation Hub) -->
+<footer class="bg-surface-container-low rounded-lg p-space-md shadow-lg flex flex-col space-y-space-sm mt-space-md">
+<!-- Scrubber Upper Metadata Bar -->
+<div class="flex items-center justify-between gap-space-md flex-wrap">
+<div class="flex items-center gap-space-md">
+<!-- Transport Buttons -->
+<div class="flex items-center gap-1 bg-surface-container rounded p-0.5">
+<button class="p-1 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" id="scrub-step-back" title="Previous Keyframe">
+<span class="material-symbols-outlined text-[18px]">skip_previous</span>
+</button>
+<button class="px-2 py-1 rounded bg-primary text-on-primary hover:bg-primary-fixed transition-colors flex items-center justify-center" id="scrub-play-toggle" title="Play/Pause">
+<span class="material-symbols-outlined text-[18px]" id="play-icon">pause</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" id="scrub-step-fwd" title="Next Keyframe">
+<span class="material-symbols-outlined text-[18px]">skip_next</span>
+</button>
+</div>
+<!-- Timecode Display -->
+<div class="flex items-baseline gap-space-xs font-label-code-lg text-label-code-lg font-bold text-on-surface">
+<span class="text-primary" id="active-match-time">59:55</span>
+<span class="text-on-surface-variant font-normal text-label-code-sm">/ 90:00 +4:20</span>
+</div>
+<div class="hidden sm:inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-label-code-sm text-label-code-sm">
+          PHASE: HIGH OVERLOAD
+        </div>
+</div>
+<!-- Phase Key Legend -->
+<div class="flex items-center gap-space-md text-label-code-sm font-label-code-sm">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="w-2.5 h-2 rounded bg-surface-container-highest"></span> Build-up
+        </span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="w-2.5 h-2 rounded bg-primary/70"></span> High Overload
+        </span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="w-2.5 h-2 rounded bg-tertiary-container/80 text-on-tertiary-container"></span> Counter-press
+        </span>
+</div>
+</div>
+<!-- Interactive Tactical Timeline Track -->
+<div class="relative w-full py-2 group cursor-pointer" id="match-scrubber-track">
+<!-- Background Track -->
+<div class="w-full h-3 bg-surface-container rounded-sm relative overflow-hidden">
+<!-- Colored Match Phase Segments -->
+<div class="absolute left-0 top-0 bottom-0 w-[25%] bg-surface-container-highest" title="00-22m: Arsenal Controlled Build-up"></div>
+<div class="absolute left-[25%] top-0 bottom-0 w-[18%] bg-tertiary-container/40" title="23-40m: Liverpool Mid-Press Disruption"></div>
+<div class="absolute left-[43%] top-0 bottom-0 w-[11%] bg-surface-container-highest" title="41-45m: Half Close"></div>
+<div class="absolute left-[54%] top-0 bottom-0 w-[16%] bg-primary/40" title="46-60m: 3-2-5 Left Overload Shift"></div>
+<div class="absolute left-[70%] top-0 bottom-0 w-[20%] bg-surface-container-highest" title="61-78m: Liverpool High Transition"></div>
+<div class="absolute left-[90%] top-0 bottom-0 w-[10%] bg-tertiary-container/40" title="79-90m: Low Block Defence"></div>
+<!-- Loaded Playhead Progress -->
+<div class="absolute left-0 top-0 bottom-0 bg-primary/20 pointer-events-none" style="width: 66.5%;"></div>
+</div>
+<!-- Domino Key Event Markers -->
+<div class="absolute top-1 left-[14%] -translate-x-1/2 w-2 h-5 bg-secondary rounded-xs flex items-center justify-center pointer-events-none shadow" title="14' Saka Goal (1-0)">
+<span class="w-1 h-1 bg-surface-container-lowest rounded-full"></span>
+</div>
+<div class="absolute top-1 left-[34%] -translate-x-1/2 w-1.5 h-5 bg-tertiary rounded-xs pointer-events-none" title="31' Van Dijk Yellow"></div>
+<div class="absolute top-1 left-[66.5%] -translate-x-1/2 w-3 h-5 bg-primary rounded-xs flex items-center justify-center pointer-events-none shadow-md ring-2 ring-surface">
+<span class="w-1.5 h-1.5 bg-surface-container-lowest rounded-full animate-ping"></span>
+</div>
+<div class="absolute top-1 left-[82%] -translate-x-1/2 w-1.5 h-5 bg-outline rounded-xs pointer-events-none" title="74' Tactical Substitution"></div>
+<!-- Interactive Scrubber Thumb -->
+<div class="absolute top-0 left-[66.5%] -translate-x-1/2 w-2.5 h-7 bg-on-surface rounded-xs shadow-lg flex flex-col items-center justify-between pointer-events-none" id="scrubber-thumb">
+<div class="w-full h-0.5 bg-primary"></div>
+<div class="w-full h-0.5 bg-primary"></div>
+</div>
+</div>
+<!-- Scrubber Lower Ticks & Keyframes -->
+<div class="flex justify-between items-center text-label-code-sm font-label-code-sm text-on-surface-variant px-0.5">
+<span>00:00 (KO)</span>
+<span>15:00 · 1-0 Saka</span>
+<span>30:00</span>
+<span>45:00 (HT)</span>
+<span class="text-primary font-bold">59:55 · Active Invariant</span>
+<span>75:00</span>
+<span>90:00 (+4)</span>
+</div>
+</footer>
+</div>
+<!-- Interactive Client-side Logic -->
+<script>
+  (function() {
+    // 1. Layer Toggle Handler
+    const layerButtons = document.querySelectorAll('.layer-toggle-btn');
+    layerButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const layerKey = btn.getAttribute('data-layer');
+        const layerElement = document.getElementById('layer-elem-' + layerKey);
+        
+        btn.classList.toggle('bg-surface-container-highest');
+        btn.classList.toggle('text-primary');
+        btn.classList.toggle('text-on-surface-variant');
+        btn.classList.toggle('bg-surface-container-low');
+
+        if (layerElement) {
+          const isHidden = layerElement.style.display === 'none';
+          layerElement.style.display = isHidden ? '' : 'none';
+        }
+      });
+    });
+
+    // 2. Camera Switcher Interaction
+    const camButtons = document.querySelectorAll('.cam-btn');
+    camButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        camButtons.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // 3. Player Node Hover / Tooltip effect
+    const playerNodes = document.querySelectorAll('.player-node');
+    playerNodes.forEach(node => {
+      node.addEventListener('mouseenter', () => {
+        const name = node.getAttribute('data-player');
+        node.style.transform = 'scale(1.15)';
+        node.style.transformOrigin = 'center';
+      });
+      node.addEventListener('mouseleave', () => {
+        node.style.transform = 'scale(1)';
+      });
+    });
+
+    // 4. Scrubber Transport Play / Pause
+    const playToggle = document.getElementById('scrub-play-toggle');
+    const playIcon = document.getElementById('play-icon');
+    let isPlaying = false;
+    if (playToggle && playIcon) {
+      playToggle.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playIcon.textContent = isPlaying ? 'play_arrow' : 'pause';
+      });
+    }
+
+    // 5. Scrubber Track Click to update timecode mock
+    const scrubberTrack = document.getElementById('match-scrubber-track');
+    const thumb = document.getElementById('scrubber-thumb');
+    const timeDisplay = document.getElementById('active-match-time');
+
+    if (scrubberTrack && thumb && timeDisplay) {
+      scrubberTrack.addEventListener('click', (e) => {
+        const rect = scrubberTrack.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const pct = Math.max(0, Math.min(1, clickX / rect.width));
+        thumb.style.left = (pct * 100) + '%';
+
+        const totalSeconds = Math.floor(pct * 90 * 60);
+        const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+        const secs = String(totalSeconds % 60).padStart(2, '0');
+        timeDisplay.textContent = `${mins}:${secs}`;
+      });
+    }
+
+    // 6. Action Button Toast Micro-Feedback
+    const exportBtn = document.getElementById('btn-export-shape');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        const originalHtml = exportBtn.innerHTML;
+        exportBtn.innerHTML = `<span class="material-symbols-outlined text-[16px]">check</span><span>Exported SVG</span>`;
+        setTimeout(() => {
+          exportBtn.innerHTML = originalHtml;
+        }, 1800);
+      });
+    }
+  })();
+</script></main></div></body></html>

@@ -1,0 +1,307 @@
+{
+  "experiment_id": "V2_002F_001",
+  "ticket": "V2-002F",
+  "claim_status": "exploratory",
+  "output_class": "DESCRIPTIVE",
+  "model_version": "v2-002f.temporal.1",
+  "runtime_total_pipeline_s": 322.627,
+  "peak_memory_bytes": 555110400,
+  "raw_hashes_unchanged": true,
+  "prior_abc_immutable": true,
+  "per_match": {
+    "metrica_game_1": {
+      "match_id": "metrica_game_1",
+      "provider": "metrica",
+      "runtime_s": 100.682,
+      "exact_anchor_join_validated": 617,
+      "horizons": {
+        "0.4s": {
+          "lookback_ok_count": 617,
+          "matched_geometry_comparable_home_count": 617,
+          "moving_ball_query_comparable_count": 614,
+          "fixed_anchor_query_comparable_count": 617,
+          "pass_accessibility_comparable_count": 614,
+          "home_hull_area_rate_m2ps": {
+            "count": 617,
+            "median": 0.9853,
+            "q25": -44.1137,
+            "q75": 44.6786,
+            "iqr": 88.7922,
+            "min": -278.6473,
+            "max": 270.2425
+          },
+          "moving_ball_margin_delta_s": {
+            "count": 614,
+            "median": 0.0181,
+            "q25": -0.1863,
+            "q75": 0.2137,
+            "iqr": 0.4001,
+            "min": -1.8797,
+            "max": 2.0906
+          },
+          "fixed_anchor_margin_delta_s": {
+            "count": 617,
+            "median": -0.0229,
+            "q25": -0.2061,
+            "q75": 0.1394,
+            "iqr": 0.3455,
+            "min": -0.923,
+            "max": 1.1855
+          }
+        },
+        "1s": {
+          "lookback_ok_count": 617,
+          "matched_geometry_comparable_home_count": 617,
+          "moving_ball_query_comparable_count": 617,
+          "fixed_anchor_query_comparable_count": 617,
+          "pass_accessibility_comparable_count": 617,
+          "home_hull_area_rate_m2ps": {
+            "count": 617,
+            "median": -1.6945,
+            "q25": -39.6242,
+            "q75": 44.8349,
+            "iqr": 84.4591,
+            "min": -275.3822,
+            "max": 272.1049
+          },
+          "moving_ball_margin_delta_s": {
+            "count": 617,
+            "median": 0.02,
+            "q25": -0.4315,
+            "q75": 0.4465,
+            "iqr": 0.878,
+            "min": -2.3247,
+            "max": 2.8388
+          },
+          "fixed_anchor_margin_delta_s": {
+            "count": 617,
+            "median": -0.0088,
+            "q25": -0.3163,
+            "q75": 0.2294,
+            "iqr": 0.5457,
+            "min": -1.4108,
+            "max": 1.2271
+          }
+        },
+        "2s": {
+          "lookback_ok_count": 617,
+          "matched_geometry_comparable_home_count": 617,
+          "moving_ball_query_comparable_count": 617,
+          "fixed_anchor_query_comparable_count": 617,
+          "pass_accessibility_comparable_count": 617,
+          "home_hull_area_rate_m2ps": {
+            "count": 617,
+            "median": -1.8408,
+            "q25": -39.2488,
+            "q75": 39.7639,
+            "iqr": 79.0128,
+            "min": -225.7725,
+            "max": 259.8641
+          },
+          "moving_ball_margin_delta_s": {
+            "count": 617,
+            "median": -0.0172,
+            "q25": -0.5764,
+            "q75": 0.5011,
+            "iqr": 1.0775,
+            "min": -3.5575,
+            "max": 3.4818
+          },
+          "fixed_anchor_margin_delta_s": {
+            "count": 617,
+            "median": 0.0054,
+            "q25": -0.3565,
+            "q75": 0.3313,
+            "iqr": 0.6878,
+            "min": -1.65,
+            "max": 2.0954
+          }
+        },
+        "5s": {
+          "lookback_ok_count": 617,
+          "matched_geometry_comparable_home_count": 617,
+          "moving_ball_query_comparable_count": 604,
+          "fixed_anchor_query_comparable_count": 616,
+          "pass_accessibility_comparable_count": 605,
+          "home_hull_area_rate_m2ps": {
+            "count": 617,
+            "median": -0.7555,
+            "q25": -31.9913,
+            "q75": 30.6537,
+            "iqr": 62.645,
+            "min": -131.4776,
+            "max": 171.5974
+          },
+          "moving_ball_margin_delta_s": {
+            "count": 604,
+            "median": 0.0428,
+            "q25": -0.6925,
+            "q75": 0.7084,
+            "iqr": 1.401,
+            "min": -6.8801,
+            "max": 4.762
+          },
+          "fixed_anchor_margin_delta_s": {
+            "count": 616,
+            "median": -0.0212,
+            "q25": -0.6125,
+            "q75": 0.6304,
+            "iqr": 1.2429,
+            "min": -4.0718,
+            "max": 3.2052
+          }
+        }
+      },
+      "artifacts": {
+        "temporal_dynamics_jsonl": "v2/experiments/reports/v2_002f/metrica_temporal_dynamics.jsonl"
+      }
+    },
+    "DFL-MAT-J03WMX": {
+      "match_id": "DFL-MAT-J03WMX",
+      "provider": "idsse",
+      "runtime_s": 63.904,
+      "exact_anchor_join_validated": 1167,
+      "horizons": {
+        "0.4s": {
+          "lookback_ok_count": 1167,
+          "matched_geometry_comparable_home_count": 1167,
+          "moving_ball_query_comparable_count": 1167,
+          "fixed_anchor_query_comparable_count": 1167,
+          "pass_accessibility_comparable_count": 480,
+          "home_hull_area_rate_m2ps": {
+            "count": 1167,
+            "median": -0.5665,
+            "q25": -34.617,
+            "q75": 33.6606,
+            "iqr": 68.2776,
+            "min": -278.6121,
+            "max": 294.6086
+          },
+          "moving_ball_margin_delta_s": {
+            "count": 1167,
+            "median": 0.0034,
+            "q25": -0.1201,
+            "q75": 0.1301,
+            "iqr": 0.2502,
+            "min": -2.159,
+            "max": 3.7961
+          },
+          "fixed_anchor_margin_delta_s": {
+            "count": 1167,
+            "median": 0.0114,
+            "q25": -0.0815,
+            "q75": 0.1134,
+            "iqr": 0.1949,
+            "min": -1.6576,
+            "max": 1.1992
+          }
+        },
+        "1s": {
+          "lookback_ok_count": 1167,
+          "matched_geometry_comparable_home_count": 1167,
+          "moving_ball_query_comparable_count": 1167,
+          "fixed_anchor_query_comparable_count": 1167,
+          "pass_accessibility_comparable_count": 465,
+          "home_hull_area_rate_m2ps": {
+            "count": 1167,
+            "median": -0.8411,
+            "q25": -32.6732,
+            "q75": 32.0382,
+            "iqr": 64.7114,
+            "min": -292.7846,
+            "max": 272.9599
+          },
+          "moving_ball_margin_delta_s": {
+            "count": 1167,
+            "median": 0.0167,
+            "q25": -0.2243,
+            "q75": 0.2814,
+            "iqr": 0.5057,
+            "min": -2.2955,
+            "max": 3.8703
+          },
+          "fixed_anchor_margin_delta_s": {
+            "count": 1167,
+            "median": 0.0202,
+            "q25": -0.1644,
+            "q75": 0.225,
+            "iqr": 0.3894,
+            "min": -1.3964,
+            "max": 1.6403
+          }
+        },
+        "2s": {
+          "lookback_ok_count": 1167,
+          "matched_geometry_comparable_home_count": 1167,
+          "moving_ball_query_comparable_count": 1167,
+          "fixed_anchor_query_comparable_count": 1167,
+          "pass_accessibility_comparable_count": 433,
+          "home_hull_area_rate_m2ps": {
+            "count": 1167,
+            "median": -1.3398,
+            "q25": -34.2733,
+            "q75": 31.2543,
+            "iqr": 65.5276,
+            "min": -271.065,
+            "max": 231.1479
+          },
+          "moving_ball_margin_delta_s": {
+            "count": 1167,
+            "median": 0.0013,
+            "q25": -0.3547,
+            "q75": 0.3619,
+            "iqr": 0.7166,
+            "min": -3.583,
+            "max": 3.969
+          },
+          "fixed_anchor_margin_delta_s": {
+            "count": 1167,
+            "median": 0.0159,
+            "q25": -0.2805,
+            "q75": 0.3338,
+            "iqr": 0.6143,
+            "min": -1.9024,
+            "max": 2.2416
+          }
+        },
+        "5s": {
+          "lookback_ok_count": 1167,
+          "matched_geometry_comparable_home_count": 1167,
+          "moving_ball_query_comparable_count": 1165,
+          "fixed_anchor_query_comparable_count": 1165,
+          "pass_accessibility_comparable_count": 374,
+          "home_hull_area_rate_m2ps": {
+            "count": 1167,
+            "median": -1.467,
+            "q25": -29.1753,
+            "q75": 29.4303,
+            "iqr": 58.6056,
+            "min": -185.4678,
+            "max": 181.6167
+          },
+          "moving_ball_margin_delta_s": {
+            "count": 1165,
+            "median": -0.0085,
+            "q25": -0.529,
+            "q75": 0.5373,
+            "iqr": 1.0663,
+            "min": -5.2986,
+            "max": 5.0019
+          },
+          "fixed_anchor_margin_delta_s": {
+            "count": 1165,
+            "median": 0.0146,
+            "q25": -0.4152,
+            "q75": 0.5207,
+            "iqr": 0.9359,
+            "min": -3.5379,
+            "max": 4.0917
+          }
+        }
+      },
+      "artifacts": {
+        "temporal_dynamics_jsonl": "v2/experiments/reports/v2_002f/idsse_temporal_dynamics.jsonl"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+
+=================================== ERRORS ====================================
+________________ ERROR collecting tests/test_benchmark_061.py _________________
+ImportError while importing test module 'C:\Users\arpit\Desktop\fcie\tests\test_benchmark_061.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_benchmark_061.py:9: in <module>
+    from v3.rton.empirical.product_readiness_061 import evaluate_readiness as readiness
+E   ImportError: cannot import name 'evaluate_readiness' from 'v3.rton.empirical.product_readiness_061' (unknown location)
+=========================== short test summary info ===========================
+ERROR tests/test_benchmark_061.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.64s

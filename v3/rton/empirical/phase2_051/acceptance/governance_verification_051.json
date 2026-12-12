@@ -1,0 +1,11 @@
+﻿{
+  "status": "PASS",
+  "marker_sha256": "7818831d266be586ec1d390f08ab12a26b4a2b9c2fcede62027a09cc5c3e0027",
+  "scope": "one A-only index pass",
+  "policy_sha256": "c5e1555da7c04bee0cec4c7dc703717a595ed4b841bc26dcbc2655bfbbaa5b65",
+  "closure_sha256": "c131d6302fcc4f81e6ad6da867974c11f604e32c265bad34fd7021b730c9aca6",
+  "source_opens_D": 0,
+  "review_basis_hashes_verified": 17,
+  "local_tracking_stat_verified": true,
+  "publisher_checksum_verified": false
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "size": 418524833
+  },
+  {
+    "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+    "size": 32782073
+  },
+  {
+    "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+    "size": 32782961
+  },
+  {
+    "path": "v2/experiments/reports/v2_001c/cache/DFL-MAT-J03WMX_4a90168b6df8134a86eab038/arrays.npz",
+    "size": 215742512
+  },
+  {
+    "path": "v2/experiments/reports/v2_001c/cache/metrica_game_1_b1e7e4b877378142e3225b02/arrays.npz",
+    "size": 153273868
+  },
+  {
+    "path": "v2/experiments/reports/v2_001e_r1/cache/DFL-MAT-J03WMX_dd65c58ed4a47229d5cc4c04/arrays.npz",
+    "size": 215742512
+  },
+  {
+    "path": "v2/experiments/reports/v2_001e_r1/cache/metrica_game_1_57971c9ea0cd2c3250bd40de/arrays.npz",
+    "size": 153273868
+  },
+  {
+    "path": "v2/experiments/reports/v2_002c/metrica_passing_candidates.jsonl",
+    "size": 21748268
+  }
+]

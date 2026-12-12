@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-04T16:24:37.260546+00:00",
+  "criteria": {
+    "duration_s": 600,
+    "cached_p95_ms": 200,
+    "uncached_typical_ms": 2000,
+    "max_busy_attempts": 3,
+    "debounce_ms": 120,
+    "projection_css_px": 1
+  },
+  "hashes": {
+    "v2\\web\\analysis_controller.js": "ccd49047cb683fe824d8b94d843f9a4af7c9feda938ad893766b8d5561ec1a6b",
+    "v2\\web\\app.js": "f7e6c3654506e1660ae27c0a5e91d26bb02a466f5cfa3c17b2ff90130b09c354",
+    "v2\\web\\direction_context.js": "34fbaf5be1ae74349d5c82a20ecf8fa7cb51d693d8c668785103d3e0939c37b1",
+    "v2\\web\\event_nav.js": "bc22321338135de3c9a327208cc8014c6344a7643188748a5ec87248161ddcbf",
+    "v2\\web\\frame_buffer.js": "abca29f899591ae37c9a02d6ed9bfefcbadcd6721bb6882b1386774dbb983a29",
+    "v2\\web\\index.html": "918c2b6dc82815c32ffd1fc21b085ae3a2323655a8dbc680e8edf2974bb437dc",
+    "v2\\web\\pitch_geometry.js": "6268ff40b0a765aeeb88742e650247179570f1ad60e0cb14a5e121d53f80be94",
+    "v2\\web\\pitch_renderer.js": "2afb608c532c8ac66432ca92d638ae781e752cfa19217560604541cff0c45645",
+    "v2\\web\\playback_clock.js": "eafdb7009c0d19c0cc70b99d2fbf908db7d87364ff12d7c740f253fa009836fa",
+    "v2\\web\\science_layer.js": "c12a4c456a023cc48789e4b7f336389ab4c3e94323188e1e10027b4e83af33ee",
+    "v2\\web\\styles.css": "3e4d19655b7b5a11b63ff6b5b00231314980463d9e7851f994795f4e6a1ddd39"
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "claim_status": "exploratory",
+  "version": "v2-001a.2-r1",
+  "status": "PASS",
+  "scope": "Metrica conversion parity only; not research validation, IDSSE or product acceptance",
+  "provenance": {
+    "raw_sha256": [
+      [
+        "Sample_Game_1_RawTrackingData_Home_Team.csv",
+        "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364"
+      ],
+      [
+        "Sample_Game_1_RawTrackingData_Away_Team.csv",
+        "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618"
+      ],
+      [
+        "Sample_Game_1_RawEventsData.csv",
+        "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05"
+      ]
+    ],
+    "transform_version": "v2-001a.2-r1",
+    "source_convention": "normalized_top_left",
+    "units": [
+      "m",
+      "s",
+      "m/s"
+    ],
+    "kinematics": "backward_difference_consecutive_max_gap_0.25s_unclipped",
+    "identity_scope": "provider_match_team_source_label",
+    "pitch_status": "assumed",
+    "pitch_source": "caller supplied dimensions; physical dimensions unverified",
+    "direction_sources": [],
+    "roster_status": "unknown",
+    "roster_evidence": null,
+    "license": "unknown_local_evidence_absent"
+  },
+  "quality": {
+    "periods": [
+      {
+        "period": 1,
+        "frames": 71268,
+        "first_key": [
+          1,
+          1
+        ],
+        "last_key": [
+          1,
+          71268
+        ],
+        "source_start_s": 0.04,
+        "source_end_s": 2850.72,
+        "observed_span_s": 2850.68,
+        "cadence_s": {
+          "0.04": 71267
+        },
+        "missing_ball_frames": 30408,
+        "missing_ball_runs": 82,
+        "longest_missing_ball_frames": 1514,
+        "longest_missing_ball_start_frame": 48979
+      },
+      {
+        "period": 2,
+        "frames": 73738,
+        "first_key": [
+          2,
+          71269
+        ],
+        "last_key": [
+          2,
+          145006
+        ],
+        "source_start_s": 2850.76,
+        "source_end_s": 5800.24,
+        "observed_span_s": 2949.4799999999996,
+        "cadence_s": {
+          "0.04": 73737
+        },
+        "missing_ball_frames": 26347,
+        "missing_ball_runs": 74,
+        "longest_missing_ball_frames": 3292,
+        "longest_missing_ball_start_frame": 110002
+      }
+    ],
+    "frames": 145006,
+    "roster_players": 28,
+    "source_rows": [
+      145006,
+      145006
+    ],
+    "unmatched_home_rows": 0,
+    "unmatched_away_rows": 0,
+    "duplicate_keys": 0,
+    "player_valid": 3190138,
+    "player_unknown": 870030,
+    "ball_valid": 88251,
+    "ball_unknown": 56755,
+    "ball_conflicts": 0,
+    "velocity_valid": 3278184,
+    "velocity_unknown": 926990,
+    "on_pitch_unknown": 4060168,
+    "on_pitch_denominator": 4060168,
+    "observed_player_count_histogram": {
+      "22": 145000,
+      "23": 6
+    },
+    "out_of_bounds_observed": 32860,
+    "direction": "unknown; no authoritative direction metadata in CSV headers",
+    "substitution_status": "unknown for every roster slot, including observed; no authoritative membership source",
+    "pitch_status": "assumed",
+    "pitch_source": "caller supplied dimensions; physical dimensions unverified"
+  },
+  "independent_raw_quality": {
+    "observed_player_count_histogram": {
+      "22": 145000,
+      "23": 6
+    },
+    "boundary_groups": {
+      "Home:P1": {
+        "observed": 783949,
+        "out_of_bounds": 12221,
+        "within_0_5m": 5924,
+        "within_2m": 10928,
+        "beyond_2m": 1293,
+        "max_axis_excursion_m": 4.958100000000002
+      },
+      "Home:P2": {
+        "observed": 811120,
+        "out_of_bounds": 6184,
+        "within_0_5m": 2931,
+        "within_2m": 5914,
+        "beyond_2m": 270,
+        "max_axis_excursion_m": 3.402000000000001
+      },
+      "Away:P1": {
+        "observed": 783948,
+        "out_of_bounds": 7924,
+        "within_0_5m": 3032,
+        "within_2m": 6617,
+        "beyond_2m": 1307,
+        "max_axis_excursion_m": 3.400000000000003
+      },
+      "Away:P2": {
+        "observed": 811121,
+        "out_of_bounds": 4108,
+        "within_0_5m": 1829,
+        "within_2m": 3909,
+        "beyond_2m": 199,
+        "max_axis_excursion_m": 3.4000000000000057
+      },
+      "Ball:P1": {
+        "observed": 40860,
+        "out_of_bounds": 539,
+        "within_0_5m": 165,
+        "within_2m": 402,
+        "beyond_2m": 137,
+        "max_axis_excursion_m": 6.2958
+      },
+      "Ball:P2": {
+        "observed": 47391,
+        "out_of_bounds": 1884,
+        "within_0_5m": 381,
+        "within_2m": 1737,
+        "beyond_2m": 147,
+        "max_axis_excursion_m": 3.8934
+      }
+    },
+    "periods": [
+      {
+        "period": 1,
+        "frames": 71268,
+        "missing_ball_frames": 30408,
+        "missing_ball_runs": 82,
+        "longest_missing_ball_frames": 1514,
+        "longest_missing_ball_start_frame": 48979,
+        "gap_definition": "consecutive absent observations within period; no play-state inference"
+      },
+      {
+        "period": 2,
+        "frames": 73738,
+        "missing_ball_frames": 26347,
+        "missing_ball_runs": 74,
+        "longest_missing_ball_frames": 3292,
+        "longest_missing_ball_start_frame": 110002,
+        "gap_definition": "consecutive absent observations within period; no play-state inference"
+      }
+    ],
+    "denominators": "player/ball observed coordinate pairs for boundaries; source frames for gaps/counts",
+    "interpretation": "unobserved roster slots are not known tracking failures; active membership/play state unverified"
+  },
+  "golden_frame_count": 11,
+  "golden_comparisons": [
+    {
+      "team": "Home",
+      "period": 1,
+      "source_frame_id": 1,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 1,
+      "source_frame_id": 617,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 1,
+      "source_frame_id": 17817,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 1.4210854715202004e-14,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 1,
+      "source_frame_id": 35634,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 1,
+      "source_frame_id": 53451,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 1.4210854715202004e-14,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 1,
+      "source_frame_id": 71268,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 9.492406860545088e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 2,
+      "source_frame_id": 71269,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 2,
+      "source_frame_id": 89703,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 2,
+      "source_frame_id": 108137,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 2,
+      "source_frame_id": 126571,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Home",
+      "period": 2,
+      "source_frame_id": 145006,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 5.329070518200751e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 1,
+      "source_frame_id": 1,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 1.4210854715202004e-14,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 1,
+      "source_frame_id": 617,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 1.4210854715202004e-14,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 1,
+      "source_frame_id": 17817,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 1.4210854715202004e-14,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 1,
+      "source_frame_id": 35634,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 1,
+      "source_frame_id": 53451,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 1.4210854715202004e-14,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 1,
+      "source_frame_id": 71268,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 9.492406860545088e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 2,
+      "source_frame_id": 71269,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 2,
+      "source_frame_id": 89703,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 2,
+      "source_frame_id": 108137,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": true,
+      "canonical_ball_observed": true,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 1.4210854715202004e-14,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 2,
+      "source_frame_id": 126571,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "Away",
+      "period": 2,
+      "source_frame_id": 145006,
+      "observed_players_compared": 11,
+      "missing_player_count": 3,
+      "source_ball_observed": false,
+      "canonical_ball_observed": false,
+      "identity_and_mask_comparison": "exact",
+      "max_coordinate_error_m": 7.105427357601002e-15,
+      "max_source_clock_error_s": 0.0
+    },
+    {
+      "team": "ball",
+      "period": 1,
+      "source_frame_id": 1,
+      "max_coordinate_error_m": 0.0
+    },
+    {
+      "team": "ball",
+      "period": 1,
+      "source_frame_id": 35634,
+      "max_coordinate_error_m": 0.0
+    },
+    {
+      "team": "ball",
+      "period": 1,
+      "source_frame_id": 53451,
+      "max_coordinate_error_m": 0.0
+    },
+    {
+      "team": "ball",
+      "period": 2,
+      "source_frame_id": 89703,
+      "max_coordinate_error_m": 7.105427357601002e-15
+    },
+    {
+      "team": "ball",
+      "period": 2,
+      "source_frame_id": 108137,
+      "max_coordinate_error_m": 0.0
+    }
+  ],
+  "tracking_failures": [],
+  "events": {
+    "count": 1745,
+    "endpoint_status_counts": {
+      "Start:exact": 1745,
+      "End:missing_frame": 1,
+      "semantic:unresolved": 1,
+      "End:exact": 1744,
+      "semantic:valid": 1744
+    },
+    "examples": [
+      {
+        "event_id": "row:2",
+        "id_origin": "one-based CSV record, not provider-assigned ID",
+        "type": "PASS",
+        "start": {
+          "status": "exact",
+          "period": 1,
+          "source_frame_id": 1,
+          "source_timestamp_s": 0.04,
+          "index": 0,
+          "time_delta_s": 0.0
+        },
+        "end": {
+          "status": "exact",
+          "period": 1,
+          "source_frame_id": 3,
+          "source_timestamp_s": 0.12,
+          "index": 2,
+          "time_delta_s": 0.0
+        }
+      },
+      {
+        "event_id": "row:3",
+        "id_origin": "one-based CSV record, not provider-assigned ID",
+        "type": "PASS",
+        "start": {
+          "status": "exact",
+          "period": 1,
+          "source_frame_id": 3,
+          "source_timestamp_s": 0.12,
+          "index": 2,
+          "time_delta_s": 0.0
+        },
+        "end": {
+          "status": "exact",
+          "period": 1,
+          "source_frame_id": 17,
+          "source_timestamp_s": 0.68,
+          "index": 16,
+          "time_delta_s": 0.0
+        }
+      },
+      {
+        "event_id": "row:4",
+        "id_origin": "one-based CSV record, not provider-assigned ID",
+        "type": "PASS",
+        "start": {
+          "status": "exact",
+          "period": 1,
+          "source_frame_id": 45,
+          "source_timestamp_s": 1.8,
+          "index": 44,
+          "time_delta_s": 0.0
+        },
+        "end": {
+          "status": "exact",
+          "period": 1,
+          "source_frame_id": 61,
+          "source_timestamp_s": 2.44,
+          "index": 60,
+          "time_delta_s": 0.0
+        }
+      }
+    ],
+    "unmatched_endpoints": [
+      {
+        "event_id": "row:1",
+        "endpoint": "End",
+        "anchor": {
+          "status": "missing_frame",
+          "period": 1,
+          "source_frame_id": 0,
+          "source_timestamp_s": 0.0,
+          "index": null,
+          "time_delta_s": null
+        }
+      }
+    ],
+    "source_semantic_anomalies": [
+      {
+        "event_id": "row:1",
+        "status": "unresolved",
+        "reasons": [
+          "unresolved_end_zero"
+        ]
+      }
+    ],
+    "failures": [],
+    "minimum_three_status": "PASS"
+  },
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "dirty": true,
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.3.5"
+  },
+  "runtime_s": 57.475034400005825,
+  "peak_memory_bytes": 536682496,
+  "source_code_sha256": {
+    "v2/contracts/events.py": "743a398b4a461c79225a29e219c6506b8874b7a93598d5cba63544a9381ec49d",
+    "v2/contracts/invariants.py": "00f7414b21bf18752f10165e872100ecb4731e7cbd294667fceb51cc3945336b",
+    "v2/contracts/tracking.py": "30df3cf633f59b3342192555e3e0edd52b1b2ac5a032fb4cc7636f1dcb71c075",
+    "v2/data/integrity.py": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "v2/data/raw_oracle.py": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "v2/data/validate.py": "b957f387128ab86a7575d593cca1639e5f4c839511f7756a0b5623098dc4fc83",
+    "v2/features/kinematics.py": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "v2/tests/test_metrica.py": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "v2/tests/test_r1.py": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e",
+    "v2/data/providers/metrica.py": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3"
+  }
+}

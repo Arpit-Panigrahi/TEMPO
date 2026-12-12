@@ -1,0 +1,373 @@
+{
+  "owned": {
+    "v3\\rton\\acceptance\\ACCEPTANCE_PLAN.md": "540c9cda83d73cc9ac64f9e1c713a01b5d2618fe39a4aa74dfb2fed9caecf4dc",
+    "v3\\rton\\acceptance\\analytic_cases.py": "76fc77e653ec529f61247b351bca0b77ca9fe1b5abf03161b73038f43eadbefb",
+    "v3\\rton\\acceptance\\harness.py": "f191d7fac6f8aa79c2acd24c3e9304eac7dfa455f537086330a48d8622fdba7d",
+    "v3\\rton\\acceptance\\preflight_baseline_hashes.json": "c259aec6b7cffb454951d3ba47b7d39e3cdb6c51b9dc47c194fb111a24938886",
+    "v3\\rton\\acceptance\\run_acceptance.py": "ce7c1aa96eed01d34a9b3e50d30320db4dcd792ab9cf93f18b64c49c7990c442",
+    "v3\\rton\\acceptance\\SHA256_acceptance.txt": "737f28b35bf26d2cbdbe8cd8021a0d82928b4a2463ce93dc92498e18a5ff8b7c",
+    "v3\\rton\\acceptance\\test_acceptance_spec.py": "852611a4b10e2829f5e2653cca04f0e35416efb9e51c94674a58b0173e9e81c2"
+  },
+  "delivery_checks": [
+    {
+      "path": "v3\\rton\\physics\\DELIVERY.md",
+      "expected": "814e549cbd01f2344cf8f528f61ff51e91bb77f03f45f7ae676351e3174fe8f7",
+      "actual": "814e549cbd01f2344cf8f528f61ff51e91bb77f03f45f7ae676351e3174fe8f7"
+    },
+    {
+      "path": "v3\\rton\\physics\\initial-head.txt",
+      "expected": "8f10b8613edb8b2d8357c8204862765a01fe3fb36ac6a7585176cfb8cce7e1dc",
+      "actual": "8f10b8613edb8b2d8357c8204862765a01fe3fb36ac6a7585176cfb8cce7e1dc"
+    },
+    {
+      "path": "v3\\rton\\physics\\initial-status.txt",
+      "expected": "bc1ee71df7bdaad49c61351ec278feceaa10a2132112db774aa30ed2e7536064",
+      "actual": "bc1ee71df7bdaad49c61351ec278feceaa10a2132112db774aa30ed2e7536064"
+    },
+    {
+      "path": "v3\\rton\\physics\\primitives.py",
+      "expected": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715",
+      "actual": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715"
+    },
+    {
+      "path": "v3\\rton\\physics\\pytest.ini",
+      "expected": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93",
+      "actual": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93"
+    },
+    {
+      "path": "v3\\rton\\physics\\SHA256.txt",
+      "expected": "4b6a232481a24e5246a8fb29e79fcb04005a997dd6d176de5a85969a0a16fc05",
+      "actual": "4b6a232481a24e5246a8fb29e79fcb04005a997dd6d176de5a85969a0a16fc05"
+    },
+    {
+      "path": "v3\\rton\\physics\\test-output.txt",
+      "expected": "11c3de4978caac34378a9fa3dddbdf782ffde3a943a5661321196e0cb502a5ff",
+      "actual": "11c3de4978caac34378a9fa3dddbdf782ffde3a943a5661321196e0cb502a5ff"
+    },
+    {
+      "path": "v3\\rton\\physics\\test_primitives.py",
+      "expected": "e0c2350592ce74b8852b43933d4fedd85b7b80eb30dbb83784b0a852296a1c39",
+      "actual": "e0c2350592ce74b8852b43933d4fedd85b7b80eb30dbb83784b0a852296a1c39"
+    },
+    {
+      "path": "v3\\rton\\engine\\contract_v1_1.py",
+      "expected": "da0b6087e1a6ecf2ee7cad118e0cbf474b82df284a54bf52a60096e32786d104",
+      "actual": "da0b6087e1a6ecf2ee7cad118e0cbf474b82df284a54bf52a60096e32786d104"
+    },
+    {
+      "path": "v3\\rton\\engine\\DELIVERY.md",
+      "expected": "7e3694e913cd0e38eb4dd6dd93fcef6178f44a24753a6922d174b1590cd95d1d",
+      "actual": "7e3694e913cd0e38eb4dd6dd93fcef6178f44a24753a6922d174b1590cd95d1d"
+    },
+    {
+      "path": "v3\\rton\\engine\\green-final.txt",
+      "expected": "d4ec2a25ee2aa57b5225f23182011a40d5429bfc505582364ffdefe64fcae523",
+      "actual": "d4ec2a25ee2aa57b5225f23182011a40d5429bfc505582364ffdefe64fcae523"
+    },
+    {
+      "path": "v3\\rton\\engine\\green.txt",
+      "expected": "111702354dbd121d7d0191c360fb12c72b42b0a82e2ad9fc174b666ee36f2bcb",
+      "actual": "111702354dbd121d7d0191c360fb12c72b42b0a82e2ad9fc174b666ee36f2bcb"
+    },
+    {
+      "path": "v3\\rton\\engine\\initial-head.txt",
+      "expected": "ab2011b1d940760050803faa7e4c5fd3e1c5a40d20e58b4f1de640dfde78aaa8",
+      "actual": "ab2011b1d940760050803faa7e4c5fd3e1c5a40d20e58b4f1de640dfde78aaa8"
+    },
+    {
+      "path": "v3\\rton\\engine\\initial-status.txt",
+      "expected": "3a7d72f624c846062c8cac532cfe3eee8c0ac0b0c5c8561c941727b04f03b7cb",
+      "actual": "3a7d72f624c846062c8cac532cfe3eee8c0ac0b0c5c8561c941727b04f03b7cb"
+    },
+    {
+      "path": "v3\\rton\\engine\\network_v1_1.py",
+      "expected": "a2fd418d93a974c2d1f7576d5c013ccdaa703bbf59610d7d6b4bfcd6361d1e53",
+      "actual": "a2fd418d93a974c2d1f7576d5c013ccdaa703bbf59610d7d6b4bfcd6361d1e53"
+    },
+    {
+      "path": "v3\\rton\\engine\\red.txt",
+      "expected": "34c0460370fc317233b0349ee7b2438b9be627236c1b90f9bd037c2f258f7d58",
+      "actual": "34c0460370fc317233b0349ee7b2438b9be627236c1b90f9bd037c2f258f7d58"
+    },
+    {
+      "path": "v3\\rton\\engine\\sequence.py",
+      "expected": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852",
+      "actual": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852"
+    },
+    {
+      "path": "v3\\rton\\engine\\SHA256.txt",
+      "expected": "cfd700694bff6c9efc1650c8f35afa0ec147e3f5f9080aaf4997506f86651edb",
+      "actual": "cfd700694bff6c9efc1650c8f35afa0ec147e3f5f9080aaf4997506f86651edb"
+    },
+    {
+      "path": "v3\\rton\\engine\\test_sequence.py",
+      "expected": "609b33c45706289aefb374201c995f16f1cb419a02495d6f252d19086d4e6e70",
+      "actual": "609b33c45706289aefb374201c995f16f1cb419a02495d6f252d19086d4e6e70"
+    },
+    {
+      "path": "v3\\rton\\integration\\baseline-tests-exit.txt",
+      "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "actual": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "v3\\rton\\integration\\baseline-tests.txt",
+      "expected": "7c13c67dc548b3c28bff4f68cc77119e3364cb97a93a9e516e58902c1c7b6acc",
+      "actual": "7c13c67dc548b3c28bff4f68cc77119e3364cb97a93a9e516e58902c1c7b6acc"
+    },
+    {
+      "path": "v3\\rton\\integration\\certified_v1_1.py",
+      "expected": "d51e5d23107f25a2703f2e2d0a5ebe41c945975c33c1f077bf6773b3cd0d83d9",
+      "actual": "d51e5d23107f25a2703f2e2d0a5ebe41c945975c33c1f077bf6773b3cd0d83d9"
+    },
+    {
+      "path": "v3\\rton\\integration\\DELIVERY-R05.md",
+      "expected": "3ada9992bf96d83d3d992ebbf5a4b24eb7d2ffced5901f77ab00b86d777ccb64",
+      "actual": "3ada9992bf96d83d3d992ebbf5a4b24eb7d2ffced5901f77ab00b86d777ccb64"
+    },
+    {
+      "path": "v3\\rton\\integration\\DELIVERY-R1.md",
+      "expected": "1e115207894d6aa2fb053cd2f8a78a2f4f79e2c1177663d7daf2e634c70be875",
+      "actual": "1e115207894d6aa2fb053cd2f8a78a2f4f79e2c1177663d7daf2e634c70be875"
+    },
+    {
+      "path": "v3\\rton\\integration\\preservation-R05.json",
+      "expected": "f84eb16414878382243f77cdfcad155da0f9fb22abea31d6d9168022a4aad7b3",
+      "actual": "f84eb16414878382243f77cdfcad155da0f9fb22abea31d6d9168022a4aad7b3"
+    },
+    {
+      "path": "v3\\rton\\integration\\primitive-comparison.json",
+      "expected": "c939d498a3dd2318b93f4a2e92fdafcd1bd4d235d8b131febf73b9c1f1db1e62",
+      "actual": "c939d498a3dd2318b93f4a2e92fdafcd1bd4d235d8b131febf73b9c1f1db1e62"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\comparison-exit.txt",
+      "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\comparison-log.txt",
+      "expected": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa",
+      "actual": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\comparison.json",
+      "expected": "4effad0c0e57f148eed2b25738928fa759d51dbeb5c2a43eeac550065d26a99a",
+      "actual": "4effad0c0e57f148eed2b25738928fa759d51dbeb5c2a43eeac550065d26a99a"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\coverage-availability.txt",
+      "expected": "4a6326c6ede0a4f09963ee7ecd5ec5e3f28a5e61c92ed9812533b816cf565e38",
+      "actual": "4a6326c6ede0a4f09963ee7ecd5ec5e3f28a5e61c92ed9812533b816cf565e38"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\final-comparison-exit.txt",
+      "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\final-comparison-log.txt",
+      "expected": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa",
+      "actual": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\final-raw-cli-exit.txt",
+      "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\final-raw-cli.txt",
+      "expected": "5a95494882b1abdb5db9cff85505c9119ced1b74fbbf8cc47bc4c98df91340c6",
+      "actual": "5a95494882b1abdb5db9cff85505c9119ced1b74fbbf8cc47bc4c98df91340c6"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\final-tests-exit.txt",
+      "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "actual": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\final-tests.txt",
+      "expected": "14a79eb2a58ccfa5a32ba386a08c32721a1f4ebb2d717a1f04598316964e2089",
+      "actual": "14a79eb2a58ccfa5a32ba386a08c32721a1f4ebb2d717a1f04598316964e2089"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\green-exit.txt",
+      "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "actual": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\green.txt",
+      "expected": "d227bcb31e237425f7c5c379506463e69a80aa42d4f6826990c17de7940d098d",
+      "actual": "d227bcb31e237425f7c5c379506463e69a80aa42d4f6826990c17de7940d098d"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\green2-exit.txt",
+      "expected": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "actual": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\green2.txt",
+      "expected": "c1a50d4dcdf1bf59c5ea4bb5f3b29998e8f93151238bcc5acdeb40382a34ca79",
+      "actual": "c1a50d4dcdf1bf59c5ea4bb5f3b29998e8f93151238bcc5acdeb40382a34ca79"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\pre.json",
+      "expected": "424dc590c34aaad8591df92e9be08008ed1c8ff66a358b676f5f4d1850e82950",
+      "actual": "424dc590c34aaad8591df92e9be08008ed1c8ff66a358b676f5f4d1850e82950"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\raw-cli-exit.txt",
+      "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\raw-cli.txt",
+      "expected": "38ade8d1bd1e83b03b39a3dd7efd737790e9f2a139f3b854c754cedf57344c78",
+      "actual": "38ade8d1bd1e83b03b39a3dd7efd737790e9f2a139f3b854c754cedf57344c78"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\red-exit.txt",
+      "expected": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "actual": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\red.txt",
+      "expected": "f01abc248dca4649dd5432b04dacba7027ee3a84ed1e6eeabad5a958dfcf8d40",
+      "actual": "f01abc248dca4649dd5432b04dacba7027ee3a84ed1e6eeabad5a958dfcf8d40"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\red2-exit.txt",
+      "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\red2.txt",
+      "expected": "c7b684eb74e191fc5c0498f5fe64eeb1ec9b5ff55a8b0ba97a55a4ea75a68b18",
+      "actual": "c7b684eb74e191fc5c0498f5fe64eeb1ec9b5ff55a8b0ba97a55a4ea75a68b18"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\red3-exit.txt",
+      "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "v3\\rton\\integration\\r1_evidence\\red3.txt",
+      "expected": "7ce2af291d1fc3d53c794589c8550a47ec989662cd3e87be24966bbe4cd8c30f",
+      "actual": "7ce2af291d1fc3d53c794589c8550a47ec989662cd3e87be24966bbe4cd8c30f"
+    },
+    {
+      "path": "v3\\rton\\integration\\raw-cli-exit.txt",
+      "expected": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "actual": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "v3\\rton\\integration\\raw-cli.txt",
+      "expected": "8714069dc98c53d88f3fe2d6c4aa922bc96d48c5d3cde4b4b46798140956a322",
+      "actual": "8714069dc98c53d88f3fe2d6c4aa922bc96d48c5d3cde4b4b46798140956a322"
+    },
+    {
+      "path": "v3\\rton\\integration\\SHA256-R05.json",
+      "expected": "e282b49d99eac81de0cff6af15743a3903f9d13587b264f006e9ebaec9053400",
+      "actual": "e282b49d99eac81de0cff6af15743a3903f9d13587b264f006e9ebaec9053400"
+    },
+    {
+      "path": "v3\\rton\\integration\\test_contract_v1_1.py",
+      "expected": "c45195c7b944b05b9a32c7fef46de16558caddca6d597db2172626e4a038e36e",
+      "actual": "c45195c7b944b05b9a32c7fef46de16558caddca6d597db2172626e4a038e36e"
+    },
+    {
+      "path": "v3\\rton\\integration\\verify_r1.py",
+      "expected": "5d4f4888b9046181ee18ce2bf7c639a635ffd0e2646d75c0930a47a16d60a700",
+      "actual": "5d4f4888b9046181ee18ce2bf7c639a635ffd0e2646d75c0930a47a16d60a700"
+    },
+    {
+      "path": "v3\\rton\\oracle\\fixtures.py",
+      "expected": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+      "actual": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e"
+    },
+    {
+      "path": "v3\\rton\\oracle\\geometry.py",
+      "expected": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+      "actual": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6"
+    },
+    {
+      "path": "v3\\rton\\oracle\\integration_spec.py",
+      "expected": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+      "actual": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00"
+    },
+    {
+      "path": "v3\\rton\\oracle\\rational.py",
+      "expected": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+      "actual": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4"
+    },
+    {
+      "path": "v3\\rton\\oracle\\reference.py",
+      "expected": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+      "actual": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a"
+    },
+    {
+      "path": "v3\\rton\\oracle\\test_oracle.py",
+      "expected": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a",
+      "actual": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a"
+    },
+    {
+      "path": "v3\\rton\\baselines\\comparator.py",
+      "expected": "5406cf5ccf99a474d11c68603085dd745df7272796487b6bf25e195d11971ba4",
+      "actual": "5406cf5ccf99a474d11c68603085dd745df7272796487b6bf25e195d11971ba4"
+    },
+    {
+      "path": "v3\\rton\\baselines\\DELIVERY_032.md",
+      "expected": "84acad162d593c6c017ea7112726ad511530d1928b03c71697ad0a65a707672c",
+      "actual": "84acad162d593c6c017ea7112726ad511530d1928b03c71697ad0a65a707672c"
+    },
+    {
+      "path": "v3\\rton\\baselines\\green-final.txt",
+      "expected": "6ae7c6e7a07cf02b025e9e6fd98397c7b58bfda3a4b6b70ef1bbdd5aeabf2287",
+      "actual": "6ae7c6e7a07cf02b025e9e6fd98397c7b58bfda3a4b6b70ef1bbdd5aeabf2287"
+    },
+    {
+      "path": "v3\\rton\\baselines\\green.txt",
+      "expected": "fb57b8199da4611122f9f8ccdc5131373d35eef3f3fa60117a578e9ebdcd7b17",
+      "actual": "fb57b8199da4611122f9f8ccdc5131373d35eef3f3fa60117a578e9ebdcd7b17"
+    },
+    {
+      "path": "v3\\rton\\baselines\\oracle_test_adapter.py",
+      "expected": "5be7fa8398db982d94dca02dccbe8514fc88876298e9ec3f40315d0b467a4dee",
+      "actual": "5be7fa8398db982d94dca02dccbe8514fc88876298e9ec3f40315d0b467a4dee"
+    },
+    {
+      "path": "v3\\rton\\baselines\\postflight.json",
+      "expected": "7aef705249e455dc2ee12dcf7f08391d17d0b4007a7ca8d90bb18f37ed529f2a",
+      "actual": "7aef705249e455dc2ee12dcf7f08391d17d0b4007a7ca8d90bb18f37ed529f2a"
+    },
+    {
+      "path": "v3\\rton\\baselines\\preflight.json",
+      "expected": "661d02845fbf4ea50319dda31dcb43f070f4cd261688e09fc6db5a0fcf7f8f8a",
+      "actual": "661d02845fbf4ea50319dda31dcb43f070f4cd261688e09fc6db5a0fcf7f8f8a"
+    },
+    {
+      "path": "v3\\rton\\baselines\\pytest.ini",
+      "expected": "ff9eb9d650e8df0e425b0719f982bebd83d076441ed3c9afc91054e71038372e",
+      "actual": "ff9eb9d650e8df0e425b0719f982bebd83d076441ed3c9afc91054e71038372e"
+    },
+    {
+      "path": "v3\\rton\\baselines\\red.txt",
+      "expected": "03a26b968dc90162eea75f114d606aca5d764b1c04b0d7b07882b2617a81ad84",
+      "actual": "03a26b968dc90162eea75f114d606aca5d764b1c04b0d7b07882b2617a81ad84"
+    },
+    {
+      "path": "v3\\rton\\baselines\\test_comparator.py",
+      "expected": "8de42a3cca6b29cd966406da46a92c2bad8f70ec46f36d8ce227284b44f60aef",
+      "actual": "8de42a3cca6b29cd966406da46a92c2bad8f70ec46f36d8ce227284b44f60aef"
+    },
+    {
+      "path": "v3\\rton\\baselines\\test_comparator_initial.py.snapshot",
+      "expected": "03cb5860f1408f3607ed84e3bbbf5b335eb286be909e5e2e9b0c15217f1a03df",
+      "actual": "03cb5860f1408f3607ed84e3bbbf5b335eb286be909e5e2e9b0c15217f1a03df"
+    },
+    {
+      "path": "v3\\rton\\baselines\\verified.txt",
+      "expected": "1975d1eb46f3fe5772d93df2659c45bd4bce99b00bdd0bc529556ad8b94038b8",
+      "actual": "1975d1eb46f3fe5772d93df2659c45bd4bce99b00bdd0bc529556ad8b94038b8"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "exit": 0,
+  "seconds": 0.06303009996190667,
+  "stdout": "45337adf42b6a40a453b9628059c8e3caf78fc55\n",
+  "stderr": ""
+}

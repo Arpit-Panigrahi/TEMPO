@@ -1,0 +1,67 @@
+{
+  "all_7_runtime_source_modules_observed_parent_only": {
+    "executable_lines": 2150,
+    "executed_lines": 825,
+    "limitation": "Subprocess _worker_042.py and CLI run_042.py are included in denominator (0 traced lines in parent process) because stdlib trace lacks subprocess coverage hooks without modifying source.",
+    "line_coverage_pct": 38.37
+  },
+  "in_process_core_4_modules": {
+    "executable_lines": 1181,
+    "executed_lines": 825,
+    "line_coverage_pct": 69.86,
+    "modules": [
+      "events_042.py",
+      "ledger_042.py",
+      "orchestrator_042.py",
+      "watchdog_042.py"
+    ]
+  },
+  "per_file": {
+    "v3/rton/empirical/phase1_042/runtime/_worker_042.py": {
+      "executable_lines": 533,
+      "executed_lines": 0,
+      "line_coverage_pct": 0.0,
+      "note": "Executes in spawned child subprocess; parent stdlib trace cannot observe child PID lines."
+    },
+    "v3/rton/empirical/phase1_042/runtime/events_042.py": {
+      "executable_lines": 105,
+      "executed_lines": 91,
+      "line_coverage_pct": 86.67,
+      "note": "In-process measured."
+    },
+    "v3/rton/empirical/phase1_042/runtime/fixtures_042.py": {
+      "executable_lines": 211,
+      "executed_lines": 0,
+      "line_coverage_pct": 0.0,
+      "note": "In-process measured."
+    },
+    "v3/rton/empirical/phase1_042/runtime/ledger_042.py": {
+      "executable_lines": 62,
+      "executed_lines": 61,
+      "line_coverage_pct": 98.39,
+      "note": "In-process measured."
+    },
+    "v3/rton/empirical/phase1_042/runtime/orchestrator_042.py": {
+      "executable_lines": 556,
+      "executed_lines": 357,
+      "line_coverage_pct": 64.21,
+      "note": "In-process measured."
+    },
+    "v3/rton/empirical/phase1_042/runtime/run_042.py": {
+      "executable_lines": 225,
+      "executed_lines": 0,
+      "line_coverage_pct": 0.0,
+      "note": "CLI entrypoint not invoked in pytest suite."
+    },
+    "v3/rton/empirical/phase1_042/runtime/watchdog_042.py": {
+      "executable_lines": 458,
+      "executed_lines": 316,
+      "line_coverage_pct": 69.0,
+      "note": "In-process measured."
+    }
+  },
+  "pytest_exit_code": 1,
+  "pytest_scope": "test_events_042.py + test_reconstruction_042.py + test_acceptance_042.py (-k 'not test_dense')",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "tool": "python_stdlib_trace_plus_dis_findlinestarts"
+}

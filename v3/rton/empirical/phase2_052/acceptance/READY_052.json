@@ -1,0 +1,66 @@
+{
+  "api": {
+    "delivery": "DELIVERY_PHASE2_052.md",
+    "early_policy": "DIAGNOSTIC_INDEX_POLICY_052.json",
+    "early_ready": "EARLY_POLICY_READY_052.json",
+    "gate": "Phase2_GATE_052.json",
+    "unchanged_051_proposal_verifier": "v3.rton.empirical.phase2_051.acceptance.proposal_051.approve_request"
+  },
+  "dependency_markers": {
+    "051_acceptance": "dce6f06a61ef084d6415e88e7acf96278c926f7f8a92e5e80a7f4bea609e7bc0",
+    "051_governance": "7818831d266be586ec1d390f08ab12a26b4a2b9c2fcede62027a09cc5c3e0027",
+    "pilot": "18bec74a890396ad82bb903d7fca8c35128fdd0dcfd2d68eb8abb749f8963171",
+    "source": "bc1eb3ad76357fb1d6274260ad47b28f9231866ebe96df13cfb4c6d1ca5048bb"
+  },
+  "files_sha256": {
+    "DELIVERY_PHASE2_052.md": "d8fb6c78e29750b9895b364519d3276e5b925b81501dd4ea38cbec6f93fc463f",
+    "DIAGNOSTIC_INDEX_POLICY_052.json": "9ceab64930e7be0c931e9dad2e9aa572672e41c62629f32fdede4680401b6aed",
+    "EARLY_POLICY_READY_052.json": "ed6f02e5f1b780f2ca22745b5675968bb2904e30eeb63cc6900fbc1e33c50bd8",
+    "PREREGISTRATION_052.md": "a21f21fadded270d62d2f76a61779303c9db9b11842ba5722c57e83e8a34d6e7",
+    "Phase2_GATE_052.json": "bdd3f2a42a894043d42a88c099e9d9157879959c07f7d0ca2e1cf901d69f45b3",
+    "diagnostic_verification_052.json": "c977c694fb47e9e4326377b6ccdc9c4a7f226e76fece4317eb41cf4268b42587",
+    "pilot_verification_052.json": "fed45e670d20f64f87b24e72eab03222ac3ce411f7f9a00100ad58ee03eb1c40",
+    "preservation_052.json": "2f1161b2c7ac51c0c61451ce3c4cb2729d682cfcfcaf4b19293b36913b2e9db3",
+    "prior_verification_052.json": "edf08fcbd69856cd7294784e7c7e8cec7c5cf4ddbd33ca3495f619226cbdb208",
+    "source_verification_052.json": "2ad754d022be8535ffc437fc75ddeea4439e772e3192bd6b0ba7511f0eda1d7a",
+    "verifier_052.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "verifier_052.txt": "a589bcc77ca7d59c6691777f54f6146226f8d1b9f82521fff1b6094d27bed7a7"
+  },
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "no_writes_after_marker": true,
+  "phase1_formal_status": "PASS",
+  "real_data_certified": false,
+  "real_pilot_status": "BLOCKED",
+  "schema_version": "rton.empirical.acceptance_ready.v052",
+  "scope": "Independent diagnostic and index-policy verification, preregistration, preservation and blocked empirical verdict",
+  "status": "BLOCKED",
+  "tests": {
+    "independent": {
+      "exit": 0,
+      "new_changed_code_coverage": "not applicable",
+      "passed": 12,
+      "unchanged_verifier_sealed_051_coverage_percent": 92.5
+    },
+    "pilot": {
+      "coverage_percent": 97.14285714285714,
+      "exit": 0,
+      "passed": 9
+    },
+    "source": {
+      "coverage_percent": 86.44400785854617,
+      "exits": {
+        "direct_final.exit": 0,
+        "green_diagnostic.exit": 0,
+        "green_index.exit": 0,
+        "red_diagnostic.exit": 4,
+        "red_diagnostic_v2.exit": 2,
+        "red_index.exit": 2,
+        "trace_final.exit": 0
+      },
+      "passed": {
+        "direct": 32,
+        "traced": 32
+      }
+    }
+  }
+}

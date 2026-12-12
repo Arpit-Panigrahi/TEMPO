@@ -1,0 +1,176 @@
+﻿TAP version 13
+# Subtest: Coach keeps the newest episode and scenario after out-of-order loads
+ok 1 - Coach keeps the newest episode and scenario after out-of-order loads
+  ---
+  duration_ms: 4.3812
+  type: 'test'
+  ...
+# Subtest: Coach disables questions while loading and discards stale query failures
+ok 2 - Coach disables questions while loading and discards stale query failures
+  ---
+  duration_ms: 3.9055
+  type: 'test'
+  ...
+# Subtest: Coach keeps its current failure visible and retries the selected context
+ok 3 - Coach keeps its current failure visible and retries the selected context
+  ---
+  duration_ms: 5.0498
+  type: 'test'
+  ...
+# Subtest: Coach marks an unavailable scenario and keeps the valid episode queryable
+ok 4 - Coach marks an unavailable scenario and keeps the valid episode queryable
+  ---
+  duration_ms: 2.172
+  type: 'test'
+  ...
+# Subtest: Replay announces its empty catalog and keeps unavailable transport disabled
+ok 5 - Replay announces its empty catalog and keeps unavailable transport disabled
+  ---
+  duration_ms: 2.1382
+  type: 'test'
+  ...
+# Subtest: Replay recovers from catalog and episode failures and restores transport
+ok 6 - Replay recovers from catalog and episode failures and restores transport
+  ---
+  duration_ms: 3.341
+  type: 'test'
+  ...
+# Subtest: Replay hides a partially rendered episode, surfaces the error and allows retry
+ok 7 - Replay hides a partially rendered episode, surfaces the error and allows retry
+  ---
+  duration_ms: 1.8159
+  type: 'test'
+  ...
+# Subtest: Replay renderer rejects a deferred drawing failure and clears progress
+ok 8 - Replay renderer rejects a deferred drawing failure and clears progress
+  ---
+  duration_ms: 35.424
+  type: 'test'
+  ...
+# Subtest: Replay shortcut handlers step both ways and leave focused controls to the browser
+ok 9 - Replay shortcut handlers step both ways and leave focused controls to the browser
+  ---
+  duration_ms: 1.6519
+  type: 'test'
+  ...
+# Subtest: latest episode wins across out-of-order success and error
+ok 10 - latest episode wins across out-of-order success and error
+  ---
+  duration_ms: 8.2701
+  type: 'test'
+  ...
+# Subtest: switching episodes cancels the older scenario without persisting or redirecting
+ok 11 - switching episodes cancels the older scenario without persisting or redirecting
+  ---
+  duration_ms: 2.6265
+  type: 'test'
+  ...
+# Subtest: canonical horizon, signed delta, reachability and scenario label survive handoff
+ok 12 - canonical horizon, signed delta, reachability and scenario label survive handoff
+  ---
+  duration_ms: 2.9689
+  type: 'test'
+  ...
+# Subtest: late rejection leaves a useful error and keeps actions disabled until a new episode loads
+ok 13 - late rejection leaves a useful error and keeps actions disabled until a new episode loads
+  ---
+  duration_ms: 3.3114
+  type: 'test'
+  ...
+# Subtest: empty catalog disables unavailable controls and announces the empty state
+ok 14 - empty catalog disables unavailable controls and announces the empty state
+  ---
+  duration_ms: 1.9082
+  type: 'test'
+  ...
+# Subtest: catalog selects the requested moment and a wrong episode response stays unavailable
+ok 15 - catalog selects the requested moment and a wrong episode response stays unavailable
+  ---
+  duration_ms: 6.9586
+  type: 'test'
+  ...
+# Subtest: invalid horizon and wrong scenario provenance leave evaluation recoverable
+ok 16 - invalid horizon and wrong scenario provenance leave evaluation recoverable
+  ---
+  duration_ms: 2.6252
+  type: 'test'
+  ...
+# Subtest: scenario client preserves frame callers and bounds a seconds selection to the real episode
+ok 17 - scenario client preserves frame callers and bounds a seconds selection to the real episode
+  ---
+  duration_ms: 0.9234
+  type: 'test'
+  ...
+# Subtest: scenario descriptions preserve the distinction between observed, illustration and simulation
+ok 18 - scenario descriptions preserve the distinction between observed, illustration and simulation
+  ---
+  duration_ms: 0.243
+  type: 'test'
+  ...
+# Subtest: SkillCornerReplayCore provides shared coordinate transform, pitch rendering, Voronoi, and canonical adapter
+ok 19 - SkillCornerReplayCore provides shared coordinate transform, pitch rendering, Voronoi, and canonical adapter
+  ---
+  duration_ms: 4.607
+  type: 'test'
+  ...
+# Subtest: TempoPitchReplay uses SkillCornerReplayCore, supports activeScenario coords, and resets cross-episode state
+ok 20 - TempoPitchReplay uses SkillCornerReplayCore, supports activeScenario coords, and resets cross-episode state
+  ---
+  duration_ms: 3.8118
+  type: 'test'
+  ...
+# Init workstation failed: Error: HTTP 503
+#     at initWorkstation (evalmachine.<anonymous>:1473:26)
+# Subtest: Match Center integration removes floating experimental banner, integrates SkillCorner transport, and prevents double loops
+ok 21 - Match Center integration removes floating experimental banner, integrates SkillCorner transport, and prevents double loops
+  ---
+  duration_ms: 21.5238
+  type: 'test'
+  ...
+# Subtest: Match Center empty catalog and 503 failure recover cleanly via matchesRetryBtn
+ok 22 - Match Center empty catalog and 503 failure recover cleanly via matchesRetryBtn
+  ---
+  duration_ms: 14.0476
+  type: 'test'
+  ...
+# Subtest: SkillCornerReplayCore derives data-driven FPS without inventing missing samples or ball data
+ok 23 - SkillCornerReplayCore derives data-driven FPS without inventing missing samples or ball data
+  ---
+  duration_ms: 0.4423
+  type: 'test'
+  ...
+# Subtest: SkillCornerReplayCore drawing primitives, Voronoi space-control, and TempoPitchReplay draw cycle execute cleanly
+ok 24 - SkillCornerReplayCore drawing primitives, Voronoi space-control, and TempoPitchReplay draw cycle execute cleanly
+  ---
+  duration_ms: 7.8613
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.9876
+# start of coverage report
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# file                          | line % | branch % | funcs % | uncovered lines
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# app                           |        |          |         | 
+#  static                       |        |          |         | 
+#   coach.html                  |  52.55 |    66.32 |   66.67 | 35-36 39 42-44 46-49 138 205-208 259 277-278 286-287 309 319-321 343-355 372-376 378 411-413 417-418 421-422 432-445 447-454 456-461 463-478 480-487 489-509 511-520 522-549 551-567 569-572 574-580 582-583 585-588 590-594 596-611 613-630 632-633 635-645 647-650 652 654-660 662-677 679-704 706-711 713-725 727-744 746-748 750-753 755-760 762-770 772-774 776-784
+#   matches.js                  |  52.80 |    40.57 |   44.44 | 42-44 108-113 164-165 197-208 216-217 219-220 225-241 249 259-305 327-370 384-435 437-477 479-660 707 711-712 717 719 721 750 758 760-762 900-907 912-934 955-970 977-995 999-1021 1025-1031 1210-1216 1233-1238 1312-1336 1338-1341 1354-1355 1357-1363 1365-1372 1379-1383 1385-1390 1413-1414 1448-1467 1478 1487-1491 1516-1525 1527-1546 1550-1558 1560-1570 1572-1575 1577-1589 1591-1596 1605-1612 1619-1627 1634-1637 1644-1649 1656-1662 1682-1688 1691-1707 1712-1731 1735-1740 1746-1753 1760-1766 1773-1774 1796-1815 1825-1831 1838-1840 1848-1878 1886-1936 1942 1948-1954 1959-2004 2010-2013
+#   replay_adapter.js           |  97.04 |    75.47 |   90.91 | 14-15 50-51
+#   scenario_client.js          |  90.29 |    64.86 |   91.67 | 9-10 45-46 53-54 69-70 90-91 121-122 126-127 135-136 144
+#   skillcorner_replay_core.js  |  97.99 |    67.30 |   89.47 | 11 236-243 448-449
+#   tempo_pitch_replay.js       |  74.47 |    68.22 |   79.66 | 12 114-117 143-144 153-156 298-300 358-368 383 387-394 423-424 484-529 533-559 567-578 581-622 645-665 716-724 899-910 920-921 943-946 950-951 1043-1044 1048-1079 1083-1100 1104-1133 1137-1141
+#   tempo_ui.js                 |  31.67 |    56.25 |   37.50 | 9-10 15-19 22-27 30-33 39-66 88-135 139-168
+#   vendor                      |        |          |         | 
+#    d3_soccer_pitch.js         |  20.38 |    42.86 |   40.00 | 36 40-41 65-171 177-193 202-406
+#   warroom.html                |  85.62 |    50.25 |   56.58 | 714-716 727-740 761-763 765-774 827-831 857-870 895-910 983-994 998-1011 1017-1030 1104-1112 1115-1120 1124-1153 1157-1172 1176-1181 1189-1190 1244-1255 1260-1267 1272-1280 1285-1293 1302-1309 1323-1324 1453-1454 1468-1469 1576-1578 1615 1642-1646 1653-1655
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# all files                     |  66.82 |    58.84 |   63.53 | 
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report

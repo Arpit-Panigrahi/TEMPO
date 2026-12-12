@@ -1,0 +1,1 @@
+<PutDataRequest xmlns:x="urn:test"><Positions><x:Envelope><FrameSet PersonId="PRIVATE"><Frame X="123.45"/></FrameSet></x:Envelope></Positions></PutDataRequest>

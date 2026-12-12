@@ -1,0 +1,11 @@
+{
+  "command": "python -B v3/rton/acceptance/final_037_v2/audit_v2.py",
+  "exit": 0,
+  "stdout": "pre.json 5776 0 1366122305\npytest exit 0\npost.json 5776 0 1366122305\nDONE\n",
+  "stderr": "",
+  "discovery_notes": [
+    "Initial UTF-8 read of scenario specification failed (cp1252 file); read retried with explicit cp1252 fallback.",
+    "One rg Windows wildcard path failed; corrected with rg file glob selection.",
+    "Original helper failed before tests on manifest shape; attempt0.json and original helper retained."
+  ]
+}

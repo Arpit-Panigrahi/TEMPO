@@ -1,0 +1,1 @@
+{"coverage_exit": 0, "covered": 198, "executable": 216, "missing": [44, 52, 53, 54, 79, 146, 153, 174, 175, 176, 177, 178, 179, 212, 214, 240, 241, 254], "percent": 91.66666666666666, "scope": "diagnostic_054.py, in-process line trace", "test_exit": 0}

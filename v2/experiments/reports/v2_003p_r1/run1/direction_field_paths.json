@@ -1,0 +1,143 @@
+[
+  {
+    "file": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Environment",
+    "attributes": {
+      "PitchX": "105.00",
+      "PitchY": "68.00"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Pass",
+    "attributes": {
+      "Direction": "diagonalBall"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "ThrowIn",
+    "attributes": {
+      "Side": "right"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Pass",
+    "attributes": {
+      "Direction": "throughBall"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Cross",
+    "attributes": {
+      "Side": "right"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Pass",
+    "attributes": {
+      "Direction": "diagonalBall"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Pass",
+    "attributes": {
+      "Direction": "diagonalBall"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Pass",
+    "attributes": {
+      "Direction": "diagonalBall"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Pass",
+    "attributes": {
+      "Direction": "backPass"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "ThrowIn",
+    "attributes": {
+      "Side": "left"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "ThrowIn",
+    "attributes": {
+      "Side": "left"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "ThrowIn",
+    "attributes": {
+      "Side": "left"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Pass",
+    "attributes": {
+      "Direction": "throughBall"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Pass",
+    "attributes": {
+      "Direction": "diagonalBall"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Pass",
+    "attributes": {
+      "Direction": "squarePass"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Cross",
+    "attributes": {
+      "Side": "right"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "ThrowIn",
+    "attributes": {
+      "Side": "right"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "ThrowIn",
+    "attributes": {
+      "Side": "right"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "ThrowIn",
+    "attributes": {
+      "Side": "right"
+    }
+  },
+  {
+    "file": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "element": "Cross",
+    "attributes": {
+      "Side": "left"
+    }
+  }
+]

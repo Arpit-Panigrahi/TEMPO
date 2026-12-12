@@ -1,0 +1,552 @@
+{
+  "rows": [
+    {
+      "match": "metrica_game_1",
+      "index": 250,
+      "layer": "shape",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen A equality",
+      "key": [
+        1,
+        251
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 250,
+      "layer": "space",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen D intervals",
+      "key": [
+        1,
+        251
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 250,
+      "layer": "relations",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        251
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 250,
+      "layer": "passing",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        251
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 250,
+      "layer": "forecast",
+      "available": true,
+      "reason": null,
+      "parity": "independent analytic constant velocity endpoint",
+      "key": [
+        1,
+        251
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 250,
+      "layer": "changes",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        251
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 616,
+      "layer": "shape",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen A equality",
+      "key": [
+        1,
+        617
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 616,
+      "layer": "space",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen D intervals",
+      "key": [
+        1,
+        617
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 616,
+      "layer": "relations",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        617
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 616,
+      "layer": "passing",
+      "available": false,
+      "reason": "excluded_ball_missing",
+      "parity": null,
+      "key": [
+        1,
+        617
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 616,
+      "layer": "forecast",
+      "available": true,
+      "reason": null,
+      "parity": "independent analytic constant velocity endpoint",
+      "key": [
+        1,
+        617
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 616,
+      "layer": "changes",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        617
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 71518,
+      "layer": "shape",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen A equality",
+      "key": [
+        2,
+        71519
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 71518,
+      "layer": "space",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen D intervals",
+      "key": [
+        2,
+        71519
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 71518,
+      "layer": "relations",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        2,
+        71519
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 71518,
+      "layer": "passing",
+      "available": false,
+      "reason": "excluded_ball_missing",
+      "parity": null,
+      "key": [
+        2,
+        71519
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 71518,
+      "layer": "forecast",
+      "available": false,
+      "reason": "select_player_with_two_valid_past_velocities",
+      "parity": null,
+      "key": [
+        2,
+        71519
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "metrica_game_1",
+      "index": 71518,
+      "layer": "changes",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        2,
+        71519
+      ],
+      "snapshot": "2d3843d4af48fae40ecfc858"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 25,
+      "layer": "shape",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen A equality",
+      "key": [
+        1,
+        10025
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 25,
+      "layer": "space",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen D intervals",
+      "key": [
+        1,
+        10025
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 25,
+      "layer": "relations",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        10025
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 25,
+      "layer": "passing",
+      "available": false,
+      "reason": "no_eligible_receiver",
+      "parity": null,
+      "key": [
+        1,
+        10025
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 25,
+      "layer": "forecast",
+      "available": false,
+      "reason": "select_player_with_two_valid_past_velocities",
+      "parity": null,
+      "key": [
+        1,
+        10025
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 25,
+      "layer": "changes",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        10025
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 132,
+      "layer": "shape",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen A equality",
+      "key": [
+        1,
+        10132
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 132,
+      "layer": "space",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen D intervals",
+      "key": [
+        1,
+        10132
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 132,
+      "layer": "relations",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        10132
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 132,
+      "layer": "passing",
+      "available": false,
+      "reason": "excluded_inactive_ball",
+      "parity": null,
+      "key": [
+        1,
+        10132
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 132,
+      "layer": "forecast",
+      "available": false,
+      "reason": "select_player_with_two_valid_past_velocities",
+      "parity": null,
+      "key": [
+        1,
+        10132
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 132,
+      "layer": "changes",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        10132
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 34708,
+      "layer": "shape",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen A equality",
+      "key": [
+        1,
+        44708
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 34708,
+      "layer": "space",
+      "available": false,
+      "reason": "gross_velocity_anomaly",
+      "parity": null,
+      "key": [
+        1,
+        44708
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 34708,
+      "layer": "relations",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        1,
+        44708
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 34708,
+      "layer": "passing",
+      "available": false,
+      "reason": "gross_velocity_anomaly",
+      "parity": null,
+      "key": [
+        1,
+        44708
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 34708,
+      "layer": "forecast",
+      "available": false,
+      "reason": "gross_velocity_anomaly",
+      "parity": null,
+      "key": [
+        1,
+        44708
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 34708,
+      "layer": "changes",
+      "available": false,
+      "reason": "gross_velocity_anomaly",
+      "parity": null,
+      "key": [
+        1,
+        44708
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 70958,
+      "layer": "shape",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen A equality",
+      "key": [
+        2,
+        100250
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 70958,
+      "layer": "space",
+      "available": true,
+      "reason": null,
+      "parity": "direct frozen D intervals",
+      "key": [
+        2,
+        100250
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 70958,
+      "layer": "relations",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        2,
+        100250
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 70958,
+      "layer": "passing",
+      "available": false,
+      "reason": "excluded_airborne_ball",
+      "parity": null,
+      "key": [
+        2,
+        100250
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 70958,
+      "layer": "forecast",
+      "available": false,
+      "reason": "select_player_with_two_valid_past_velocities",
+      "parity": null,
+      "key": [
+        2,
+        100250
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    },
+    {
+      "match": "DFL-MAT-J03WMX",
+      "index": 70958,
+      "layer": "changes",
+      "available": true,
+      "reason": null,
+      "parity": null,
+      "key": [
+        2,
+        100250
+      ],
+      "snapshot": "c3b61a161516a95ab0dbd221"
+    }
+  ],
+  "cache_entries": 42,
+  "cache_bytes": 328239
+}

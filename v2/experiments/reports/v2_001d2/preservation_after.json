@@ -1,0 +1,28 @@
+{
+  "ticket": "V2-001D-2",
+  "status": "PASS",
+  "git_head_before": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "git_head_now": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "v1_fingerprints_checked": 84,
+  "v1_missing": [],
+  "v1_mismatches": {},
+  "raw_and_pdf_checked": 7,
+  "raw_and_pdf_mismatches": {},
+  "prior_reports_checked": 91,
+  "prior_report_mismatches": {},
+  "v2_changed": [
+    "v2/api/app.py",
+    "v2/data/validate.py",
+    "v2/tests/test_web_v2.py",
+    "v2/web/app.js",
+    "v2/web/frame_buffer.js",
+    "v2/web/index.html",
+    "v2/web/styles.css"
+  ],
+  "v2_added": [
+    "v2/web/event_nav.js"
+  ],
+  "docs_v2_changed_or_added": [
+    "docs/v2/V2_001D2.md"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "collected": 91,
+  "previously_failing": [
+    {
+      "name": "test_idsse_oracle_detects_corruptions_and_cli_exits",
+      "classname": "v2.tests.test_idsse",
+      "passed": true
+    },
+    {
+      "name": "test_cli_integrity_failure_nonzero",
+      "classname": "v2.tests.test_r1",
+      "passed": true
+    }
+  ]
+}

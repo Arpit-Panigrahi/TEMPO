@@ -1,0 +1,54 @@
+{
+  "benchmark_summary": {
+    "reachable_11v11_3horizon_candidate_summary": {
+      "after_041_mean_sum_s": 0.4919608999819805,
+      "before_040_mean_sum_s": 3.891356050017445,
+      "speedup": 7.909888875640274
+    },
+    "report_file": "v3/rton/empirical/phase1_041/candidates/evidence_041/benchmark_report_041.json"
+  },
+  "component": "v3/rton/empirical/phase1_041/candidates",
+  "dependency_drift": false,
+  "files_sha256": {
+    "v3/rton/empirical/phase1_041/candidates/DELIVERY_CANDIDATES_041.md": "a5bfeb368113a0dc4c8f3433a15eb0c41a3464084adbb57b45e350eab038f91c",
+    "v3/rton/empirical/phase1_041/candidates/__init__.py": "d3995b84d97d794371aa726a6959753b7efd50da78aa6f2ace409481e3a43999",
+    "v3/rton/empirical/phase1_041/candidates/benchmark_candidates_041.py": "88d6422b6352465f5d2889361fc343fadcd25360ee98ce69e6f40c14b635fdba",
+    "v3/rton/empirical/phase1_041/candidates/evidence_041/benchmark_report_041.json": "27e70ab83c753e1045dbd106129ebcb713e60f7619fef915a80a7b783481dde7",
+    "v3/rton/empirical/phase1_041/candidates/evidence_041/benchmark_report_041.md": "44a5d941509c44e53c0ea947e13074d962677477decdcd66d70464ef06d84a34",
+    "v3/rton/empirical/phase1_041/candidates/evidence_041/pytest_041.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3/rton/empirical/phase1_041/candidates/evidence_041/pytest_041.txt": "000bd0fdc074b3bdb454a5a99196008ff67109463b0788d97cfcaaa3ddd6f437",
+    "v3/rton/empirical/phase1_041/candidates/optimized_041.py": "5295c57659c69a8e5026c2cb02ca3d85f9afda09db26c2a9f80c62cb8a3ece7e",
+    "v3/rton/empirical/phase1_041/candidates/test_optimized_041.py": "b6cbf386262159b10ef0c61cc2c79527f122a8bb340551883ce0fef121e8d3dd"
+  },
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "public_signatures": {
+    "optimized_041.build_candidates": "build_candidates(bundle: 'Any', *, max_candidates: 'int' = 64, exclusion_sink: 'Optional[Callable[[Dict[str, Any]], None]]' = None, rank_fn: 'Optional[Callable[[str, str], str]]' = None, checkpoint: 'Optional[Callable[..., Any]]' = None) -> 'Dict[str, Any]'",
+    "optimized_041.build_candidates_with_metrics": "build_candidates_with_metrics(bundle: 'Any', *, max_candidates: 'int' = 64, exclusion_sink: 'Optional[Callable[[Dict[str, Any]], None]]' = None, rank_fn: 'Optional[Callable[[str, str], str]]' = None, checkpoint: 'Optional[Callable[..., Any]]' = None) -> 'Dict[str, Any]'",
+    "optimized_041.build_incomplete_candidate_bundle": "build_incomplete_candidate_bundle(*, anchor_key: 'Optional[str]', horizon_s: 'Optional[str]', reason_codes: 'Sequence[str]', considered: 'int' = 0, eligible: 'int' = 0, excluded_count: 'int' = 0, stage: 'str' = 'checkpoint_interrupted') -> 'Dict[str, Any]'",
+    "optimized_041.canonical": "canonical(value: 'Any') -> 'str'",
+    "optimized_041.canonical_first_action_key": "canonical_first_action_key(plan: 'Mapping[str, Any]', config: 'Mapping[str, Any]') -> 'Tuple[str, Dict[str, Any]]'",
+    "optimized_041.canonical_plan_payload": "canonical_plan_payload(plan: 'Mapping[str, Any]') -> 'Dict[str, Any]'",
+    "optimized_041.check_dwell": "check_dwell(duration: 'F') -> 'Optional[str]'",
+    "optimized_041.compute_plan_id": "compute_plan_id(plan: 'Mapping[str, Any]') -> 'str'",
+    "optimized_041.digest": "digest(value: 'str') -> 'str'",
+    "optimized_041.flight": "flight(states: 'Mapping[str, Tuple[F, F, F, F]]', a: 'str', b: 'str', t: 'F', u: 'F') -> 'Optional[str]'",
+    "optimized_041.fmt": "fmt(value: 'F') -> 'str'",
+    "optimized_041.make_plan": "make_plan(a: 'str', chain: 'Sequence[str]', times: 'Sequence[Tuple[F, F]]', states: 'Mapping[str, Tuple[F, F, F, F]]', h: 'F', *, regime: 'str', horizon_str: 'str', config_digest_sha256: 'str') -> 'Dict[str, Any]'",
+    "optimized_041.normalize_ball_path": "normalize_ball_path(knots: 'Sequence[Sequence[Any]]') -> 'List[List[str]]'",
+    "optimized_041.position": "position(s: 'Tuple[F, F, F, F]', t: 'F') -> 'Tuple[F, F]'",
+    "optimized_041.q": "q(value: 'Any') -> 'F'",
+    "optimized_041.schedules": "schedules(a: 'str', actors: 'Sequence[str]', n: 'int') -> 'Iterable[Tuple[Tuple[str, ...], Tuple[Tuple[int, int], ...]]]'",
+    "optimized_041.validate": "validate(bundle: 'Any') -> 'Tuple[F, str, Dict[str, str], Dict[str, Tuple[F, F, F, F]], str, str, str, str]'"
+  },
+  "real_data_status": "BLOCKED_EVALUATION",
+  "schema_version": "rton.empirical.phase1_041.ready.v1",
+  "status": "READY",
+  "test_results": {
+    "command": "python -B -m pytest v3/rton/empirical/phase1_041/candidates/test_optimized_041.py -v -p no:cacheprovider --basetemp=v3/rton/empirical/phase1_041/candidates/evidence_041/pytest_basetemp",
+    "exit_code": 0,
+    "exit_file": "v3/rton/empirical/phase1_041/candidates/evidence_041/pytest_041.exit",
+    "log_file": "v3/rton/empirical/phase1_041/candidates/evidence_041/pytest_041.txt",
+    "summary": "============================= 38 passed in 34.34s ============================="
+  },
+  "verified_dependency_count": 28
+}

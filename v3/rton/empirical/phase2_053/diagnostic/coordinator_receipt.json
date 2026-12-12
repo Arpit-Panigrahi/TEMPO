@@ -1,0 +1,18 @@
+{
+    "verdict":  "BLOCKED",
+    "reason":  "Historical file discovery encountered access denied. The requested permission stop applied before source preflight completed.",
+    "exit_codes":  {
+                       "historical_file_listing":  1
+                   },
+    "logs":  [
+                 "preflight.log"
+             ],
+    "sha256":  {
+                   "preflight.log":  "79c50e4391252e62f0b750126add38a3a5873f77ffc28354cc3f2adc68e001bb"
+               },
+    "source_open_count":  0,
+    "tests_run":  0,
+    "index_prerequisites":  "unverified",
+    "publisher_checksum":  "unverified",
+    "real_data_certified":  false
+}

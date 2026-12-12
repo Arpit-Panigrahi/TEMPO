@@ -1,0 +1,187 @@
+{
+  "schema_version": "rton.empirical.phase1_041.gate.v1",
+  "phase": "TEMPO V3 Phase 1 (R11 / 041) Independent Final Engineering Acceptance",
+  "verdict": "NO-GO",
+  "real_data_status": "BLOCKED_EVALUATION",
+  "git_head_expected": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "git_head_observed": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "head_matches": true,
+  "scope": "Independent synthetic toy-scenario verification under v3/rton/empirical/phase1_041/acceptance/** only; zero edits outside owned acceptance subtree (plus fresh unique V2 basetemp); zero real tracking data access.",
+  "siblings": {
+    "A_evaluation": {
+      "thread": "t3-thread://v2/4b94abd2-2454-42d1-af0a-f63a901de42f/mcp:launch:04beb75d84345c053c6ff9350a308643ad60f740e0afa6497f02d7e8994d0e84",
+      "ready_marker": "v3/rton/empirical/phase1_041/evaluation/READY_041.json",
+      "status": "READY",
+      "files_verified": 9,
+      "file_hash_mismatches": 0,
+      "acceptance_pytest": {
+        "command": "python -B -m pytest v3/rton/empirical/phase1_041/evaluation/test_optimized_041.py -vv",
+        "covered_in": "evidence/pytest_siblings_ab_041.txt",
+        "passed": 20
+      }
+    },
+    "B_candidates": {
+      "thread": "t3-thread://v2/4b94abd2-2454-42d1-af0a-f63a901de42f/mcp:launch:2046d77446631bc9c525d913357ed14fa0d76da1d7cf4a8f6e1e15e4f4e39de4",
+      "ready_marker": "v3/rton/empirical/phase1_041/candidates/READY_041.json",
+      "status": "READY",
+      "dependency_wait_note": "Completed slightly after the 20-minute wait cutoff while independent A/C verification ran; verified READY and intact before final integrated gate.",
+      "files_verified": 9,
+      "file_hash_mismatches": 0,
+      "acceptance_pytest": {
+        "covered_in": "evidence/pytest_siblings_ab_041.txt",
+        "passed": 38
+      }
+    },
+    "C_runtime": {
+      "thread": "t3-thread://v2/4b94abd2-2454-42d1-af0a-f63a901de42f/mcp:launch:7bd3d7fc8c0bac95038e4881553b9f45bbd72d4c5cbdbdaf235c3a138f67ce2b",
+      "ready_marker": "v3/rton/empirical/phase1_041/runtime/READY_041.json",
+      "status": "READY",
+      "files_verified": 32,
+      "file_hash_mismatches": 0,
+      "external_basetemp_note": "runtime/test_runtime_041.py rejects --basetemp outside phase1_041/runtime (10/13 ValueError under acceptance/_tmp_pytest_siblings_041 in evidence/pytest_siblings_041.txt); sibling READY_041.json reports 13/13 pass inside its own root and integrated C coverage is independently verified by test_runtime_integration_041.py (9/9 passed)."
+    }
+  },
+  "gates": {
+    "r10c_and_frozen_audit": {
+      "status": "PASS",
+      "details": "Audited R10-C pipeline_040, frozen certified_v1_1/production_adapter/contract_v1_1/network_v1_1/sequence/primitives/exact_v1_1/comparator, provenance_039, candidates_040, npz_bridge_040, final_035_engineering, final_037_v2."
+    },
+    "sibling_readiness_and_hashes": {
+      "status": "PASS",
+      "details": "All three READY_041.json markers have status=READY; 9/9 evaluation, 9/9 candidates, and 32/32 runtime SHA-256 hashes match disk (evidence/sibling_hashes_verify_041.txt).",
+      "evidence": "v3/rton/empirical/phase1_041/acceptance/evidence/sibling_hashes_verify_041.txt"
+    },
+    "semantic_parity": {
+      "status": "PASS",
+      "details": "8/8 integrated parity tests pass (test_eval_cand_parity_041.py): exact Fraction/JSON equality (no floats) vs evaluate_network, compare_production, and candidates_040 across 2/5, 1/1, 2/1 11v11 reachable, closed-contact witness (joint_E=INVALID vs relaxed_E=VALID, d^2=1/4), empty, forced hash ties, moving holder, capture, C=A, world-set monotonicity, matched cap bounds (0/0, max_pair_checks, max_block_checks), malformed/fail-closed inputs, callback isolation. Benchmark digest parity all_parity_ok=true across baseline, optimized components, and integrated run_anchor_041.",
+      "evidence": [
+        "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_integrated_041_r3.txt",
+        "v3/rton/empirical/phase1_041/acceptance/evidence/benchmark_report_041.json"
+      ]
+    },
+    "safety_fail_closed_watchdog_and_os_memory": {
+      "status": "PASS",
+      "details": "9/9 runtime integration tests pass (test_runtime_integration_041.py): PILOT_CEILINGS (1 worker, 60s/anchor, 2 GiB cap, 30 min session, max 10 anchors), real-source blocked with 0 file opens and worker_spawned=false, provenance/digest tamper & stale/missing approval rejected fail-closed, prefix future sentinel + events_canary isolation verified bit-identical, watchdog interrupts hung worker cleanly with 0 active processes / dead PID and incomplete enum refuses top-64, Win32 Job Object enforces MEMORY_CAP_EXCEEDED (96 MiB cap vs 80 MiB alloc) with 0 active processes.",
+      "evidence": "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_integrated_041_r3.txt"
+    },
+    "mid_eval_partial_ledger_optimized_mode": {
+      "status": "FAIL",
+      "severity": "CRITICAL_BLOCKER",
+      "details": "Cross-module event schema mismatch between sibling A (evaluation/optimized_041.py) and sibling C (runtime/_worker_041.py::_eval_emit). A emits event_type='block_completed' / 'pair_completed' with nested 'block_result' / 'joint_pair' dicts, while _worker_041._eval_emit expects 'type'/'kind' and top-level 'status'/'certified_status'/'blocks'. Contract test translated 0/all emitted events, and live watchdog interrupt mid-Stage-5 on H=1/1 at 6.512s (stage2+3+4 complete at ~1.73s, Stage 5 ran ~3.5-4s) returned certified_pairs_checked=0, baseline_pairs_attempted=0, baseline_blocks_attempted=0, evaluation_state='GENERATED_UNEVALUATED', certified_pairs_unfinished=576. Completed Stage 5 evaluation work is silently lost on interruption in backend_mode='optimized'.",
+      "evidence": [
+        "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_integrated_041_r3.txt",
+        "v3/rton/empirical/phase1_041/acceptance/evidence/mid_eval_interrupt_optimized_041.txt"
+      ]
+    },
+    "benchmark_11v11_3_horizons_and_memory": {
+      "status": "PASS",
+      "warning": "Worker unconditionally enables tracemalloc.start() (runtime/_worker_041.py lines 222-225), slowing H=2/1 stage3_candidates from 0.555s to 18.117s and causing integrated run_anchor_041 (46.393s) to run slower than uninstrumented frozen baseline (29.340s, 0.632x). Fixture yielded 1161 pairs/method (1, 64, 64 retained; 2160 baseline blocks); saturating H=2/5 to 64 (1728 pairs) under active tracemalloc risks breaching 60.0s.",
+      "metrics": {
+        "fixture": "bench_reachable_11v11 (22 players, 9 worlds, max_candidates=64, H=2/5, 1/1, 2/1; considered 5680/114200/988400; retained 1/64/64; pairs=1161/method; blocks=2160)",
+        "baseline_no_tracemalloc_s": 29.339951199945062,
+        "optimized_components_no_tracemalloc_s": 6.893993499921635,
+        "optimized_components_with_tracemalloc_s": 32.43150050006807,
+        "integrated_run_anchor_041_s": 46.393104500020854,
+        "integrated_worker_walltime_s": 46.1958786000032,
+        "components_no_tm_speedup_vs_baseline": 4.256,
+        "tracemalloc_slowdown_factor": 4.704,
+        "integrated_speedup_vs_baseline": 0.632,
+        "integrated_meets_60s": true,
+        "integrated_job_peak_memory_bytes": 214007808,
+        "integrated_worker_peak_private_bytes": 210567168,
+        "integrated_worker_peak_ws_bytes": 185245696,
+        "optimized_no_tm_peak_ws_bytes": 100552704,
+        "optimized_with_tm_peak_ws_bytes": 159813632,
+        "optimized_with_tm_tracemalloc_peak_bytes": 54296780,
+        "all_parity_ok": true
+      },
+      "evidence": "v3/rton/empirical/phase1_041/acceptance/evidence/benchmark_report_041.json"
+    },
+    "combined_and_regression_suites": {
+      "status": "PASS",
+      "runs": {
+        "acceptance_integrated": {
+          "command": "python -B -m pytest v3/rton/empirical/phase1_041/acceptance/test_eval_cand_parity_041.py v3/rton/empirical/phase1_041/acceptance/test_runtime_integration_041.py -vv -p no:cacheprovider --basetemp=v3/rton/empirical/phase1_041/acceptance/_tmp_pytest_int_041_r3",
+          "exit": 0,
+          "summary": "17 passed in 186.32s",
+          "log": "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_integrated_041_r3.txt"
+        },
+        "siblings_ab": {
+          "command": "python -B -m pytest v3/rton/empirical/phase1_041/evaluation/test_optimized_041.py v3/rton/empirical/phase1_041/candidates/test_optimized_041.py -vv -p no:cacheprovider --basetemp=v3/rton/empirical/phase1_041/acceptance/_tmp_pytest_ab_041",
+          "exit": 0,
+          "summary": "58 passed in 21.02s",
+          "log": "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_siblings_ab_041.txt"
+        },
+        "r08_r10_empirical_non_pipeline040": {
+          "command": "python -B -m pytest v3/rton/empirical/storage/test_storage.py v3/rton/empirical/eligibility/test_eligibility.py v3/rton/empirical/eligibility/test_npz_bridge_040.py v3/rton/empirical/scenarios/test_generator.py v3/rton/empirical/scenarios/test_trajectories_039.py v3/rton/empirical/scenarios/test_candidates_039.py v3/rton/empirical/scenarios/test_candidates_040.py v3/rton/empirical/acceptance/test_provenance_039.py v3/rton/empirical/acceptance/test_acceptance_harness.py -q -p no:cacheprovider --basetemp=v3/rton/empirical/phase1_041/acceptance/_tmp_pytest_emp_r08_r10",
+          "exit": 0,
+          "summary": "154 passed in 18.12s",
+          "note": "v3/rton/empirical/pipeline_040/test_pipeline_040.py excluded from external --basetemp run because fixtures_040.py enforces tmp_path inside pipeline_040/ (9/9 failed when external basetemp given in evidence/pytest_empirical_r08_r10_041.txt); all 14 R10-C owned files & 28 deps verified bit-identical.",
+          "log": "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_empirical_r08_r10_clean_041.txt"
+        },
+        "frozen_v3_core": {
+          "command": "python -B -m pytest -q -p no:cacheprovider --noconftest -o addopts= --basetemp=v3/rton/empirical/phase1_041/acceptance/_tmp_pytest_v3_core v3/rton/physics/test_primitives.py v3/rton/engine/test_sequence.py v3/rton/integration/test_contract_v1_1.py v3/rton/integration/test_strict_034.py v3/rton/quality_gate/test_adapter.py v3/rton/kinematics/test_quality.py v3/rton/baselines/test_comparator.py v3/rton/baselines/test_production_adapter.py v3/rton/baselines/test_regressions_034.py v3/rton/oracle/test_oracle.py v3/rton/acceptance/test_acceptance_spec.py v3/rton/acceptance/test_acceptance_v1_1.py v3/rton/acceptance/test_gates_034.py",
+          "exit": 0,
+          "summary": "572 passed, 1 skipped in 5.51s",
+          "log": "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_v3_core_041.txt"
+        },
+        "frozen_v2": {
+          "command": "python -B -m pytest v2/tests -q -p no:cacheprovider --basetemp=C:\\Users\\arpit\\Desktop\\fcie\\v2\\experiments\\reports\\v2_001b\\rton_phase1_041_v2_regression --junitxml=C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_041\\acceptance\\evidence\\v2_results_041.xml",
+          "exit": 0,
+          "summary": "91 passed, 1 warning in 16.32s",
+          "log": "v3/rton/empirical/phase1_041/acceptance/evidence/pytest_v2_041.txt"
+        }
+      }
+    },
+    "preservation_and_scoped_integrity": {
+      "status": "PASS",
+      "pre_audit": {
+        "bytes_read": 1368460415,
+        "hashed_count": 5899,
+        "skipped_count": 0,
+        "report": "v3/rton/empirical/phase1_041/acceptance/evidence/pre_preservation_041.json"
+      },
+      "post_audit": {
+        "bytes_read": 1378290663,
+        "hashed_count": 6088,
+        "skipped_count": 0,
+        "pre_vs_post_matched": "5899/5899",
+        "prior_final_037_v2_pre_5776_matched": "5776/5776",
+        "final_036_v2_historical_matched": "5451/5451",
+        "final_036_v2_latest_matched": "465/465",
+        "oracle_matched": "6/6",
+        "protected_matched": "274/274",
+        "r10c_28_dependencies_matched": "28/28",
+        "r10c_14_owned_files_matched": "14/14",
+        "oracle_preservation_cli": "PASS",
+        "report": "v3/rton/empirical/phase1_041/acceptance/evidence/post_preservation_041.json"
+      }
+    },
+    "real_data_authorization": {
+      "status": "BLOCKED",
+      "state": "BLOCKED_EVALUATION",
+      "details": "Real tracking data remains unopened and unauthorized. Engineering gates do not grant real-data authorization."
+    }
+  },
+  "remaining_blockers": [
+    {
+      "id": "BLK-041-1",
+      "severity": "CRITICAL",
+      "category": "Engineering Integration",
+      "summary": "runtime/_worker_041.py::_eval_emit drops 100% of evaluation/optimized_041.py block_completed and pair_completed checkpoint events, losing completed Stage 5 progress (certified_pairs_checked=0) when run_anchor_041(..., backend_mode='optimized') is interrupted mid-evaluation."
+    },
+    {
+      "id": "BLK-041-2",
+      "severity": "HIGH",
+      "category": "Performance / Instrumentation",
+      "summary": "runtime/_worker_041.py unconditionally starts tracemalloc inside every spawned worker, causing 4.704x component slowdown (6.894s -> 32.432s) and making integrated run_anchor_041 (46.393s) slower than frozen baseline (29.340s) with narrow headroom below the 60.0s cap if all three horizons saturate 64 candidates (1728 pairs)."
+    },
+    {
+      "id": "BLK-041-3",
+      "severity": "GOVERNANCE",
+      "category": "Real Tracking Data",
+      "summary": "Real-data authorization remains BLOCKED_EVALUATION (separate authorization and R09/R10 real-match prerequisites required; unchanged scope)."
+    }
+  ],
+  "user_run_command": "python -B -m pytest v3/rton/empirical/phase1_041/acceptance/test_eval_cand_parity_041.py v3/rton/empirical/phase1_041/acceptance/test_runtime_integration_041.py -vv -p no:cacheprovider --basetemp=v3/rton/empirical/phase1_041/acceptance/_tmp_user_run"
+}

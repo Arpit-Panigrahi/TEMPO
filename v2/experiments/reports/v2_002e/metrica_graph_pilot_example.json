@@ -1,0 +1,537 @@
+[
+  {
+    "canonical_index": 4500,
+    "source_frame_id": 4501,
+    "period": 1,
+    "node_coverage": {
+      "observed_player_count": 22,
+      "velocity_valid_player_count": 22,
+      "missing_player_count": 6,
+      "ball_observed": true
+    },
+    "temporal_persistence": {
+      "lookback_status": "ok",
+      "prior_canonical_index": 4475,
+      "lookback_dt_s": 1.0,
+      "node_membership_changed": false,
+      "common_player_count": 22,
+      "added_player_ids": [],
+      "removed_player_ids": [],
+      "same_team_knn_jaccard_common": 0.692308,
+      "opposing_team_knn_jaccard_common": 0.795918,
+      "mutual_nearest_jaccard_common": 0.5,
+      "edge_turnover_rate_same_per_s": 0.307692,
+      "edge_turnover_rate_opp_per_s": 0.204082
+    },
+    "sample_edges": {
+      "same_team_knn": [
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player15",
+          "dst_id": "metrica:metrica_game_1:away:Player18",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 8.601188,
+          "delta_xy_m": [
+            -6.37455,
+            5.77456
+          ],
+          "rel_velocity_mps": [
+            -0.65625,
+            -1.02
+          ],
+          "closing_rate_mps": -0.198432,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player15",
+          "dst_id": "metrica:metrica_game_1:away:Player16",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 9.369216,
+          "delta_xy_m": [
+            -2.5599,
+            -9.01272
+          ],
+          "rel_velocity_mps": [
+            0.55125,
+            -0.442
+          ],
+          "closing_rate_mps": 0.274567,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player16",
+          "dst_id": "metrica:metrica_game_1:away:Player17",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 8.757974,
+          "delta_xy_m": [
+            0.92715,
+            -8.70876
+          ],
+          "rel_velocity_mps": [
+            0.28875,
+            -1.683
+          ],
+          "closing_rate_mps": 1.704111,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player16",
+          "dst_id": "metrica:metrica_game_1:away:Player15",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 9.369216,
+          "delta_xy_m": [
+            2.5599,
+            9.01272
+          ],
+          "rel_velocity_mps": [
+            -0.55125,
+            0.442
+          ],
+          "closing_rate_mps": 0.274567,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player17",
+          "dst_id": "metrica:metrica_game_1:away:Player22",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 6.768869,
+          "delta_xy_m": [
+            -4.4877,
+            -5.06736
+          ],
+          "rel_velocity_mps": [
+            -1.5225,
+            -0.561
+          ],
+          "closing_rate_mps": 1.429384,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player17",
+          "dst_id": "metrica:metrica_game_1:away:Player20",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 8.009945,
+          "delta_xy_m": [
+            -8.00415,
+            -0.30464
+          ],
+          "rel_velocity_mps": [
+            -0.6825,
+            1.513
+          ],
+          "closing_rate_mps": 0.624463,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player18",
+          "dst_id": "metrica:metrica_game_1:away:Player15",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 8.601188,
+          "delta_xy_m": [
+            6.37455,
+            -5.77456
+          ],
+          "rel_velocity_mps": [
+            0.65625,
+            1.02
+          ],
+          "closing_rate_mps": -0.198432,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "same_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player18",
+          "dst_id": "metrica:metrica_game_1:away:Player16",
+          "src_team": "away",
+          "dst_team": "away",
+          "distance_m": 15.271385,
+          "delta_xy_m": [
+            3.81465,
+            -14.78728
+          ],
+          "rel_velocity_mps": [
+            1.2075,
+            0.578
+          ],
+          "closing_rate_mps": -0.258055,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        }
+      ],
+      "opposing_team_knn": [
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player15",
+          "dst_id": "metrica:metrica_game_1:home:Player8",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 9.372789,
+          "delta_xy_m": [
+            -2.13255,
+            9.12696
+          ],
+          "rel_velocity_mps": [
+            0.02625,
+            0.357
+          ],
+          "closing_rate_mps": 0.341664,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player15",
+          "dst_id": "metrica:metrica_game_1:home:Player9",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 17.299459,
+          "delta_xy_m": [
+            -5.76345,
+            -16.31116
+          ],
+          "rel_velocity_mps": [
+            0.55125,
+            -1.7
+          ],
+          "closing_rate_mps": 1.419228,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player16",
+          "dst_id": "metrica:metrica_game_1:home:Player9",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 7.970568,
+          "delta_xy_m": [
+            -3.20355,
+            -7.29844
+          ],
+          "rel_velocity_mps": [
+            0.0,
+            -1.258
+          ],
+          "closing_rate_mps": 1.151918,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player16",
+          "dst_id": "metrica:metrica_game_1:home:Player10",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 11.694887,
+          "delta_xy_m": [
+            -9.33135,
+            -7.04956
+          ],
+          "rel_velocity_mps": [
+            0.0525,
+            -0.799
+          ],
+          "closing_rate_mps": 0.439739,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player17",
+          "dst_id": "metrica:metrica_game_1:home:Player9",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 4.364824,
+          "delta_xy_m": [
+            -4.1307,
+            1.41032
+          ],
+          "rel_velocity_mps": [
+            -0.28875,
+            0.425
+          ],
+          "closing_rate_mps": 0.410584,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player17",
+          "dst_id": "metrica:metrica_game_1:home:Player5",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 10.369572,
+          "delta_xy_m": [
+            -7.2345,
+            -7.429
+          ],
+          "rel_velocity_mps": [
+            -2.0475,
+            0.017
+          ],
+          "closing_rate_mps": 1.416292,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player18",
+          "dst_id": "metrica:metrica_game_1:home:Player8",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 5.406769,
+          "delta_xy_m": [
+            4.242,
+            3.3524
+          ],
+          "rel_velocity_mps": [
+            0.6825,
+            1.377
+          ],
+          "closing_rate_mps": 1.389262,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "opposing_team_knn",
+          "directed": true,
+          "src_id": "metrica:metrica_game_1:away:Player18",
+          "dst_id": "metrica:metrica_game_1:home:Player4",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 17.646635,
+          "delta_xy_m": [
+            -15.48435,
+            8.46396
+          ],
+          "rel_velocity_mps": [
+            0.1575,
+            -0.357
+          ],
+          "closing_rate_mps": -0.309431,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        }
+      ],
+      "mutual_nearest_opponent_candidate": [
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "metrica:metrica_game_1:away:Player18",
+          "dst_id": "metrica:metrica_game_1:home:Player8",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 5.406769,
+          "delta_xy_m": [
+            4.242,
+            3.3524
+          ],
+          "rel_velocity_mps": [
+            0.6825,
+            1.377
+          ],
+          "closing_rate_mps": 1.389262,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "metrica:metrica_game_1:away:Player19",
+          "dst_id": "metrica:metrica_game_1:home:Player1",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 1.640354,
+          "delta_xy_m": [
+            -1.57815,
+            -0.44744
+          ],
+          "rel_velocity_mps": [
+            3.12375,
+            1.717
+          ],
+          "closing_rate_mps": -3.473642,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "metrica:metrica_game_1:away:Player20",
+          "dst_id": "metrica:metrica_game_1:home:Player10",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 2.989776,
+          "delta_xy_m": [
+            -2.25435,
+            1.96384
+          ],
+          "rel_velocity_mps": [
+            0.44625,
+            -0.629
+          ],
+          "closing_rate_mps": -0.749641,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "metrica:metrica_game_1:away:Player22",
+          "dst_id": "metrica:metrica_game_1:home:Player5",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 3.622465,
+          "delta_xy_m": [
+            -2.7468,
+            -2.36164
+          ],
+          "rel_velocity_mps": [
+            -0.525,
+            0.578
+          ],
+          "closing_rate_mps": 0.021268,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "metrica:metrica_game_1:away:Player23",
+          "dst_id": "metrica:metrica_game_1:home:Player7",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 3.359317,
+          "delta_xy_m": [
+            2.415,
+            2.33512
+          ],
+          "rel_velocity_mps": [
+            -1.02375,
+            -0.0
+          ],
+          "closing_rate_mps": -0.73597,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "mutual_nearest_opponent_candidate",
+          "directed": false,
+          "src_id": "metrica:metrica_game_1:away:Player24",
+          "dst_id": "metrica:metrica_game_1:home:Player2",
+          "src_team": "away",
+          "dst_team": "home",
+          "distance_m": 3.228488,
+          "delta_xy_m": [
+            -2.5872,
+            -1.9312
+          ],
+          "rel_velocity_mps": [
+            1.2075,
+            1.309
+          ],
+          "closing_rate_mps": -1.75066,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        }
+      ],
+      "ball_proximity": [
+        {
+          "edge_type": "ball_proximity",
+          "directed": true,
+          "src_id": "BALL",
+          "dst_id": "metrica:metrica_game_1:away:Player19",
+          "src_team": "ball",
+          "dst_team": "away",
+          "distance_m": 1.377715,
+          "delta_xy_m": [
+            0.92085,
+            -1.02476
+          ],
+          "rel_velocity_mps": [
+            2.17875,
+            -1.683
+          ],
+          "closing_rate_mps": 2.708088,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "ball_proximity",
+          "directed": true,
+          "src_id": "BALL",
+          "dst_id": "metrica:metrica_game_1:home:Player1",
+          "src_team": "ball",
+          "dst_team": "home",
+          "distance_m": 1.61227,
+          "delta_xy_m": [
+            -0.6573,
+            -1.4722
+          ],
+          "rel_velocity_mps": [
+            5.3025,
+            0.034
+          ],
+          "closing_rate_mps": -2.192801,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        },
+        {
+          "edge_type": "ball_proximity",
+          "directed": true,
+          "src_id": "BALL",
+          "dst_id": "metrica:metrica_game_1:home:Player6",
+          "src_team": "ball",
+          "dst_team": "home",
+          "distance_m": 5.746961,
+          "delta_xy_m": [
+            -5.1765,
+            2.49628
+          ],
+          "rel_velocity_mps": [
+            4.75125,
+            -1.53
+          ],
+          "closing_rate_mps": -4.944205,
+          "rate_status": "ok",
+          "semantic_note": "observed_proximity_relation_only_not_tactical_intention"
+        }
+      ]
+    }
+  }
+]

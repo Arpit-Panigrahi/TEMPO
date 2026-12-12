@@ -1,0 +1,64 @@
+{
+  "diagnostic_status": "COMPLETE",
+  "files_sha256": {
+    "DIAGNOSTIC_054.json": "a22a8b6991c4f0d2aba2de53560e02ea7a6ded422e7cc5f646d95ea6fdc064cd",
+    "canary_054/job.json": "c8f18b3862ef16cec7c54f9590c055b7e0e505ad8a38e678fa1c1a37380da0d6",
+    "canary_054/scan.json": "4dd2323273677529274fe2aa17228f5f7568271f55d9f69bd8592ade43f66847",
+    "canary_initial_054/job.json": "c35e6358e522f5a21e730e64b39d38b45132bddfd6397ee297471a1cdd467df1",
+    "canary_initial_054/scan.json": "db92ef7207c8ecf51d3433e176504bd9724f005434c432ce4fab0b1739e504a1",
+    "coverage_054.json": "891a6fbeb0361c056ede8a3b9d1eb6c88cad14f4ef084d6c38174b3c714e9149",
+    "diagnostic_054.py": "f0199534b179fa489ba19f55d1965cca32aaba86d8c6b51a333a8ed4bdea18da",
+    "diagnostic_054/job.json": "626d19b7bdee668c47d82aaa7e0090d90598ac9c1dd8d41ca11784e58bb36891",
+    "diagnostic_054/worker.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diagnostic_054/worker.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preservation_054.json": "58a5ea76af680841400a7647031176cfd0b9eed154ba2bb3f87d03dd92891e9e",
+    "test_diagnostic_054.py": "752eb9a01f84b7b929dfeb93189ab9cb04c90519fca9e141c1768b7119882528",
+    "tests_054.json": "c4fba05e8b1333828dc775d8c46241814a7d491ef7a44695810b937501f88234"
+  },
+  "grant": "6f5c29013a4c1bfdf5b7c9d4dc35c7c0/authorize-source-053",
+  "index_status": "UNRUN",
+  "original_latch_sha256": "4d5dc743a9ad703bf7c74e3b515d83c51943393427b9e6db405bd5e28eb2da81",
+  "provider_corroboration": {
+    "corroborates": "Positions filename role, N, T, GameSection, centred metric X/Y, Ball TeamId, Z, BallStatus. V2 gets roster and official exclusions from separate match information.",
+    "functions": [
+      "discover_idsse_files",
+      "_stream_positions",
+      "parse_match_information"
+    ],
+    "path": "v2/data/providers/idsse.py",
+    "sha256": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "unverified": "Exact Type, two competing team IDs and non-player exclusions, actual ball frame grammar outside prefix."
+  },
+  "publisher_checksum_verified": false,
+  "real_data_certified": false,
+  "reasons": [
+    "EXACT_TYPE_NOT_DISCLOSED_BY_DIAGNOSTIC",
+    "COMPETING_TEAM_AND_OFFICIAL_ROLES_UNVERIFIED"
+  ],
+  "schema_version": "rton.empirical.diagnostic_ready.v054",
+  "source_pin": {
+    "file_attributes": 32,
+    "hard_link_count": 1,
+    "path": "C:\\Users\\arpit\\Desktop\\fcie\\DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "prior_local_sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49",
+    "publisher_checksum_verified": false,
+    "relative_path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "role": "standalone_observed_tracking_xml",
+    "stat_fields": [
+      "st_dev",
+      "st_ino",
+      "st_size",
+      "st_mtime_ns",
+      "st_ctime_ns"
+    ],
+    "stat_fingerprint": [
+      6351961206402772446,
+      15762598696224673,
+      418524833,
+      1796124000374902000,
+      1796123331126054000
+    ]
+  },
+  "status": "BLOCKED",
+  "tracking_sha256_verified": false
+}

@@ -1,0 +1,1207 @@
+{
+  "selection_note": "First predeclared outcome-blind pilot_tasks_v0_1 anchor (not selected on clearance/outcome)",
+  "velocity_aware": {
+    "model_version": "v2-002c.passing.1",
+    "output_class": "ASSUMPTION_CONDITIONAL",
+    "future_information_used": false,
+    "units": {
+      "time": "s",
+      "distance": "m",
+      "speed": "m/s"
+    },
+    "match_id": "DFL-MAT-J03WMX",
+    "provider": "idsse",
+    "match_fingerprint_sha256": "e938663b89cce928295e69bd28e092268d9bed11041680a3fa00a2e3de4411c9",
+    "period": 1,
+    "source_frame_id": 29500,
+    "canonical_index": 19500,
+    "source_timestamp_s": 780.0,
+    "config": {
+      "model_version": "v2-002c.passing.1",
+      "output_class": "ASSUMPTION_CONDITIONAL",
+      "ball_speed_mps": 12.0,
+      "path_step_m": 0.5,
+      "min_pass_distance_m": 1.0,
+      "max_pass_distance_m": 40.0,
+      "grace_start_m": 1.0,
+      "max_ball_z_m": 0.3,
+      "arrival_config": {
+        "model_version": "v2-002b.arrival.1",
+        "output_class": "ASSUMPTION_CONDITIONAL",
+        "tau_s": 0.7,
+        "effective_tau_s": 0.7,
+        "v_max_mps": 5.0,
+        "velocity_mode": "velocity_aware",
+        "over_vmax_policy": "exclude_and_flag",
+        "grid_step_m": 5.0,
+        "parameter_provenance": "explicitly_assumed_pilot_constants_not_fitted_or_calibrated"
+      },
+      "parameter_provenance": "explicitly_assumed_pilot_constants_not_empirical_pass_speed"
+    },
+    "anchor_status": "evaluated",
+    "context_flag": "authoritative_active_low_ball_height",
+    "ball_xy_m": [
+      23.54,
+      40.93
+    ],
+    "ball_z_m": 0.05,
+    "ball_in_play_status": "active",
+    "candidates": [
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+        "receiver_xy_m": [
+          27.84,
+          31.61
+        ],
+        "pass_distance_m": 10.264132,
+        "sampled_point_count": 20,
+        "ball_flight_end_s": 0.85534431,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.49781494,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          27.84,
+          31.61
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+        "endpoint_opponent_margin_s": 0.49781494,
+        "receiver_endpoint_readiness_s": -0.50224599,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-00012X",
+        "receiver_xy_m": [
+          51.15,
+          15.120000000000001
+        ],
+        "pass_distance_m": 37.795082,
+        "sampled_point_count": 75,
+        "ball_flight_end_s": 3.14959014,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.9909178,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          51.15,
+          15.12
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+        "endpoint_opponent_margin_s": -0.9909178,
+        "receiver_endpoint_readiness_s": 1.90287266,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-000270",
+        "receiver_xy_m": [
+          32.36,
+          26.08
+        ],
+        "pass_distance_m": 17.271795,
+        "sampled_point_count": 34,
+        "ball_flight_end_s": 1.43931624,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.12993907,
+        "margin_sign": "negative",
+        "critical_u": 0.752672,
+        "critical_point_xy_m": [
+          30.178569,
+          29.752818
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+        "endpoint_opponent_margin_s": 0.23049044,
+        "receiver_endpoint_readiness_s": 0.32965175,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0002HE",
+        "receiver_xy_m": [
+          85.13,
+          33.52
+        ],
+        "pass_distance_m": 62.034153,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0002BO",
+        "receiver_xy_m": [
+          57.89,
+          56.4
+        ],
+        "pass_distance_m": 37.672847,
+        "sampled_point_count": 75,
+        "ball_flight_end_s": 3.13940392,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -1.43098238,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          57.89,
+          56.4
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0026PM",
+        "endpoint_opponent_margin_s": -1.43098238,
+        "receiver_endpoint_readiness_s": 2.19191654,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027B6",
+        "receiver_xy_m": [
+          53.9,
+          45.75
+        ],
+        "pass_distance_m": 30.740234,
+        "sampled_point_count": 61,
+        "ball_flight_end_s": 2.56168619,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.75307353,
+        "margin_sign": "negative",
+        "critical_u": 0.959654,
+        "critical_point_xy_m": [
+          52.675107,
+          45.555534
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G6",
+        "endpoint_opponent_margin_s": -0.72245399,
+        "receiver_endpoint_readiness_s": 1.39472794,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0028BD",
+        "receiver_xy_m": [
+          32.69,
+          16.52
+        ],
+        "pass_distance_m": 26.068575,
+        "sampled_point_count": 52,
+        "ball_flight_end_s": 2.17238125,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.2052987,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          32.69,
+          16.52
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027KL",
+        "endpoint_opponent_margin_s": 0.2052987,
+        "receiver_endpoint_readiness_s": 1.12767122,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002G4A",
+        "receiver_xy_m": [
+          47.84,
+          25.95
+        ],
+        "pass_distance_m": 28.546285,
+        "sampled_point_count": 57,
+        "ball_flight_end_s": 2.3788571,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.2961553,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          47.84,
+          25.95
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+        "endpoint_opponent_margin_s": 0.2961553,
+        "receiver_endpoint_readiness_s": 1.22251293,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01BGM",
+        "receiver_xy_m": [
+          35.43,
+          47.09
+        ],
+        "pass_distance_m": 13.390956,
+        "sampled_point_count": 26,
+        "ball_flight_end_s": 1.11591299,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.66515788,
+        "margin_sign": "positive",
+        "critical_u": 0.26137,
+        "critical_point_xy_m": [
+          26.647694,
+          42.540042
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J017RE",
+        "endpoint_opponent_margin_s": 0.66951826,
+        "receiver_endpoint_readiness_s": 0.06591299,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01D1W",
+        "receiver_xy_m": [
+          57.78,
+          24.560000000000002
+        ],
+        "pass_distance_m": 37.952003,
+        "sampled_point_count": 75,
+        "ball_flight_end_s": 3.16266688,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.03533332,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          57.78,
+          24.56
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+        "endpoint_opponent_margin_s": 0.03533332,
+        "receiver_endpoint_readiness_s": 1.93302077,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002GKO",
+        "receiver_xy_m": [
+          39.82,
+          37.77
+        ],
+        "pass_distance_m": 16.583848,
+        "sampled_point_count": 33,
+        "ball_flight_end_s": 1.3819873,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.27175609,
+        "margin_sign": "positive",
+        "critical_u": 0.934644,
+        "critical_point_xy_m": [
+          38.756011,
+          37.976524
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01B8N",
+        "endpoint_opponent_margin_s": 0.29306398,
+        "receiver_endpoint_readiness_s": 0.10263421,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002DR",
+        "receiver_xy_m": [
+          8.21,
+          34.56
+        ],
+        "pass_distance_m": 16.600777,
+        "sampled_point_count": 33,
+        "ball_flight_end_s": 1.38339809,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 2.39887872,
+        "margin_sign": "positive",
+        "critical_u": 0.060238,
+        "critical_point_xy_m": [
+          22.616549,
+          40.546283
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+        "endpoint_opponent_margin_s": 3.52260488,
+        "receiver_endpoint_readiness_s": 0.50493241,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+        "receiver_xy_m": [
+          40.53,
+          17.9
+        ],
+        "pass_distance_m": 28.618892,
+        "sampled_point_count": 57,
+        "ball_flight_end_s": 2.3849077,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.62253305,
+        "margin_sign": "negative",
+        "critical_u": 0.559071,
+        "critical_point_xy_m": [
+          33.038621,
+          28.054589
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-000270",
+        "endpoint_opponent_margin_s": -0.42454862,
+        "receiver_endpoint_readiness_s": 1.48082438,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G6",
+        "receiver_xy_m": [
+          48.85,
+          47.7
+        ],
+        "pass_distance_m": 26.19979,
+        "sampled_point_count": 52,
+        "ball_flight_end_s": 2.18331584,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.36642283,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          48.85,
+          47.7
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027B6",
+        "endpoint_opponent_margin_s": -0.36642283,
+        "receiver_endpoint_readiness_s": 1.06040923,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+        "receiver_xy_m": [
+          29.06,
+          28.98
+        ],
+        "pass_distance_m": 13.163316,
+        "sampled_point_count": 26,
+        "ball_flight_end_s": 1.09694304,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.4264797,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          29.06,
+          28.98
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-000270",
+        "endpoint_opponent_margin_s": 0.4264797,
+        "receiver_endpoint_readiness_s": -0.12336937,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0026PM",
+        "receiver_xy_m": [
+          58.13,
+          61.25
+        ],
+        "pass_distance_m": 40.11696,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+        "receiver_xy_m": [
+          57.25,
+          12.07
+        ],
+        "pass_distance_m": 44.376387,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027KL",
+        "receiver_xy_m": [
+          23.48,
+          13.649999999999999
+        ],
+        "pass_distance_m": 27.280066,
+        "sampled_point_count": 54,
+        "ball_flight_end_s": 2.27333883,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.69876262,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          23.48,
+          13.65
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0028BD",
+        "endpoint_opponent_margin_s": 0.69876262,
+        "receiver_endpoint_readiness_s": 1.15043222,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G0",
+        "receiver_xy_m": [
+          37.1,
+          5.039999999999999
+        ],
+        "pass_distance_m": 38.366205,
+        "sampled_point_count": 76,
+        "ball_flight_end_s": 3.19718377,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -1.16120879,
+        "margin_sign": "negative",
+        "critical_u": 0.690712,
+        "critical_point_xy_m": [
+          32.906055,
+          16.140345
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0028BD",
+        "endpoint_opponent_margin_s": 0.00393299,
+        "receiver_endpoint_readiness_s": 2.27582433,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J017RE",
+        "receiver_xy_m": [
+          23.24,
+          40.519999999999996
+        ],
+        "pass_distance_m": 0.508035,
+        "valid": false,
+        "unavailable_reason": "below_min_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01APO",
+        "receiver_xy_m": [
+          26.8,
+          59.379999999999995
+        ],
+        "pass_distance_m": 18.735797,
+        "sampled_point_count": 37,
+        "ball_flight_end_s": 1.56131644,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 1.96960806,
+        "margin_sign": "positive",
+        "critical_u": 0.800606,
+        "critical_point_xy_m": [
+          26.149977,
+          55.701189
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01BGM",
+        "endpoint_opponent_margin_s": 2.05274945,
+        "receiver_endpoint_readiness_s": 0.47000454,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01B8N",
+        "receiver_xy_m": [
+          37.36,
+          40.24
+        ],
+        "pass_distance_m": 13.837214,
+        "sampled_point_count": 27,
+        "ball_flight_end_s": 1.15310119,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.28455049,
+        "margin_sign": "positive",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          37.36,
+          40.24
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002GKO",
+        "endpoint_opponent_margin_s": 0.28455049,
+        "receiver_endpoint_readiness_s": 0.0617893,
+        "receiver_readiness_status": "ok_velocity_aware_reaction_shift",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      }
+    ],
+    "team_summary": {
+      "home": {
+        "total_observed_teammates": 11,
+        "valid_candidates": 10,
+        "unavailable_reasons": {
+          "receiver_position_missing": 9,
+          "above_max_pass_distance": 1
+        }
+      },
+      "away": {
+        "total_observed_teammates": 11,
+        "valid_candidates": 8,
+        "unavailable_reasons": {
+          "receiver_position_missing": 9,
+          "above_max_pass_distance": 2,
+          "below_min_pass_distance": 1
+        }
+      }
+    }
+  },
+  "position_only": {
+    "model_version": "v2-002c.passing.1",
+    "output_class": "ASSUMPTION_CONDITIONAL",
+    "future_information_used": false,
+    "units": {
+      "time": "s",
+      "distance": "m",
+      "speed": "m/s"
+    },
+    "match_id": "DFL-MAT-J03WMX",
+    "provider": "idsse",
+    "match_fingerprint_sha256": "e938663b89cce928295e69bd28e092268d9bed11041680a3fa00a2e3de4411c9",
+    "period": 1,
+    "source_frame_id": 29500,
+    "canonical_index": 19500,
+    "source_timestamp_s": 780.0,
+    "config": {
+      "model_version": "v2-002c.passing.1",
+      "output_class": "ASSUMPTION_CONDITIONAL",
+      "ball_speed_mps": 12.0,
+      "path_step_m": 0.5,
+      "min_pass_distance_m": 1.0,
+      "max_pass_distance_m": 40.0,
+      "grace_start_m": 1.0,
+      "max_ball_z_m": 0.3,
+      "arrival_config": {
+        "model_version": "v2-002b.arrival.1",
+        "output_class": "ASSUMPTION_CONDITIONAL",
+        "tau_s": 0.0,
+        "effective_tau_s": 0.0,
+        "v_max_mps": 5.0,
+        "velocity_mode": "position_only",
+        "over_vmax_policy": "exclude_and_flag",
+        "grid_step_m": 5.0,
+        "parameter_provenance": "explicitly_assumed_pilot_constants_not_fitted_or_calibrated"
+      },
+      "parameter_provenance": "explicitly_assumed_pilot_constants_not_empirical_pass_speed"
+    },
+    "anchor_status": "evaluated",
+    "context_flag": "authoritative_active_low_ball_height",
+    "ball_xy_m": [
+      23.54,
+      40.93
+    ],
+    "ball_z_m": 0.05,
+    "ball_in_play_status": "active",
+    "candidates": [
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+        "receiver_xy_m": [
+          27.84,
+          31.61
+        ],
+        "pass_distance_m": 10.264132,
+        "sampled_point_count": 20,
+        "ball_flight_end_s": 0.85534431,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.2755064,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          27.84,
+          31.61
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+        "endpoint_opponent_margin_s": -0.2755064,
+        "receiver_endpoint_readiness_s": 0.85534431,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-00012X",
+        "receiver_xy_m": [
+          51.15,
+          15.120000000000001
+        ],
+        "pass_distance_m": 37.795082,
+        "sampled_point_count": 75,
+        "ball_flight_end_s": 3.14959014,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -1.78558867,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          51.15,
+          15.12
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+        "endpoint_opponent_margin_s": -1.78558867,
+        "receiver_endpoint_readiness_s": 3.14959014,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-000270",
+        "receiver_xy_m": [
+          32.36,
+          26.08
+        ],
+        "pass_distance_m": 17.271795,
+        "sampled_point_count": 34,
+        "ball_flight_end_s": 1.43931624,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.84179017,
+        "margin_sign": "negative",
+        "critical_u": 0.781621,
+        "critical_point_xy_m": [
+          30.433898,
+          29.322926
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+        "endpoint_opponent_margin_s": -0.56068094,
+        "receiver_endpoint_readiness_s": 1.43931624,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0002HE",
+        "receiver_xy_m": [
+          85.13,
+          33.52
+        ],
+        "pass_distance_m": 62.034153,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0002BO",
+        "receiver_xy_m": [
+          57.89,
+          56.4
+        ],
+        "pass_distance_m": 37.672847,
+        "sampled_point_count": 75,
+        "ball_flight_end_s": 3.13940392,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -2.16821701,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          57.89,
+          56.4
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0026PM",
+        "endpoint_opponent_margin_s": -2.16821701,
+        "receiver_endpoint_readiness_s": 3.13940392,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027B6",
+        "receiver_xy_m": [
+          53.9,
+          45.75
+        ],
+        "pass_distance_m": 30.740234,
+        "sampled_point_count": 61,
+        "ball_flight_end_s": 2.56168619,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -1.67639459,
+        "margin_sign": "negative",
+        "critical_u": 0.894593,
+        "critical_point_xy_m": [
+          50.699845,
+          45.241939
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G6",
+        "endpoint_opponent_margin_s": -1.47900433,
+        "receiver_endpoint_readiness_s": 2.56168619,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0028BD",
+        "receiver_xy_m": [
+          32.69,
+          16.52
+        ],
+        "pass_distance_m": 26.068575,
+        "sampled_point_count": 52,
+        "ball_flight_end_s": 2.17238125,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.91634781,
+        "margin_sign": "negative",
+        "critical_u": 0.517865,
+        "critical_point_xy_m": [
+          28.278464,
+          28.288918
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+        "endpoint_opponent_margin_s": -0.58027572,
+        "receiver_endpoint_readiness_s": 2.17238125,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002G4A",
+        "receiver_xy_m": [
+          47.84,
+          25.95
+        ],
+        "pass_distance_m": 28.546285,
+        "sampled_point_count": 57,
+        "ball_flight_end_s": 2.3788571,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.20410562,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          47.84,
+          25.95
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+        "endpoint_opponent_margin_s": -0.20410562,
+        "receiver_endpoint_readiness_s": 2.3788571,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01BGM",
+        "receiver_xy_m": [
+          35.43,
+          47.09
+        ],
+        "pass_distance_m": 13.390956,
+        "sampled_point_count": 26,
+        "ball_flight_end_s": 1.11591299,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 0.21115317,
+        "margin_sign": "positive",
+        "critical_u": 0.074677,
+        "critical_point_xy_m": [
+          24.427913,
+          41.390012
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J017RE",
+        "endpoint_opponent_margin_s": 0.30742674,
+        "receiver_endpoint_readiness_s": 1.11591299,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01D1W",
+        "receiver_xy_m": [
+          57.78,
+          24.560000000000002
+        ],
+        "pass_distance_m": 37.952003,
+        "sampled_point_count": 75,
+        "ball_flight_end_s": 3.16266688,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.66241889,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          57.78,
+          24.56
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+        "endpoint_opponent_margin_s": -0.66241889,
+        "receiver_endpoint_readiness_s": 3.16266688,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "home",
+        "opponent_team": "away",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002GKO",
+        "receiver_xy_m": [
+          39.82,
+          37.77
+        ],
+        "pass_distance_m": 16.583848,
+        "sampled_point_count": 33,
+        "ball_flight_end_s": 1.3819873,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.78554697,
+        "margin_sign": "negative",
+        "critical_u": 0.874345,
+        "critical_point_xy_m": [
+          37.774332,
+          38.167071
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01B8N",
+        "endpoint_opponent_margin_s": -0.68477858,
+        "receiver_endpoint_readiness_s": 1.3819873,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002DR",
+        "receiver_xy_m": [
+          8.21,
+          34.56
+        ],
+        "pass_distance_m": 16.600777,
+        "sampled_point_count": 33,
+        "ball_flight_end_s": 1.38339809,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 1.89791675,
+        "margin_sign": "positive",
+        "critical_u": 0.271072,
+        "critical_point_xy_m": [
+          19.384472,
+          39.203274
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+        "endpoint_opponent_margin_s": 2.58668705,
+        "receiver_endpoint_readiness_s": 1.38339809,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0000IA",
+        "receiver_xy_m": [
+          40.53,
+          17.9
+        ],
+        "pass_distance_m": 28.618892,
+        "sampled_point_count": 57,
+        "ball_flight_end_s": 2.3849077,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -1.11973134,
+        "margin_sign": "negative",
+        "critical_u": 0.628955,
+        "critical_point_xy_m": [
+          34.225948,
+          26.445163
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-000270",
+        "endpoint_opponent_margin_s": -0.79280217,
+        "receiver_endpoint_readiness_s": 2.3849077,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G6",
+        "receiver_xy_m": [
+          48.85,
+          47.7
+        ],
+        "pass_distance_m": 26.19979,
+        "sampled_point_count": 52,
+        "ball_flight_end_s": 2.18331584,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -1.10063398,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          48.85,
+          47.7
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027B6",
+        "endpoint_opponent_margin_s": -1.10063398,
+        "receiver_endpoint_readiness_s": 2.18331584,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002F5",
+        "receiver_xy_m": [
+          29.06,
+          28.98
+        ],
+        "pass_distance_m": 13.163316,
+        "sampled_point_count": 26,
+        "ball_flight_end_s": 1.09694304,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.82781691,
+        "margin_sign": "negative",
+        "critical_u": 0.797671,
+        "critical_point_xy_m": [
+          27.943146,
+          31.397828
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+        "endpoint_opponent_margin_s": -0.51710513,
+        "receiver_endpoint_readiness_s": 1.09694304,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0026PM",
+        "receiver_xy_m": [
+          58.13,
+          61.25
+        ],
+        "pass_distance_m": 40.11696,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0002AU",
+        "receiver_xy_m": [
+          57.25,
+          12.07
+        ],
+        "pass_distance_m": 44.376387,
+        "valid": false,
+        "unavailable_reason": "above_max_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027KL",
+        "receiver_xy_m": [
+          23.48,
+          13.649999999999999
+        ],
+        "pass_distance_m": 27.280066,
+        "sampled_point_count": 54,
+        "ball_flight_end_s": 2.27333883,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.34397624,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          23.48,
+          13.65
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0028BD",
+        "endpoint_opponent_margin_s": -0.34397624,
+        "receiver_endpoint_readiness_s": 2.27333883,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-0027G0",
+        "receiver_xy_m": [
+          37.1,
+          5.039999999999999
+        ],
+        "pass_distance_m": 38.366205,
+        "sampled_point_count": 76,
+        "ball_flight_end_s": 3.19718377,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -2.14737473,
+        "margin_sign": "negative",
+        "critical_u": 0.67768,
+        "critical_point_xy_m": [
+          32.729337,
+          16.608074
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0028BD",
+        "endpoint_opponent_margin_s": -0.7376025,
+        "receiver_endpoint_readiness_s": 3.19718377,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J017RE",
+        "receiver_xy_m": [
+          23.24,
+          40.519999999999996
+        ],
+        "pass_distance_m": 0.508035,
+        "valid": false,
+        "unavailable_reason": "below_min_pass_distance"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01APO",
+        "receiver_xy_m": [
+          26.8,
+          59.379999999999995
+        ],
+        "pass_distance_m": 18.735797,
+        "sampled_point_count": 37,
+        "ball_flight_end_s": 1.56131644,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": 1.25599056,
+        "margin_sign": "positive",
+        "critical_u": 0.693859,
+        "critical_point_xy_m": [
+          25.80198,
+          53.731697
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-J01BGM",
+        "endpoint_opponent_margin_s": 1.44215488,
+        "receiver_endpoint_readiness_s": 1.56131644,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      },
+      {
+        "hypothetical_receiving_team": "away",
+        "opponent_team": "home",
+        "receiver_player_id": "idsse:DFL-MAT-J03WMX:away:DFL-OBJ-J01B8N",
+        "receiver_xy_m": [
+          37.36,
+          40.24
+        ],
+        "pass_distance_m": 13.837214,
+        "sampled_point_count": 27,
+        "ball_flight_end_s": 1.15310119,
+        "valid": true,
+        "unavailable_reason": null,
+        "clearance_margin_s": -0.45589247,
+        "margin_sign": "negative",
+        "critical_u": 1.0,
+        "critical_point_xy_m": [
+          37.36,
+          40.24
+        ],
+        "earliest_intercept_opponent_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-002GKO",
+        "endpoint_opponent_margin_s": -0.45589247,
+        "receiver_endpoint_readiness_s": 1.15310119,
+        "receiver_readiness_status": "ok_position_only_zero_velocity",
+        "opponent_eligible_count": 11,
+        "discretization_note": "sampled_minimum_is_upper_bound_to_continuous_path_minimum"
+      }
+    ],
+    "team_summary": {
+      "home": {
+        "total_observed_teammates": 11,
+        "valid_candidates": 10,
+        "unavailable_reasons": {
+          "receiver_position_missing": 9,
+          "above_max_pass_distance": 1
+        }
+      },
+      "away": {
+        "total_observed_teammates": 11,
+        "valid_candidates": 8,
+        "unavailable_reasons": {
+          "receiver_position_missing": 9,
+          "above_max_pass_distance": 2,
+          "below_min_pass_distance": 1
+        }
+      }
+    }
+  }
+}

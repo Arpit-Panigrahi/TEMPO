@@ -1,0 +1,50 @@
+{
+  "acceptance_contract_version": "rton.empirical.acceptance.v1",
+  "synthetic_only": true,
+  "candidate_parity_claimed": false,
+  "overall_passed": false,
+  "results": {
+    "prefix_valid_11v11": {
+      "passed": true,
+      "cond_errors": [],
+      "strict_errors": []
+    },
+    "adversarial_prefix_fail_closed": {
+      "passed": true,
+      "cases": {
+        "malformed_source": true,
+        "future_frame": true,
+        "dual_cutoff_mismatch": true,
+        "float_coord": true,
+        "unreduced_rational": true,
+        "event_leak": true,
+        "missing_player": true,
+        "gross_spike": true,
+        "blocked_real": true
+      }
+    },
+    "seed3504_anchor_ranking": {
+      "passed": true
+    },
+    "lattice_ties_and_cv_selection": {
+      "passed": true,
+      "cv_errs": []
+    },
+    "horizon_04_zero_twopass": {
+      "passed": true,
+      "count_04": 0,
+      "count_10": 286
+    },
+    "worlds_provenance_ceilings": {
+      "passed": true,
+      "w9_errs": [],
+      "ceil_errs": []
+    },
+    "independent_hand_math": {
+      "passed": true
+    },
+    "frozen_production_synthetic": {
+      "passed": false
+    }
+  }
+}

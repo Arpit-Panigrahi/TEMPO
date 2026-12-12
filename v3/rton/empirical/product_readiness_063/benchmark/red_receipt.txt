@@ -1,0 +1,11 @@
+﻿Stage B TDD RED
+Agent model surfaced to this run as GPT-6. No model variant was exposed in the agent context.
+Python 3.14.0 and pytest 9.0.3
+
+PowerShell from repository root
+$env:PYTHONPATH = 'src'
+python -B -m pytest -q -p no:cacheprovider v3/rton/empirical/product_readiness_063/benchmark/test_evaluator.py
+
+Before evaluator.py existed, collection stopped with one expected error.
+ImportError: cannot import name 'evaluator' from 'v3.rton.empirical.product_readiness_063.benchmark' (unknown location)
+Interrupted: 1 error during collection

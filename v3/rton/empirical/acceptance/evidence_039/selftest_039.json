@@ -1,0 +1,15 @@
+{
+  "r08b_example_prefix_handoff": {
+    "provenance_039_valid": true,
+    "provenance_039_status": "PREFIX_READY",
+    "provenance_039_anchor_key": "synth_idsse_like_01|1|12500",
+    "provenance_039_prefix_digest_sha256": "07a8d6626d43eddd20d0c8cb7137dd07516122b979557f599c33a8dcb4836730",
+    "provenance_039_reason_codes": [
+      "OK"
+    ],
+    "legacy_validators_v1_valid": false,
+    "legacy_validators_v1_errors": [
+      "CONDITIONAL_COHORT_MUST_LABEL_ASSUMPTION_CONDITIONAL"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "api": {
+    "cli": "python -B -m v3.rton.empirical.phase2_052.pilot.cli_052 {selection,tactics,posthoc}",
+    "contract": "PILOT_CONTRACT_052.md",
+    "proposal_schema": "rton.empirical.pilot_proposal.v051",
+    "python": "cli_052.run(request, output)",
+    "source_admission_schema": "rton.empirical.source_admission.v052"
+  },
+  "artifact_count": 19,
+  "coverage_percent": 97.14285714285714,
+  "marker_sha256": "18bec74a890396ad82bb903d7fca8c35128fdd0dcfd2d68eb8abb749f8963171",
+  "owner_status": "READY",
+  "real_execution": "UNRUN_SOURCE_BLOCKED",
+  "status": "PASS_SEAL_FIXTURE_READINESS",
+  "test_exit": 0,
+  "tests_passed": 9
+}

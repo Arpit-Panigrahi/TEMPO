@@ -1,0 +1,47 @@
+{
+  "mode": "before",
+  "browser": "Chrome/158.0.8127.108",
+  "matches_desktop": {
+    "hasUpstreamLink": true,
+    "usesSkillCornerCore": false,
+    "frame": 129,
+    "scrollWidth": 1433,
+    "innerWidth": 1440,
+    "canvasRect": {
+      "x": 255,
+      "y": 524.328125,
+      "width": 664.5625,
+      "height": 430.65625,
+      "top": 524.328125,
+      "right": 919.5625,
+      "bottom": 954.984375,
+      "left": 255
+    }
+  },
+  "replay_desktop": {
+    "pos": 40,
+    "fps": 25,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "canvasRect": {
+      "x": 233,
+      "y": 149,
+      "width": 974,
+      "height": 622.765625,
+      "top": 149,
+      "right": 1207,
+      "bottom": 771.765625,
+      "left": 233
+    }
+  },
+  "matches_narrow": {
+    "viewport": 390,
+    "scroll_width": 383
+  },
+  "replay_narrow": {
+    "viewport": 390,
+    "scroll_width": 390
+  },
+  "runtime_exceptions": [],
+  "external_requests": []
+}

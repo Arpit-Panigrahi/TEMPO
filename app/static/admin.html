@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>TEMPO — Security &amp; Observability Console</title>
+  
+  <meta property="og:title" content="TEMPO — Security &amp; Observability Console"/>
+  <meta property="og:description" content="Admin security, token verification, audit logger, and telemetry health."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D0F0C'/><circle cx='16' cy='16' r='6' fill='%23C9F0B1'/></svg>"/>
+  <link rel="stylesheet" href="/static/tempo_core.css"/>
+
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+
+    header.admin-header {
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 12px;
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font: 700 10.5px/1.3 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--quiet);
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font: 700 22px/1.15 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font: 600 12px var(--mono);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface-3);
+      border-color: rgba(201, 240, 181, 0.35);
+      color: var(--accent);
+    }
+
+    .table-wrapper {
+      max-height: 440px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font: 12px var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      background: var(--surface-3);
+      color: var(--quiet);
+      text-align: left;
+      padding: 10px 12px;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font: 600 10.5px var(--mono);
+      text-transform: uppercase;
+    }
+    .badge-info { background: rgba(108, 182, 255, 0.16); color: var(--blue); }
+    .badge-warn { background: var(--amber-subtle); color: var(--amber); }
+    .badge-alert { background: var(--red-subtle); color: #FFB4AE; }
+
+    input[type="password"], input[type="text"], select {
+      padding: 9px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font: 12.5px var(--mono);
+    }
+    input[type="password"]:focus, input[type="text"]:focus, select:focus { border-color: var(--accent); }
+
+    .confirm-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 82, 71, 0.45);
+      background: var(--red-subtle);
+      border-radius: var(--radius-sm);
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .confirm-box.open { display: flex; }
+
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 580px) {
+      header.admin-header { padding: 0 14px; }
+      .container { margin: 18px auto; padding: 0 14px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to console</a>
+
+  <header class="admin-header">
+    <a class="brand" href="/" aria-label="TEMPO home">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="6" fill="#0D0F0C" stroke="#363B32" stroke-width="1"/>
+        <path d="M7 9H21M14 9V20" stroke="#C9F0B1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="9" r="2.2" fill="#FFFFFF"/>
+        <circle cx="21" cy="9" r="1.5" fill="#C9F0B1"/>
+      </svg>
+      <div>
+        <div class="brand-name">TEMPO</div>
+        <div class="brand-sub">ADMIN OBSERVABILITY VAULT</div>
+      </div>
+    </a>
+    
+    <a href="/matches" class="btn btn-sm">
+      <span>Return to Match Center</span>
+    </a>
+  </header>
+
+  <main id="mainContent" class="container">
+    
+    <!-- State 1: Locked Authentication Prompt -->
+    <section id="lockView" class="card" style="max-width: 480px; margin: 36px auto; text-align: center;" aria-labelledby="adminAuthHeading">
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:14px;color:var(--accent);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+      </div>
+      <h1 id="adminAuthHeading" style="font: 700 18px/1.25 var(--display); margin-bottom: 8px;">Administrator Authentication</h1>
+      <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.55;">
+        System telemetry, request audit logs, and backend secret vaults are restricted to authorized administrators. Keys are never stored in browser storage.
+      </p>
+
+      <label for="adminKeyInput" class="eyebrow" style="display:block;text-align:left;margin-bottom:6px;">Administrator Key</label>
+      <input type="password" id="adminKeyInput" aria-label="Administrator key" placeholder="Enter TEMPO_ADMIN_KEY..." style="width: 100%; margin-bottom: 12px;"/>
+      <div id="lockErrorMsg" role="alert" style="font: 600 12px var(--mono); color: #FFB4AE; margin-bottom: 12px; display: none;"></div>
+      <button id="loginBtn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 10px;">Unlock Admin Console</button>
+
+      <div style="font-size: 11.5px; color: var(--quiet); margin-top: 14px;">
+        Configured via <code>TEMPO_ADMIN_KEY</code> in server environment or isolated startup secret.
+      </div>
+    </section>
+
+    <!-- State 2: Authenticated Dashboard -->
+    <div id="dashboardView" style="display: none;">
+      
+      <!-- Telemetry KPI Ribbon -->
+      <section class="kpi-grid" aria-label="System telemetry summary">
+        <div class="kpi-card">
+          <div class="kpi-label">System Uptime</div>
+          <div id="uptimeVal" class="kpi-val">0s</div>
+          <div id="memVal" class="kpi-sub">RAM: 0 MB</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Requests</div>
+          <div id="reqsVal" class="kpi-val">0</div>
+          <div id="errorsVal" class="kpi-sub">0 Errors</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Security Blocks</div>
+          <div id="blocksVal" class="kpi-val danger">0</div>
+          <div class="kpi-sub">Traversals / Rate Limits</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Server Gemini Vault</div>
+          <div id="geminiStatusVal" class="kpi-val positive">Checking...</div>
+          <div id="cacheHitsVal" class="kpi-sub">0 Cache Hits</div>
+        </div>
+      </section>
+
+      <!-- Navigation Tabs -->
+      <div class="tab-bar" role="tablist" aria-label="Admin sections">
+        <button id="tabAuditBtn" class="tab-btn active" role="tab" aria-selected="true" aria-controls="auditPanel">Security Audit Stream</button>
+        <button id="tabVaultBtn" class="tab-btn" role="tab" aria-selected="false" aria-controls="vaultPanel">Server Key Vault</button>
+        <button id="tabControlsBtn" class="tab-btn" role="tab" aria-selected="false" aria-controls="controlsPanel">System Maintenance</button>
+        <div style="flex: 1;"></div>
+        <button id="logoutBtn" class="btn btn-danger btn-sm">Lock Session</button>
+      </div>
+
+      <!-- Tab 1: Live Security Audit Stream -->
+      <section id="auditPanel" class="card" role="tabpanel" aria-labelledby="tabAuditBtn">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h2 style="font: 600 14px var(--font);">Live Request &amp; Security Audit Log</h2>
+            <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">
+              Real-time in-memory rolling buffer tracking client IPs, response codes, and latencies.
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select id="severityFilter" aria-label="Filter telemetry severity">
+              <option value="">All Severities</option>
+              <option value="SECURITY_ALERT">Alerts Only</option>
+              <option value="WARNING">Warnings</option>
+              <option value="INFO">Info Only</option>
+            </select>
+            <button id="refreshAuditBtn" class="btn btn-sm">Refresh</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp (UTC)</th>
+                <th>Client IP</th>
+                <th>Method &amp; Route</th>
+                <th>Status</th>
+                <th>Latency</th>
+                <th>Severity</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr><td colspan="6" style="text-align: center; color: var(--muted); padding: 16px;">Loading audit logs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 2: Server Key Vault -->
+      <section id="vaultPanel" class="card" role="tabpanel" aria-labelledby="tabVaultBtn" style="display: none;">
+        <h2 style="font: 600 14px var(--font); margin-bottom: 6px;">Server-Side Google Gemini API Key Vault</h2>
+        <p style="font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 16px;">
+          Validate and store the server-side Gemini API key in memory. The key is never transmitted back to client browsers.
+        </p>
+
+        <div style="display: flex; gap: 10px; max-width: 600px; flex-wrap: wrap;">
+          <input type="password" id="geminiVaultInput" aria-label="Google Gemini API key" placeholder="Paste Google Gemini API Key (AIzaSy...)" style="flex: 1; min-width: 240px;"/>
+          <button id="saveGeminiVaultBtn" class="btn btn-primary btn-sm">Validate &amp; Update Vault</button>
+        </div>
+        <div id="vaultStatusMsg" role="status" style="font: 600 12px var(--mono); margin-top: 10px;"></div>
+      </section>
+
+      <!-- Tab 3: System Controls -->
+      <section id="controlsPanel" class="card" role="tabpanel" aria-labelledby="tabControlsBtn" style="display: none;">
+        <h2 style="font: 600 14px var(--font); margin-bottom: 6px;">Engine &amp; Cache Operations</h2>
+        <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 16px;">
+          Purge cached episode spatial surfaces, scenario results, and AI dossiers to force recomputation from tracking data.
+        </p>
+        <button id="flushCacheBtn" class="btn btn-danger btn-sm">Request Cache Purge...</button>
+        <div id="flushConfirmBox" class="confirm-box" role="alertdialog" aria-labelledby="flushConfirmLabel">
+          <span id="flushConfirmLabel" style="font-size: 12.5px; color: #FFD3D0; flex: 1;">
+            Confirm destructive flush of all in-memory episode, spatial, and narration caches?
+          </span>
+          <button id="confirmFlushBtn" class="btn btn-danger btn-sm">Confirm Flush</button>
+          <button id="cancelFlushBtn" class="btn btn-sm">Cancel</button>
+        </div>
+        <div id="flushStatusMsg" role="status" style="font: 600 12px var(--mono); margin-top: 10px; color: var(--accent);"></div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    let sessionToken = null;
+
+    const lockView = document.getElementById("lockView");
+    const dashboardView = document.getElementById("dashboardView");
+    const adminKeyInput = document.getElementById("adminKeyInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const lockErrorMsg = document.getElementById("lockErrorMsg");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const tabAuditBtn = document.getElementById("tabAuditBtn");
+    const tabVaultBtn = document.getElementById("tabVaultBtn");
+    const tabControlsBtn = document.getElementById("tabControlsBtn");
+    const auditPanel = document.getElementById("auditPanel");
+    const vaultPanel = document.getElementById("vaultPanel");
+    const controlsPanel = document.getElementById("controlsPanel");
+
+    const uptimeVal = document.getElementById("uptimeVal");
+    const memVal = document.getElementById("memVal");
+    const reqsVal = document.getElementById("reqsVal");
+    const errorsVal = document.getElementById("errorsVal");
+    const blocksVal = document.getElementById("blocksVal");
+    const geminiStatusVal = document.getElementById("geminiStatusVal");
+    const cacheHitsVal = document.getElementById("cacheHitsVal");
+
+    const severityFilter = document.getElementById("severityFilter");
+    const refreshAuditBtn = document.getElementById("refreshAuditBtn");
+    const auditTableBody = document.getElementById("auditTableBody");
+
+    const geminiVaultInput = document.getElementById("geminiVaultInput");
+    const saveGeminiVaultBtn = document.getElementById("saveGeminiVaultBtn");
+    const vaultStatusMsg = document.getElementById("vaultStatusMsg");
+    const flushCacheBtn = document.getElementById("flushCacheBtn");
+    const flushConfirmBox = document.getElementById("flushConfirmBox");
+    const confirmFlushBtn = document.getElementById("confirmFlushBtn");
+    const cancelFlushBtn = document.getElementById("cancelFlushBtn");
+    const flushStatusMsg = document.getElementById("flushStatusMsg");
+
+    loginBtn.addEventListener("click", handleLogin);
+    adminKeyInput.addEventListener("keydown", (e) => { if (e.key === "Enter") handleLogin(); });
+
+    logoutBtn.addEventListener("click", () => {
+      sessionToken = null;
+      dashboardView.style.display = "none";
+      lockView.style.display = "block";
+      adminKeyInput.value = "";
+      lockErrorMsg.style.display = "none";
+      if (flushConfirmBox) flushConfirmBox.classList.remove("open");
+      adminKeyInput.focus();
+    });
+
+    tabAuditBtn.addEventListener("click", () => switchTab("audit"));
+    tabVaultBtn.addEventListener("click", () => switchTab("vault"));
+    tabControlsBtn.addEventListener("click", () => switchTab("controls"));
+
+    refreshAuditBtn.addEventListener("click", fetchAuditLogs);
+    severityFilter.addEventListener("change", fetchAuditLogs);
+    saveGeminiVaultBtn.addEventListener("click", handleSaveGemini);
+    if (flushCacheBtn && flushConfirmBox) {
+      flushCacheBtn.addEventListener("click", () => {
+        flushConfirmBox.classList.add("open");
+        if (confirmFlushBtn) confirmFlushBtn.focus();
+      });
+    }
+    if (cancelFlushBtn && flushConfirmBox) {
+      cancelFlushBtn.addEventListener("click", () => {
+        flushConfirmBox.classList.remove("open");
+        if (flushCacheBtn) flushCacheBtn.focus();
+      });
+    }
+    if (confirmFlushBtn) {
+      confirmFlushBtn.addEventListener("click", handleFlushCache);
+    }
+
+    async function handleLogin() {
+      const key = adminKeyInput.value.trim();
+      if (!key) {
+        showError("Please enter your administrator key.");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Verifying...";
+      try {
+        const res = await fetch("/api/admin/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ admin_key: key })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.status === "authenticated") {
+          sessionToken = data.token;
+          adminKeyInput.value = "";
+          lockView.style.display = "none";
+          dashboardView.style.display = "block";
+          switchTab("audit");
+          refreshDashboard();
+        } else {
+          showError(data.detail || "Authentication failed: Invalid key.");
+        }
+      } catch (_err) {
+        showError("Unable to reach server.");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Unlock Admin Console";
+      }
+    }
+
+    function showError(msg) {
+      lockErrorMsg.textContent = msg;
+      lockErrorMsg.style.display = "block";
+    }
+
+    function switchTab(tab) {
+      const isAudit = tab === "audit";
+      const isVault = tab === "vault";
+      const isCtrl = tab === "controls";
+      tabAuditBtn.classList.toggle("active", isAudit);
+      tabVaultBtn.classList.toggle("active", isVault);
+      tabControlsBtn.classList.toggle("active", isCtrl);
+      tabAuditBtn.setAttribute("aria-selected", isAudit ? "true" : "false");
+      tabVaultBtn.setAttribute("aria-selected", isVault ? "true" : "false");
+      tabControlsBtn.setAttribute("aria-selected", isCtrl ? "true" : "false");
+
+      auditPanel.style.display = isAudit ? "block" : "none";
+      vaultPanel.style.display = isVault ? "block" : "none";
+      controlsPanel.style.display = isCtrl ? "block" : "none";
+
+      if (isAudit) fetchAuditLogs();
+    }
+
+    async function refreshDashboard() {
+      await fetchMetrics();
+      await fetchAuditLogs();
+    }
+
+    async function fetchMetrics() {
+      if (!sessionToken) return;
+      try {
+        const res = await fetch("/api/admin/metrics", {
+          headers: { "Authorization": `Bearer ${sessionToken}` }
+        });
+        if (res.status === 401 || res.status === 429) {
+          sessionToken = null;
+          dashboardView.style.display = "none";
+          lockView.style.display = "block";
+          return;
+        }
+        const data = await res.json();
+        const mins = Math.floor(data.uptime_seconds / 60);
+        const secs = Math.floor(data.uptime_seconds % 60);
+        uptimeVal.textContent = `${mins}m ${secs}s`;
+        memVal.textContent = `RAM: ${data.memory_rss_mb} MB | CPU: ${data.cpu_load_1m}`;
+        reqsVal.textContent = data.total_requests.toLocaleString();
+        errorsVal.textContent = `${data.total_errors} Errors`;
+        blocksVal.textContent = data.total_security_blocks;
+        geminiStatusVal.textContent = data.has_gemini_key ? "Online" : "Offline";
+        geminiStatusVal.className = data.has_gemini_key ? "kpi-val positive" : "kpi-val danger";
+        cacheHitsVal.textContent = `${data.llm_cache_hits} Cache Hits / ${data.llm_invocations} Calls`;
+      } catch (err) {
+        console.error("Fetch metrics error:", err);
+      }
+    }
+
+    async function fetchAuditLogs() {
+      if (!sessionToken) return;
+      const severity = severityFilter.value;
+      const query = severity ? `?severity=${severity}` : "";
+      try {
+        const res = await fetch(`/api/admin/audit_logs${query}`, {
+          headers: { "Authorization": `Bearer ${sessionToken}` }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        renderAuditRows(data.events || []);
+      } catch (err) {
+        console.error("Fetch audit logs error:", err);
+      }
+    }
+
+    function renderAuditRows(events) {
+      auditTableBody.textContent = "";
+      if (!events || events.length === 0) {
+        const emptyRow = document.createElement("tr");
+        const emptyCell = document.createElement("td");
+        emptyCell.colSpan = 6;
+        emptyCell.style.textAlign = "center";
+        emptyCell.style.color = "var(--muted)";
+        emptyCell.style.padding = "16px";
+        emptyCell.textContent = "No audit events recorded.";
+        emptyRow.appendChild(emptyCell);
+        auditTableBody.appendChild(emptyRow);
+        return;
+      }
+
+      events.forEach(ev => {
+        const tr = document.createElement("tr");
+        const timeStr = (typeof ev.timestamp === "string" && ev.timestamp.includes("T"))
+          ? ev.timestamp.split("T")[1].slice(0, 8)
+          : String(ev.timestamp || "");
+
+        let statusColor = "var(--accent)";
+        if (ev.status_code >= 500) statusColor = "var(--red)";
+        else if (ev.status_code >= 400) statusColor = "var(--amber)";
+
+        let badgeClass = "badge-info";
+        if (ev.severity === "SECURITY_ALERT") badgeClass = "badge-alert";
+        else if (ev.severity === "WARNING") badgeClass = "badge-warn";
+
+        const tdTime = document.createElement("td");
+        tdTime.style.color = "var(--muted)";
+        tdTime.textContent = timeStr;
+
+        const tdIp = document.createElement("td");
+        tdIp.textContent = String(ev.client_ip ?? "");
+
+        const tdRoute = document.createElement("td");
+        const strongMethod = document.createElement("strong");
+        strongMethod.textContent = String(ev.method ?? "");
+        tdRoute.appendChild(strongMethod);
+        tdRoute.appendChild(document.createTextNode(" " + String(ev.path ?? "")));
+
+        const tdStatus = document.createElement("td");
+        tdStatus.style.color = statusColor;
+        tdStatus.style.fontWeight = "700";
+        tdStatus.textContent = String(ev.status_code ?? "");
+
+        const tdLat = document.createElement("td");
+        tdLat.textContent = `${ev.duration_ms ?? 0}ms`;
+
+        const tdSev = document.createElement("td");
+        const sevSpan = document.createElement("span");
+        sevSpan.className = `badge-pill ${badgeClass}`;
+        sevSpan.textContent = String(ev.severity ?? "");
+        tdSev.appendChild(sevSpan);
+
+        tr.append(tdTime, tdIp, tdRoute, tdStatus, tdLat, tdSev);
+        auditTableBody.appendChild(tr);
+      });
+    }
+
+    async function handleSaveGemini() {
+      if (!sessionToken) return;
+      const key = geminiVaultInput.value.trim();
+      if (!key || key.length < 10) {
+        vaultStatusMsg.textContent = "Please enter a valid Gemini API key (min 10 chars).";
+        vaultStatusMsg.style.color = "var(--red)";
+        return;
+      }
+
+      saveGeminiVaultBtn.disabled = true;
+      try {
+        const res = await fetch("/api/admin/config/gemini", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${sessionToken}`
+          },
+          body: JSON.stringify({ gemini_key: key })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          geminiVaultInput.value = "";
+          vaultStatusMsg.textContent = "Google Gemini API key securely updated in server vault! (Zero client leakage)";
+          vaultStatusMsg.style.color = "var(--accent)";
+          fetchMetrics();
+        } else {
+          vaultStatusMsg.textContent = data.detail || "Failed to update key.";
+          vaultStatusMsg.style.color = "#FFB4AE";
+        }
+      } catch (_err) {
+        vaultStatusMsg.textContent = "Connection error updating vault.";
+        vaultStatusMsg.style.color = "#FFB4AE";
+      } finally {
+        saveGeminiVaultBtn.disabled = false;
+      }
+    }
+
+    async function handleFlushCache() {
+      if (!sessionToken) return;
+      confirmFlushBtn.disabled = true;
+      try {
+        const res = await fetch("/api/admin/system/flush_cache", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${sessionToken}` }
+        });
+        if (res.ok) {
+          if (flushConfirmBox) flushConfirmBox.classList.remove("open");
+          flushStatusMsg.textContent = "In-memory tactical cache purged.";
+          flushStatusMsg.style.color = "var(--accent)";
+          setTimeout(() => { flushStatusMsg.textContent = ""; }, 3500);
+          fetchMetrics();
+        } else {
+          flushStatusMsg.textContent = `Cache purge failed (HTTP ${res.status}).`;
+          flushStatusMsg.style.color = "#FFB4AE";
+        }
+      } catch (_err) {
+        flushStatusMsg.textContent = "Network error purging cache.";
+        flushStatusMsg.style.color = "#FFB4AE";
+      } finally {
+        confirmFlushBtn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

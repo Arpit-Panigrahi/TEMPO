@@ -1,0 +1,41 @@
+# TEMPO integrated replay 062
+
+The owner approved use of the SkillCorner-style pitch in Match Center. Integrated visual inspection on owner match data remains pending. The historical Run 11 rejection stands. Phase 5 empirical validation remains blocked on independent match data. [Owner acceptance record](../../../../docs/PITCH_REPLAY_ACCEPTANCE.md) · [Phase 5 benchmark report](../product_readiness_061/PHASE5_BENCHMARK_READINESS.md)
+
+## Independent review of the AGY integration
+
+| Severity | Finding and resolution |
+|---|---|
+| High | Match Center relied on aborting the previous fetch. If an obsolete success or error still settled, it could replace or clear the current replay. The request sequence now gates both outcomes and invalidates old scenario restoration immediately. Retry targets the episode that failed. [Match Center](../../../../app/static/matches.js#L1404) |
+| Medium | Loading a subsequent episode could let the shared renderer's frame callback overwrite the new episode's start frame. Match Center now seeks the new episode's captured Domino index. [Episode activation](../../../../app/static/matches.js#L1426) |
+| Medium | The shared drag handler could move the causal defender when a different defender was dragged. Match Center now restricts drag to the causal defender, and the independent Codex review caught the duplicate position that could survive a mode change. One causal override now drives drawing, hit testing, and telemetry. [Pointer behavior](../../../../app/static/tempo_pitch_replay.js#L1084) |
+| Medium | A pitch-control response could populate a new cache when the same episode was loaded again. Success and failure now respect the cache instance that issued the request. The test checks the stale grid stays absent and the current scenario grid renders the correct colors and row orientation. [PPCF request](../../../../app/static/tempo_pitch_replay.js#L533) |
+| Low | The adoption note listed Coach as a shared-renderer caller. Coach receives the scenario handoff and its source matches the pre-062 archive. The adoption note now names the actual renderer consumers. [Acceptance note](../../../../docs/PITCH_REPLAY_ACCEPTANCE.md#L11) |
+
+The live `/matches` canvas uses the shared renderer. Normalized bounds align with the centered metric transform, and the input episode already carries attack-normalized coordinates. Match Center interpolates between adjacent valid samples, holds the last observed point on entry to a gap, and hides missing players or ball at the missing sample. Focused `/replay` keeps its separate observed-tracking transport and episode/frame deep link. The scenario replay and analytics continue to use the canonical scenario ID and horizon. War Room and Structure retain their own analytic controls and use shared pitch drawing. The retained War Room tests exercise evaluation, out-of-order loads and handoff. Structure received route and browser smoke coverage. [Core](../../../../app/static/skillcorner_replay_core.js) · [Adapter](../../../../app/static/replay_adapter.js) · [Integration diff](codex_checks/integration.diff) · [Final Codex diff](codex_checks/implementation_r2.diff)
+
+## Verification and scope
+
+- The final Python run exited 0 with 19 passes, one deselected CPU latency test, and one Starlette/httpx deprecation warning. The retained AGY suite passed all 20 tests, including the CPU budget. The first Codex Python run exposed a Windows cp1252 error in a syntax-check subprocess. The final run used Python UTF-8 mode. [Final Python run](codex_checks/pytest_final.txt) · [Initial Python run](codex_checks/pytest.txt) · [Retained AGY run](pytest_replay_suite.txt)
+- Node exited 0 with 25 subtests and a separate passing dossier regression. V8 measured **87.08% line, 69.06% branch and 92.06% function** coverage for `tempo_pitch_replay.js`. Coverage is for the combined 060 Coach/Replay and War Room suites plus the 062 integration suite. It is below 80% for branch coverage in the renderer and for line coverage in the larger Match Center script. The new cases assert stale-response ordering, retry identity, drag and hit-test behavior, and rendered grid output. [RED](codex_checks/red_with_ppcf.txt) · [Final Node run](codex_checks/js_coverage_final.txt) · [Dossier](codex_checks/dossier_final.txt)
+- Installed Chrome 158 verified synthetic Home and Away attack episodes, desktop transport, a 50-frame War Room → Match Center → Coach scenario, and the scenario-bound Sportscode link. It checked both empty and 503/retry flows, four layouts at 390 px, and a Structure smoke. It logged zero runtime exceptions and zero external requests. [Browser receipt](codex_checks/browser_final_r2/results.json) · [Match Center desktop](codex_checks/browser_final_r2/matches_after_desktop.png) · [Match Center transport](codex_checks/browser_final_r2/matches_after_transport_desktop.png) · [Match Center narrow](codex_checks/browser_final_r2/matches_after_narrow.png) · [Focused Replay desktop](codex_checks/browser_final_r2/replay_after_desktop.png) · [Focused Replay narrow](codex_checks/browser_final_r2/replay_after_narrow.png) · [War Room](codex_checks/browser_final_r2/warroom_after_desktop.png) · [Structure](codex_checks/browser_final_r2/structure_after_desktop.png)
+- The final edits affect client-side replay behavior. The retained synthetic CPU sweep met its warm endpoint budgets. Successor standalone episode p95 was 8.326 ms, with a contended p95 of 211.921 ms. The 061 preparation receipt reproduced byte for byte. [Retained CPU sweep](latency_062.json) · [061 reproduction](codex_checks/benchmark_parity_061.json)
+- The independent Codex reviewer passed the corrected delta and revision 2 archive inputs after reproducing all seven targeted Node cases and rechecking final live hashes and preservation. [Independent verdict](codex_checks/independent_review.md)
+
+## Exact source and preservation
+
+Pre-062 source is under `before/` and AGY's live revision at handoff is under `before_codex/`. `after/` records the first Codex pass. `after_r2/` contains the final live bytes after independent review. The final manifest records all three source stages and identifies AGY additions with no pre-062 version. The eight integrated frontend paths, acceptance note, and two regression files are mapped. `app/server.py`, `coach.html`, `scenario_client.js`, `tempo_core.css`, and `tempo_ui.js` match their pre-062 bytes. The 91 historical code/protocol pins, 058 seals, retained 057 receipts and 17 sealed 057 code files, and the 060/061 report and source evidence checked against the recorded digests. The 060 originals still match their archive digests. The 060 successor digests match the pre-062 archive, including live paths subsequently superseded by 062. [Final successor manifest](successor_mapping_r2.json) · [Preservation evidence](codex_checks/preservation_final.json)
+
+## Owner inspection
+
+Run the existing optimized factory from the repository root.
+
+```powershell
+python -B -m uvicorn v3.rton.empirical.product_readiness_060.workstation_app:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/matches` with the authorized owner setup. Inspect an episode from each attack direction and check play, pause, step, scrub, missing-ball frames, and the causal defender preview and reset. From `/warroom`, apply a scenario and check the resulting Compare coordinates, Coach handoff, and Sportscode ID and horizon. Open the focused replay from Match Center and confirm it lands on the same observed episode and frame. Check the narrow layout and Structure analytics before recording visual acceptance.
+
+## Delivery self-evaluation
+
+Accuracy 4/5 because the final evidence covers synthetic tracks and pinned source bytes. Completeness 4/5 because Structure analytics received a smoke check and broader branch coverage remains limited. Clarity 5/5 because each finding links to the resolution and the report identifies the active archive revision. Actionability 5/5 because the production factory and owner inspection steps specify the routes and behaviors to verify. Conciseness 4/5 because both archive revisions and the UTF-8 rerun require traceability. Owner inspection is the remaining visual gate.

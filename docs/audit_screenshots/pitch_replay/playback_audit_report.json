@@ -1,0 +1,146 @@
+{
+  "screenshots": [
+    {
+      "route": "Match Center",
+      "url": "/matches",
+      "viewport": "1440x900",
+      "filename": "matches_desktop_1440x900.png",
+      "size_bytes": 172863
+    },
+    {
+      "route": "Match Center",
+      "url": "/matches",
+      "viewport": "1280x720",
+      "filename": "matches_laptop_1280x720.png",
+      "size_bytes": 121740
+    },
+    {
+      "route": "Match Center",
+      "url": "/matches",
+      "viewport": "390x844",
+      "filename": "matches_mobile_390x844.png",
+      "size_bytes": 66405
+    },
+    {
+      "route": "Tactical War Room",
+      "url": "/warroom",
+      "viewport": "1440x900",
+      "filename": "warroom_desktop_1440x900.png",
+      "size_bytes": 145784
+    },
+    {
+      "route": "Structure & Topology",
+      "url": "/structure",
+      "viewport": "1440x900",
+      "filename": "structure_desktop_1440x900.png",
+      "size_bytes": 162544
+    },
+    {
+      "route": "Overview / Landing",
+      "url": "/",
+      "viewport": "1440x900",
+      "filename": "landing_desktop_1440x900.png",
+      "size_bytes": 393132
+    },
+    {
+      "route": "Match Center Post-10s",
+      "url": "/matches",
+      "viewport": "1440x900",
+      "filename": "matches_post_playback_1440x900.png",
+      "size_bytes": 165937
+    }
+  ],
+  "playback_audit": {
+    "duration_seconds": 10.09,
+    "total_renders": 1212,
+    "measured_fps": 120.1,
+    "target_fps": 25.0,
+    "sample_intervals": [
+      {
+        "second": 1,
+        "state": {
+          "frame": 167.91249999821187,
+          "renders": 121,
+          "isPlaying": true
+        }
+      },
+      {
+        "second": 2,
+        "state": {
+          "frame": 193.32999999821186,
+          "renders": 243,
+          "isPlaying": true
+        }
+      },
+      {
+        "second": 3,
+        "state": {
+          "frame": 218.53499999821156,
+          "renders": 364,
+          "isPlaying": true
+        }
+      },
+      {
+        "second": 4,
+        "state": {
+          "frame": 243.95499999821126,
+          "renders": 486,
+          "isPlaying": true
+        }
+      },
+      {
+        "second": 5,
+        "state": {
+          "frame": 269.15999999821065,
+          "renders": 607,
+          "isPlaying": true
+        }
+      },
+      {
+        "second": 6,
+        "state": {
+          "frame": 6.247500000000016,
+          "renders": 728,
+          "isPlaying": true
+        }
+      },
+      {
+        "second": 7,
+        "state": {
+          "frame": 31.4575,
+          "renders": 849,
+          "isPlaying": true
+        }
+      },
+      {
+        "second": 8,
+        "state": {
+          "frame": 56.66250000000005,
+          "renders": 970,
+          "isPlaying": true
+        }
+      },
+      {
+        "second": 9,
+        "state": {
+          "frame": 81.87500000000004,
+          "renders": 1091,
+          "isPlaying": true
+        }
+      },
+      {
+        "second": 10,
+        "state": {
+          "frame": 107.08000000000004,
+          "renders": 1212,
+          "isPlaying": true
+        }
+      }
+    ],
+    "subframe_interpolation_verified": true,
+    "clock_independent_of_display": true
+  },
+  "console_errors": [],
+  "viewports": [],
+  "console_messages": []
+}

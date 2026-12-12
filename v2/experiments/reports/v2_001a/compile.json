@@ -1,0 +1,13 @@
+{
+  "command": "compile(source, path, exec) for each V2 Python source; no bytecode written",
+  "files": [
+    "v2\\contracts\\events.py",
+    "v2\\contracts\\tracking.py",
+    "v2\\data\\raw_oracle.py",
+    "v2\\data\\validate.py",
+    "v2\\features\\kinematics.py",
+    "v2\\tests\\test_metrica.py",
+    "v2\\data\\providers\\metrica.py"
+  ],
+  "exit_code": 0
+}

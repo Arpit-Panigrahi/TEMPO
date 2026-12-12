@@ -1,0 +1,62 @@
+﻿{
+  "seal": "PASS",
+  "release": "BLOCKED",
+  "marker_sha256": "a407a0d7a80031ce4953d8bf911f9c7e6127c6d8e52244cb9862f69f558209c7",
+  "files_checked": 42,
+  "index_scan": {
+    "events_read": 0,
+    "parser_offset": 332,
+    "reason": "UNEXPECTED_TRACKING_LAYOUT",
+    "source_bytes": 65536,
+    "source_opens": 1,
+    "status": "BLOCKED",
+    "stream_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822"
+  },
+  "index_job": {
+    "exit": 1,
+    "job": {
+      "active_processes": 0,
+      "peak_job_memory_bytes": 770932736,
+      "peak_process_memory_bytes": 769695744,
+      "total_processes": 2,
+      "total_terminated_processes": 0
+    },
+    "timed_out": false,
+    "wall_seconds": 0.529338699998334,
+    "worker_pid": 25328
+  },
+  "coverage": {
+    "covered_lines": 472,
+    "executable_lines": 549,
+    "percent": 85.97449908925319,
+    "scope": [
+      "index_051.py",
+      "positions_051.py",
+      "launch_051.py"
+    ]
+  },
+  "tests_passed": {
+    "direct": 26,
+    "traced": 26
+  },
+  "tests_exits": {
+    "canary_051.exit": 0,
+    "direct_051.exit": 0,
+    "final_trace_051.exit": 0,
+    "integration_051.exit": 1,
+    "pre_index_051.exit": 0,
+    "publish_direct_051.exit": 2,
+    "publish_trace_051.exit": 2,
+    "red_051.exit": 2,
+    "sealed_direct_051.exit": 1,
+    "sealed_trace_051.exit": 1,
+    "trace_051.exit": 0,
+    "verified_direct_051.exit": 0,
+    "verified_trace_051.exit": 0
+  },
+  "local_full_sha_verified": false,
+  "publisher_checksum_verified": false,
+  "partial_database_check": "SHA-256 only, 12288 bytes, no row access",
+  "index_manifest": null,
+  "D_modeled_row_reads": 0
+}

@@ -1,0 +1,119 @@
+{
+  "admission": {
+    "conditional_context": "Measured active ball and Z <= 0.30 m, complete stable observed 11v11 throughout causal prefix, documented pitch, neutral direction and unambiguous hypothetical proximal holder. Exclude missingness, gaps, and ambiguity.",
+    "real_data_certified": false,
+    "real_pilot_status": "BLOCKED",
+    "required": [
+      "Sealed index and independent D verification of identity, semantics and byte isolation",
+      "Resolve R09 BL-2 publisher-checksum evidence under applicable admission policy. Local matching SHA-256 is local byte identity evidence.",
+      "Independent D measurement and source sign-off and exact expiring approval bound to source, index, anchor, prefix, context, horizons, ordered plans/worlds, configuration and caps."
+    ],
+    "strict_context": "unknown"
+  },
+  "blocked_paths": [
+    "C:\\Users\\arpit\\Desktop\\fcie\\DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "C:\\Users\\arpit\\Desktop\\fcie\\DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_523ebca75648eeb7916e67b7\\arrays.npz",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_523ebca75648eeb7916e67b7\\meta.json",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_c3b61a161516a95ab0dbd221\\arrays.npz",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_c3b61a161516a95ab0dbd221\\meta.json"
+  ],
+  "deny_all_other_payload_paths": true,
+  "limits": {
+    "combined_index_and_selection_seconds": 1200,
+    "full_match_tactical_processing": false,
+    "index_passes": 1,
+    "index_seconds": 600,
+    "logical_input_bytes": 2147483648,
+    "output_must_be_new_owned_directory": true,
+    "output_root": "v3/rton/empirical/phase2_051/source",
+    "retries": 0,
+    "win32_job_memory_bytes": 2147483648
+  },
+  "match_id": "DFL-MAT-J03WMX",
+  "measurement_mapping": {
+    "ball": "Identify ball FrameSet; measured Frame/@Z metres; BallStatus exactly 0 or 1; missing remains unknown",
+    "coordinates": "Frame/@X and @Y source-centred metres; V2 translates by +52.5 and +34 metres. Record explicit transform and avoid inferred team orientation.",
+    "frame_id": "Frame/@N within period",
+    "period": "FrameSet/@GameSection firstHalf=1, secondHalf=2",
+    "pitch": {
+      "basis": "V2-001B-R1 and R07 report provider-documented pitch",
+      "length_m": 105,
+      "metadata_open_allowed": false,
+      "width_m": 68
+    },
+    "player_and_team": "FrameSet/@PersonId and @TeamId with independent entity-role validation",
+    "time": "Frame/@T ISO tracking clock; exact elapsed microseconds from first measured timestamp, with cross-FrameSet consistency; nominal 25 Hz is corroboration only"
+  },
+  "phase1_closure_sha256": "c131d6302fcc4f81e6ad6da867974c11f604e32c265bad34fd7021b730c9aca6",
+  "pre_open": [
+    "Require this allowlist and the final governance READY marker with trusted digests.",
+    "Validate exact role, path, regular single-link non-reparse file and stat. Verify the read-only handle fingerprint before parsing and at EOF, and recheck path identity at completion.",
+    "Enforce the hard Windows Job memory, byte and time limits before reading."
+  ],
+  "required_before_index_release": [
+    "Parse only the documented tracking grammar. Reject unexpected nodes and event content, DTDs, entities and external resolution.",
+    "Calculate SHA-256 in the same pass and require the historical local digest. Bind source and index fingerprints, exact row digests, source offsets and actual byte receipt.",
+    "Use bounded disk-backed deterministic grouping by period and actual source frame ID, with explicit disk and time limits and no whole-match arrays.",
+    "Prove two competing team roles and identify excluded non-player entities with documented tracking fields or separately verified event-free evidence. Abort on unknown or ambiguous mappings.",
+    "Keep stable anonymized player slots and explicit masks. Reject malformed or nonfinite supplied measurements and incompatible clocks, identifiers or units."
+  ],
+  "review_basis_sha256": {
+    "data/idsse/ATTRIBUTION.md": "059bfc4ba24e9d78c5f764cb74b505a35624b4b1df3aa3fe360e31c0522c63ac",
+    "data/idsse/LOCAL_PROVENANCE.json": "8ae97b82fe3068820f5d7bd8cbeaa32a4429f900d57d312f1147608936568812",
+    "data/idsse/MANIFEST.json": "753f46d09269319b45b68c339eff5fcea36b31769d9b43794b399dea7243e13d",
+    "docs/v2/V2_001B_R1.md": "e21dbc9f1473df399f0b2cd8e79993c8ede39b0246057286b2b6e7c80c634745",
+    "v2/data/catalog.py": "b93f70c0c6b9252cddc68ac60a5c54dfc7e6b80890d2cd2ef7bb856eea6c635f",
+    "v2/data/providers/idsse.py": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "v3/rton/empirical/acceptance/PROVENANCE_ADMISSION_039.md": "5cd0a53c658b60badc1649c02788d234045530c37a980303fec722c62a31c4c1",
+    "v3/rton/empirical/eligibility/DELIVERY_NPZ_BRIDGE_040.md": "2122455d74b770531d4e11782358296ede40a3e2602f7e1ecfe7a5f276f7dd29",
+    "v3/rton/empirical/phase2_050/acceptance/Phase2_GATE_050.json": "02b78823d2e372e29e3e26311b61f180ac4e7aa9fa80720a748ba7c8eab6c952",
+    "v3/rton/empirical/phase2_050/model/MODEL_CONTRACT_050.md": "78eda1d4fc69b195c2a9720a7f777a2b9ee79c00bf38869e6980282080b25cc9",
+    "v3/rton/empirical/phase2_050/pilot/PILOT_CONTRACT_050.md": "1ba2b4995c1c5b16a968e5d9d532d2b2631ddcebd61031ec0af5c2003505553c",
+    "v3/rton/empirical/phase2_050/source/ALLOWLIST_050.json": "a9febbe8657a1408d59bee3d0c3a32e870c1bee041d1b44a1e5e3b1992a4f304",
+    "v3/rton/empirical/phase2_050/source/PREFLIGHT_050.md": "a6fd8fa045c1f5499c80fd2d4765a46805444d8111b1c14c244303d733ef0b24",
+    "v3/rton/empirical/phase2_050/source/SOURCE_CONTRACT_050.md": "22dc5a9d1fbd30ca1e8bd1b8c2445bf3d039489cda43326f8f86b21d61e64de4",
+    "v3/rton/empirical_prep/eligibility/ELIGIBILITY_SPEC.md": "07506c117c7aa0a159f5da01605ceb74c925cf3fac55d5cc1659be9c4d75f6f4",
+    "v3/rton/empirical_prep/review/PROTOCOL_REVIEW.md": "99d0314d6dcd696749cbc8acf421c93bdc42a3d085a7553b84c1fe557d48d043",
+    "v3/rton/empirical_prep/scenarios/SPECIFICATION.md": "525a219f0c5afc6043a0a331e26a3a199417cd880db05f3be1854b1846ce2ef7"
+  },
+  "rights": {
+    "attribution": "Deutsche Fu?ball Liga (DFL) / Sportec Solutions AG",
+    "basis": "Retained published-license records and owner-supplied local provenance",
+    "citation": "Bassek, M., Rein, R., Weber, H., & Memmert, D. (2025). An integrated dataset of spatiotemporal and event data in elite soccer. Scientific Data, 12(1), 195.",
+    "dataset_doi": "10.6084/m9.figshare.28196177",
+    "license": "CC BY 4.0",
+    "paper_doi": "10.1038/s41597-025-04505-y",
+    "publisher_checksum_verified": false,
+    "redistribution_authorized": false
+  },
+  "schema_version": "rton.empirical.index_allowlist.v051",
+  "scope": "A offline indexing only",
+  "static_metadata_allowlist": [],
+  "status": "READY",
+  "tracking_allowlist": [
+    {
+      "file_attributes": 32,
+      "hard_link_count": 1,
+      "path": "C:\\Users\\arpit\\Desktop\\fcie\\DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "prior_local_sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49",
+      "publisher_checksum_verified": false,
+      "relative_path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "role": "standalone_observed_tracking_xml",
+      "stat_fields": [
+        "st_dev",
+        "st_ino",
+        "st_size",
+        "st_mtime_ns",
+        "st_ctime_ns"
+      ],
+      "stat_fingerprint": [
+        6351961206402772446,
+        15762598696224673,
+        418524833,
+        1796124000374902000,
+        1796123331126054000
+      ]
+    }
+  ]
+}

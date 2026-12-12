@@ -1,0 +1,1 @@
+{"event_opens":0,"metadata_opens":0,"partial_sha256":"301425f7d561e695d07fd2ac2cb6173e7a005301560a8c739f7a1d8869ab84b6","policy_sha256":"p","source_bytes":17,"source_opens":1,"source_reads":1,"status":"DIAGNOSTIC_COMPLETE","structures":[{"attributes":[],"offset":0,"path":[["","PutDataRequest"]]}]}

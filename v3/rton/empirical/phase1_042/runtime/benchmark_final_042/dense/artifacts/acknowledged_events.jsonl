@@ -1,0 +1,2 @@
+{"anchor_key":"synth_042_dense_reachable_01|1|1030","pid":38556,"type":"worker_started"}
+{"anchor_key":"synth_042_dense_reachable_01|1|1030","logical_bytes_read":15688,"result":{"admitted":false,"anchor_key":"synth_042_dense_reachable_01|1|1030","evaluation":null,"incomplete":false,"real_source_blocked":true,"reason_codes":["INVALID_HOLDER_ID:None"],"status":"REJECTED_PREFIX"},"stage":"stage1_prefix_bridge_and_eligibility","status":"rejected","type":"stage"}

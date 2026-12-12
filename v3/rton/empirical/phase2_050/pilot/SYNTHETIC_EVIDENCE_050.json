@@ -1,0 +1,191 @@
+{
+  "mode": "synthetic_fixture",
+  "test": "test_actual_job_worker_and_repeatable_science",
+  "selection": {
+    "index_rows_checked": 190,
+    "checked": 2,
+    "eligible": 1,
+    "deficit": 9,
+    "primary": [
+      "d4eb833eeb0c11cafe469450349fa378cf5cf1eef9f544ada5424cb5ea8a9417"
+    ],
+    "reserve": [],
+    "logical_bytes": 5544
+  },
+  "comparisons": {
+    "baseline_blocks_attempted": 2250,
+    "baseline_pairs_attempted": 1170,
+    "certified_pairs_checked": 1170
+  },
+  "horizons": {
+    "1/1": {
+      "complete": true,
+      "status_counts": {
+        "E": {
+          "VALID": 64
+        },
+        "R": {
+          "VALID": 64
+        },
+        "joint_E": {
+          "VALID": 64
+        },
+        "relaxed_E": {
+          "VALID": 64
+        }
+      },
+      "comparable_complete_pairs": 576,
+      "joint_and_relaxed_decisive_plans": 64,
+      "nonempty_universe": true
+    },
+    "2/1": {
+      "complete": true,
+      "status_counts": {
+        "E": {
+          "VALID": 64
+        },
+        "R": {
+          "VALID": 64
+        },
+        "joint_E": {
+          "VALID": 64
+        },
+        "relaxed_E": {
+          "VALID": 64
+        }
+      },
+      "comparable_complete_pairs": 576,
+      "joint_and_relaxed_decisive_plans": 64,
+      "nonempty_universe": true
+    },
+    "2/5": {
+      "complete": true,
+      "status_counts": {
+        "E": {
+          "VALID": 2
+        },
+        "R": {
+          "VALID": 2
+        },
+        "joint_E": {
+          "VALID": 2
+        },
+        "relaxed_E": {
+          "VALID": 2
+        }
+      },
+      "comparable_complete_pairs": 18,
+      "joint_and_relaxed_decisive_plans": 2,
+      "nonempty_universe": true
+    }
+  },
+  "posthoc_windows": [
+    {
+      "ADE": {
+        "cv_m": 0.0,
+        "cv_minus_stationary_m": 0.0,
+        "paired_players": 22,
+        "stationary_m": 0.0
+      },
+      "FDE": {
+        "cv_m": 0.0,
+        "cv_minus_stationary_m": 0.0,
+        "paired_players": 22,
+        "stationary_m": 0.0
+      },
+      "expected_player_time_slots": 220,
+      "expected_time_slots": 10,
+      "horizon_s": "2/5",
+      "logical_bytes": 6930,
+      "missing_player_time_slots": 0,
+      "missing_time_slots": 0,
+      "observed_time_slots": 10,
+      "rank_sha256": "d4eb833eeb0c11cafe469450349fa378cf5cf1eef9f544ada5424cb5ea8a9417",
+      "valid_player_time_slots": 220
+    },
+    {
+      "ADE": {
+        "cv_m": 0.0,
+        "cv_minus_stationary_m": 0.0,
+        "paired_players": 22,
+        "stationary_m": 0.0
+      },
+      "FDE": {
+        "cv_m": 0.0,
+        "cv_minus_stationary_m": 0.0,
+        "paired_players": 22,
+        "stationary_m": 0.0
+      },
+      "expected_player_time_slots": 550,
+      "expected_time_slots": 25,
+      "horizon_s": "1/1",
+      "logical_bytes": 17325,
+      "missing_player_time_slots": 0,
+      "missing_time_slots": 0,
+      "observed_time_slots": 25,
+      "rank_sha256": "d4eb833eeb0c11cafe469450349fa378cf5cf1eef9f544ada5424cb5ea8a9417",
+      "valid_player_time_slots": 550
+    },
+    {
+      "ADE": {
+        "cv_m": 0.0,
+        "cv_minus_stationary_m": 0.0,
+        "paired_players": 22,
+        "stationary_m": 0.0
+      },
+      "FDE": {
+        "cv_m": 0.0,
+        "cv_minus_stationary_m": 0.0,
+        "paired_players": 22,
+        "stationary_m": 0.0
+      },
+      "expected_player_time_slots": 1100,
+      "expected_time_slots": 50,
+      "horizon_s": "2/1",
+      "logical_bytes": 34650,
+      "missing_player_time_slots": 0,
+      "missing_time_slots": 0,
+      "observed_time_slots": 50,
+      "rank_sha256": "d4eb833eeb0c11cafe469450349fa378cf5cf1eef9f544ada5424cb5ea8a9417",
+      "valid_player_time_slots": 1100
+    }
+  ],
+  "runtime": {
+    "prep": {
+      "wall_s": 0.6726747000357136,
+      "job_cpu_s": 0.578125,
+      "job_stats": {
+        "active_processes": 0,
+        "peak_job_memory_bytes": 51302400,
+        "peak_process_memory_bytes": 50061312,
+        "total_processes": 2,
+        "total_terminated_processes": 0
+      },
+      "cap_reason": null
+    },
+    "tactical": {
+      "wall_s": 17.712550599942915,
+      "job_cpu_s": 14.609375,
+      "job_stats": {
+        "active_processes": 0,
+        "peak_job_memory_bytes": 89784320,
+        "peak_process_memory_bytes": 88551424,
+        "total_processes": 2,
+        "total_terminated_processes": 0
+      },
+      "cap_reason": null
+    },
+    "posthoc": {
+      "wall_s": 0.9510157000040635,
+      "job_cpu_s": 0.71875,
+      "job_stats": {
+        "active_processes": 0,
+        "peak_job_memory_bytes": 88924160,
+        "peak_process_memory_bytes": 87678976,
+        "total_processes": 2,
+        "total_terminated_processes": 0
+      },
+      "cap_reason": null
+    }
+  }
+}

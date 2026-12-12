@@ -1,0 +1,86 @@
+{
+  "batch": "03.4",
+  "head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "ownership": "v3/rton/acceptance/**",
+  "verification": {
+    "oracle_hashes": {
+      "checked": 6,
+      "mismatches": 0
+    },
+    "protected_hashes": {
+      "checked": 274,
+      "mismatches": 0
+    },
+    "acceptance_033_files": {
+      "checked": 20,
+      "mismatches": 0
+    },
+    "quality_gate_033": {
+      "checked": 8,
+      "mismatches": 0
+    },
+    "kinematics_033": {
+      "checked": 6,
+      "mismatches": 0
+    },
+    "baselines_034": {
+      "checked": 43,
+      "mismatches": 0
+    },
+    "integration_034": {
+      "checked": 85,
+      "mismatches": 0
+    }
+  },
+  "owned_files_post_sha256": {
+    "v3\\rton\\acceptance\\ACCEPTANCE_PLAN.md": "540c9cda83d73cc9ac64f9e1c713a01b5d2618fe39a4aa74dfb2fed9caecf4dc",
+    "v3\\rton\\acceptance\\analytic_cases.py": "76fc77e653ec529f61247b351bca0b77ca9fe1b5abf03161b73038f43eadbefb",
+    "v3\\rton\\acceptance\\baseline_034.py": "0a029a8392ca5bb787311c4f5cbe0b9c37ed43ffa595d9595c05e3b3b20d2c11",
+    "v3\\rton\\acceptance\\candidate_034.py": "d14d4cf7bb8def78a7dbba4397c8841f8c2607c5e1f5a746f97f622b8d801343",
+    "v3\\rton\\acceptance\\DELIVERY_033.md": "1aad26ddba80d94a11f7f9177d6a8e0293130bca92f900929caf1c896210a706",
+    "v3\\rton\\acceptance\\DELIVERY_034.md": "5881348c4c9659a60487f415f9156e90dd1bd09e4aab099c78d15c54d85bb404",
+    "v3\\rton\\acceptance\\evidence_033\\green.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3\\rton\\acceptance\\evidence_033\\green.txt": "a4c663164f016aa754a7802c439ecf9cf3db825592c5a6e24e8cb3565476adad",
+    "v3\\rton\\acceptance\\evidence_033\\green2.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "v3\\rton\\acceptance\\evidence_033\\green2.txt": "89bcd02ca58dda18da6a22ffd29972b4ec540de5387339854fe7558be62fc7a4",
+    "v3\\rton\\acceptance\\evidence_033\\green3.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3\\rton\\acceptance\\evidence_033\\green3.txt": "d8bbe6312521838e9c9bb0d96129138615c9b14d8a8a86add39a9a79aaae5405",
+    "v3\\rton\\acceptance\\evidence_033\\post.json": "f490f20fa666a23b061a56f0701a70b09c41b3f2003eebbd45cc05f0dcb19622",
+    "v3\\rton\\acceptance\\evidence_033\\pre.json": "e60ca78c93beb2493fcba465affad5ba88fc0669af6871c176ac184582ec3ea5",
+    "v3\\rton\\acceptance\\evidence_033\\red.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "v3\\rton\\acceptance\\evidence_033\\red.txt": "5b9bc864f4277111dd45f73301663d5bbc573493bacf969c6f64ab07c311af57",
+    "v3\\rton\\acceptance\\evidence_034\\complete.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3\\rton\\acceptance\\evidence_034\\complete.txt": "024e124fdab9f05b3a24debcc3de3eff39fe0ac5f87cff198757279231d41d78",
+    "v3\\rton\\acceptance\\evidence_034\\final2_034.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3\\rton\\acceptance\\evidence_034\\final2_034.txt": "419874ba4556f6dc607d40e175206de9dc13b837a2f57f5bb7a6cc93041c824d",
+    "v3\\rton\\acceptance\\evidence_034\\final_034.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "v3\\rton\\acceptance\\evidence_034\\final_034.txt": "1deb6df0978f3a463176d120cac9e69cc2ba3bbc5dc59293ad1c7b97b5caeda4",
+    "v3\\rton\\acceptance\\evidence_034\\green.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "v3\\rton\\acceptance\\evidence_034\\green.txt": "c36cc075d8cd7d3d7b65024b561decab559d5b5c2d4c088533a3293875441db1",
+    "v3\\rton\\acceptance\\evidence_034\\green2.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3\\rton\\acceptance\\evidence_034\\green2.txt": "744cb014f1f795324fd94dc00134fc6a63910618b9caa1aa933f87e5437ce007",
+    "v3\\rton\\acceptance\\evidence_034\\green3.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3\\rton\\acceptance\\evidence_034\\green3.txt": "ceb52a1c1a028281c2cc2e720578890f1eda35458164e0a36c7c5adf2ca281fc",
+    "v3\\rton\\acceptance\\evidence_034\\legacy_oracle_preservation.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3\\rton\\acceptance\\evidence_034\\legacy_oracle_preservation.json": "591f1e0b2ab9b6381a632989ce67ed529bdc3c32113d14858133eaaec7f3da41",
+    "v3\\rton\\acceptance\\evidence_034\\noskip_034.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3\\rton\\acceptance\\evidence_034\\noskip_034.txt": "0f262e18cd81578180a9e24519426e3bd0698aa8e2e242376ee2ee559581079b",
+    "v3\\rton\\acceptance\\evidence_034\\pre.json": "4ff32a18c4f92d170d0e08bf29a1300891ed313c0567efbe1e9d0fd7e0304b02",
+    "v3\\rton\\acceptance\\evidence_034\\red.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "v3\\rton\\acceptance\\evidence_034\\red.txt": "2f0d60f586802abbb76f12551f4bf133b12acf371607c19759b8dcd71bbfcc19",
+    "v3\\rton\\acceptance\\gates_034.py": "de73d77e67ca2d780ced54bf4c0c87ac09455860c6548e4fd67cbd3c179eba9e",
+    "v3\\rton\\acceptance\\harness.py": "f191d7fac6f8aa79c2acd24c3e9304eac7dfa455f537086330a48d8622fdba7d",
+    "v3\\rton\\acceptance\\harness_v1_1.py": "99fe661939fc7668f6528a24fe5abcfe267890c343e4116d6cfc047faec0bc23",
+    "v3\\rton\\acceptance\\preflight_baseline_hashes.json": "c259aec6b7cffb454951d3ba47b7d39e3cdb6c51b9dc47c194fb111a24938886",
+    "v3\\rton\\acceptance\\primitive_034.py": "069f9755b0cbf577418756eb5c10198f21718f11f35c893c121a409d162d2090",
+    "v3\\rton\\acceptance\\quality_034.py": "bdc6f95d938a1e2bae63fb0bb618569c8d0532de0c2833563793f35940347321",
+    "v3\\rton\\acceptance\\raw_034.py": "a9978102b819c81b19677ee954fe4b19d60b76155cdfe9f38bd5118cdea588cf",
+    "v3\\rton\\acceptance\\run_acceptance.py": "ce7c1aa96eed01d34a9b3e50d30320db4dcd792ab9cf93f18b64c49c7990c442",
+    "v3\\rton\\acceptance\\run_acceptance_034.py": "4ad93216896649d91556b31804f9b6f556d98772a58bf5da662126734e9acbad",
+    "v3\\rton\\acceptance\\run_acceptance_v1_1.py": "cd51f0f25a39c4bb68b271d4bc508da35e2b13a61c1247d195edc7a8bde1ea54",
+    "v3\\rton\\acceptance\\SHA256_acceptance.txt": "737f28b35bf26d2cbdbe8cd8021a0d82928b4a2463ce93dc92498e18a5ff8b7c",
+    "v3\\rton\\acceptance\\test_acceptance_spec.py": "852611a4b10e2829f5e2653cca04f0e35416efb9e51c94674a58b0173e9e81c2",
+    "v3\\rton\\acceptance\\test_acceptance_v1_1.py": "967d393e1c2a8064abb52c491850bb30003215a47ec1070bfa24431c97af966f",
+    "v3\\rton\\acceptance\\test_gates_034.py": "a0ff0dbb53a3c00b08226695dbf5caf741e3abe0d6c1f0c8cdf93f967b6912d2"
+  }
+}

@@ -1,0 +1,2201 @@
+{
+  "experiment_id": "V2_002H_001",
+  "ticket": "V2-002H",
+  "claim_status": "exploratory",
+  "output_class": "ASSUMPTION_CONDITIONAL",
+  "model_version": "v2-002h.forecasting.1",
+  "prerequisites": [
+    "V2_002A_001"
+  ],
+  "recorded_at_utc": "2026-12-03T05:53:10.042795+00:00",
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "git_dirty": true,
+  "blueprint_sha256": "9e8af02165c87de8859792a3ab5ab3a4bc251faab1f0a20eb36fd932580800c0",
+  "sampling_version": "v2-002a.sampling.1",
+  "label_schema_version": "v2-002a.annotation.1",
+  "label_status": "UNLABELLED",
+  "dataset_manifest": {
+    "metrica_home_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+      "size_bytes": 32782961,
+      "sha256": "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364"
+    },
+    "metrica_away_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+      "size_bytes": 32782073,
+      "sha256": "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618"
+    },
+    "metrica_events_csv": {
+      "path": "data/metrica/Sample_Game_1_RawEventsData.csv",
+      "size_bytes": 139446,
+      "sha256": "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05"
+    },
+    "idsse_matchinfo_xml": {
+      "path": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 11930,
+      "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9"
+    },
+    "idsse_events_xml": {
+      "path": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 776578,
+      "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00"
+    },
+    "idsse_positions_xml": {
+      "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 418524833,
+      "sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49"
+    }
+  },
+  "source_code_sha256": {
+    "v2/api/__init__.py": "4b779dbfa9195425b37e78072adebf23958dc0a3392fc214e7773c4ab96fffeb",
+    "v2/api/__main__.py": "1d4b9c1fd4367fbaa9b1902d0e8940d8170e3a02fc0f1baec0e7facc52421ea4",
+    "v2/api/app.py": "b4b1e6d53d515fd7535800c12aa554ec21191cef5b229344606f2f32fabe4b81",
+    "v2/contracts/events.py": "94f488f224de27bd2a6c34ab2679a1d442c8ab7f2e4f836ab5706344d38b52f8",
+    "v2/contracts/features.py": "2917408b2fd2717b3963b9134d2300f6b40adf7c9fd07f0b736ee3362ef1cfa9",
+    "v2/contracts/invariants.py": "a9abf95f69dfaa2bbfce52a6c4084c0aeb2f59f99ff792f81736e4b89f83ecae",
+    "v2/contracts/labels.py": "e01e440e64490d11e8698d4b4d3689836217e4402425dd3be6b48c0a8aeded57",
+    "v2/contracts/tracking.py": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4",
+    "v2/data/catalog.py": "a340bc4923e7766504d1c5565b0eeef9a70a58329c3423046b70c0c6dad067b4",
+    "v2/data/idsse_oracle.py": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612",
+    "v2/data/integrity.py": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "v2/data/providers/idsse.py": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "v2/data/providers/metrica.py": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3",
+    "v2/data/raw_oracle.py": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "v2/data/validate.py": "63a8ff02e2df44ded05eac892f7227b33ed3bb5cd90834322d222a0be5c7c843",
+    "v2/features/arrival.py": "2dd79a454fb3fe03f1e92c957ec0ac0541066eec8df047b145850741522d39b3",
+    "v2/features/geometry.py": "b9101a9c0a93e300927148bb41efbe4858f2d4f2b38c999871eb9768966e6754",
+    "v2/features/kinematics.py": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "v2/features/passing.py": "f8c569ec4b62a46ca488963fc999c6ba5442b39ee165dc3e92dfffd1b54fea84",
+    "v2/features/reachability.py": "757c2879a876362983ac31aeb79af7d7292a08b35078d71c86c46850aea325a6",
+    "v2/features/relations.py": "e27dd91d874ad1c58257e3258f20ed1e2b75b67bfc87abaccba11fe71853ec75",
+    "v2/features/structure.py": "e7a47a03b25b2f885bc0cb1790124db3e289c2ed006e08373eead62b9c6a7c7a",
+    "v2/features/temporal.py": "b23a8c7304e1d180ba3aac19c0f102dec97d2e1744dcf55d6ab19056a33f9f48",
+    "v2/research/annotation.py": "19182cabe238af2d3faaf4f3a2b3a2069880116636e278620d8a2e89e94ea6fd",
+    "v2/research/evaluation.py": "86dbbb6e54d2a894a2dcbe6f620b9079eb845b129009e69feb9e474403c177c7",
+    "v2/research/experiments.py": "886f304a5bb06bd5bfee06c6bb4e59c48f9da7cb4bd794c98a7f58f8092becdf",
+    "v2/research/forecasting_baselines.py": "9d73846124ddfa238488a035c63b96f23224948879c46955d5293a3ccfb7ae0c",
+    "v2/research/precursor_baselines.py": "9d6cab0119fe49dfe4e6aac785b93b5b5451aa3c33a677f3aef07e81f9fd0f4f",
+    "v2/research/sampling.py": "1c91c794ec36fc1dc3d4e43f65080599198e58eae78b569557ba8dc2d0171e30",
+    "v2/tests/test_api_v2.py": "3232fb186ebcf9db930a23fe3014ab4f435b21ebc07b938b47aa270f6607277e",
+    "v2/tests/test_idsse.py": "8a228feafff08d40dee0fc41c8f5a02a5215f99eaefda0cf59971f0cad0c3233",
+    "v2/tests/test_metrica.py": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "v2/tests/test_r1.py": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e",
+    "v2/tests/test_research_002a.py": "f1af35469677bdc19c945480d2e82147f64fa49ca11c9b4490ef1435eb8bdbf1",
+    "v2/tests/test_research_002b.py": "61c90f27e401bbcb493c1b81e7f795cb96e9b6d026f4795ffd1fe9f7f8f59233",
+    "v2/tests/test_research_002c.py": "59e44f316a2740ded75b0fa43fba15379304c711c8620643d94cb6f0c19ba1cb",
+    "v2/tests/test_research_002d.py": "191338c0d65bd1c5decd59fe3082aa99875e66c51592bde2ad5e51fb2b0fbdf5",
+    "v2/tests/test_research_002e.py": "613a2b36b26f1d49b55fe5f07277ab05a7a0026039280c9d104706ad533e00d4",
+    "v2/tests/test_research_002f.py": "b033cd72c4a335c2d43b0f314fde4805e50f44d573c3396f06ed17956c6641be",
+    "v2/tests/test_research_002g.py": "442bbd21b36fe92cf163bf788a7cfedeba9184121909708dd5bfa1790b12d46c",
+    "v2/tests/test_research_002h.py": "2246690c4f77b3d77dcce63cc003ee7e3e95d4c04b3fab5489fd74104bfdb739",
+    "v2/tests/test_web_v2.py": "1cd54c6b1183ba939d426cdaa378a97bc8ee3ca0a6b675d3552cd7522a14bb21"
+  },
+  "config_path": "v2/experiments/reports/v2_002h/run_config.json",
+  "summary_path": "v2/experiments/reports/v2_002h/summary_002h.json",
+  "per_match_outputs": {
+    "metrica_game_1": {
+      "match_id": "metrica_game_1",
+      "provider": "metrica",
+      "runtime_s": 10.173,
+      "scalar_f2_oracle_check": {
+        "anchor_index": 4500,
+        "max_abs_err_m": 0.0,
+        "status": "PASS"
+      },
+      "slices": {
+        "all_tracking_eligible": {
+          "anchors_002a_eligible": 617,
+          "anchors_rollout_available": 617,
+          "horizons": {
+            "0.4s": {
+              "horizon_available_windows": 617,
+              "paired_complete_player_windows_sum": 13574,
+              "observed_gt_diagnostics": {
+                "speed_gt_7mps_rate": 0.008332,
+                "observed_oob_count": 743,
+                "endpoint_close_proximity_lt1m_pairs": 216
+              },
+              "models": {
+                "F0_stationary": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 0.4464,
+                    "q25": 0.3392,
+                    "q75": 0.6188,
+                    "iqr": 0.2796,
+                    "min": 0.0596,
+                    "max": 1.2605
+                  },
+                  "ade_mean_m": 0.484,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 0.807,
+                    "q25": 0.6153,
+                    "q75": 1.1131,
+                    "iqr": 0.4978,
+                    "min": 0.1072,
+                    "max": 2.289
+                  },
+                  "fde_mean_m": 0.8787,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.4014,
+                    "q25": 0.295,
+                    "q75": 0.5744,
+                    "iqr": 0.2794,
+                    "min": -0.0217,
+                    "max": 1.2269
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.6988,
+                    "q25": 0.5106,
+                    "q75": 1.0157,
+                    "iqr": 0.505,
+                    "min": -0.052,
+                    "max": 2.2122
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 18.9241,
+                    "q25": 10.9788,
+                    "q75": 28.416,
+                    "iqr": 17.4372,
+                    "min": 0.6786,
+                    "max": 73.1439
+                  },
+                  "rollout_step_player_total": 135740,
+                  "speed_gt_7mps_rate": 0.0,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.005083,
+                  "endpoint_close_proximity_lt1m_pairs": 220
+                },
+                "F1_constant_velocity": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 0.0408,
+                    "q25": 0.0323,
+                    "q75": 0.0502,
+                    "iqr": 0.0179,
+                    "min": 0.011,
+                    "max": 0.1272
+                  },
+                  "ade_mean_m": 0.0421,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 0.0977,
+                    "q25": 0.0751,
+                    "q75": 0.122,
+                    "iqr": 0.0469,
+                    "min": 0.0243,
+                    "max": 0.2686
+                  },
+                  "fde_mean_m": 0.0997,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 3.1561,
+                    "q25": 1.7513,
+                    "q75": 4.7461,
+                    "iqr": 2.9948,
+                    "min": 0.0357,
+                    "max": 19.7343
+                  },
+                  "rollout_step_player_total": 135740,
+                  "speed_gt_7mps_rate": 0.008398,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.005599,
+                  "endpoint_close_proximity_lt1m_pairs": 235
+                },
+                "F2_accel_limited_physics": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 0.0577,
+                    "q25": 0.0505,
+                    "q75": 0.0655,
+                    "iqr": 0.015,
+                    "min": 0.035,
+                    "max": 0.1479
+                  },
+                  "ade_mean_m": 0.059,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 0.1391,
+                    "q25": 0.1224,
+                    "q75": 0.1576,
+                    "iqr": 0.0352,
+                    "min": 0.0826,
+                    "max": 0.3677
+                  },
+                  "fde_mean_m": 0.1417,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0176,
+                    "q25": 0.0068,
+                    "q75": 0.0288,
+                    "iqr": 0.0219,
+                    "min": -0.0332,
+                    "max": 0.053
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0432,
+                    "q25": 0.0151,
+                    "q75": 0.0721,
+                    "iqr": 0.0569,
+                    "min": -0.0847,
+                    "max": 0.1351
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 4.8508,
+                    "q25": 3.0166,
+                    "q75": 7.2781,
+                    "iqr": 4.2615,
+                    "min": 0.2566,
+                    "max": 24.7038
+                  },
+                  "rollout_step_player_total": 135740,
+                  "speed_gt_7mps_rate": 0.007831,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.005518,
+                  "endpoint_close_proximity_lt1m_pairs": 236
+                },
+                "F3_reactive_proximity": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 0.0554,
+                    "q25": 0.045,
+                    "q75": 0.0679,
+                    "iqr": 0.0229,
+                    "min": 0.0216,
+                    "max": 0.159
+                  },
+                  "ade_mean_m": 0.0579,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 0.1337,
+                    "q25": 0.1069,
+                    "q75": 0.1634,
+                    "iqr": 0.0565,
+                    "min": 0.0508,
+                    "max": 0.383
+                  },
+                  "fde_mean_m": 0.1385,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0135,
+                    "q25": 0.0062,
+                    "q75": 0.0235,
+                    "iqr": 0.0173,
+                    "min": -0.0153,
+                    "max": 0.0718
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0338,
+                    "q25": 0.0143,
+                    "q75": 0.0587,
+                    "iqr": 0.0444,
+                    "min": -0.0424,
+                    "max": 0.1814
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 3.5711,
+                    "q25": 2.1746,
+                    "q75": 5.4608,
+                    "iqr": 3.2862,
+                    "min": 0.2005,
+                    "max": 18.631
+                  },
+                  "rollout_step_player_total": 135740,
+                  "speed_gt_7mps_rate": 0.003418,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.005584,
+                  "endpoint_close_proximity_lt1m_pairs": 152
+                }
+              }
+            },
+            "1s": {
+              "horizon_available_windows": 617,
+              "paired_complete_player_windows_sum": 13574,
+              "observed_gt_diagnostics": {
+                "speed_gt_7mps_rate": 0.008257,
+                "observed_oob_count": 1959,
+                "endpoint_close_proximity_lt1m_pairs": 205
+              },
+              "models": {
+                "F0_stationary": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 1.0513,
+                    "q25": 0.7891,
+                    "q75": 1.4266,
+                    "iqr": 0.6375,
+                    "min": 0.1399,
+                    "max": 2.9556
+                  },
+                  "ade_mean_m": 1.136,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 1.9982,
+                    "q25": 1.4944,
+                    "q75": 2.7067,
+                    "iqr": 1.2123,
+                    "min": 0.2704,
+                    "max": 5.6597
+                  },
+                  "fde_mean_m": 2.1688,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.8317,
+                    "q25": 0.5925,
+                    "q75": 1.2323,
+                    "iqr": 0.6398,
+                    "min": -0.0813,
+                    "max": 2.8447
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 1.4503,
+                    "q25": 0.9722,
+                    "q75": 2.1723,
+                    "iqr": 1.2001,
+                    "min": -0.1883,
+                    "max": 5.4091
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 44.9032,
+                    "q25": 27.93,
+                    "q75": 70.552,
+                    "iqr": 42.622,
+                    "min": 0.5391,
+                    "max": 186.0225
+                  },
+                  "rollout_step_player_total": 339350,
+                  "speed_gt_7mps_rate": 0.0,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.005083,
+                  "endpoint_close_proximity_lt1m_pairs": 220
+                },
+                "F1_constant_velocity": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 0.1924,
+                    "q25": 0.1479,
+                    "q75": 0.2455,
+                    "iqr": 0.0977,
+                    "min": 0.0442,
+                    "max": 0.4421
+                  },
+                  "ade_mean_m": 0.1968,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 0.5128,
+                    "q25": 0.3921,
+                    "q75": 0.6634,
+                    "iqr": 0.2713,
+                    "min": 0.1027,
+                    "max": 1.1956
+                  },
+                  "fde_mean_m": 0.5233,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 16.1797,
+                    "q25": 9.3678,
+                    "q75": 25.2085,
+                    "iqr": 15.8407,
+                    "min": 0.3392,
+                    "max": 96.7522
+                  },
+                  "rollout_step_player_total": 339350,
+                  "speed_gt_7mps_rate": 0.008398,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.006781,
+                  "endpoint_close_proximity_lt1m_pairs": 256
+                },
+                "F2_accel_limited_physics": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 0.2895,
+                    "q25": 0.2544,
+                    "q75": 0.3266,
+                    "iqr": 0.0722,
+                    "min": 0.1701,
+                    "max": 0.5451
+                  },
+                  "ade_mean_m": 0.2922,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 0.7941,
+                    "q25": 0.7032,
+                    "q75": 0.8948,
+                    "iqr": 0.1916,
+                    "min": 0.455,
+                    "max": 1.3311
+                  },
+                  "fde_mean_m": 0.8015,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0993,
+                    "q25": 0.0394,
+                    "q75": 0.1577,
+                    "iqr": 0.1183,
+                    "min": -0.1688,
+                    "max": 0.2894
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.2983,
+                    "q25": 0.1264,
+                    "q75": 0.4449,
+                    "iqr": 0.3185,
+                    "min": -0.4602,
+                    "max": 0.8142
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 27.0018,
+                    "q25": 16.6971,
+                    "q75": 39.4542,
+                    "iqr": 22.7571,
+                    "min": 1.123,
+                    "max": 98.4184
+                  },
+                  "rollout_step_player_total": 339350,
+                  "speed_gt_7mps_rate": 0.007346,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.006291,
+                  "endpoint_close_proximity_lt1m_pairs": 225
+                },
+                "F3_reactive_proximity": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 0.259,
+                    "q25": 0.2069,
+                    "q75": 0.3194,
+                    "iqr": 0.1124,
+                    "min": 0.096,
+                    "max": 0.578
+                  },
+                  "ade_mean_m": 0.2672,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 0.6705,
+                    "q25": 0.5375,
+                    "q75": 0.8336,
+                    "iqr": 0.296,
+                    "min": 0.2433,
+                    "max": 1.4015
+                  },
+                  "fde_mean_m": 0.696,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0635,
+                    "q25": 0.0193,
+                    "q75": 0.1121,
+                    "iqr": 0.0928,
+                    "min": -0.1065,
+                    "max": 0.3748
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.1561,
+                    "q25": 0.034,
+                    "q75": 0.2927,
+                    "iqr": 0.2587,
+                    "min": -0.3247,
+                    "max": 1.0127
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 17.4986,
+                    "q25": 10.9631,
+                    "q75": 27.4064,
+                    "iqr": 16.4433,
+                    "min": 0.3725,
+                    "max": 70.8999
+                  },
+                  "rollout_step_player_total": 339350,
+                  "speed_gt_7mps_rate": 0.001568,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.00666,
+                  "endpoint_close_proximity_lt1m_pairs": 31
+                }
+              }
+            },
+            "2s": {
+              "horizon_available_windows": 617,
+              "paired_complete_player_windows_sum": 13574,
+              "observed_gt_diagnostics": {
+                "speed_gt_7mps_rate": 0.008437,
+                "observed_oob_count": 4045,
+                "endpoint_close_proximity_lt1m_pairs": 212
+              },
+              "models": {
+                "F0_stationary": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 2.0108,
+                    "q25": 1.4934,
+                    "q75": 2.7164,
+                    "iqr": 1.2229,
+                    "min": 0.2673,
+                    "max": 5.7554
+                  },
+                  "ade_mean_m": 2.1851,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 3.8244,
+                    "q25": 2.8661,
+                    "q75": 5.1938,
+                    "iqr": 2.3277,
+                    "min": 0.4993,
+                    "max": 11.2055
+                  },
+                  "fde_mean_m": 4.1871,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 1.2984,
+                    "q25": 0.8148,
+                    "q75": 1.9813,
+                    "iqr": 1.1665,
+                    "min": -0.2232,
+                    "max": 5.4237
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 1.9785,
+                    "q25": 0.9817,
+                    "q75": 3.302,
+                    "iqr": 2.3203,
+                    "min": -1.6375,
+                    "max": 10.2934
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 86.5006,
+                    "q25": 52.1987,
+                    "q75": 129.4793,
+                    "iqr": 77.2806,
+                    "min": 2.4063,
+                    "max": 345.0847
+                  },
+                  "rollout_step_player_total": 678700,
+                  "speed_gt_7mps_rate": 0.0,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.005083,
+                  "endpoint_close_proximity_lt1m_pairs": 220
+                },
+                "F1_constant_velocity": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 0.6615,
+                    "q25": 0.5063,
+                    "q75": 0.8376,
+                    "iqr": 0.3312,
+                    "min": 0.1274,
+                    "max": 1.4933
+                  },
+                  "ade_mean_m": 0.6736,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 1.7989,
+                    "q25": 1.3695,
+                    "q75": 2.2654,
+                    "iqr": 0.8959,
+                    "min": 0.3208,
+                    "max": 4.088
+                  },
+                  "fde_mean_m": 1.8332,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 54.4288,
+                    "q25": 31.153,
+                    "q75": 83.5811,
+                    "iqr": 52.4281,
+                    "min": 1.2708,
+                    "max": 294.6331
+                  },
+                  "rollout_step_player_total": 678700,
+                  "speed_gt_7mps_rate": 0.008398,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.009807,
+                  "endpoint_close_proximity_lt1m_pairs": 241
+                },
+                "F2_accel_limited_physics": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 1.0923,
+                    "q25": 0.9762,
+                    "q75": 1.238,
+                    "iqr": 0.2619,
+                    "min": 0.594,
+                    "max": 1.68
+                  },
+                  "ade_mean_m": 1.0994,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 3.1861,
+                    "q25": 2.8406,
+                    "q75": 3.5834,
+                    "iqr": 0.7428,
+                    "min": 1.6646,
+                    "max": 4.6462
+                  },
+                  "fde_mean_m": 3.1886,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.4436,
+                    "q25": 0.2392,
+                    "q75": 0.6296,
+                    "iqr": 0.3905,
+                    "min": -0.5589,
+                    "max": 1.1208
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 1.4175,
+                    "q25": 0.8636,
+                    "q75": 1.9167,
+                    "iqr": 1.0531,
+                    "min": -1.4204,
+                    "max": 3.2643
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 106.1924,
+                    "q25": 64.2095,
+                    "q75": 153.9049,
+                    "iqr": 89.6954,
+                    "min": 2.9149,
+                    "max": 389.9013
+                  },
+                  "rollout_step_player_total": 678700,
+                  "speed_gt_7mps_rate": 0.006993,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.01037,
+                  "endpoint_close_proximity_lt1m_pairs": 163
+                },
+                "F3_reactive_proximity": {
+                  "ade_complete_m": {
+                    "count": 617,
+                    "median": 0.8046,
+                    "q25": 0.6402,
+                    "q75": 1.0124,
+                    "iqr": 0.3722,
+                    "min": 0.308,
+                    "max": 1.814
+                  },
+                  "ade_mean_m": 0.8455,
+                  "fde_endpoint_m": {
+                    "count": 617,
+                    "median": 2.0472,
+                    "q25": 1.6086,
+                    "q75": 2.6555,
+                    "iqr": 1.0468,
+                    "min": 0.7526,
+                    "max": 4.952
+                  },
+                  "fde_mean_m": 2.166,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.1628,
+                    "q25": -0.0082,
+                    "q75": 0.3148,
+                    "iqr": 0.3229,
+                    "min": -0.4644,
+                    "max": 1.2581
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 617,
+                    "median": 0.3329,
+                    "q25": -0.1888,
+                    "q75": 0.7409,
+                    "iqr": 0.9297,
+                    "min": -1.4606,
+                    "max": 3.2989
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 617,
+                    "median": 52.9336,
+                    "q25": 33.2606,
+                    "q75": 79.0371,
+                    "iqr": 45.7765,
+                    "min": 1.0202,
+                    "max": 240.3856
+                  },
+                  "rollout_step_player_total": 678700,
+                  "speed_gt_7mps_rate": 0.00079,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.008656,
+                  "endpoint_close_proximity_lt1m_pairs": 16
+                }
+              }
+            }
+          }
+        }
+      },
+      "artifacts": {
+        "forecast_anchors_jsonl": "v2/experiments/reports/v2_002h/metrica_forecast_anchors.jsonl"
+      }
+    },
+    "DFL-MAT-J03WMX": {
+      "match_id": "DFL-MAT-J03WMX",
+      "provider": "idsse",
+      "runtime_s": 29.261,
+      "scalar_f2_oracle_check": {
+        "anchor_index": 19500,
+        "max_abs_err_m": 0.0,
+        "status": "PASS"
+      },
+      "slices": {
+        "all_tracking_eligible": {
+          "anchors_002a_eligible": 1167,
+          "anchors_rollout_available": 1166,
+          "horizons": {
+            "0.4s": {
+              "horizon_available_windows": 1166,
+              "paired_complete_player_windows_sum": 25650,
+              "observed_gt_diagnostics": {
+                "speed_gt_7mps_rate": 0.004019,
+                "observed_oob_count": 3441,
+                "endpoint_close_proximity_lt1m_pairs": 595
+              },
+              "models": {
+                "F0_stationary": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.3641,
+                    "q25": 0.2332,
+                    "q75": 0.5466,
+                    "iqr": 0.3134,
+                    "min": 0.0586,
+                    "max": 1.2589
+                  },
+                  "ade_mean_m": 0.4007,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 0.6595,
+                    "q25": 0.4224,
+                    "q75": 0.9856,
+                    "iqr": 0.5632,
+                    "min": 0.1108,
+                    "max": 2.2827
+                  },
+                  "fde_mean_m": 0.7269,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.2984,
+                    "q25": 0.1804,
+                    "q75": 0.4758,
+                    "iqr": 0.2954,
+                    "min": 0.0124,
+                    "max": 1.1942
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.5178,
+                    "q25": 0.3188,
+                    "q75": 0.8323,
+                    "iqr": 0.5135,
+                    "min": -0.001,
+                    "max": 2.1533
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 15.7799,
+                    "q25": 9.2187,
+                    "q75": 25.5726,
+                    "iqr": 16.3539,
+                    "min": 0.2275,
+                    "max": 81.7762
+                  },
+                  "rollout_step_player_total": 256510,
+                  "speed_gt_7mps_rate": 0.0,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.013567,
+                  "endpoint_close_proximity_lt1m_pairs": 603
+                },
+                "F1_constant_velocity": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.0582,
+                    "q25": 0.0488,
+                    "q75": 0.0699,
+                    "iqr": 0.0212,
+                    "min": 0.027,
+                    "max": 0.4382
+                  },
+                  "ade_mean_m": 0.061,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 0.1175,
+                    "q25": 0.0936,
+                    "q75": 0.1489,
+                    "iqr": 0.0553,
+                    "min": 0.0481,
+                    "max": 0.8105
+                  },
+                  "fde_mean_m": 0.1253,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 3.4845,
+                    "q25": 2.2559,
+                    "q75": 5.3133,
+                    "iqr": 3.0574,
+                    "min": 0.1584,
+                    "max": 19.7965
+                  },
+                  "rollout_step_player_total": 256510,
+                  "speed_gt_7mps_rate": 0.003937,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.013617,
+                  "endpoint_close_proximity_lt1m_pairs": 618
+                },
+                "F2_accel_limited_physics": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.1319,
+                    "q25": 0.1221,
+                    "q75": 0.1409,
+                    "iqr": 0.0188,
+                    "min": 0.0772,
+                    "max": 0.5221
+                  },
+                  "ade_mean_m": 0.1314,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 0.3004,
+                    "q25": 0.2789,
+                    "q75": 0.3207,
+                    "iqr": 0.0418,
+                    "min": 0.1746,
+                    "max": 1.019
+                  },
+                  "fde_mean_m": 0.2991,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.0719,
+                    "q25": 0.0628,
+                    "q75": 0.0793,
+                    "iqr": 0.0166,
+                    "min": 0.0109,
+                    "max": 0.1001
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.1771,
+                    "q25": 0.1544,
+                    "q75": 0.1985,
+                    "iqr": 0.0441,
+                    "min": 0.021,
+                    "max": 0.2507
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 8.507,
+                    "q25": 5.4714,
+                    "q75": 11.9921,
+                    "iqr": 6.5207,
+                    "min": 0.5096,
+                    "max": 31.3794
+                  },
+                  "rollout_step_player_total": 256510,
+                  "speed_gt_7mps_rate": 0.003431,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.013645,
+                  "endpoint_close_proximity_lt1m_pairs": 629
+                },
+                "F3_reactive_proximity": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.0672,
+                    "q25": 0.0553,
+                    "q75": 0.0805,
+                    "iqr": 0.0253,
+                    "min": 0.0308,
+                    "max": 0.4307
+                  },
+                  "ade_mean_m": 0.0695,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 0.1429,
+                    "q25": 0.1121,
+                    "q75": 0.1782,
+                    "iqr": 0.0661,
+                    "min": 0.0557,
+                    "max": 0.7925
+                  },
+                  "fde_mean_m": 0.149,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.0067,
+                    "q25": 0.0015,
+                    "q75": 0.0134,
+                    "iqr": 0.012,
+                    "min": -0.0262,
+                    "max": 0.0548
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.019,
+                    "q25": 0.0053,
+                    "q75": 0.037,
+                    "iqr": 0.0317,
+                    "min": -0.0736,
+                    "max": 0.1439
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 4.0539,
+                    "q25": 2.6318,
+                    "q75": 5.9492,
+                    "iqr": 3.3173,
+                    "min": 0.1118,
+                    "max": 21.2906
+                  },
+                  "rollout_step_player_total": 256510,
+                  "speed_gt_7mps_rate": 0.001867,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.013606,
+                  "endpoint_close_proximity_lt1m_pairs": 353
+                }
+              }
+            },
+            "1s": {
+              "horizon_available_windows": 1166,
+              "paired_complete_player_windows_sum": 25649,
+              "observed_gt_diagnostics": {
+                "speed_gt_7mps_rate": 0.003877,
+                "observed_oob_count": 8495,
+                "endpoint_close_proximity_lt1m_pairs": 597
+              },
+              "models": {
+                "F0_stationary": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.8465,
+                    "q25": 0.5514,
+                    "q75": 1.2703,
+                    "iqr": 0.7189,
+                    "min": 0.1409,
+                    "max": 2.9303
+                  },
+                  "ade_mean_m": 0.9382,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 1.6023,
+                    "q25": 1.0393,
+                    "q75": 2.4012,
+                    "iqr": 1.3619,
+                    "min": 0.255,
+                    "max": 5.5439
+                  },
+                  "fde_mean_m": 1.7883,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.6155,
+                    "q25": 0.3706,
+                    "q75": 0.9959,
+                    "iqr": 0.6253,
+                    "min": -0.1005,
+                    "max": 2.7006
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 1.0543,
+                    "q25": 0.6123,
+                    "q75": 1.7125,
+                    "iqr": 1.1002,
+                    "min": -0.3988,
+                    "max": 4.9543
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 39.4518,
+                    "q25": 22.2476,
+                    "q75": 62.3515,
+                    "iqr": 40.1039,
+                    "min": 1.2549,
+                    "max": 200.4169
+                  },
+                  "rollout_step_player_total": 641275,
+                  "speed_gt_7mps_rate": 0.0,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.013567,
+                  "endpoint_close_proximity_lt1m_pairs": 603
+                },
+                "F1_constant_velocity": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.201,
+                    "q25": 0.1417,
+                    "q75": 0.2696,
+                    "iqr": 0.1279,
+                    "min": 0.0725,
+                    "max": 1.1161
+                  },
+                  "ade_mean_m": 0.2175,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 0.4919,
+                    "q25": 0.3142,
+                    "q75": 0.6788,
+                    "iqr": 0.3646,
+                    "min": 0.159,
+                    "max": 2.2764
+                  },
+                  "fde_mean_m": 0.5315,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 13.7325,
+                    "q25": 7.9858,
+                    "q75": 23.1987,
+                    "iqr": 15.2128,
+                    "min": 0.1405,
+                    "max": 93.6526
+                  },
+                  "rollout_step_player_total": 641275,
+                  "speed_gt_7mps_rate": 0.003937,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.0142,
+                  "endpoint_close_proximity_lt1m_pairs": 653
+                },
+                "F2_accel_limited_physics": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.5836,
+                    "q25": 0.5408,
+                    "q75": 0.6219,
+                    "iqr": 0.0811,
+                    "min": 0.3366,
+                    "max": 1.5475
+                  },
+                  "ade_mean_m": 0.58,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 1.5426,
+                    "q25": 1.4292,
+                    "q75": 1.6397,
+                    "iqr": 0.2104,
+                    "min": 0.8769,
+                    "max": 3.4611
+                  },
+                  "fde_mean_m": 1.5323,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.3686,
+                    "q25": 0.3196,
+                    "q75": 0.416,
+                    "iqr": 0.0964,
+                    "min": 0.0229,
+                    "max": 0.5339
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 1.0225,
+                    "q25": 0.8781,
+                    "q75": 1.1539,
+                    "iqr": 0.2758,
+                    "min": 0.0256,
+                    "max": 1.485
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 44.1192,
+                    "q25": 27.7293,
+                    "q75": 63.2897,
+                    "iqr": 35.5605,
+                    "min": 1.3329,
+                    "max": 153.7495
+                  },
+                  "rollout_step_player_total": 641275,
+                  "speed_gt_7mps_rate": 0.00313,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.014995,
+                  "endpoint_close_proximity_lt1m_pairs": 557
+                },
+                "F3_reactive_proximity": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.2566,
+                    "q25": 0.1904,
+                    "q75": 0.3311,
+                    "iqr": 0.1406,
+                    "min": 0.0909,
+                    "max": 1.0704
+                  },
+                  "ade_mean_m": 0.2679,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 0.6367,
+                    "q25": 0.4572,
+                    "q75": 0.8424,
+                    "iqr": 0.3851,
+                    "min": 0.2082,
+                    "max": 2.1323
+                  },
+                  "fde_mean_m": 0.6652,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.0424,
+                    "q25": 0.0119,
+                    "q75": 0.0811,
+                    "iqr": 0.0692,
+                    "min": -0.1875,
+                    "max": 0.302
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.1134,
+                    "q25": 0.0275,
+                    "q75": 0.2222,
+                    "iqr": 0.1948,
+                    "min": -0.5672,
+                    "max": 0.8285
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 17.0413,
+                    "q25": 10.1936,
+                    "q75": 26.0537,
+                    "iqr": 15.8601,
+                    "min": 0.2266,
+                    "max": 103.1857
+                  },
+                  "rollout_step_player_total": 641275,
+                  "speed_gt_7mps_rate": 0.000836,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.014258,
+                  "endpoint_close_proximity_lt1m_pairs": 42
+                }
+              }
+            },
+            "2s": {
+              "horizon_available_windows": 1166,
+              "paired_complete_player_windows_sum": 25647,
+              "observed_gt_diagnostics": {
+                "speed_gt_7mps_rate": 0.003836,
+                "observed_oob_count": 17065,
+                "endpoint_close_proximity_lt1m_pairs": 588
+              },
+              "models": {
+                "F0_stationary": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 1.6178,
+                    "q25": 1.0473,
+                    "q75": 2.4184,
+                    "iqr": 1.3712,
+                    "min": 0.2582,
+                    "max": 5.5183
+                  },
+                  "ade_mean_m": 1.8013,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 3.0759,
+                    "q25": 1.9949,
+                    "q75": 4.6609,
+                    "iqr": 2.666,
+                    "min": 0.4509,
+                    "max": 10.321
+                  },
+                  "fde_mean_m": 3.4514,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.9289,
+                    "q25": 0.5333,
+                    "q75": 1.5687,
+                    "iqr": 1.0354,
+                    "min": -0.6543,
+                    "max": 4.7022
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 1.4448,
+                    "q25": 0.6266,
+                    "q75": 2.4998,
+                    "iqr": 1.8732,
+                    "min": -2.1148,
+                    "max": 8.735
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 76.0957,
+                    "q25": 43.1025,
+                    "q75": 122.1024,
+                    "iqr": 78.9999,
+                    "min": 2.4839,
+                    "max": 353.8474
+                  },
+                  "rollout_step_player_total": 1282550,
+                  "speed_gt_7mps_rate": 0.0,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.013567,
+                  "endpoint_close_proximity_lt1m_pairs": 603
+                },
+                "F1_constant_velocity": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.6104,
+                    "q25": 0.3581,
+                    "q75": 0.8432,
+                    "iqr": 0.4851,
+                    "min": 0.1798,
+                    "max": 2.4631
+                  },
+                  "ade_mean_m": 0.648,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 1.5504,
+                    "q25": 0.8556,
+                    "q75": 2.2311,
+                    "iqr": 1.3755,
+                    "min": 0.3994,
+                    "max": 6.1308
+                  },
+                  "fde_mean_m": 1.6627,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 41.4174,
+                    "q25": 22.119,
+                    "q75": 69.7719,
+                    "iqr": 47.6528,
+                    "min": 0.4151,
+                    "max": 473.3139
+                  },
+                  "rollout_step_player_total": 1282550,
+                  "speed_gt_7mps_rate": 0.003937,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.017014,
+                  "endpoint_close_proximity_lt1m_pairs": 641
+                },
+                "F2_accel_limited_physics": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 2.0244,
+                    "q25": 1.8832,
+                    "q75": 2.1455,
+                    "iqr": 0.2622,
+                    "min": 1.1394,
+                    "max": 4.0468
+                  },
+                  "ade_mean_m": 2.0085,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 5.601,
+                    "q25": 5.2379,
+                    "q75": 5.9608,
+                    "iqr": 0.7229,
+                    "min": 3.1188,
+                    "max": 9.7862
+                  },
+                  "fde_mean_m": 5.5684,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 1.3797,
+                    "q25": 1.1949,
+                    "q75": 1.5639,
+                    "iqr": 0.3691,
+                    "min": 0.0826,
+                    "max": 1.9905
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 3.9436,
+                    "q25": 3.4013,
+                    "q75": 4.5016,
+                    "iqr": 1.1004,
+                    "min": 0.0328,
+                    "max": 5.7342
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 170.6881,
+                    "q25": 108.5775,
+                    "q75": 244.5629,
+                    "iqr": 135.9854,
+                    "min": 8.713,
+                    "max": 636.2532
+                  },
+                  "rollout_step_player_total": 1282550,
+                  "speed_gt_7mps_rate": 0.002982,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.022923,
+                  "endpoint_close_proximity_lt1m_pairs": 372
+                },
+                "F3_reactive_proximity": {
+                  "ade_complete_m": {
+                    "count": 1166,
+                    "median": 0.7583,
+                    "q25": 0.5264,
+                    "q75": 1.0001,
+                    "iqr": 0.4737,
+                    "min": 0.2286,
+                    "max": 2.1965
+                  },
+                  "ade_mean_m": 0.7862,
+                  "fde_endpoint_m": {
+                    "count": 1166,
+                    "median": 1.843,
+                    "q25": 1.2571,
+                    "q75": 2.4826,
+                    "iqr": 1.2255,
+                    "min": 0.4851,
+                    "max": 5.1094
+                  },
+                  "fde_mean_m": 1.948,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.1248,
+                    "q25": 0.0061,
+                    "q75": 0.2537,
+                    "iqr": 0.2475,
+                    "min": -0.81,
+                    "max": 1.0802
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 1166,
+                    "median": 0.2904,
+                    "q25": -0.0519,
+                    "q75": 0.6094,
+                    "iqr": 0.6613,
+                    "min": -2.3995,
+                    "max": 2.9851
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 1166,
+                    "median": 48.2888,
+                    "q25": 29.7604,
+                    "q75": 73.4378,
+                    "iqr": 43.6774,
+                    "min": 1.0199,
+                    "max": 361.4469
+                  },
+                  "rollout_step_player_total": 1282550,
+                  "speed_gt_7mps_rate": 0.000437,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.016233,
+                  "endpoint_close_proximity_lt1m_pairs": 13
+                }
+              }
+            }
+          }
+        },
+        "active_ball_only": {
+          "anchors_002a_eligible": 690,
+          "anchors_rollout_available": 690,
+          "horizons": {
+            "0.4s": {
+              "horizon_available_windows": 690,
+              "paired_complete_player_windows_sum": 15180,
+              "observed_gt_diagnostics": {
+                "speed_gt_7mps_rate": 0.00664,
+                "observed_oob_count": 367,
+                "endpoint_close_proximity_lt1m_pairs": 163
+              },
+              "models": {
+                "F0_stationary": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 0.4939,
+                    "q25": 0.3813,
+                    "q75": 0.6269,
+                    "iqr": 0.2456,
+                    "min": 0.1685,
+                    "max": 1.2589
+                  },
+                  "ade_mean_m": 0.5191,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 0.899,
+                    "q25": 0.6914,
+                    "q75": 1.1384,
+                    "iqr": 0.447,
+                    "min": 0.3043,
+                    "max": 2.2827
+                  },
+                  "fde_mean_m": 0.9425,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.4254,
+                    "q25": 0.3094,
+                    "q75": 0.5613,
+                    "iqr": 0.2519,
+                    "min": 0.1115,
+                    "max": 1.1942
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.7519,
+                    "q25": 0.5395,
+                    "q75": 1.0027,
+                    "iqr": 0.4631,
+                    "min": 0.1905,
+                    "max": 2.1533
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 20.11,
+                    "q25": 12.7413,
+                    "q75": 30.9039,
+                    "iqr": 18.1626,
+                    "min": 0.4361,
+                    "max": 81.7762
+                  },
+                  "rollout_step_player_total": 151800,
+                  "speed_gt_7mps_rate": 0.0,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.002635,
+                  "endpoint_close_proximity_lt1m_pairs": 176
+                },
+                "F1_constant_velocity": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 0.0672,
+                    "q25": 0.0587,
+                    "q75": 0.0766,
+                    "iqr": 0.0179,
+                    "min": 0.0413,
+                    "max": 0.1268
+                  },
+                  "ade_mean_m": 0.0688,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 0.1413,
+                    "q25": 0.1207,
+                    "q75": 0.1658,
+                    "iqr": 0.0451,
+                    "min": 0.0722,
+                    "max": 0.304
+                  },
+                  "fde_mean_m": 0.1463,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 4.2275,
+                    "q25": 2.8275,
+                    "q75": 6.2368,
+                    "iqr": 3.4092,
+                    "min": 0.1676,
+                    "max": 19.7965
+                  },
+                  "rollout_step_player_total": 151800,
+                  "speed_gt_7mps_rate": 0.006456,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.002523,
+                  "endpoint_close_proximity_lt1m_pairs": 176
+                },
+                "F2_accel_limited_physics": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 0.135,
+                    "q25": 0.1278,
+                    "q75": 0.1433,
+                    "iqr": 0.0156,
+                    "min": 0.0955,
+                    "max": 0.1821
+                  },
+                  "ade_mean_m": 0.1352,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 0.308,
+                    "q25": 0.291,
+                    "q75": 0.3271,
+                    "iqr": 0.0361,
+                    "min": 0.2164,
+                    "max": 0.3988
+                  },
+                  "fde_mean_m": 0.3085,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0676,
+                    "q25": 0.0585,
+                    "q75": 0.0752,
+                    "iqr": 0.0168,
+                    "min": 0.0109,
+                    "max": 0.0964
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.1664,
+                    "q25": 0.1422,
+                    "q75": 0.1846,
+                    "iqr": 0.0424,
+                    "min": 0.021,
+                    "max": 0.241
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 8.9765,
+                    "q25": 5.9695,
+                    "q75": 12.5975,
+                    "iqr": 6.628,
+                    "min": 0.5096,
+                    "max": 29.9822
+                  },
+                  "rollout_step_player_total": 151800,
+                  "speed_gt_7mps_rate": 0.005672,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.002516,
+                  "endpoint_close_proximity_lt1m_pairs": 173
+                },
+                "F3_reactive_proximity": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 0.077,
+                    "q25": 0.0682,
+                    "q75": 0.088,
+                    "iqr": 0.0199,
+                    "min": 0.0425,
+                    "max": 0.1409
+                  },
+                  "ade_mean_m": 0.0785,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 0.1691,
+                    "q25": 0.146,
+                    "q75": 0.1983,
+                    "iqr": 0.0523,
+                    "min": 0.0755,
+                    "max": 0.3263
+                  },
+                  "fde_mean_m": 0.173,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0084,
+                    "q25": 0.0019,
+                    "q75": 0.0163,
+                    "iqr": 0.0144,
+                    "min": -0.0262,
+                    "max": 0.0548
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0231,
+                    "q25": 0.0055,
+                    "q75": 0.0434,
+                    "iqr": 0.0379,
+                    "min": -0.0736,
+                    "max": 0.1439
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 4.5427,
+                    "q25": 2.936,
+                    "q75": 6.5421,
+                    "iqr": 3.6061,
+                    "min": 0.1195,
+                    "max": 21.2906
+                  },
+                  "rollout_step_player_total": 151800,
+                  "speed_gt_7mps_rate": 0.00305,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.002536,
+                  "endpoint_close_proximity_lt1m_pairs": 103
+                }
+              }
+            },
+            "1s": {
+              "horizon_available_windows": 690,
+              "paired_complete_player_windows_sum": 15180,
+              "observed_gt_diagnostics": {
+                "speed_gt_7mps_rate": 0.006437,
+                "observed_oob_count": 889,
+                "endpoint_close_proximity_lt1m_pairs": 165
+              },
+              "models": {
+                "F0_stationary": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 1.1592,
+                    "q25": 0.898,
+                    "q75": 1.476,
+                    "iqr": 0.578,
+                    "min": 0.3783,
+                    "max": 2.9303
+                  },
+                  "ade_mean_m": 1.2177,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 2.2217,
+                    "q25": 1.6982,
+                    "q75": 2.8424,
+                    "iqr": 1.1442,
+                    "min": 0.6894,
+                    "max": 5.5439
+                  },
+                  "fde_mean_m": 2.3236,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.8823,
+                    "q25": 0.614,
+                    "q75": 1.2158,
+                    "iqr": 0.6018,
+                    "min": 0.0852,
+                    "max": 2.7006
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 1.5209,
+                    "q25": 1.0099,
+                    "q75": 2.1896,
+                    "iqr": 1.1797,
+                    "min": -0.2364,
+                    "max": 4.9543
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 49.2417,
+                    "q25": 31.0904,
+                    "q75": 74.5644,
+                    "iqr": 43.474,
+                    "min": 1.2564,
+                    "max": 177.2565
+                  },
+                  "rollout_step_player_total": 379500,
+                  "speed_gt_7mps_rate": 0.0,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.002635,
+                  "endpoint_close_proximity_lt1m_pairs": 176
+                },
+                "F1_constant_velocity": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 0.2535,
+                    "q25": 0.2084,
+                    "q75": 0.3081,
+                    "iqr": 0.0997,
+                    "min": 0.1084,
+                    "max": 0.6024
+                  },
+                  "ade_mean_m": 0.2668,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 0.6344,
+                    "q25": 0.5091,
+                    "q75": 0.7943,
+                    "iqr": 0.2852,
+                    "min": 0.2447,
+                    "max": 1.6443
+                  },
+                  "fde_mean_m": 0.6734,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 18.6747,
+                    "q25": 11.7899,
+                    "q75": 28.7682,
+                    "iqr": 16.9784,
+                    "min": 0.1405,
+                    "max": 93.6526
+                  },
+                  "rollout_step_player_total": 379500,
+                  "speed_gt_7mps_rate": 0.006456,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.003217,
+                  "endpoint_close_proximity_lt1m_pairs": 207
+                },
+                "F2_accel_limited_physics": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 0.5991,
+                    "q25": 0.5638,
+                    "q75": 0.6364,
+                    "iqr": 0.0727,
+                    "min": 0.4289,
+                    "max": 0.8031
+                  },
+                  "ade_mean_m": 0.6002,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 1.586,
+                    "q25": 1.4893,
+                    "q75": 1.6821,
+                    "iqr": 0.1927,
+                    "min": 1.1498,
+                    "max": 2.1872
+                  },
+                  "fde_mean_m": 1.5881,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.3406,
+                    "q25": 0.2923,
+                    "q75": 0.3819,
+                    "iqr": 0.0897,
+                    "min": 0.0229,
+                    "max": 0.5015
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.9353,
+                    "q25": 0.7939,
+                    "q75": 1.0499,
+                    "iqr": 0.2559,
+                    "min": 0.0256,
+                    "max": 1.3802
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 46.0779,
+                    "q25": 30.3395,
+                    "q75": 65.84,
+                    "iqr": 35.5005,
+                    "min": 1.8168,
+                    "max": 141.0101
+                  },
+                  "rollout_step_player_total": 379500,
+                  "speed_gt_7mps_rate": 0.005199,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.0039,
+                  "endpoint_close_proximity_lt1m_pairs": 193
+                },
+                "F3_reactive_proximity": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 0.3121,
+                    "q25": 0.2643,
+                    "q75": 0.3655,
+                    "iqr": 0.1012,
+                    "min": 0.1247,
+                    "max": 0.5915
+                  },
+                  "ade_mean_m": 0.3199,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 0.7933,
+                    "q25": 0.6642,
+                    "q75": 0.9307,
+                    "iqr": 0.2665,
+                    "min": 0.2882,
+                    "max": 1.5101
+                  },
+                  "fde_mean_m": 0.8085,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0451,
+                    "q25": 0.0062,
+                    "q75": 0.093,
+                    "iqr": 0.0869,
+                    "min": -0.1875,
+                    "max": 0.302
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.1144,
+                    "q25": -0.0008,
+                    "q75": 0.2516,
+                    "iqr": 0.2524,
+                    "min": -0.5672,
+                    "max": 0.8285
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 19.6134,
+                    "q25": 12.6715,
+                    "q75": 29.0069,
+                    "iqr": 16.3354,
+                    "min": 0.2266,
+                    "max": 103.1857
+                  },
+                  "rollout_step_player_total": 379500,
+                  "speed_gt_7mps_rate": 0.001331,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.00308,
+                  "endpoint_close_proximity_lt1m_pairs": 32
+                }
+              }
+            },
+            "2s": {
+              "horizon_available_windows": 690,
+              "paired_complete_player_windows_sum": 15180,
+              "observed_gt_diagnostics": {
+                "speed_gt_7mps_rate": 0.00639,
+                "observed_oob_count": 1863,
+                "endpoint_close_proximity_lt1m_pairs": 161
+              },
+              "models": {
+                "F0_stationary": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 2.2535,
+                    "q25": 1.6936,
+                    "q75": 2.8462,
+                    "iqr": 1.1525,
+                    "min": 0.7284,
+                    "max": 5.5183
+                  },
+                  "ade_mean_m": 2.3407,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 4.3211,
+                    "q25": 3.2373,
+                    "q75": 5.4668,
+                    "iqr": 2.2294,
+                    "min": 1.3986,
+                    "max": 10.321
+                  },
+                  "fde_mean_m": 4.4853,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 1.3939,
+                    "q25": 0.8415,
+                    "q75": 2.064,
+                    "iqr": 1.2225,
+                    "min": -0.4205,
+                    "max": 4.7022
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 2.117,
+                    "q25": 0.9813,
+                    "q75": 3.4187,
+                    "iqr": 2.4374,
+                    "min": -1.9777,
+                    "max": 8.735
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 95.2509,
+                    "q25": 59.4221,
+                    "q75": 138.9719,
+                    "iqr": 79.5498,
+                    "min": 3.6596,
+                    "max": 325.1953
+                  },
+                  "rollout_step_player_total": 759000,
+                  "speed_gt_7mps_rate": 0.0,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.002635,
+                  "endpoint_close_proximity_lt1m_pairs": 176
+                },
+                "F1_constant_velocity": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 0.7958,
+                    "q25": 0.6361,
+                    "q75": 0.9972,
+                    "iqr": 0.3612,
+                    "min": 0.2978,
+                    "max": 2.1893
+                  },
+                  "ade_mean_m": 0.8358,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 2.0924,
+                    "q25": 1.6197,
+                    "q75": 2.5933,
+                    "iqr": 0.9736,
+                    "min": 0.7254,
+                    "max": 6.1308
+                  },
+                  "fde_mean_m": 2.1875,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.0,
+                    "q25": 0.0,
+                    "q75": 0.0,
+                    "iqr": 0.0,
+                    "min": 0.0,
+                    "max": 0.0
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 60.3377,
+                    "q25": 36.7237,
+                    "q75": 86.869,
+                    "iqr": 50.1453,
+                    "min": 1.0246,
+                    "max": 285.8934
+                  },
+                  "rollout_step_player_total": 759000,
+                  "speed_gt_7mps_rate": 0.006456,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.006677,
+                  "endpoint_close_proximity_lt1m_pairs": 206
+                },
+                "F2_accel_limited_physics": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 2.0721,
+                    "q25": 1.9513,
+                    "q75": 2.1936,
+                    "iqr": 0.2423,
+                    "min": 1.5393,
+                    "max": 2.8346
+                  },
+                  "ade_mean_m": 2.0748,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 5.7365,
+                    "q25": 5.3716,
+                    "q75": 6.0601,
+                    "iqr": 0.6884,
+                    "min": 4.2559,
+                    "max": 7.7692
+                  },
+                  "fde_mean_m": 5.7284,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 1.2701,
+                    "q25": 1.0791,
+                    "q75": 1.4134,
+                    "iqr": 0.3343,
+                    "min": 0.0826,
+                    "max": 1.8601
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 3.6357,
+                    "q25": 3.0753,
+                    "q75": 4.0678,
+                    "iqr": 0.9925,
+                    "min": 0.0328,
+                    "max": 5.3368
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 173.3147,
+                    "q25": 113.2035,
+                    "q75": 250.8738,
+                    "iqr": 137.6703,
+                    "min": 8.713,
+                    "max": 581.1569
+                  },
+                  "rollout_step_player_total": 759000,
+                  "speed_gt_7mps_rate": 0.00496,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.01122,
+                  "endpoint_close_proximity_lt1m_pairs": 152
+                },
+                "F3_reactive_proximity": {
+                  "ade_complete_m": {
+                    "count": 690,
+                    "median": 0.9371,
+                    "q25": 0.786,
+                    "q75": 1.1074,
+                    "iqr": 0.3214,
+                    "min": 0.3341,
+                    "max": 1.9019
+                  },
+                  "ade_mean_m": 0.9649,
+                  "fde_endpoint_m": {
+                    "count": 690,
+                    "median": 2.3586,
+                    "q25": 1.9514,
+                    "q75": 2.7941,
+                    "iqr": 0.8428,
+                    "min": 0.8154,
+                    "max": 5.1094
+                  },
+                  "fde_mean_m": 2.421,
+                  "paired_ade_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.1114,
+                    "q25": -0.0409,
+                    "q75": 0.2852,
+                    "iqr": 0.3261,
+                    "min": -0.81,
+                    "max": 1.0802
+                  },
+                  "paired_fde_minus_f1_cv_m": {
+                    "count": 690,
+                    "median": 0.2098,
+                    "q25": -0.2653,
+                    "q75": 0.6606,
+                    "iqr": 0.9259,
+                    "min": -2.3995,
+                    "max": 2.9851
+                  },
+                  "mean_team_hull_area_abs_err_m2": {
+                    "count": 690,
+                    "median": 55.8131,
+                    "q25": 36.327,
+                    "q75": 83.1805,
+                    "iqr": 46.8535,
+                    "min": 1.0489,
+                    "max": 262.7089
+                  },
+                  "rollout_step_player_total": 759000,
+                  "speed_gt_7mps_rate": 0.000665,
+                  "accel_gt_3mps2_rate": 0.0,
+                  "oob_step_rate": 0.004648,
+                  "endpoint_close_proximity_lt1m_pairs": 12
+                }
+              }
+            }
+          }
+        }
+      },
+      "artifacts": {
+        "forecast_anchors_jsonl": "v2/experiments/reports/v2_002h/idsse_forecast_anchors.jsonl"
+      }
+    }
+  },
+  "runtime": {
+    "total_pipeline_002dh_s": 322.627,
+    "peak_memory_bytes": 555110400
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.0",
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "Exploratory observed-response case study on 1 optical match + 1 Metrica sample; held-out match CIs BLOCKED.",
+    "Interventions, scenario simulation, and causal claims remain HARD-BLOCKED pending corpus >=7 and human labels."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "output": "C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\coverage\\measure_clw_3808\\trace",
+  "sources": [
+    "c:\\users\\arpit\\desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\_worker_043.py",
+    "c:\\users\\arpit\\desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\batch_043.py",
+    "c:\\users\\arpit\\desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\benchmark_043.py",
+    "c:\\users\\arpit\\desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\ledger_043.py",
+    "c:\\users\\arpit\\desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\orchestrator_043.py",
+    "c:\\users\\arpit\\desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\trace_043.py",
+    "c:\\users\\arpit\\desktop\\fcie\\v3\\rton\\empirical\\phase1_043\\runtime\\watchdog_043.py"
+  ]
+}

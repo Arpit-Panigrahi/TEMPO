@@ -1,0 +1,32 @@
+{
+  "command": [
+    "C:\\Python314\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--noconftest",
+    "-o",
+    "addopts=",
+    "--basetemp=C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\acceptance\\final_035_engineering\\tmp-v3",
+    "v3\\rton\\physics\\test_primitives.py",
+    "v3\\rton\\engine\\test_sequence.py",
+    "v3\\rton\\integration\\test_contract_v1_1.py",
+    "v3\\rton\\integration\\test_strict_034.py",
+    "v3\\rton\\quality_gate\\test_adapter.py",
+    "v3\\rton\\kinematics\\test_quality.py",
+    "v3\\rton\\baselines\\test_comparator.py",
+    "v3\\rton\\baselines\\test_production_adapter.py",
+    "v3\\rton\\baselines\\test_regressions_034.py",
+    "v3\\rton\\oracle\\test_oracle.py",
+    "v3\\rton\\acceptance\\test_acceptance_spec.py",
+    "v3\\rton\\acceptance\\test_acceptance_v1_1.py",
+    "v3\\rton\\acceptance\\test_gates_034.py"
+  ],
+  "exit": 0,
+  "seconds": 16.570126600039657,
+  "stdout": "........................................................................ [ 12%]\n........................................................................ [ 25%]\n........................................................................ [ 37%]\n........................................................................ [ 50%]\n........................................................................ [ 62%]\n........................................................................ [ 75%]\n........................................................................ [ 87%]\ns....................................................................    [100%]\n572 passed, 1 skipped in 13.06s\n",
+  "stderr": ""
+}

@@ -1,0 +1,30 @@
+{
+  "app/server.py": {
+    "sha256": "a2765fcb07b645d7c1ff535f4a8b814f37d13941f9d5f6de93a44a4d78437ee7",
+    "archive": "original/app/server.py"
+  },
+  "app/static/warroom.html": {
+    "sha256": "86bbe0722cdb165e7c81333cba521787da141731aafa5a19e9a2dad95181347a",
+    "archive": "original/app/static/warroom.html"
+  },
+  "app/static/coach.html": {
+    "sha256": "826b96f93a34725fbad9679c08a5e888eaf26467b74b5da3ac210f9fa44870a4",
+    "archive": "original/app/static/coach.html"
+  },
+  "app/static/replay_adapter.js": {
+    "sha256": "1a6e5f7c5b83a36afa6233b71a2b41fc096b2cfea5ccb5e55c9a9397fa857969",
+    "archive": "original/app/static/replay_adapter.js"
+  },
+  "app/static/scenario_client.js": {
+    "sha256": "645b72e8ab58f48dbba960f1860cdae1b717a1625742de6a6601c403a94b498d",
+    "archive": "original/app/static/scenario_client.js"
+  },
+  "app/static/matches.js": {
+    "sha256": "f9340aeccee819971b1861ebd1ec18b3647d8a7a9982cd24ae554912c0acdf4f",
+    "archive": "original/app/static/matches.js"
+  },
+  "app/static/replay.html": {
+    "sha256": "bc4f20d093cb04c150cc60f0506bbdf05d6a357a28a35ae8fa80ab1fb175e71f",
+    "archive": "original/app/static/replay.html"
+  }
+}

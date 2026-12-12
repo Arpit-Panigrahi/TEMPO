@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "v2/tests",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=v2\\experiments\\reports\\v2_001a\\tmp_green2"
+  ],
+  "exit_code": 0,
+  "runtime_s": 2.0953472000546753,
+  "stdout": ".............                                                            [100%]\n13 passed in 0.70s\n",
+  "stderr": ""
+}

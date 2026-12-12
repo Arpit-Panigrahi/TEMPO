@@ -1,0 +1,102 @@
+{
+  "horizons": {
+    "1/1": {
+      "comparisons": {
+        "baseline": {
+          "frozen_sha256": "1546ab949b3105e7109d6b1593ef40baf9b36f38309d2c09fc50e06769f4c5a0",
+          "match": true,
+          "runtime_sha256": "1546ab949b3105e7109d6b1593ef40baf9b36f38309d2c09fc50e06769f4c5a0"
+        },
+        "exclusion_stream": {
+          "frozen_sha256": "15b87e52480f4d713e89f842a45dcc011012a7c43c0b9b8ef8a3fd37ade5790d",
+          "match": true,
+          "runtime_sha256": "15b87e52480f4d713e89f842a45dcc011012a7c43c0b9b8ef8a3fd37ade5790d"
+        },
+        "joint": {
+          "frozen_sha256": "0fe247599903a7957b3e02a2336875088239f0572f8f6d8080739d39800b8c44",
+          "match": true,
+          "runtime_sha256": "0fe247599903a7957b3e02a2336875088239f0572f8f6d8080739d39800b8c44"
+        },
+        "plans": {
+          "frozen_sha256": "6c4809a31950774604e3e632e8704d9ff6e394b95928c6b949eef87bafb598d6",
+          "match": true,
+          "runtime_sha256": "6c4809a31950774604e3e632e8704d9ff6e394b95928c6b949eef87bafb598d6"
+        }
+      },
+      "offline_seconds": 40.676414099987596,
+      "semantics": {
+        "candidate_bundle": false,
+        "config": true,
+        "normalized_world_bundle": false,
+        "raw_world_bundle": false
+      },
+      "worlds": 9
+    },
+    "2/1": {
+      "comparisons": {
+        "baseline": {
+          "frozen_sha256": "ee1692eb19854202ebb42962ea158bac1b91a2b65a44e4eebe525014191d1759",
+          "match": true,
+          "runtime_sha256": "ee1692eb19854202ebb42962ea158bac1b91a2b65a44e4eebe525014191d1759"
+        },
+        "exclusion_stream": {
+          "frozen_sha256": "69da6e8767cbf59c59e96225d4fe4f72b8714b0c64a6f427735be5ff2328a754",
+          "match": true,
+          "runtime_sha256": "69da6e8767cbf59c59e96225d4fe4f72b8714b0c64a6f427735be5ff2328a754"
+        },
+        "joint": {
+          "frozen_sha256": "c91f96d51b2dd6e6cf6e0f45a6e85bb8a5d2ea0f7e8c6e3b9c6cae39ea5f3099",
+          "match": true,
+          "runtime_sha256": "c91f96d51b2dd6e6cf6e0f45a6e85bb8a5d2ea0f7e8c6e3b9c6cae39ea5f3099"
+        },
+        "plans": {
+          "frozen_sha256": "3c760b66307fbfb3850505f8cb9ea4420c19f4214e04d9938aa8b51f21a3313c",
+          "match": true,
+          "runtime_sha256": "3c760b66307fbfb3850505f8cb9ea4420c19f4214e04d9938aa8b51f21a3313c"
+        }
+      },
+      "offline_seconds": 131.01993510010652,
+      "semantics": {
+        "candidate_bundle": false,
+        "config": true,
+        "normalized_world_bundle": false,
+        "raw_world_bundle": false
+      },
+      "worlds": 9
+    },
+    "2/5": {
+      "comparisons": {
+        "baseline": {
+          "frozen_sha256": "be0dbdefe881a24511f8d982f287eac59c17f684d3161fe71ed2c5a814db23e9",
+          "match": true,
+          "runtime_sha256": "be0dbdefe881a24511f8d982f287eac59c17f684d3161fe71ed2c5a814db23e9"
+        },
+        "exclusion_stream": {
+          "frozen_sha256": "fd63142e4dd5342fe6af457d9653a387d3fde537f8b09b15ef13d6690a1cc541",
+          "match": true,
+          "runtime_sha256": "fd63142e4dd5342fe6af457d9653a387d3fde537f8b09b15ef13d6690a1cc541"
+        },
+        "joint": {
+          "frozen_sha256": "25adc127c2958f5eff9b423ed547b2de23ad4bc5acd4bdb22310ba68cd175ab6",
+          "match": true,
+          "runtime_sha256": "25adc127c2958f5eff9b423ed547b2de23ad4bc5acd4bdb22310ba68cd175ab6"
+        },
+        "plans": {
+          "frozen_sha256": "26a78d81964fc8a167315066dcb5c748fa170de941100b02ad9e8ce724b9cee9",
+          "match": true,
+          "runtime_sha256": "26a78d81964fc8a167315066dcb5c748fa170de941100b02ad9e8ce724b9cee9"
+        }
+      },
+      "offline_seconds": 9.159367599990219,
+      "semantics": {
+        "candidate_bundle": false,
+        "config": true,
+        "normalized_world_bundle": false,
+        "raw_world_bundle": false
+      },
+      "worlds": 9
+    }
+  },
+  "offline_seconds": 184.64070850005373,
+  "pass": false
+}

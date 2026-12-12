@@ -1,0 +1,1 @@
+Dossier retains the API scenario identity and horizon.

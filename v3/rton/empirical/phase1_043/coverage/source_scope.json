@@ -1,0 +1,18 @@
+{
+  "product": [
+    "_worker_043.py",
+    "batch_043.py",
+    "benchmark_043.py",
+    "ledger_043.py",
+    "orchestrator_043.py",
+    "trace_043.py",
+    "watchdog_043.py"
+  ],
+  "support": {
+    "audit_043.py": "Preservation evidence generator, outside the runtime entry points.",
+    "finalize_043.py": "Evidence packaging and runtime marker publisher.",
+    "test_batch_043.py": "Upstream test source.",
+    "test_windows_043.py": "Upstream test source."
+  },
+  "worker": "_worker_043.py"
+}

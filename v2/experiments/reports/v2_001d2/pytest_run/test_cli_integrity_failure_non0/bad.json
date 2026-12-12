@@ -1,0 +1,159 @@
+{
+  "claim_status": "exploratory",
+  "version": "v2-001b.1",
+  "status": "FAIL",
+  "scope": "Metrica conversion parity only; not research validation, IDSSE or product acceptance",
+  "provenance": {
+    "raw_sha256": [
+      [
+        "Sample_Game_1_RawTrackingData_Home_Team.csv",
+        "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98"
+      ],
+      [
+        "Sample_Game_1_RawTrackingData_Away_Team.csv",
+        "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a"
+      ],
+      [
+        "Sample_Game_1_RawEventsData.csv",
+        "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9"
+      ]
+    ],
+    "transform_version": "v2-001b.1",
+    "source_convention": "normalized_top_left",
+    "units": [
+      "m",
+      "s",
+      "m/s"
+    ],
+    "kinematics": "backward_difference_consecutive_max_gap_0.25s_unclipped",
+    "identity_scope": "provider_match_team_source_label",
+    "pitch_status": "assumed",
+    "pitch_source": "caller supplied dimensions; physical dimensions unverified",
+    "direction_sources": [],
+    "roster_status": "unknown",
+    "roster_evidence": null,
+    "license": "unknown_local_evidence_absent"
+  },
+  "quality": {
+    "status": "untrusted; quality skipped"
+  },
+  "independent_raw_quality": {
+    "observed_player_count_histogram": {
+      "2": 3,
+      "0": 1
+    },
+    "boundary_groups": {
+      "Home:P1": {
+        "observed": 2,
+        "out_of_bounds": 0,
+        "within_0_5m": 0,
+        "within_2m": 0,
+        "beyond_2m": 0,
+        "max_axis_excursion_m": 0.0
+      },
+      "Home:P2": {
+        "observed": 1,
+        "out_of_bounds": 0,
+        "within_0_5m": 0,
+        "within_2m": 0,
+        "beyond_2m": 0,
+        "max_axis_excursion_m": 0.0
+      },
+      "Away:P1": {
+        "observed": 2,
+        "out_of_bounds": 0,
+        "within_0_5m": 0,
+        "within_2m": 0,
+        "beyond_2m": 0,
+        "max_axis_excursion_m": 0.0
+      },
+      "Away:P2": {
+        "observed": 1,
+        "out_of_bounds": 0,
+        "within_0_5m": 0,
+        "within_2m": 0,
+        "beyond_2m": 0,
+        "max_axis_excursion_m": 0.0
+      },
+      "Ball:P1": {
+        "observed": 2,
+        "out_of_bounds": 0,
+        "within_0_5m": 0,
+        "within_2m": 0,
+        "beyond_2m": 0,
+        "max_axis_excursion_m": 0.0
+      },
+      "Ball:P2": {
+        "observed": 1,
+        "out_of_bounds": 0,
+        "within_0_5m": 0,
+        "within_2m": 0,
+        "beyond_2m": 0,
+        "max_axis_excursion_m": 0.0
+      }
+    },
+    "periods": [
+      {
+        "period": 1,
+        "frames": 3,
+        "missing_ball_frames": 1,
+        "missing_ball_runs": 1,
+        "longest_missing_ball_frames": 1,
+        "longest_missing_ball_start_frame": 3,
+        "gap_definition": "consecutive absent observations within period; no play-state inference"
+      },
+      {
+        "period": 2,
+        "frames": 1,
+        "missing_ball_frames": 0,
+        "missing_ball_runs": 0,
+        "longest_missing_ball_frames": 0,
+        "longest_missing_ball_start_frame": null,
+        "gap_definition": "consecutive absent observations within period; no play-state inference"
+      }
+    ],
+    "denominators": "player/ball observed coordinate pairs for boundaries; source frames for gaps/counts",
+    "interpretation": "unobserved roster slots are not known tracking failures; active membership/play state unverified"
+  },
+  "golden_frame_count": 0,
+  "golden_comparisons": [],
+  "tracking_failures": [
+    "xy: finite observed / missing invalid invariant"
+  ],
+  "events": {
+    "failures": [
+      "tracking integrity failed; event destinations untrusted"
+    ],
+    "minimum_three_status": "BLOCKED"
+  },
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "dirty": true,
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.3.5"
+  },
+  "runtime_s": 0.12291329994332045,
+  "peak_memory_bytes": 96600064,
+  "source_code_sha256": {
+    "v2/api/app.py": "ea2c3954a6afec25f40d83bf59d3f3044999eee15626649ba8c2a6ec30b0cb3b",
+    "v2/api/__init__.py": "4b779dbfa9195425b37e78072adebf23958dc0a3392fc214e7773c4ab96fffeb",
+    "v2/api/__main__.py": "1d4b9c1fd4367fbaa9b1902d0e8940d8170e3a02fc0f1baec0e7facc52421ea4",
+    "v2/contracts/events.py": "94f488f224de27bd2a6c34ab2679a1d442c8ab7f2e4f836ab5706344d38b52f8",
+    "v2/contracts/invariants.py": "a9abf95f69dfaa2bbfce52a6c4084c0aeb2f59f99ff792f81736e4b89f83ecae",
+    "v2/contracts/tracking.py": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4",
+    "v2/data/catalog.py": "fee1a86c987995ae0b26f6679ff43686c7f9238a3237e0d4f7cd432cc2cb2241",
+    "v2/data/idsse_oracle.py": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612",
+    "v2/data/integrity.py": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "v2/data/raw_oracle.py": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "v2/data/validate.py": "4174587c90aa569b9727afe483da211f4c21168863b95ad65d5a3d063c2c30ae",
+    "v2/features/kinematics.py": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "v2/tests/test_api_v2.py": "3232fb186ebcf9db930a23fe3014ab4f435b21ebc07b938b47aa270f6607277e",
+    "v2/tests/test_idsse.py": "8a228feafff08d40dee0fc41c8f5a02a5215f99eaefda0cf59971f0cad0c3233",
+    "v2/tests/test_metrica.py": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "v2/tests/test_r1.py": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e",
+    "v2/tests/test_web_v2.py": "76705c54d7423bfa9d2176594ed96d3ccf394769807a111bb01c8c7e1c8be5fc",
+    "v2/data/providers/idsse.py": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "v2/data/providers/metrica.py": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3"
+  }
+}

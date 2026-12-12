@@ -1,0 +1,635 @@
+{
+  "api_pid": 38012,
+  "base_url": "http://127.0.0.1:63994",
+  "event_jumps": {
+    "DFL-MAT-J03WMX": [
+      {
+        "event_id": "18226500000017",
+        "raw_event_type": "TacklingGame",
+        "period": 1,
+        "raw_source_timestamp_s": 40.32,
+        "anchor_status": "exact",
+        "time_delta_s": 0.0,
+        "expected_target_index": 1008,
+        "expected_source_frame_id": 11008,
+        "actual_ui": {
+          "primaryClock": "00:40.32",
+          "clockCaption": "First half \u00b7 Paused \u00b7 Source clock: 40.32 s",
+          "detailFrameId": "11008 (canonical #1008)",
+          "detailSelectedEvent": "ID 18226500000017 \u00b7 raw type TacklingGame \u00b7 anchor exact \u00b7 delta 0.000 s \u00b7 frame #11008 (canonical #1008)",
+          "ballState": "68.30 m, 57.46 m",
+          "observedCount": "22 observed",
+          "playBtnText": "Play",
+          "half1Pressed": "true",
+          "half2Pressed": "false",
+          "selectedTicks": 1
+        },
+        "api_frame_ball": {
+          "xy_m": [
+            68.3,
+            57.46
+          ],
+          "velocity_mps": [
+            13.750000000000222,
+            4.750000000000222
+          ],
+          "observed": true,
+          "z_m": 3.95,
+          "source": "idsse"
+        },
+        "api_frame_sample_player": {
+          "player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "xy_m": [
+            45.82,
+            39.19
+          ],
+          "velocity_mps": [
+            2.500000000000089,
+            0.7500000000000444
+          ],
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "11"
+        }
+      },
+      {
+        "event_id": "18226500000007",
+        "raw_event_type": "Play/Pass",
+        "period": 1,
+        "raw_source_timestamp_s": 2.459,
+        "anchor_status": "aligned_within_tolerance",
+        "time_delta_s": -0.019000000000000128,
+        "expected_target_index": 61,
+        "expected_source_frame_id": 10061,
+        "actual_ui": {
+          "primaryClock": "00:02.44",
+          "clockCaption": "First half \u00b7 Paused \u00b7 Source clock: 2.44 s",
+          "detailFrameId": "10061 (canonical #61)",
+          "detailSelectedEvent": "ID 18226500000007 \u00b7 raw type Play/Pass \u00b7 anchor aligned_within_tolerance \u00b7 delta -0.019 s \u00b7 frame #10061 (canonical #61)",
+          "ballState": "58.84 m, 41.78 m",
+          "observedCount": "22 observed",
+          "playBtnText": "Play",
+          "half1Pressed": "true",
+          "half2Pressed": "false",
+          "selectedTicks": 1
+        },
+        "api_frame_ball": {
+          "xy_m": [
+            58.84,
+            41.78
+          ],
+          "velocity_mps": [
+            20.00000000000009,
+            11.749999999999961
+          ],
+          "observed": true,
+          "z_m": 4.68,
+          "source": "idsse"
+        },
+        "api_frame_sample_player": {
+          "player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "xy_m": [
+            56.16,
+            39.65
+          ],
+          "velocity_mps": [
+            2.249999999999906,
+            1.7500000000000056
+          ],
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "11"
+        }
+      },
+      {
+        "event_id": "18226500000878",
+        "raw_event_type": "KickOff/Play",
+        "period": 2,
+        "raw_source_timestamp_s": 3930.79,
+        "anchor_status": "aligned_within_tolerance",
+        "time_delta_s": 0.010000000000218279,
+        "expected_target_index": 70709,
+        "expected_source_frame_id": 100001,
+        "actual_ui": {
+          "primaryClock": "00:00.04",
+          "clockCaption": "Second half \u00b7 Paused \u00b7 Source clock: 3930.80 s",
+          "detailFrameId": "100001 (canonical #70709)",
+          "detailSelectedEvent": "ID 18226500000878 \u00b7 raw type KickOff/Play \u00b7 anchor aligned_within_tolerance \u00b7 delta 0.010 s \u00b7 frame #100001 (canonical #70709)",
+          "ballState": "51.87 m, 33.50 m",
+          "observedCount": "22 observed",
+          "playBtnText": "Play",
+          "half1Pressed": "false",
+          "half2Pressed": "true",
+          "selectedTicks": 1
+        },
+        "api_frame_ball": {
+          "xy_m": [
+            51.87,
+            33.5
+          ],
+          "velocity_mps": [
+            -17.500000000015987,
+            -1.0000000000008882
+          ],
+          "observed": true,
+          "z_m": 0.0,
+          "source": "idsse"
+        },
+        "api_frame_sample_player": {
+          "player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "xy_m": [
+            52.68,
+            33.65
+          ],
+          "velocity_mps": [
+            -0.7500000000007105,
+            0.25000000000017764
+          ],
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "11"
+        }
+      },
+      {
+        "event_id": "18226500000905",
+        "raw_event_type": "TacklingGame",
+        "period": 2,
+        "raw_source_timestamp_s": 3970.8,
+        "anchor_status": "exact",
+        "time_delta_s": 0.0,
+        "expected_target_index": 71709,
+        "expected_source_frame_id": 101001,
+        "actual_ui": {
+          "primaryClock": "00:40.04",
+          "clockCaption": "Second half \u00b7 Paused \u00b7 Source clock: 3970.80 s",
+          "detailFrameId": "101001 (canonical #71709)",
+          "detailSelectedEvent": "ID 18226500000905 \u00b7 raw type TacklingGame \u00b7 anchor exact \u00b7 delta 0.000 s \u00b7 frame #101001 (canonical #71709)",
+          "ballState": "81.95 m, 59.62 m",
+          "observedCount": "22 observed",
+          "playBtnText": "Play",
+          "half1Pressed": "false",
+          "half2Pressed": "true",
+          "selectedTicks": 1
+        },
+        "api_frame_ball": {
+          "xy_m": [
+            81.95,
+            59.620000000000005
+          ],
+          "velocity_mps": [
+            5.0000000000046185,
+            -1.5000000000012434
+          ],
+          "observed": true,
+          "z_m": 0.11,
+          "source": "idsse"
+        },
+        "api_frame_sample_player": {
+          "player_id": "idsse:DFL-MAT-J03WMX:home:DFL-OBJ-0027AX",
+          "xy_m": [
+            77.87,
+            58.67
+          ],
+          "velocity_mps": [
+            3.2500000000031974,
+            -0.25000000000017764
+          ],
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "11"
+        }
+      }
+    ],
+    "metrica_game_1": [
+      {
+        "event_id": "row:2",
+        "raw_event_type": "PASS",
+        "period": 1,
+        "raw_source_timestamp_s": 0.04,
+        "anchor_status": "exact",
+        "time_delta_s": 0.0,
+        "expected_target_index": 0,
+        "expected_source_frame_id": 1,
+        "actual_ui": {
+          "primaryClock": "00:00.00",
+          "clockCaption": "First half \u00b7 Paused \u00b7 Source clock: 0.04 s",
+          "detailFrameId": "1 (canonical #0)",
+          "detailSelectedEvent": "ID row:2 \u00b7 raw type PASS \u00b7 anchor exact \u00b7 delta 0.000 s \u00b7 frame #1 (canonical #0)",
+          "ballState": "47.75 m, 41.68 m",
+          "observedCount": "22 observed",
+          "playBtnText": "Play",
+          "half1Pressed": "true",
+          "half2Pressed": "false",
+          "selectedTicks": 1
+        },
+        "api_frame_ball": {
+          "xy_m": [
+            47.7456,
+            41.67788
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "z_m": null,
+          "source": "metrica"
+        },
+        "api_frame_sample_player": {
+          "player_id": "metrica:metrica_game_1:home:Player11",
+          "xy_m": [
+            0.0861,
+            35.19816
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "11"
+        }
+      },
+      {
+        "event_id": "row:35",
+        "raw_event_type": "SHOT:HEAD-ON TARGET-GOAL",
+        "period": 1,
+        "raw_source_timestamp_s": 91.56,
+        "anchor_status": "exact",
+        "time_delta_s": 0.0,
+        "expected_target_index": 2288,
+        "expected_source_frame_id": 2289,
+        "actual_ui": {
+          "primaryClock": "01:31.52",
+          "clockCaption": "First half \u00b7 Paused \u00b7 Source clock: 91.56 s",
+          "detailFrameId": "2289 (canonical #2288)",
+          "detailSelectedEvent": "ID row:35 \u00b7 raw type SHOT:HEAD-ON TARGET-GOAL \u00b7 anchor exact \u00b7 delta 0.000 s \u00b7 frame #2289 (canonical #2288)",
+          "ballState": "96.31 m, 36.55 m",
+          "observedCount": "22 observed",
+          "playBtnText": "Play",
+          "half1Pressed": "true",
+          "half2Pressed": "false",
+          "selectedTicks": 1
+        },
+        "api_frame_ball": {
+          "xy_m": [
+            96.3123,
+            36.54932
+          ],
+          "velocity_mps": [
+            2.7299999999992504,
+            -22.04899999999654
+          ],
+          "observed": true,
+          "z_m": null,
+          "source": "metrica"
+        },
+        "api_frame_sample_player": {
+          "player_id": "metrica:metrica_game_1:home:Player11",
+          "xy_m": [
+            28.204050000000002,
+            35.027480000000004
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0
+          ],
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "11"
+        }
+      },
+      {
+        "event_id": "row:893",
+        "raw_event_type": "SET PIECE:KICK OFF",
+        "period": 2,
+        "raw_source_timestamp_s": 2885.4,
+        "anchor_status": "exact",
+        "time_delta_s": 0.0,
+        "expected_target_index": 72134,
+        "expected_source_frame_id": 72135,
+        "actual_ui": {
+          "primaryClock": "00:34.64",
+          "clockCaption": "Second half \u00b7 Paused \u00b7 Source clock: 2885.40 s",
+          "detailFrameId": "72135 (canonical #72134)",
+          "detailSelectedEvent": "ID row:893 \u00b7 raw type SET PIECE:KICK OFF \u00b7 anchor exact \u00b7 delta 0.000 s \u00b7 frame #72135 (canonical #72134)",
+          "ballState": "51.89 m, 34.19 m",
+          "observedCount": "22 observed",
+          "playBtnText": "Play",
+          "half1Pressed": "false",
+          "half2Pressed": "true",
+          "selectedTicks": 1
+        },
+        "api_frame_ball": {
+          "xy_m": [
+            51.885749999999994,
+            34.18632
+          ],
+          "velocity_mps": null,
+          "observed": true,
+          "z_m": null,
+          "source": "metrica"
+        },
+        "api_frame_sample_player": {
+          "player_id": "metrica:metrica_game_1:home:Player11",
+          "xy_m": [
+            99.9201,
+            35.49328
+          ],
+          "velocity_mps": [
+            0.02625000000018474,
+            -0.18700000000019612
+          ],
+          "observed": true,
+          "team_id": "home",
+          "on_pitch": null,
+          "shirt_number": "11"
+        }
+      }
+    ]
+  },
+  "unresolved_checks": {
+    "idsse": {
+      "unsynchronized_kickoff": {
+        "event_id": "18226500000006",
+        "event_type": "KickOff/Play",
+        "semantic_status": "unresolved",
+        "semantic_reasons": [
+          "unsynchronized_event_time"
+        ],
+        "anchor_status": "unsynchronized",
+        "period": 1,
+        "source_frame_id": null,
+        "source_timestamp_s": -0.37,
+        "target_index": null,
+        "target_source_frame_id": null,
+        "target_source_timestamp_s": null,
+        "target_period_elapsed_s": null,
+        "time_delta_s": 0.37,
+        "tolerance_s": 0.02,
+        "jump_allowed": false,
+        "team_id": "away",
+        "actor_shirt_number": "7",
+        "actor_source_label": "DFL-OBJ-0027G6",
+        "raw_summary": {
+          "EventId": "18226500000006",
+          "EventTime": "2023-05-27T15:30:12.230+02:00",
+          "__child_tag__": "KickOff",
+          "__sub_tag__": "Play"
+        },
+        "ui": {
+          "rowText": "Kick-off \u2014 FC Bayern M\u00fcnchen #7First half \u00b7 Source clock -0.37 sNo matching tracking frame (outside recording clock)",
+          "jumpButtons": 0
+        }
+      },
+      "delete_exclusion": {
+        "event_id": "18226500000028",
+        "event_type": "Delete",
+        "semantic_status": "unresolved",
+        "semantic_reasons": [
+          "deleted_source_event"
+        ],
+        "anchor_status": "aligned_within_tolerance",
+        "period": 1,
+        "source_frame_id": null,
+        "source_timestamp_s": 67.994,
+        "target_index": 1700,
+        "target_source_frame_id": 11700,
+        "target_source_timestamp_s": 68.0,
+        "target_period_elapsed_s": 68.0,
+        "time_delta_s": 0.006000000000000227,
+        "tolerance_s": 0.02,
+        "jump_allowed": false,
+        "team_id": null,
+        "actor_shirt_number": null,
+        "actor_source_label": null,
+        "raw_summary": {
+          "EventId": "18226500000028",
+          "EventTime": "2023-05-27T15:31:20.594+02:00",
+          "__child_tag__": "Delete"
+        },
+        "ui": {
+          "rowText": "Deleted source recordFirst half \u00b7 01:08 in halfDeleted source record \u2014 no tracking jump",
+          "jumpButtons": 0
+        }
+      },
+      "frame_preserved": true
+    },
+    "metrica": {
+      "event_id": "row:1",
+      "event_type": "SET PIECE:KICK OFF",
+      "semantic_status": "unresolved",
+      "semantic_reasons": [
+        "unresolved_end_zero"
+      ],
+      "anchor_status": "exact",
+      "period": 1,
+      "source_frame_id": 1,
+      "source_timestamp_s": 0.04,
+      "target_index": 0,
+      "target_source_frame_id": 1,
+      "target_source_timestamp_s": 0.04,
+      "target_period_elapsed_s": 0.0,
+      "time_delta_s": 0.0,
+      "tolerance_s": null,
+      "jump_allowed": false,
+      "team_id": "away",
+      "actor_shirt_number": "19",
+      "actor_source_label": "Player19",
+      "raw_summary": {
+        "Type": "SET PIECE",
+        "Subtype": "KICK OFF",
+        "Team": "Away",
+        "From": "Player19"
+      },
+      "ui": {
+        "found": true,
+        "text": "Kick-off \u2014 Away team #19First half \u00b7 00:00 in halfIncomplete event record \u2014 no tracking jump",
+        "hasJumpBtn": false
+      }
+    }
+  },
+  "adversarial_checks": {
+    "empty_filter_message": "No events match your current search or filter across both halves.",
+    "search_input_keyboard_guard": true,
+    "metrica_missing_ball_616": {
+      "ball": "Not available",
+      "warn": true
+    }
+  },
+  "playback_after_jump_30s": {
+    "DFL-MAT-J03WMX": {
+      "wall_elapsed_s": 31.512,
+      "renders_delta": 787,
+      "duplicate_renders_delta": 0,
+      "skipped_steps_delta": 0,
+      "buffering_pauses_delta": 0,
+      "last_transitions_tail": [
+        {
+          "index": 843,
+          "period": 1,
+          "ts": 33.72,
+          "wallMs": 34817,
+          "playing": true
+        },
+        {
+          "index": 844,
+          "period": 1,
+          "ts": 33.76,
+          "wallMs": 34850,
+          "playing": true
+        },
+        {
+          "index": 845,
+          "period": 1,
+          "ts": 33.8,
+          "wallMs": 34900,
+          "playing": true
+        },
+        {
+          "index": 846,
+          "period": 1,
+          "ts": 33.84,
+          "wallMs": 34933,
+          "playing": true
+        },
+        {
+          "index": 847,
+          "period": 1,
+          "ts": 33.88,
+          "wallMs": 34983,
+          "playing": true
+        },
+        {
+          "index": 848,
+          "period": 1,
+          "ts": 33.92,
+          "wallMs": 35018,
+          "playing": true
+        }
+      ],
+      "buffer_stats": {
+        "generation": 8,
+        "activeMatchId": "DFL-MAT-J03WMX",
+        "activePeriod": 1,
+        "chunkCount": 5,
+        "frameCount": 1003,
+        "inFlightCount": 0
+      },
+      "event_requests_during_playback": 0
+    },
+    "metrica_game_1": {
+      "wall_elapsed_s": 31.529,
+      "renders_delta": 787,
+      "duplicate_renders_delta": 0,
+      "skipped_steps_delta": 0,
+      "buffering_pauses_delta": 0,
+      "last_transitions_tail": [
+        {
+          "index": 782,
+          "period": 1,
+          "ts": 31.32,
+          "wallMs": 71099,
+          "playing": true
+        },
+        {
+          "index": 783,
+          "period": 1,
+          "ts": 31.36,
+          "wallMs": 71149,
+          "playing": true
+        },
+        {
+          "index": 784,
+          "period": 1,
+          "ts": 31.4,
+          "wallMs": 71182,
+          "playing": true
+        },
+        {
+          "index": 785,
+          "period": 1,
+          "ts": 31.44,
+          "wallMs": 71215,
+          "playing": true
+        },
+        {
+          "index": 786,
+          "period": 1,
+          "ts": 31.48,
+          "wallMs": 71265,
+          "playing": true
+        },
+        {
+          "index": 787,
+          "period": 1,
+          "ts": 31.52,
+          "wallMs": 71299,
+          "playing": true
+        }
+      ],
+      "buffer_stats": {
+        "generation": 15,
+        "activeMatchId": "metrica_game_1",
+        "activePeriod": 1,
+        "chunkCount": 5,
+        "frameCount": 1002,
+        "inFlightCount": 0
+      },
+      "event_stats": {
+        "matchId": "metrica_game_1",
+        "eventCount": 1745,
+        "totalMatchEvents": 1745,
+        "pagesLoaded": 9,
+        "loading": false,
+        "error": null,
+        "approxBytes": 924875
+      }
+    }
+  },
+  "layout_checks": {
+    "idsse_1920x1080_expanded": {
+      "scrollWidth": 1905,
+      "innerWidth": 1920,
+      "pitchRatioW": 0.5671875,
+      "pitchRatioH": 0.6527777777777778,
+      "visibleEventRows": 50,
+      "markerTickCount": 51
+    },
+    "metrica_1280x720_collapsed": {
+      "scrollWidth": 1265,
+      "innerWidth": 1280,
+      "pitchRatioW": 0.5625,
+      "pitchRatioH": 0.6472222222222223,
+      "markerTickCount": 50
+    },
+    "metrica_tablet_820x1180": {
+      "scrollWidth": 820,
+      "innerWidth": 820
+    },
+    "zoom_vs_reduced_width": {
+      "actual_page_scale_2x_visual_viewport": {
+        "scale": 2,
+        "vwWidth": 632.5
+      },
+      "reduced_css_width_640x720_reflow": {
+        "scrollWidth": 640,
+        "innerWidth": 640
+      }
+    }
+  },
+  "screenshots": [
+    "v2\\experiments\\reports\\v2_001d2\\screenshots\\idsse_1920x1080_events_expanded_selected.png",
+    "v2\\experiments\\reports\\v2_001d2\\screenshots\\idsse_1440x900_unavailable_event.png",
+    "v2\\experiments\\reports\\v2_001d2\\screenshots\\metrica_1280x720_ordinary_replay.png",
+    "v2\\experiments\\reports\\v2_001d2\\screenshots\\metrica_tablet_820x1180_events.png",
+    "v2\\experiments\\reports\\v2_001d2\\screenshots\\metrica_640x720_reduced_width_events.png"
+  ],
+  "network_summary": {
+    "total_requests": 48,
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "console_errors": [],
+  "runtime_exceptions": []
+}

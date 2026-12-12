@@ -1,0 +1,70 @@
+{
+  "blockers": [
+    "Explicit event-free real index and provenance admission policy and source sign-offs remain unsealed.",
+    "No approved real source layout with verified event isolation and identity."
+  ],
+  "coverage": {
+    "covered": 221,
+    "executable": 223,
+    "missing": [
+      242,
+      264
+    ],
+    "percent": 99.10313901345292,
+    "pytest_exit": 0,
+    "scope": "adapter_050.py"
+  },
+  "owned_files_sha256": {
+    "ALLOWLIST_050.json": "a9febbe8657a1408d59bee3d0c3a32e870c1bee041d1b44a1e5e3b1992a4f304",
+    "PREFLIGHT_050.md": "a6fd8fa045c1f5499c80fd2d4765a46805444d8111b1c14c244303d733ef0b24",
+    "SOURCE_CONTRACT_050.md": "22dc5a9d1fbd30ca1e8bd1b8c2445bf3d039489cda43326f8f86b21d61e64de4",
+    "adapter_050.py": "3cef7eb438900bedd6de840886a0feb67e689d7f4ef5c7008739903a61180bd9",
+    "coverage_050.json": "401107ba457814d2252a6899a5ae7bdc12cbde7bbfe8ae09527d906195175027",
+    "test_adapter_050.py": "8c92699c7b3d79f5002937f55580aea749985ce3f8b2f0b0eb32f0eb10bce4ac",
+    "test_coverage_050.txt": "3c85ccd13903101b2fc5e2714b0d1354de89f0b10e40193f13efea86c7a0f3ce",
+    "test_final_050.txt": "88c9b9d5306e10a4e44afe41b2d46511c2956973f7e6f9a04a08c076ff68acb1",
+    "test_green_050.txt": "bfa47df93895c8aff8b3f4511b67cd536a17eac529fcd5d43eeb6cc7f878da78",
+    "test_red_050.txt": "a0640f9e9f09f9af5b4c2f51192483de096cea0c983ea764c5c4ea4a40b19217",
+    "test_sealed_050.txt": "e68aa0200022a43052c3bd030c0687e5f9b6dee0110bb0f16ea7bee2db638748"
+  },
+  "phase1_formal_preservation_approval": "pending",
+  "phase1_technical_status": "PASS",
+  "public_api": {
+    "Approval": "Approval(kind: str, index_sha256: str, purpose: str, anchor: tuple[int, int, int], decision_sha256: str | None = None) -> None",
+    "build_index_050": "build_index_050(root, match_id, *, expected_source_sha256, kind)",
+    "load_index_050": "load_index_050(root, approval)",
+    "rank_digest_050": "rank_digest_050(match_id, period, source_frame_id)",
+    "read_posthoc_050": "read_posthoc_050(index, approval, *, period, cutoff_us, source_frame_id, horizon_us, decision)",
+    "read_prefix_050": "read_prefix_050(index, approval, *, period, cutoff_us, source_frame_id, lookback_us)"
+  },
+  "real_index_status": "BLOCKED",
+  "real_pilot_source_status": "BLOCKED",
+  "real_source_ledger": {
+    "article_doi": "10.1038/s41597-025-04505-y",
+    "attribution": "Bassek et al. (2025), Scientific Data 12, 195; DFL / Sportec Solutions AG; CC BY 4.0",
+    "dataset_doi": "10.6084/m9.figshare.28196177",
+    "match_id": "DFL-MAT-J03WMX",
+    "phase1_formal_preservation_approval": "pending",
+    "publisher_checksum_verified": false,
+    "real_allowlist": [],
+    "real_header_member_reads": 0,
+    "real_index_scans": 0,
+    "real_payload_open_count": 0,
+    "real_posthoc_reads": 0,
+    "real_prefix_reads": 0,
+    "real_source_logical_bytes": 0,
+    "real_worker_count": 0,
+    "status": "BLOCKED"
+  },
+  "schema_version": "rton.empirical.phase2_050.source.readiness.v1",
+  "sealed_test_count": 13,
+  "status": "BLOCKED",
+  "synthetic_preparation_status": "READY",
+  "test_exits": {
+    "test_coverage_050.txt": 0,
+    "test_final_050.txt": 0,
+    "test_green_050.txt": 1,
+    "test_red_050.txt": 2,
+    "test_sealed_050.txt": 0
+  }
+}

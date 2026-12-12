@@ -1,0 +1,53 @@
+{
+  "test_exit": 0,
+  "line_coverage_percent": 94.37609841827768,
+  "files": {
+    "enumeration_050.py": {
+      "executable": 241,
+      "covered": 234,
+      "uncovered": [
+        65,
+        66,
+        188,
+        189,
+        190,
+        191,
+        195
+      ]
+    },
+    "model_050.py": {
+      "executable": 328,
+      "covered": 303,
+      "uncovered": [
+        85,
+        89,
+        93,
+        98,
+        106,
+        118,
+        128,
+        144,
+        150,
+        169,
+        171,
+        178,
+        196,
+        225,
+        227,
+        232,
+        236,
+        298,
+        329,
+        344,
+        351,
+        382,
+        387,
+        411,
+        415
+      ]
+    }
+  },
+  "runner_exit": 0,
+  "tests_passed": 23,
+  "elapsed_s": 135.59
+}

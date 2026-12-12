@@ -1,0 +1,63 @@
+{
+  "ticket": "V2-001E-R1",
+  "pytest": {
+    "returncode": 0,
+    "stdout": "..........................................................               [100%]\n============================== warnings summary ===============================\n..\\..\\AppData\\Roaming\\Python\\Python314\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\arpit\\AppData\\Roaming\\Python\\Python314\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n58 passed, 1 warning in 8.17s",
+    "stderr": ""
+  },
+  "js_syntax_check": {
+    "v2/web/app.js": 0,
+    "v2/web/event_nav.js": 0,
+    "v2/web/frame_buffer.js": 0,
+    "v2/web/pitch_geometry.js": 0,
+    "v2/web/pitch_renderer.js": 0,
+    "v2/web/playback_clock.js": 0
+  },
+  "py_in_memory_compile_count": 19,
+  "cli_validation": {
+    "metrica_pass_exit": 0,
+    "metrica_pass_status": "PASS",
+    "synthetic_fail_exit": 1,
+    "synthetic_fail_stderr_tail": "ValueError: unsupported tracking header",
+    "traversal_refused_exit": 1,
+    "overwrite_refused_exit": 1
+  },
+  "raw_xml_1840_substantiation": {
+    "raw_xml_event_elements": 1715,
+    "delete_elements": 108,
+    "non_delete_elements": 1607,
+    "substitution_elements": 10,
+    "canonical_v2_events_count": 1715
+  },
+  "cold_vs_warm_catalog_ms": {
+    "metrica_game_1": {
+      "cold_load_and_cache_write_ms": 49431.67,
+      "warm_validated_cache_load_ms": 1954.61,
+      "snapshot_id": "57971c9ea0cd2c3250bd40de",
+      "impl_digest": "ae60edc09dd7a035d52a5764d734e366ec502a7dea89c2051367cf747d0d008f",
+      "source_check_policy": "verified_on_load_immutable_snapshot"
+    },
+    "DFL-MAT-J03WMX": {
+      "cold_load_and_cache_write_ms": 172796.83,
+      "warm_validated_cache_load_ms": 6214.04,
+      "snapshot_id": "dd65c58ed4a47229d5cc4c04",
+      "impl_digest": "ae60edc09dd7a035d52a5764d734e366ec502a7dea89c2051367cf747d0d008f",
+      "source_check_policy": "verified_on_load_immutable_snapshot"
+    }
+  },
+  "preservation": {
+    "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+    "git_head_preserved": true,
+    "v1_checked": 84,
+    "v1_missing": [],
+    "v1_mismatches": {},
+    "raw_and_pdf_diffs": {},
+    "prior_docs_diffs": {},
+    "prior_reports_checked": 3504,
+    "prior_reports_diffs": {},
+    "frozen_source_diffs": {},
+    "pyc_before_count": 14,
+    "pyc_after_count": 14,
+    "pyc_exact_match": true
+  }
+}

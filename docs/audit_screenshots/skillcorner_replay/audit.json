@@ -1,0 +1,57 @@
+{
+  "clocks": [
+    {
+      "speed": 0.5,
+      "elapsed": 2.0181571000721306,
+      "state": {
+        "result": {
+          "type": "number",
+          "value": 168,
+          "description": "168"
+        }
+      }
+    },
+    {
+      "speed": 1,
+      "elapsed": 2.013523899950087,
+      "state": {
+        "result": {
+          "type": "number",
+          "value": 193,
+          "description": "193"
+        }
+      }
+    },
+    {
+      "speed": 2,
+      "elapsed": 2.014373799902387,
+      "state": {
+        "result": {
+          "type": "number",
+          "value": 243,
+          "description": "243"
+        }
+      }
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:8766/matches",
+    "http://127.0.0.1:8766/static/tempo_core.css",
+    "http://127.0.0.1:8766/static/tempo_ui.js",
+    "http://127.0.0.1:8766/static/vendor/d3_soccer_pitch.js",
+    "http://127.0.0.1:8766/static/tempo_pitch_replay.js",
+    "http://127.0.0.1:8766/static/scenario_client.js",
+    "http://127.0.0.1:8766/static/matches.js",
+    "http://127.0.0.1:8766/api/episodes",
+    "http://127.0.0.1:8766/api/episode/ep_07_goal_player10",
+    "http://127.0.0.1:8766/api/tactical_state/ep_07_goal_player10",
+    "http://127.0.0.1:8766/api/video/status/ep_07_goal_player10",
+    "http://127.0.0.1:8766/replay?episode=ep_07_goal_player10&frame=143",
+    "http://127.0.0.1:8766/static/replay_adapter.js",
+    "http://127.0.0.1:8766/api/episodes",
+    "http://127.0.0.1:8766/api/episode/ep_07_goal_player10",
+    "http://127.0.0.1:8766/favicon.ico",
+    "http://127.0.0.1:8766/static/vendor/skillcorner/PROVENANCE.json"
+  ],
+  "errors": []
+}

@@ -1,0 +1,51 @@
+{
+  "head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "engineering": "PASS_SCOPED",
+  "visual": "PENDING_OWNER",
+  "empirical": "BLOCKED_SINGLE_EMPIRICAL_MATCH",
+  "prior_live_template": {
+    "app/static/matches.html": "bd6849bf67c074f2236151d8ee49fc9646af027bf063a74627da02de7f4ce7c3"
+  },
+  "files_sha256": {
+    "before/matches.html": "bd6849bf67c074f2236151d8ee49fc9646af027bf063a74627da02de7f4ce7c3",
+    "benchmark/coverage_receipt.txt": "ec9f55fec06c169d992355d81de3a36f704b714fd1adc483fa8440edb3a160ce",
+    "benchmark/evaluator.py": "2a915fd0a7279bbb64afba1e97e543bbe906022dc9c0174dddf666a9e6c8a3ad",
+    "benchmark/README.md": "768ebd2e1b88d937758decb6d9f37d9e70148c7ce433446dd2046d5d62f2cbd7",
+    "benchmark/red_receipt.txt": "296edd027596824bbc4ca661113eed31544f7a074e7242c80fa6f1b056a9680c",
+    "benchmark/synthetic_receipt.json": "e06b4722ff80e1765de295b7cb511ebf6f3355abd5013e5834e503e9cf24e70d",
+    "benchmark/test_evaluator.py": "9b33dabc77741199fb000034f35986c9fc90d8ea35feda2b11645730ff2ab878",
+    "benchmark/verify.py": "35457770cb3231308819fa2226707f5c9c963140a28ede5013eb0ddf1937b033",
+    "browser_navigation.py": "faae30213cb5feb8f60c5076319ae8f6661691077034d5a00c95ec321f4541e5",
+    "LAUNCH_063.md": "62ace68537a6ffc05c558b1e64b2807ee9a569237075a8781c9de9a447ca52ab",
+    "receipts/backend-coverage.json": "817d4dd209579abafcbc52bc670681fa1c816c6ec5aecf091a057a82ad41344f",
+    "receipts/backend-red.txt": "89c5f1e472770bcf37de9d3ec4e5acb8a5e7838031f27075c0a272ceb5250ca1",
+    "receipts/independent_review.md": "b6a1d9d7b1512eaf6e858000455821bda531d601c6b3064d6e19131d3554c300",
+    "receipts/latency.json": "4a24905a5eeb8e269637b9963666490591b930025302132324f70ad6f623ff1e",
+    "receipts/navigation.txt": "0044f6526c8e2a921b251ffbbd0bbf7edc2e01614e6a76093034e13a75328c6a",
+    "receipts/node.txt": "348450a3f6bc6616242b99369bae452c63770c7ae787bdbe141ef9da612e6729",
+    "receipts/parity.txt": "2e9852c64e22b614ae9998d74492eff76692b090f6e4a92c642cb8262f4a8037",
+    "receipts/preservation.txt": "46460a223f2a7cd7eef814a0be8ccb7292d6126be0d353868c163b4c1dc6f74c",
+    "receipts/regression.txt": "5954f89b35ad7fd76a31985b16fa67f5b8c4ad94fc57815e70ccc83c4f393e97",
+    "receipts/ui-browser.txt": "cfb55f54692e826c59fed1a0b5548a2c73919a024e4dbdcb06d79cf1482ad72d",
+    "receipts/ui-coverage.txt": "101ae9af53e7de404e2030ed44d2463009c51acd99ab68de8d37cc9e5c31b401",
+    "receipts/workstation-regression.txt": "e3006e0ff82ccfae67c2be44a39ee153ba638e3485c2c6e3a49306ff9d3dc121",
+    "test_workstation.py": "5ef36724266db31b473f754f291fd86cd85f02ae7edc09d100842d6d4ca60ac6",
+    "ui/browser_check.py": "955cee7d2b3d08f0a5652cedc1c25f3e4440d0737e90456134b9d09d62ded8ed",
+    "ui/case.html": "24ebd2b485a0f29ffc3582f720aeffa6bc2e6abc5b4109d57bebb0ad355c0537",
+    "ui/case_regression.cjs": "e47d6bb96128756f59ff618f08e9faf2e09d38eca0aa8c3a4a35cb724ff2604e",
+    "verify_preservation.py": "6f616d9a50f702ceb66ccafb3eb83570697fe6898936b27167e02affdab09926",
+    "workstation.py": "643e8a77911acd3a04c3ca0a1918beb3d8cff282c36b7eaa1fb61664a05564cd"
+  },
+  "delegation": {
+    "lead": "T3 runtime: Codex gpt-6.2-astra",
+    "frontend": "Antigravity gemini-4-hydrogen, completed; child self-report agrees; executedModel metadata null",
+    "evaluation": "native Codex requested gpt-6.2-sol, completed; exact served variant not independently exposed",
+    "review": "native Codex requested gpt-6-astra, completed; exact served variant not independently exposed"
+  },
+  "line_coverage_percent": {
+    "workstation.py": 95.45,
+    "benchmark/evaluator.py": 98.78,
+    "ui/case.html inline JavaScript": 100.0
+  },
+  "ui_javascript_branch_percent": 87.32
+}

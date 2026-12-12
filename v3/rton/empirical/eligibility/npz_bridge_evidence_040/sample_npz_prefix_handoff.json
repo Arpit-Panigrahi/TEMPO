@@ -1,0 +1,2029 @@
+{
+  "cohort": "assumption_conditional_context_unknown",
+  "context": {
+    "conditional_tier": "idsse_partial_context_grounded",
+    "explicit_assumptions": {
+      "assumed_active_ball": false,
+      "assumed_ground_ball": false,
+      "assumed_stable_11v11_from_prefix": true,
+      "assumption_conditional": true,
+      "conditional_tier": "idsse_partial_context_grounded",
+      "direction_neutral_euclidean": true,
+      "holder_assumption_status": "authoritative_control_absent_hypothetical_only",
+      "hypothetical_holder_rule": "Causal prefix proximity only; authoritative possession absent in tracking."
+    },
+    "holder_evidence": {
+      "assumption_status": "authoritative_control_absent_hypothetical_only",
+      "candidate_player_id": "home_01",
+      "candidate_team_id": "home",
+      "distance_to_ball_m": 0.2,
+      "evidence_code": "HOLDER_PROXIMAL_PREFIX_EVIDENCE",
+      "exact_distance_sq_m2": "1/25",
+      "leakage_free": true,
+      "margin_to_second_m": 53.809258465563104,
+      "prefix_proximal_frames": 8
+    },
+    "observed_evidence": {
+      "ball_in_play_status": "active",
+      "ball_xy_valid": true,
+      "ball_z_m_rational": "3/25",
+      "ball_z_status": "ground_confirmed",
+      "kinematics_api_version": "rton.kinematics.quality.v1",
+      "kinematics_certified_trajectory": false,
+      "kinematics_diagnostic_only": true,
+      "pitch_status": "provider_documented",
+      "prefix_identity_stable": true,
+      "source_kind": "synthetic_fixture",
+      "visible_away_count": 11,
+      "visible_home_count": 11
+    },
+    "prefix_quality": {
+      "certified_trajectory": false,
+      "diagnostic_only": true,
+      "gross_step_flagged": false,
+      "kinematics_window_samples": 8,
+      "max_observed_speed_mps": 1.0000000000000222,
+      "prefix_complete": true,
+      "prefix_frame_count": 8,
+      "prefix_max_gap_s": 0.04,
+      "prefix_quality_ok": true,
+      "prefix_start_timestamp_s": 99.72,
+      "quality_reason_codes": [
+        "OK"
+      ],
+      "silent_opponent_drop_occurred": false
+    },
+    "state": {
+      "actual_active_count_confirmed": false,
+      "attack_direction_status": "unknown",
+      "ball_in_play_status": "active",
+      "ball_xy_valid": true,
+      "ball_z_m": 0.12,
+      "ball_z_status": "ground_confirmed",
+      "on_pitch_provenance": "unknown_assumed_from_stable_observed_22_prefix",
+      "pitch_dimensions_m": [
+        105.0,
+        68.0
+      ],
+      "pitch_status": "provider_documented",
+      "prefix_identity_stable": true,
+      "roster_membership_status": "unknown",
+      "substitution_or_overlap_flag": false,
+      "visible_away_count": 11,
+      "visible_home_count": 11
+    }
+  },
+  "cutoff_s": "100/1",
+  "eligibility": "ELIGIBLE",
+  "frames": [
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "268/25",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "5743/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "4743/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "4943/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "5143/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "5343/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "5543/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "5743/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "4743/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "4943/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "5143/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "5343/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "263/25",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "3443/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "3643/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "3843/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "4043/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "4243/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "3243/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "3443/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "3643/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "3843/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "4043/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "1036",
+      "t_s": "2493/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "269/25",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "2872/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "2372/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "2472/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "2572/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "2672/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "2772/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "2872/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "2372/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "2472/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "2572/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "2672/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "264/25",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "1722/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "1822/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "1922/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "2022/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "2122/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "1622/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "1722/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "1822/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "1922/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "2022/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "1038",
+      "t_s": "2494/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "54/5",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "1149/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "949/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "989/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "1029/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "1069/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "1109/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "1149/10",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "949/10",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "989/10",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "1029/10",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "1069/10",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "53/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "689/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "729/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "769/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "809/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "849/10",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "649/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "689/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "729/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "769/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "809/10",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "1040",
+      "t_s": "499/5"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "271/25",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "2873/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "2373/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "2473/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "2573/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "2673/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "2773/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "2873/25",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "2373/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "2473/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "2573/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "2673/25",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "266/25",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "1723/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "1823/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "1923/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "2023/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "2123/25",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "1623/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "1723/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "1823/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "1923/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "2023/25",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "1042",
+      "t_s": "2496/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "272/25",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "5747/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "4747/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "4947/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "5147/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "5347/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "5547/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "5747/50",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "4747/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "4947/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "5147/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "5347/50",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "267/25",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "3447/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "3647/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "3847/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "4047/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "4247/50",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "3247/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "3447/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "3647/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "3847/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "4047/50",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "1044",
+      "t_s": "2497/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "273/25",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "11496000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "9496000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "9896000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "10296000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "10696000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "11096000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "11496000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "9496000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "9896000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "10296000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "10696000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "268/25",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "6896000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "7296000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "7696000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "8096000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "8496000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "6496000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "6896000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "7296000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "7696000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "8096000000000001/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "1046",
+      "t_s": "2498/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "274/25",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "11497999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "9497999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "9897999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "10297999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "10697999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "11097999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "11497999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "9497999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "9897999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "10297999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "10697999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "269/25",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "6897999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "7297999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "7697999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "8097999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "8497999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "6497999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "6897999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "7297999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "7697999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "8097999999999999/100000000000000",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "1048",
+      "t_s": "2499/25"
+    },
+    {
+      "ball": {
+        "conflict": false,
+        "in_play": true,
+        "x_m": "11/1",
+        "xy_valid": true,
+        "y_m": "20/1",
+        "z_m": "3/25",
+        "z_valid": true
+      },
+      "period": "1",
+      "players": {
+        "away_01": {
+          "x_m": "115/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "away_02": {
+          "x_m": "95/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_03": {
+          "x_m": "99/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_04": {
+          "x_m": "103/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_05": {
+          "x_m": "107/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_06": {
+          "x_m": "111/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_07": {
+          "x_m": "115/1",
+          "xy_valid": true,
+          "y_m": "29/1"
+        },
+        "away_08": {
+          "x_m": "95/1",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_09": {
+          "x_m": "99/1",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_10": {
+          "x_m": "103/1",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "away_11": {
+          "x_m": "107/1",
+          "xy_valid": true,
+          "y_m": "37/1"
+        },
+        "home_01": {
+          "x_m": "54/5",
+          "xy_valid": true,
+          "y_m": "20/1"
+        },
+        "home_02": {
+          "x_m": "69/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_03": {
+          "x_m": "73/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_04": {
+          "x_m": "77/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_05": {
+          "x_m": "81/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_06": {
+          "x_m": "85/1",
+          "xy_valid": true,
+          "y_m": "13/1"
+        },
+        "home_07": {
+          "x_m": "65/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_08": {
+          "x_m": "69/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_09": {
+          "x_m": "73/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_10": {
+          "x_m": "77/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        },
+        "home_11": {
+          "x_m": "81/1",
+          "xy_valid": true,
+          "y_m": "21/1"
+        }
+      },
+      "source_frame_id": "1050",
+      "t_s": "100/1"
+    }
+  ],
+  "holder_id": "home_01",
+  "match_id": "synth_npz_sample_01",
+  "period": "1",
+  "reason_codes": [
+    "ELIGIBLE_ASSUMPTION_CONDITIONAL_IDSSE_PARTIAL",
+    "ROSTER_MEMBERSHIP_UNKNOWN",
+    "ATTACK_DIRECTION_UNKNOWN",
+    "HOLDER_PROXIMAL_PREFIX_EVIDENCE",
+    "HORIZON_NOT_EVALUATED_ONLINE"
+  ],
+  "roster": {
+    "away_01": "away",
+    "away_02": "away",
+    "away_03": "away",
+    "away_04": "away",
+    "away_05": "away",
+    "away_06": "away",
+    "away_07": "away",
+    "away_08": "away",
+    "away_09": "away",
+    "away_10": "away",
+    "away_11": "away",
+    "home_01": "home",
+    "home_02": "home",
+    "home_03": "home",
+    "home_04": "home",
+    "home_05": "home",
+    "home_06": "home",
+    "home_07": "home",
+    "home_08": "home",
+    "home_09": "home",
+    "home_10": "home",
+    "home_11": "home"
+  },
+  "schema_version": "rton.empirical.prefix.v1",
+  "source_frame_id": "1050",
+  "source_kind": "synthetic_fixture",
+  "source_provenance": {
+    "archive_provenance": {
+      "archive_size_bytes": 43646,
+      "float_to_rational_policy": "round_trip_decimal_str_to_fraction",
+      "real_archive_identity_limitation": "Bounded reader does not compute O(N) CRC32 or full-archive SHA-256 at query time; real unindexed archives remain BLOCKED pending owner-approved offline index provenance.",
+      "trusted_archive_sha256": "9b50ce02c6f453228a462f363af98da7f9c4b4ad5cb5cb9ac7d16ba9c342c810"
+    },
+    "bridge_schema_version": "rton.empirical.eligibility.npz_bridge.040.v1",
+    "contract_version": "v2-001b.1",
+    "events_exposed": false,
+    "future_information_used": false,
+    "io_bounds": {
+      "bytes_read_window": 17016,
+      "events_exposed": false,
+      "frames_returned": 8,
+      "future_frames_exposed": false,
+      "index_bytes_read": 9435,
+      "max_exposed_period": 1,
+      "max_exposed_source_frame_id": 1050,
+      "max_exposed_timestamp_s": 100.0,
+      "max_exposed_timestamp_s_rational": "100/1",
+      "peak_rss_bytes": 0,
+      "read_calls": 52,
+      "read_elapsed_ms": 15.134,
+      "read_ranges": [
+        [
+          43624,
+          43646
+        ],
+        [
+          42850,
+          43624
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          826,
+          856
+        ],
+        [
+          856,
+          890
+        ],
+        [
+          890,
+          900
+        ],
+        [
+          900,
+          1018
+        ],
+        [
+          1857,
+          1887
+        ],
+        [
+          1887,
+          1913
+        ],
+        [
+          1913,
+          1923
+        ],
+        [
+          1923,
+          2041
+        ],
+        [
+          16761,
+          16791
+        ],
+        [
+          16791,
+          16820
+        ],
+        [
+          16820,
+          16830
+        ],
+        [
+          16830,
+          16948
+        ],
+        [
+          17868,
+          17898
+        ],
+        [
+          17898,
+          17933
+        ],
+        [
+          17933,
+          17943
+        ],
+        [
+          17943,
+          18061
+        ],
+        [
+          18101,
+          18131
+        ],
+        [
+          18131,
+          18168
+        ],
+        [
+          18168,
+          18178
+        ],
+        [
+          18178,
+          18296
+        ],
+        [
+          18336,
+          18366
+        ],
+        [
+          18366,
+          18398
+        ],
+        [
+          18398,
+          18408
+        ],
+        [
+          18408,
+          18526
+        ],
+        [
+          41592,
+          41622
+        ],
+        [
+          41622,
+          41654
+        ],
+        [
+          41654,
+          41664
+        ],
+        [
+          41664,
+          41782
+        ],
+        [
+          42102,
+          42132
+        ],
+        [
+          42132,
+          42168
+        ],
+        [
+          42168,
+          42178
+        ],
+        [
+          42178,
+          42296
+        ],
+        [
+          42336,
+          42366
+        ],
+        [
+          42366,
+          42402
+        ],
+        [
+          42402,
+          42412
+        ],
+        [
+          42412,
+          42530
+        ],
+        [
+          474,
+          602
+        ],
+        [
+          1162,
+          1226
+        ],
+        [
+          8665,
+          11609
+        ],
+        [
+          17362,
+          17546
+        ],
+        [
+          18079,
+          18087
+        ],
+        [
+          18314,
+          18322
+        ],
+        [
+          21694,
+          23102
+        ],
+        [
+          41926,
+          41990
+        ],
+        [
+          42314,
+          42322
+        ],
+        [
+          42674,
+          42738
+        ]
+      ],
+      "requested_ranges": [
+        [
+          43624,
+          43646
+        ],
+        [
+          42850,
+          43624
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          826,
+          856
+        ],
+        [
+          856,
+          890
+        ],
+        [
+          890,
+          900
+        ],
+        [
+          900,
+          1018
+        ],
+        [
+          1857,
+          1887
+        ],
+        [
+          1887,
+          1913
+        ],
+        [
+          1913,
+          1923
+        ],
+        [
+          1923,
+          2041
+        ],
+        [
+          16761,
+          16791
+        ],
+        [
+          16791,
+          16820
+        ],
+        [
+          16820,
+          16830
+        ],
+        [
+          16830,
+          16948
+        ],
+        [
+          17868,
+          17898
+        ],
+        [
+          17898,
+          17933
+        ],
+        [
+          17933,
+          17943
+        ],
+        [
+          17943,
+          18061
+        ],
+        [
+          18101,
+          18131
+        ],
+        [
+          18131,
+          18168
+        ],
+        [
+          18168,
+          18178
+        ],
+        [
+          18178,
+          18296
+        ],
+        [
+          18336,
+          18366
+        ],
+        [
+          18366,
+          18398
+        ],
+        [
+          18398,
+          18408
+        ],
+        [
+          18408,
+          18526
+        ],
+        [
+          41592,
+          41622
+        ],
+        [
+          41622,
+          41654
+        ],
+        [
+          41654,
+          41664
+        ],
+        [
+          41664,
+          41782
+        ],
+        [
+          42102,
+          42132
+        ],
+        [
+          42132,
+          42168
+        ],
+        [
+          42168,
+          42178
+        ],
+        [
+          42178,
+          42296
+        ],
+        [
+          42336,
+          42366
+        ],
+        [
+          42366,
+          42402
+        ],
+        [
+          42402,
+          42412
+        ],
+        [
+          42412,
+          42530
+        ],
+        [
+          474,
+          602
+        ],
+        [
+          1162,
+          1226
+        ],
+        [
+          8665,
+          11609
+        ],
+        [
+          17362,
+          17546
+        ],
+        [
+          18079,
+          18087
+        ],
+        [
+          18314,
+          18322
+        ],
+        [
+          21694,
+          23102
+        ],
+        [
+          41926,
+          41990
+        ],
+        [
+          42314,
+          42322
+        ],
+        [
+          42674,
+          42738
+        ]
+      ],
+      "seek_calls": 52,
+      "whole_match_loaded": false
+    },
+    "license_status": "synthetic_test_fixture_only",
+    "match_fingerprint_sha256": "5c6a49cd654c8a1b0ad75974c3bad4ad0834315f66b77af4ac15e784997b0842",
+    "observation_encoding_is_physical_truth": false,
+    "official_checksum_verified": false,
+    "pitch_status": "provider_documented",
+    "provider": "idsse",
+    "raw_sha256": [
+      [
+        "sample_idsse_cond_home.synthetic",
+        "86b4d2aa2c9e26a7147a061a668f002108a14537a7eadd7f162e75cd30c7ee19"
+      ],
+      [
+        "sample_idsse_cond_away.synthetic",
+        "635ad0f299604cefef13e25e5980776f23b41ae7045e231c73fe2c9d10361feb"
+      ],
+      [
+        "sample_idsse_cond_events.synthetic",
+        "4481d3a31ad6f8b294a6d5b07e5cba9a72ff668b680043fea1ae735a8c68e39b"
+      ]
+    ],
+    "read_backend": "bounded_zip_stored_npy_slice",
+    "source_kind": "synthetic_fixture",
+    "storage_io_stats": {
+      "archive_size_bytes": 43646,
+      "crc_verified": false,
+      "header_bytes_read": 1280,
+      "index_bytes_read": 9435,
+      "metadata_bytes_read": 1421,
+      "os_mapped_ranges": [],
+      "os_paging_note": "Logical byte counts track exact user-space seek/read requests issued by TrackedArchiveReader (separated into index, ZIP metadata, NPY header, and row payload bytes). OS kernel page cache, disk read-ahead, filesystem metadata, and mmap page-fault granularity (e.g., 4 KiB pages / 64 KiB Windows allocation granularity) are outside user-space logical byte accounting.",
+      "read_calls": 52,
+      "read_ranges": [
+        [
+          43624,
+          43646
+        ],
+        [
+          42850,
+          43624
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          826,
+          856
+        ],
+        [
+          856,
+          890
+        ],
+        [
+          890,
+          900
+        ],
+        [
+          900,
+          1018
+        ],
+        [
+          1857,
+          1887
+        ],
+        [
+          1887,
+          1913
+        ],
+        [
+          1913,
+          1923
+        ],
+        [
+          1923,
+          2041
+        ],
+        [
+          16761,
+          16791
+        ],
+        [
+          16791,
+          16820
+        ],
+        [
+          16820,
+          16830
+        ],
+        [
+          16830,
+          16948
+        ],
+        [
+          17868,
+          17898
+        ],
+        [
+          17898,
+          17933
+        ],
+        [
+          17933,
+          17943
+        ],
+        [
+          17943,
+          18061
+        ],
+        [
+          18101,
+          18131
+        ],
+        [
+          18131,
+          18168
+        ],
+        [
+          18168,
+          18178
+        ],
+        [
+          18178,
+          18296
+        ],
+        [
+          18336,
+          18366
+        ],
+        [
+          18366,
+          18398
+        ],
+        [
+          18398,
+          18408
+        ],
+        [
+          18408,
+          18526
+        ],
+        [
+          41592,
+          41622
+        ],
+        [
+          41622,
+          41654
+        ],
+        [
+          41654,
+          41664
+        ],
+        [
+          41664,
+          41782
+        ],
+        [
+          42102,
+          42132
+        ],
+        [
+          42132,
+          42168
+        ],
+        [
+          42168,
+          42178
+        ],
+        [
+          42178,
+          42296
+        ],
+        [
+          42336,
+          42366
+        ],
+        [
+          42366,
+          42402
+        ],
+        [
+          42402,
+          42412
+        ],
+        [
+          42412,
+          42530
+        ],
+        [
+          474,
+          602
+        ],
+        [
+          1162,
+          1226
+        ],
+        [
+          8665,
+          11609
+        ],
+        [
+          17362,
+          17546
+        ],
+        [
+          18079,
+          18087
+        ],
+        [
+          18314,
+          18322
+        ],
+        [
+          21694,
+          23102
+        ],
+        [
+          41926,
+          41990
+        ],
+        [
+          42314,
+          42322
+        ],
+        [
+          42674,
+          42738
+        ]
+      ],
+      "requested_ranges": [
+        [
+          43624,
+          43646
+        ],
+        [
+          42850,
+          43624
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          186
+        ],
+        [
+          826,
+          856
+        ],
+        [
+          856,
+          890
+        ],
+        [
+          890,
+          900
+        ],
+        [
+          900,
+          1018
+        ],
+        [
+          1857,
+          1887
+        ],
+        [
+          1887,
+          1913
+        ],
+        [
+          1913,
+          1923
+        ],
+        [
+          1923,
+          2041
+        ],
+        [
+          16761,
+          16791
+        ],
+        [
+          16791,
+          16820
+        ],
+        [
+          16820,
+          16830
+        ],
+        [
+          16830,
+          16948
+        ],
+        [
+          17868,
+          17898
+        ],
+        [
+          17898,
+          17933
+        ],
+        [
+          17933,
+          17943
+        ],
+        [
+          17943,
+          18061
+        ],
+        [
+          18101,
+          18131
+        ],
+        [
+          18131,
+          18168
+        ],
+        [
+          18168,
+          18178
+        ],
+        [
+          18178,
+          18296
+        ],
+        [
+          18336,
+          18366
+        ],
+        [
+          18366,
+          18398
+        ],
+        [
+          18398,
+          18408
+        ],
+        [
+          18408,
+          18526
+        ],
+        [
+          41592,
+          41622
+        ],
+        [
+          41622,
+          41654
+        ],
+        [
+          41654,
+          41664
+        ],
+        [
+          41664,
+          41782
+        ],
+        [
+          42102,
+          42132
+        ],
+        [
+          42132,
+          42168
+        ],
+        [
+          42168,
+          42178
+        ],
+        [
+          42178,
+          42296
+        ],
+        [
+          42336,
+          42366
+        ],
+        [
+          42366,
+          42402
+        ],
+        [
+          42402,
+          42412
+        ],
+        [
+          42412,
+          42530
+        ],
+        [
+          474,
+          602
+        ],
+        [
+          1162,
+          1226
+        ],
+        [
+          8665,
+          11609
+        ],
+        [
+          17362,
+          17546
+        ],
+        [
+          18079,
+          18087
+        ],
+        [
+          18314,
+          18322
+        ],
+        [
+          21694,
+          23102
+        ],
+        [
+          41926,
+          41990
+        ],
+        [
+          42314,
+          42322
+        ],
+        [
+          42674,
+          42738
+        ]
+      ],
+      "row_bytes_read": 4880,
+      "seek_calls": 52,
+      "total_logical_bytes_read": 17016,
+      "whole_archive_hashed": false
+    }
+  }
+}

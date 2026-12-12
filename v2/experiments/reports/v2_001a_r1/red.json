@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "v2/tests/test_r1.py",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=v2/experiments/reports/v2_001a_r1/red_tmp"
+  ],
+  "exit_code": 1,
+  "runtime_s": 2.3094553999835625,
+  "stdout": "FF                                                                       [100%]\n================================== FAILURES ===================================\n_________________________ test_nan_cannot_pass_oracle _________________________\n\ntmp_path = WindowsPath('C:/Users/arpit/Desktop/fcie/v2/experiments/reports/v2_001a_r1/red_tmp/test_nan_cannot_pass_oracle0')\n\n    def test_nan_cannot_pass_oracle(tmp_path):\n        m = load_match(fixture(tmp_path))\n        a = m.xy.copy(); a[0, 0] = np.nan\n>       assert parity(stub(m, xy=a), tmp_path)[2]\nE       assert []\n\nv2\\tests\\test_r1.py:18: AssertionError\n_____________________ test_wrong_event_index_cannot_pass ______________________\n\ntmp_path = WindowsPath('C:/Users/arpit/Desktop/fcie/v2/experiments/reports/v2_001a_r1/red_tmp/test_wrong_event_index_cannot_0')\n\n    def test_wrong_event_index_cannot_pass(tmp_path):\n        m = load_match(fixture(tmp_path))\n        bad = replace(m.events[0], start=replace(m.events[0].start, index=3))\n>       assert event_parity(stub(m, events=(bad,)), tmp_path)['failures']\nE       assert []\n\nv2\\tests\\test_r1.py:24: AssertionError\n=========================== short test summary info ===========================\nFAILED v2/tests/test_r1.py::test_nan_cannot_pass_oracle - assert []\nFAILED v2/tests/test_r1.py::test_wrong_event_index_cannot_pass - assert []\n2 failed in 0.64s\n",
+  "stderr": ""
+}

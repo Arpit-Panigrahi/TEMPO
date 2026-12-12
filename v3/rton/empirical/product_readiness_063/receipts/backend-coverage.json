@@ -1,0 +1,15 @@
+{
+  "pytest_exit": 0,
+  "modules": {
+    "v3/rton/empirical/product_readiness_063/workstation.py": {
+      "covered": 63,
+      "executable": 66,
+      "percent": 95.45,
+      "uncovered_lines": [
+        31,
+        65,
+        72
+      ]
+    }
+  }
+}

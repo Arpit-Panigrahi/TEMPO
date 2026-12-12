@@ -1,0 +1,19 @@
+{
+  "source": "proposal_051.py",
+  "exit": 0,
+  "covered": 122,
+  "executable": 132,
+  "percent": 92.42424242424242,
+  "uncovered": [
+    22,
+    26,
+    32,
+    33,
+    34,
+    44,
+    49,
+    75,
+    100,
+    125
+  ]
+}

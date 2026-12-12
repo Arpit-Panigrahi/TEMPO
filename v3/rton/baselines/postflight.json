@@ -1,0 +1,13 @@
+{
+  "head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "oracle": {
+    "fixtures.py": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+    "geometry.py": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+    "integration_spec.py": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+    "rational.py": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+    "reference.py": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+    "test_oracle.py": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a"
+  },
+  "oracle_unchanged": true,
+  "global_preservation_claim": false
+}

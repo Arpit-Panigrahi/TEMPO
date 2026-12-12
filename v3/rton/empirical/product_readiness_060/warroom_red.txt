@@ -1,0 +1,394 @@
+TAP version 13
+# Subtest: latest episode wins across out-of-order success and error
+not ok 1 - latest episode wins across out-of-order success and error
+  ---
+  duration_ms: 5.1429
+  type: 'test'
+  location: 'C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\product_readiness_060\\warroom_regression.cjs:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'episode-a'
+    - 'episode-b'
+               ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'episode-b'
+  actual: 'episode-a'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\warroom_regression.cjs:101:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: switching episodes cancels the older scenario without persisting or redirecting
+not ok 2 - switching episodes cancels the older scenario without persisting or redirecting
+  ---
+  duration_ms: 2.6347
+  type: 'test'
+  location: 'C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\product_readiness_060\\warroom_regression.cjs:109:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   attacking_team: 'Away',
+    +   away_coords: [
+    +     [
+    +       [
+    +         81,
+    +         30
+    +       ]
+    +     ]
+    +   ],
+    +   away_jerseys: [
+    +     '8'
+    +   ],
+    +   backline_indices: [
+    +     0
+    +   ],
+    +   ball_coords: [
+    +     [
+    +       86,
+    +       25
+    +     ]
+    +   ],
+    +   cf_def_coords: [
+    +     [
+    +       [
+    +         88,
+    +         30
+    +       ]
+    +     ]
+    +   ],
+    +   cf_dossier: {
+    +     executive_summary: 'Synthetic fixture.'
+    +   },
+    +   defending_team: 'Home',
+    +   domino_frame_idx: 0,
+    +   episode_id: 'episode-a',
+    +   fps: 30,
+    +   home_coords: [
+    +     [
+    +       [
+    +         86,
+    +         30
+    +       ]
+    +     ]
+    +   ],
+    +   home_jerseys: [
+    +     '4'
+    +   ],
+    +   home_player_ids: [
+    +     'synthetic:home:4'
+    +   ],
+    +   match_id: 'synthetic',
+    +   meta: {
+    +     label: 'episode-a'
+    +   },
+    +   period: 1,
+    +   shot_zone_ppcf_actual: 0.7,
+    +   shot_zone_ppcf_cf: 0.5,
+    +   source_frame_ids: [
+    +     100,
+    +     101
+    +   ],
+    +   total_frames: 281
+    + }
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    episode_id: 'episode-a'
+    match_id: 'synthetic'
+    period: 1
+    total_frames: 281
+    fps: 30
+    attacking_team: 'Away'
+    defending_team: 'Home'
+    source_frame_ids:
+      0: 100
+      1: 101
+    home_player_ids:
+      0: 'synthetic:home:4'
+    home_jerseys:
+      0: '4'
+    away_jerseys:
+      0: '8'
+    home_coords:
+      0:
+        0:
+          0: 86
+          1: 30
+    away_coords:
+      0:
+        0:
+          0: 81
+          1: 30
+    cf_def_coords:
+      0:
+        0:
+          0: 88
+          1: 30
+    ball_coords:
+      0:
+        0: 86
+        1: 25
+    backline_indices:
+      0: 0
+    domino_frame_idx: 0
+    shot_zone_ppcf_actual: 0.7
+    shot_zone_ppcf_cf: 0.5
+    meta:
+      label: 'episode-a'
+    cf_dossier:
+      executive_summary: 'Synthetic fixture.'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\warroom_regression.cjs:116:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: canonical horizon, signed delta, reachability and scenario label survive handoff
+not ok 3 - canonical horizon, signed delta, reachability and scenario label survive handoff
+  ---
+  duration_ms: 2.0558
+  type: 'test'
+  location: 'C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\product_readiness_060\\warroom_regression.cjs:130:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    281 !== 75
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 75
+  actual: 281
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\warroom_regression.cjs:136:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: late rejection leaves a useful error and keeps actions disabled until a new episode loads
+not ok 4 - late rejection leaves a useful error and keeps actions disabled until a new episode loads
+  ---
+  duration_ms: 4.1174
+  type: 'test'
+  location: 'C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\product_readiness_060\\warroom_regression.cjs:153:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   attacking_team: 'Away',
+    +   away_coords: [
+    +     [
+    +       [
+    +         81,
+    +         30
+    +       ]
+    +     ]
+    +   ],
+    +   away_jerseys: [
+    +     '8'
+    +   ],
+    +   backline_indices: [
+    +     0
+    +   ],
+    +   ball_coords: [
+    +     [
+    +       86,
+    +       25
+    +     ]
+    +   ],
+    +   cf_def_coords: [
+    +     [
+    +       [
+    +         88,
+    +         30
+    +       ]
+    +     ]
+    +   ],
+    +   cf_dossier: {
+    +     executive_summary: 'Synthetic fixture.'
+    +   },
+    +   defending_team: 'Home',
+    +   domino_frame_idx: 0,
+    +   episode_id: 'episode-a',
+    +   fps: 30,
+    +   home_coords: [
+    +     [
+    +       [
+    +         86,
+    +         30
+    +       ]
+    +     ]
+    +   ],
+    +   home_jerseys: [
+    +     '4'
+    +   ],
+    +   home_player_ids: [
+    +     'synthetic:home:4'
+    +   ],
+    +   match_id: 'synthetic',
+    +   meta: {
+    +     label: 'episode-a'
+    +   },
+    +   period: 1,
+    +   shot_zone_ppcf_actual: 0.7,
+    +   shot_zone_ppcf_cf: 0.5,
+    +   source_frame_ids: [
+    +     100,
+    +     101
+    +   ],
+    +   total_frames: 281
+    + }
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    episode_id: 'episode-a'
+    match_id: 'synthetic'
+    period: 1
+    total_frames: 281
+    fps: 30
+    attacking_team: 'Away'
+    defending_team: 'Home'
+    source_frame_ids:
+      0: 100
+      1: 101
+    home_player_ids:
+      0: 'synthetic:home:4'
+    home_jerseys:
+      0: '4'
+    away_jerseys:
+      0: '8'
+    home_coords:
+      0:
+        0:
+          0: 86
+          1: 30
+    away_coords:
+      0:
+        0:
+          0: 81
+          1: 30
+    cf_def_coords:
+      0:
+        0:
+          0: 88
+          1: 30
+    ball_coords:
+      0:
+        0: 86
+        1: 25
+    backline_indices:
+      0: 0
+    domino_frame_idx: 0
+    shot_zone_ppcf_actual: 0.7
+    shot_zone_ppcf_cf: 0.5
+    meta:
+      label: 'episode-a'
+    cf_dossier:
+      executive_summary: 'Synthetic fixture.'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\warroom_regression.cjs:159:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: empty catalog disables unavailable controls and announces the empty state
+not ok 5 - empty catalog disables unavailable controls and announces the empty state
+  ---
+  duration_ms: 0.8791
+  type: 'test'
+  location: 'C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\product_readiness_060\\warroom_regression.cjs:169:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\warroom_regression.cjs:174:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scenario client preserves frame callers and bounds a seconds selection to the real episode
+not ok 6 - scenario client preserves frame callers and bounds a seconds selection to the real episode
+  ---
+  duration_ms: 0.4693
+  type: 'test'
+  location: 'C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\product_readiness_060\\warroom_regression.cjs:180:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    281 !== 15
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 15
+  actual: 281
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\warroom_regression.cjs:186:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: scenario descriptions preserve the distinction between observed, illustration and simulation
+not ok 7 - scenario descriptions preserve the distinction between observed, illustration and simulation
+  ---
+  duration_ms: 0.3765
+  type: 'test'
+  location: 'C:\\Users\\arpit\\Desktop\\fcie\\v3\\rton\\empirical\\product_readiness_060\\warroom_regression.cjs:194:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /^Physics-Constrained Simulation/. Input:
+    
+    'Fixed-Context Illustrative (Physically Unconstrained) · Shot-Zone ΔPPCF Unavailable · Danger Δ Unavailable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Fixed-Context Illustrative (Physically Unconstrained) · Shot-Zone ΔPPCF Unavailable · Danger Δ Unavailable'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\arpit\Desktop\fcie\v3\rton\empirical\product_readiness_060\warroom_regression.cjs:198:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.0174

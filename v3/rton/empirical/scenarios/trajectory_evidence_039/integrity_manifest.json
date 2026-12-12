@@ -1,0 +1,26 @@
+{
+  "dependency_post_sha256": {
+    "v3/rton/baselines/production_adapter.py": "8e04f1e165769eb8c655addcd24c7ba991ed9dff1fb3174ad89cd7c11e48f6a3",
+    "v3/rton/empirical/acceptance/validators.py": "d8be8c096931e87cca92050e688721ad9bf847360df90a7b2685c2c665d6da98",
+    "v3/rton/empirical/eligibility/example_prefix_handoff.json": "566ddf3f1082553d68acc741837fdc31b8236ee9c6a5c06c5c5cccd46b3443e1",
+    "v3/rton/empirical/eligibility/ledger.py": "c52e6486f7c830bd5f157f10455890a0dd288357c0862b916ba8bc042e7244c2",
+    "v3/rton/empirical/eligibility/rationals.py": "737ab98a016967c079b4c9349e24f62c3e8088329eb845e37ccafaa0720dd37c",
+    "v3/rton/empirical/eligibility/schemas.py": "6d455d2c62d5cdf537d11291a211c595ff181cd1ddeaf53ff90d9e14eb8cb74f",
+    "v3/rton/empirical/scenarios/DELIVERY_R08_PARTIAL.md": "3e43fe20e8c38c76402915aa39d8d88a147fbc24f5d5c6904ddb90df4383ed6d",
+    "v3/rton/empirical/scenarios/generator.py": "1f66c9ae05b24bf516ae8ff25e3abc9cd9e236f201a7476854be4482ccaa98ef",
+    "v3/rton/empirical/scenarios/test_generator.py": "5fb6c61868eadd3e054442dd08b928b79a3a459bc6d525ed95d641bd08cf050a",
+    "v3/rton/integration/certified_v1_1.py": "1c510622787e0ef0b46933013052f4d082e3fd2d1054e8d8c0592036feb238ea",
+    "v3/rton/kinematics/quality.py": "707aff44dc007266902417bfc786a521430a99b6ae6066891e2483acfccb0dbf",
+    "v3/rton/physics/certified_v1_1.py": "e9399126cf4f1f21db2d43ef234f66c9f3248c5e4c1c6829f20c8b2491d0cc46",
+    "v3/rton/quality_gate/adapter.py": "a602f1f9c710dafdf8f725c2d7fc75dbc1ea94e831a1d6c1cd2547d9a1c0a47c"
+  },
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "owned_deliverable_sha256": {
+    "v3/rton/empirical/scenarios/DELIVERY_TRAJECTORIES_039.md": "a725dfa7a6b2dd542ace8f85cdc683cf024d2f0a2c3c30e26c4ead8472a50cc6",
+    "v3/rton/empirical/scenarios/test_trajectories_039.py": "974000b4b2329c7c5c91275efd30403579b87d8873aa789e4fcc3a8c341f7feb",
+    "v3/rton/empirical/scenarios/trajectories_039.py": "733b8c7a89ab2e79976bc9d6d60803113ed9f47d00d1c4065187f8cb198a8038",
+    "v3/rton/empirical/scenarios/trajectory_evidence_039/pytest_exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "v3/rton/empirical/scenarios/trajectory_evidence_039/pytest_output.txt": "bb4b724964a35d0c1e0b8b9654f1e6bc060724d913fcfae92248d71b084fe46d",
+    "v3/rton/empirical/scenarios/trajectory_evidence_039/sample_world_bundle.json": "5bca255db706cf2c3bbe46118db2eede91a2d3c6e805b66db1038c16df2b5dcc"
+  }
+}

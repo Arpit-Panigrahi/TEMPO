@@ -1,0 +1,331 @@
+{
+  "experiment_id": "V2_002G_001",
+  "ticket": "V2-002G",
+  "claim_status": "exploratory",
+  "output_class": "DESCRIPTIVE / ASSUMPTION_CONDITIONAL",
+  "model_version": "v2-002g.baselines.1",
+  "prerequisites": [
+    "V2_002A_001",
+    "V2_002F_001"
+  ],
+  "recorded_at_utc": "2026-12-03T05:53:10.038683+00:00",
+  "git_head": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "git_dirty": true,
+  "blueprint_sha256": "9e8af02165c87de8859792a3ab5ab3a4bc251faab1f0a20eb36fd932580800c0",
+  "sampling_version": "v2-002a.sampling.1",
+  "label_schema_version": "v2-002a.annotation.1",
+  "label_status": "UNLABELLED",
+  "dataset_manifest": {
+    "metrica_home_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+      "size_bytes": 32782961,
+      "sha256": "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364"
+    },
+    "metrica_away_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+      "size_bytes": 32782073,
+      "sha256": "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618"
+    },
+    "metrica_events_csv": {
+      "path": "data/metrica/Sample_Game_1_RawEventsData.csv",
+      "size_bytes": 139446,
+      "sha256": "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05"
+    },
+    "idsse_matchinfo_xml": {
+      "path": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 11930,
+      "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9"
+    },
+    "idsse_events_xml": {
+      "path": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 776578,
+      "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00"
+    },
+    "idsse_positions_xml": {
+      "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 418524833,
+      "sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49"
+    }
+  },
+  "source_code_sha256": {
+    "v2/api/__init__.py": "4b779dbfa9195425b37e78072adebf23958dc0a3392fc214e7773c4ab96fffeb",
+    "v2/api/__main__.py": "1d4b9c1fd4367fbaa9b1902d0e8940d8170e3a02fc0f1baec0e7facc52421ea4",
+    "v2/api/app.py": "b4b1e6d53d515fd7535800c12aa554ec21191cef5b229344606f2f32fabe4b81",
+    "v2/contracts/events.py": "94f488f224de27bd2a6c34ab2679a1d442c8ab7f2e4f836ab5706344d38b52f8",
+    "v2/contracts/features.py": "2917408b2fd2717b3963b9134d2300f6b40adf7c9fd07f0b736ee3362ef1cfa9",
+    "v2/contracts/invariants.py": "a9abf95f69dfaa2bbfce52a6c4084c0aeb2f59f99ff792f81736e4b89f83ecae",
+    "v2/contracts/labels.py": "e01e440e64490d11e8698d4b4d3689836217e4402425dd3be6b48c0a8aeded57",
+    "v2/contracts/tracking.py": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4",
+    "v2/data/catalog.py": "a340bc4923e7766504d1c5565b0eeef9a70a58329c3423046b70c0c6dad067b4",
+    "v2/data/idsse_oracle.py": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612",
+    "v2/data/integrity.py": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "v2/data/providers/idsse.py": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "v2/data/providers/metrica.py": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3",
+    "v2/data/raw_oracle.py": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "v2/data/validate.py": "63a8ff02e2df44ded05eac892f7227b33ed3bb5cd90834322d222a0be5c7c843",
+    "v2/features/arrival.py": "2dd79a454fb3fe03f1e92c957ec0ac0541066eec8df047b145850741522d39b3",
+    "v2/features/geometry.py": "b9101a9c0a93e300927148bb41efbe4858f2d4f2b38c999871eb9768966e6754",
+    "v2/features/kinematics.py": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "v2/features/passing.py": "f8c569ec4b62a46ca488963fc999c6ba5442b39ee165dc3e92dfffd1b54fea84",
+    "v2/features/reachability.py": "757c2879a876362983ac31aeb79af7d7292a08b35078d71c86c46850aea325a6",
+    "v2/features/relations.py": "e27dd91d874ad1c58257e3258f20ed1e2b75b67bfc87abaccba11fe71853ec75",
+    "v2/features/structure.py": "e7a47a03b25b2f885bc0cb1790124db3e289c2ed006e08373eead62b9c6a7c7a",
+    "v2/features/temporal.py": "b23a8c7304e1d180ba3aac19c0f102dec97d2e1744dcf55d6ab19056a33f9f48",
+    "v2/research/annotation.py": "19182cabe238af2d3faaf4f3a2b3a2069880116636e278620d8a2e89e94ea6fd",
+    "v2/research/evaluation.py": "86dbbb6e54d2a894a2dcbe6f620b9079eb845b129009e69feb9e474403c177c7",
+    "v2/research/experiments.py": "886f304a5bb06bd5bfee06c6bb4e59c48f9da7cb4bd794c98a7f58f8092becdf",
+    "v2/research/forecasting_baselines.py": "9d73846124ddfa238488a035c63b96f23224948879c46955d5293a3ccfb7ae0c",
+    "v2/research/precursor_baselines.py": "9d6cab0119fe49dfe4e6aac785b93b5b5451aa3c33a677f3aef07e81f9fd0f4f",
+    "v2/research/sampling.py": "1c91c794ec36fc1dc3d4e43f65080599198e58eae78b569557ba8dc2d0171e30",
+    "v2/tests/test_api_v2.py": "3232fb186ebcf9db930a23fe3014ab4f435b21ebc07b938b47aa270f6607277e",
+    "v2/tests/test_idsse.py": "8a228feafff08d40dee0fc41c8f5a02a5215f99eaefda0cf59971f0cad0c3233",
+    "v2/tests/test_metrica.py": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "v2/tests/test_r1.py": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e",
+    "v2/tests/test_research_002a.py": "f1af35469677bdc19c945480d2e82147f64fa49ca11c9b4490ef1435eb8bdbf1",
+    "v2/tests/test_research_002b.py": "61c90f27e401bbcb493c1b81e7f795cb96e9b6d026f4795ffd1fe9f7f8f59233",
+    "v2/tests/test_research_002c.py": "59e44f316a2740ded75b0fa43fba15379304c711c8620643d94cb6f0c19ba1cb",
+    "v2/tests/test_research_002d.py": "191338c0d65bd1c5decd59fe3082aa99875e66c51592bde2ad5e51fb2b0fbdf5",
+    "v2/tests/test_research_002e.py": "613a2b36b26f1d49b55fe5f07277ab05a7a0026039280c9d104706ad533e00d4",
+    "v2/tests/test_research_002f.py": "b033cd72c4a335c2d43b0f314fde4805e50f44d573c3396f06ed17956c6641be",
+    "v2/tests/test_research_002g.py": "442bbd21b36fe92cf163bf788a7cfedeba9184121909708dd5bfa1790b12d46c",
+    "v2/tests/test_research_002h.py": "2246690c4f77b3d77dcce63cc003ee7e3e95d4c04b3fab5489fd74104bfdb739",
+    "v2/tests/test_web_v2.py": "1cd54c6b1183ba939d426cdaa378a97bc8ee3ca0a6b675d3552cd7522a14bb21"
+  },
+  "config_path": "v2/experiments/reports/v2_002g/run_config.json",
+  "summary_path": "v2/experiments/reports/v2_002g/summary_002g.json",
+  "per_match_outputs": {
+    "metrica_game_1": {
+      "runtime_s": 0.033,
+      "exposure_denominators": {
+        "nominal_anchors_total": 1161,
+        "tracking_eligible_total": 617,
+        "tactical_candidate_anchors_active_or_unknown": 617,
+        "excluded_inactive_ball_anchors": 0,
+        "excluded_quality_anchors": 544
+      },
+      "eligible_minutes_in_tactical_view": 51.4167,
+      "retrospective_budget_per_team": 17,
+      "causal_online_alert_counts": {
+        "B0": 123,
+        "B1_hull_pos_expansion_m2": 20,
+        "B2_nn_max_pos_change_m": 4,
+        "B3_opp_arrival_adv_pos_change_s": 250
+      },
+      "evaluation_gate": {
+        "evaluation_version": "v2-002g.evaluation.1",
+        "status": "EVALUATION_BLOCKED_NO_LABELS",
+        "reason": "zero_adjudicated_human_labels_present",
+        "window_ranking_ap": null,
+        "event_level_matching": null,
+        "false_alerts_per_eligible90": null,
+        "match_level_uncertainty_status": "BLOCKED_INSUFFICIENT_MATCHES"
+      },
+      "score_distributions_by_team": {
+        "home": {
+          "candidate_count": 617,
+          "b0_random": {
+            "count": 617,
+            "median": 0.4855,
+            "q25": 0.2472,
+            "q75": 0.7483,
+            "iqr": 0.5011,
+            "min": 0.0036,
+            "max": 0.9987
+          },
+          "b1_hull_pos_expansion_m2": {
+            "count": 617,
+            "median": 0.0,
+            "q25": 0.0,
+            "q75": 44.8349,
+            "iqr": 44.8349,
+            "min": 0.0,
+            "max": 272.1049
+          },
+          "b2_nn_max_pos_change_m": {
+            "count": 617,
+            "median": 0.0577,
+            "q25": 0.0,
+            "q75": 1.0014,
+            "iqr": 1.0014,
+            "min": 0.0,
+            "max": 5.7855
+          },
+          "b3_opp_arrival_adv_pos_change_s": {
+            "count": 617,
+            "median": 0.0088,
+            "q25": 0.0,
+            "q75": 0.3163,
+            "iqr": 0.3163,
+            "min": 0.0,
+            "max": 1.4108
+          }
+        },
+        "away": {
+          "candidate_count": 617,
+          "b0_random": {
+            "count": 617,
+            "median": 0.5248,
+            "q25": 0.2422,
+            "q75": 0.7403,
+            "iqr": 0.4981,
+            "min": 0.0007,
+            "max": 0.9994
+          },
+          "b1_hull_pos_expansion_m2": {
+            "count": 617,
+            "median": 0.1899,
+            "q25": 0.0,
+            "q75": 35.7303,
+            "iqr": 35.7303,
+            "min": 0.0,
+            "max": 241.5075
+          },
+          "b2_nn_max_pos_change_m": {
+            "count": 617,
+            "median": 0.0893,
+            "q25": 0.0,
+            "q75": 0.8753,
+            "iqr": 0.8753,
+            "min": 0.0,
+            "max": 5.2732
+          },
+          "b3_opp_arrival_adv_pos_change_s": {
+            "count": 617,
+            "median": 0.0,
+            "q25": 0.0,
+            "q75": 0.2294,
+            "iqr": 0.2294,
+            "min": 0.0,
+            "max": 1.2271
+          }
+        }
+      },
+      "artifacts": {
+        "baseline_candidates_jsonl": "v2/experiments/reports/v2_002g/metrica_baseline_candidates.jsonl"
+      }
+    },
+    "DFL-MAT-J03WMX": {
+      "runtime_s": 0.143,
+      "exposure_denominators": {
+        "nominal_anchors_total": 1169,
+        "tracking_eligible_total": 1167,
+        "tactical_candidate_anchors_active_or_unknown": 690,
+        "excluded_inactive_ball_anchors": 477,
+        "excluded_quality_anchors": 2
+      },
+      "eligible_minutes_in_tactical_view": 57.5,
+      "retrospective_budget_per_team": 19,
+      "causal_online_alert_counts": {
+        "B0": 131,
+        "B1_hull_pos_expansion_m2": 17,
+        "B2_nn_max_pos_change_m": 1,
+        "B3_opp_arrival_adv_pos_change_s": 302
+      },
+      "evaluation_gate": {
+        "evaluation_version": "v2-002g.evaluation.1",
+        "status": "EVALUATION_BLOCKED_NO_LABELS",
+        "reason": "zero_adjudicated_human_labels_present",
+        "window_ranking_ap": null,
+        "event_level_matching": null,
+        "false_alerts_per_eligible90": null,
+        "match_level_uncertainty_status": "BLOCKED_INSUFFICIENT_MATCHES"
+      },
+      "score_distributions_by_team": {
+        "home": {
+          "candidate_count": 690,
+          "b0_random": {
+            "count": 690,
+            "median": 0.5127,
+            "q25": 0.2532,
+            "q75": 0.7431,
+            "iqr": 0.4899,
+            "min": 0.0017,
+            "max": 0.9998
+          },
+          "b1_hull_pos_expansion_m2": {
+            "count": 690,
+            "median": 3.3899,
+            "q25": 0.0,
+            "q75": 42.537,
+            "iqr": 42.537,
+            "min": 0.0,
+            "max": 272.9599
+          },
+          "b2_nn_max_pos_change_m": {
+            "count": 690,
+            "median": 0.0523,
+            "q25": 0.0,
+            "q75": 0.6987,
+            "iqr": 0.6987,
+            "min": 0.0,
+            "max": 5.2159
+          },
+          "b3_opp_arrival_adv_pos_change_s": {
+            "count": 690,
+            "median": 0.0,
+            "q25": 0.0,
+            "q75": 0.2399,
+            "iqr": 0.2399,
+            "min": 0.0,
+            "max": 1.3964
+          }
+        },
+        "away": {
+          "candidate_count": 690,
+          "b0_random": {
+            "count": 690,
+            "median": 0.5202,
+            "q25": 0.2826,
+            "q75": 0.7688,
+            "iqr": 0.4863,
+            "min": 0.0009,
+            "max": 0.9989
+          },
+          "b1_hull_pos_expansion_m2": {
+            "count": 690,
+            "median": 2.8641,
+            "q25": 0.0,
+            "q75": 50.2401,
+            "iqr": 50.2401,
+            "min": 0.0,
+            "max": 227.0283
+          },
+          "b2_nn_max_pos_change_m": {
+            "count": 690,
+            "median": 0.0767,
+            "q25": 0.0,
+            "q75": 0.8293,
+            "iqr": 0.8293,
+            "min": 0.0,
+            "max": 3.203
+          },
+          "b3_opp_arrival_adv_pos_change_s": {
+            "count": 690,
+            "median": 0.0467,
+            "q25": 0.0,
+            "q75": 0.3485,
+            "iqr": 0.3485,
+            "min": 0.0,
+            "max": 1.6403
+          }
+        }
+      },
+      "artifacts": {
+        "baseline_candidates_jsonl": "v2/experiments/reports/v2_002g/idsse_baseline_candidates.jsonl"
+      }
+    }
+  },
+  "runtime": {
+    "total_pipeline_002dh_s": 322.627,
+    "peak_memory_bytes": 555110400
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.0",
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "EVALUATION_BLOCKED_NO_LABELS: 0 independent blinded human annotations available; AP/F1/lead-lag blocked.",
+    "5s 002A stride insufficient for sub-second onset detection; B2 remains named NN spacing proxy; no defended team inferred."
+  ]
+}

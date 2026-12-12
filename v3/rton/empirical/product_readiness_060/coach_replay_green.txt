@@ -1,0 +1,82 @@
+TEMPO_COACH_COVERAGE_SOURCE=v3/rton/empirical/product_readiness_060/.coach_inline_coverage.temporary.js
+node --test --experimental-test-coverage --test-coverage-include=v3/rton/empirical/product_readiness_060/.coach_inline_coverage.temporary.js --test-coverage-include=app/static/replay_adapter.js v3/rton/empirical/product_readiness_060/coach_replay_regression.cjs
+TAP version 13
+# Subtest: Coach keeps the newest episode and scenario after out-of-order loads
+ok 1 - Coach keeps the newest episode and scenario after out-of-order loads
+  ---
+  duration_ms: 7.0808
+  type: 'test'
+  ...
+# Subtest: Coach disables questions while loading and discards stale query failures
+ok 2 - Coach disables questions while loading and discards stale query failures
+  ---
+  duration_ms: 2.6009
+  type: 'test'
+  ...
+# Subtest: Coach keeps its current failure visible and retries the selected context
+ok 3 - Coach keeps its current failure visible and retries the selected context
+  ---
+  duration_ms: 5.2355
+  type: 'test'
+  ...
+# Subtest: Coach marks an unavailable scenario and keeps the valid episode queryable
+ok 4 - Coach marks an unavailable scenario and keeps the valid episode queryable
+  ---
+  duration_ms: 1.7861
+  type: 'test'
+  ...
+# Subtest: Replay announces its empty catalog and keeps unavailable transport disabled
+ok 5 - Replay announces its empty catalog and keeps unavailable transport disabled
+  ---
+  duration_ms: 2.2254
+  type: 'test'
+  ...
+# Subtest: Replay recovers from catalog and episode failures and restores transport
+ok 6 - Replay recovers from catalog and episode failures and restores transport
+  ---
+  duration_ms: 2.8309
+  type: 'test'
+  ...
+# Subtest: Replay hides a partially rendered episode, surfaces the error and allows retry
+ok 7 - Replay hides a partially rendered episode, surfaces the error and allows retry
+  ---
+  duration_ms: 1.717
+  type: 'test'
+  ...
+# Subtest: Replay renderer rejects a deferred drawing failure and clears progress
+ok 8 - Replay renderer rejects a deferred drawing failure and clears progress
+  ---
+  duration_ms: 43.3544
+  type: 'test'
+  ...
+# Subtest: Replay shortcut handlers step both ways and leave focused controls to the browser
+ok 9 - Replay shortcut handlers step both ways and leave focused controls to the browser
+  ---
+  duration_ms: 1.6788
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152.5876
+# start of coverage report
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+# file                                    | line % | branch % | funcs % | uncovered lines
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+# app                                     |        |          |         | 
+#  static                                 |        |          |         | 
+#   replay_adapter.js                     |  98.48 |    78.43 |   90.91 | 47-48
+# v3                                      |        |          |         | 
+#  rton                                   |        |          |         | 
+#   empirical                             |        |          |         | 
+#    product_readiness_060                |        |          |         | 
+#     .coach_inline_coverage.temporary.js |  88.92 |    66.32 |   66.67 | 40-41 152-153 220-221 252-257 279-294 316 319-322 338-340 354-355 362-365
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+# all files                               |  91.39 |    70.55 |   78.26 | 
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report

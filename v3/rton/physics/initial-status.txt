@@ -1,0 +1,103 @@
+ M DESIGN.md
+ M FRONTEND_REPORT.md
+ M PRODUCT.md
+ M README.md
+ M TEMPO_COMPLETE_STATE_AND_ROADMAP.md
+ M app/server.py
+ M app/static/404.html
+ M app/static/admin.html
+ M app/static/analytics.html
+ M app/static/coach.html
+ M app/static/index.html
+ M app/static/landing.html
+ M app/static/matches.html
+ M app/static/studio.css
+ M app/static/studio.js
+ M app/static/warroom.html
+ M pyproject.toml
+ M requirements.txt
+ M run_studio.py
+ M scripts/analyze_real_goal.py
+ M src/tempo/analytics/pitch_control.py
+ M src/tempo/causal/scm_domino.py
+ M src/tempo/causal/tactical_llm.py
+ M src/tempo/data/episode_catalog.py
+ M src/tempo/data/metrica_io.py
+ M src/tempo/geometry/pitch.py
+ M src/tempo/security/audit.py
+ M src/tempo/security/auth.py
+ M tests/test_metrica_pipeline.py
+ M tests/test_security_audit.py
+?? .agents/
+?? .impeccable/
+?? AGENTS.md
+?? "ChatGPT Image Sep 6, 2026, 01_15_22 PM.png"
+?? DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml
+?? DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml
+?? DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml
+?? "TEMPO V2 Research Blueprint and Product Specification.pdf"
+?? app/static/Episode07Pitch.tsx
+?? app/static/data/
+?? app/static/matches.js
+?? app/static/previews/
+?? app/static/replay.html
+?? app/static/replay_adapter.js
+?? app/static/scenario_client.js
+?? app/static/structure.html
+?? app/static/tempo_core.css
+?? app/static/tempo_pitch_replay.js
+?? app/static/tempo_ui.js
+?? app/static/vendor/
+?? app/static/workstation.css
+?? data/idsse/
+?? docs/AUTONOMOUS_PHASE_LEDGER.md
+?? docs/DOMINO_PROSPECTIVE_CONTRACT.md
+?? docs/ENGINEERING_STATUS.md
+?? docs/FRONTEND_ACCEPTANCE.md
+?? docs/FRONTEND_INDUSTRIAL_AUDIT.md
+?? docs/MULTI_AGENT_SIM_CONTRACT.md
+?? docs/PHYSICS_SIMULATION_CONTRACT.md
+?? docs/PITCH_REPLAY_ACCEPTANCE.md
+?? docs/PREDICTIVE_EVAL_CONTRACT.md
+?? docs/RESEARCH_GAP_AND_METHODS.md
+?? docs/SCENARIO_API_CONTRACT.md
+?? docs/SPATIAL_ENGINE_CONTRACT.md
+?? docs/TACTICAL_STATE_CONTRACT.md
+?? docs/WORKSTATION_ACCEPTANCE.md
+?? docs/WORLD_STATE_CONTRACT.md
+?? docs/audit_screenshots/
+?? docs/v2/
+?? references/
+?? scratch/
+?? src/tempo/analytics/spatial_primitives.py
+?? src/tempo/analytics/spatial_service.py
+?? src/tempo/causal/domino_eval.py
+?? src/tempo/causal/prospective_domino.py
+?? src/tempo/causal/scenario_service.py
+?? src/tempo/data/kinematics.py
+?? src/tempo/data/metrica_adapter.py
+?? src/tempo/data/world_state.py
+?? src/tempo/eval/
+?? src/tempo/sim/
+?? src/tempo/tactical/
+?? tailwind-input.css
+?? tailwind.config.js
+?? tests/conftest.py
+?? tests/synthetic_fixture.py
+?? tests/test_frontend_industrial.py
+?? tests/test_multi_agent_sim.py
+?? tests/test_physics_sim.py
+?? tests/test_pitch_replay.py
+?? tests/test_predictive_eval.py
+?? tests/test_prospective_domino.py
+?? tests/test_research_benchmarks.py
+?? tests/test_scenario_api.py
+?? tests/test_scm_and_catalog.py
+?? tests/test_skillcorner_replay.py
+?? tests/test_spatial_engine.py
+?? tests/test_tactical_graph.py
+?? tests/test_tactical_state.py
+?? tests/test_workstation_integration.py
+?? tests/test_world_state.py
+?? v2/
+?? v3/

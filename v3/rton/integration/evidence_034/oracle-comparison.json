@@ -1,0 +1,411 @@
+{
+  "primitives": {
+    "passed": 15,
+    "cases": [
+      {
+        "case": "flight.c1_1_6",
+        "status": "INVALID"
+      },
+      {
+        "case": "flight.c2_65_48",
+        "status": "INVALID"
+      },
+      {
+        "case": "flight.tangent_blocked",
+        "status": "INVALID"
+      },
+      {
+        "case": "flight.endpoint_end_blocked",
+        "status": "INVALID"
+      },
+      {
+        "case": "flight.endpoint_start_blocked",
+        "status": "INVALID"
+      },
+      {
+        "case": "flight.zero_rel_vel_blocked",
+        "status": "INVALID"
+      },
+      {
+        "case": "flight.zero_rel_vel_clear",
+        "status": "VALID"
+      },
+      {
+        "case": "flight.near_boundary_clear",
+        "status": "VALID"
+      },
+      {
+        "case": "flight.near_boundary_speed_exact",
+        "status": "VALID"
+      },
+      {
+        "case": "flight.near_boundary_speed_over",
+        "status": "INVALID"
+      },
+      {
+        "case": "control.zero_duration_blocked",
+        "status": "INVALID"
+      },
+      {
+        "case": "control.zero_duration_clear",
+        "status": "VALID"
+      },
+      {
+        "case": "control.held_ball_drifts",
+        "status": "INVALID"
+      },
+      {
+        "case": "flight_rejects_float",
+        "status": "ValueError"
+      },
+      {
+        "case": "control_rejects_float",
+        "status": "ValueError"
+      }
+    ]
+  },
+  "engine": [
+    {
+      "index": 0,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 1,
+      "actual": "VALID",
+      "expected": "VALID",
+      "match": true
+    },
+    {
+      "index": 2,
+      "actual": "VALID",
+      "expected": "VALID",
+      "match": true
+    },
+    {
+      "index": 3,
+      "actual": "VALID",
+      "expected": "VALID",
+      "match": true
+    },
+    {
+      "index": 4,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 5,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 6,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 7,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 8,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 9,
+      "actual": "VALID",
+      "expected": "VALID",
+      "match": true
+    },
+    {
+      "index": 10,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 11,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 12,
+      "actual": "VALID",
+      "expected": "VALID",
+      "match": true
+    },
+    {
+      "index": 13,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "match": true
+    },
+    {
+      "index": 14,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 15,
+      "actual": "VALID",
+      "expected": "VALID",
+      "match": true
+    },
+    {
+      "index": 16,
+      "actual": "VALID",
+      "expected": "VALID",
+      "match": true
+    },
+    {
+      "index": 17,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "match": true
+    },
+    {
+      "index": 18,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "match": true
+    },
+    {
+      "index": 19,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "match": true
+    },
+    {
+      "index": 20,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "match": true
+    },
+    {
+      "index": 21,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "match": true
+    },
+    {
+      "index": 22,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "match": true
+    },
+    {
+      "index": 23,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "match": true
+    },
+    {
+      "index": 24,
+      "actual": {
+        "exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "match": true
+    },
+    {
+      "index": 25,
+      "actual": {
+        "exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "match": true
+    },
+    {
+      "index": 26,
+      "actual": {
+        "exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "match": true
+    },
+    {
+      "index": 27,
+      "actual": {
+        "exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "match": true
+    },
+    {
+      "index": 28,
+      "actual": {
+        "exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "match": true
+    },
+    {
+      "index": 29,
+      "actual": "INVALID",
+      "expected": {
+        "exception": "ValueError"
+      },
+      "match": false
+    },
+    {
+      "index": 30,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 31,
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    {
+      "index": 32,
+      "actual": {
+        "p_latent_incompat": [
+          "INVALID",
+          "INVALID"
+        ]
+      },
+      "expected": {
+        "p_latent_incompat": [
+          "INVALID",
+          "INVALID"
+        ]
+      },
+      "match": true
+    },
+    {
+      "index": 33,
+      "actual": {
+        "plan_north": [
+          "VALID",
+          "INVALID"
+        ],
+        "plan_south": [
+          "VALID",
+          "INVALID"
+        ]
+      },
+      "expected": {
+        "plan_north": [
+          "VALID",
+          "INVALID"
+        ],
+        "plan_south": [
+          "VALID",
+          "INVALID"
+        ]
+      },
+      "match": true
+    },
+    {
+      "index": 34,
+      "actual": {
+        "dup_p1": [
+          "VALID",
+          "VALID"
+        ],
+        "dup_p2_timing": [
+          "VALID",
+          "VALID"
+        ],
+        "dup_p3_receiver": [
+          "VALID",
+          "VALID"
+        ]
+      },
+      "expected": {
+        "dup_p1": [
+          "VALID",
+          "VALID"
+        ],
+        "dup_p2_timing": [
+          "VALID",
+          "VALID"
+        ],
+        "dup_p3_receiver": [
+          "VALID",
+          "VALID"
+        ]
+      },
+      "match": true
+    },
+    {
+      "index": 35,
+      "actual": {
+        "dup_p1": [
+          "VALID",
+          "VALID"
+        ],
+        "dup_p2_timing": [
+          "VALID",
+          "UNKNOWN"
+        ],
+        "dup_p3_receiver": [
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "expected": {
+        "dup_p1": [
+          "VALID",
+          "VALID"
+        ],
+        "dup_p2_timing": [
+          "VALID",
+          "UNKNOWN"
+        ],
+        "dup_p3_receiver": [
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "match": true
+    },
+    {
+      "index": 36,
+      "actual": {
+        "p10": [
+          "VALID",
+          "INVALID"
+        ],
+        "p30": [
+          "UNKNOWN",
+          "INVALID"
+        ]
+      },
+      "expected": {
+        "p10": [
+          "VALID",
+          "INVALID"
+        ],
+        "p30": [
+          "UNKNOWN",
+          "INVALID"
+        ]
+      },
+      "match": true
+    }
+  ]
+}

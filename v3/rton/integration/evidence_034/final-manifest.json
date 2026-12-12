@@ -1,0 +1,427 @@
+[
+  {
+    "path": "v3\\rton\\physics\\certified_v1_1.py",
+    "pre": null,
+    "post": "e9399126cf4f1f21db2d43ef234f66c9f3248c5e4c1c6829f20c8b2491d0cc46"
+  },
+  {
+    "path": "v3\\rton\\physics\\DELIVERY.md",
+    "pre": "814e549cbd01f2344cf8f528f61ff51e91bb77f03f45f7ae676351e3174fe8f7",
+    "post": "814e549cbd01f2344cf8f528f61ff51e91bb77f03f45f7ae676351e3174fe8f7"
+  },
+  {
+    "path": "v3\\rton\\physics\\exact_v1_1.py",
+    "pre": null,
+    "post": "38cda5cc40b9312cb18de1866a44f1738338a24b2fed607b5ae8063d034d8edc"
+  },
+  {
+    "path": "v3\\rton\\physics\\initial-head.txt",
+    "pre": "8f10b8613edb8b2d8357c8204862765a01fe3fb36ac6a7585176cfb8cce7e1dc",
+    "post": "8f10b8613edb8b2d8357c8204862765a01fe3fb36ac6a7585176cfb8cce7e1dc"
+  },
+  {
+    "path": "v3\\rton\\physics\\initial-status.txt",
+    "pre": "bc1ee71df7bdaad49c61351ec278feceaa10a2132112db774aa30ed2e7536064",
+    "post": "bc1ee71df7bdaad49c61351ec278feceaa10a2132112db774aa30ed2e7536064"
+  },
+  {
+    "path": "v3\\rton\\physics\\primitives.py",
+    "pre": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715",
+    "post": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715"
+  },
+  {
+    "path": "v3\\rton\\physics\\pytest.ini",
+    "pre": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93",
+    "post": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93"
+  },
+  {
+    "path": "v3\\rton\\physics\\SHA256.txt",
+    "pre": "4b6a232481a24e5246a8fb29e79fcb04005a997dd6d176de5a85969a0a16fc05",
+    "post": "4b6a232481a24e5246a8fb29e79fcb04005a997dd6d176de5a85969a0a16fc05"
+  },
+  {
+    "path": "v3\\rton\\physics\\test-output.txt",
+    "pre": "11c3de4978caac34378a9fa3dddbdf782ffde3a943a5661321196e0cb502a5ff",
+    "post": "11c3de4978caac34378a9fa3dddbdf782ffde3a943a5661321196e0cb502a5ff"
+  },
+  {
+    "path": "v3\\rton\\physics\\test_primitives.py",
+    "pre": "e0c2350592ce74b8852b43933d4fedd85b7b80eb30dbb83784b0a852296a1c39",
+    "post": "e0c2350592ce74b8852b43933d4fedd85b7b80eb30dbb83784b0a852296a1c39"
+  },
+  {
+    "path": "v3\\rton\\engine\\contract_v1_1.py",
+    "pre": "da0b6087e1a6ecf2ee7cad118e0cbf474b82df284a54bf52a60096e32786d104",
+    "post": "d8e6bf89639d09f43c2ac1fb4aa35289597a42be1a5ea13a58a28ec8b0e1fdec"
+  },
+  {
+    "path": "v3\\rton\\engine\\DELIVERY.md",
+    "pre": "7e3694e913cd0e38eb4dd6dd93fcef6178f44a24753a6922d174b1590cd95d1d",
+    "post": "7e3694e913cd0e38eb4dd6dd93fcef6178f44a24753a6922d174b1590cd95d1d"
+  },
+  {
+    "path": "v3\\rton\\engine\\green-final.txt",
+    "pre": "d4ec2a25ee2aa57b5225f23182011a40d5429bfc505582364ffdefe64fcae523",
+    "post": "d4ec2a25ee2aa57b5225f23182011a40d5429bfc505582364ffdefe64fcae523"
+  },
+  {
+    "path": "v3\\rton\\engine\\green.txt",
+    "pre": "111702354dbd121d7d0191c360fb12c72b42b0a82e2ad9fc174b666ee36f2bcb",
+    "post": "111702354dbd121d7d0191c360fb12c72b42b0a82e2ad9fc174b666ee36f2bcb"
+  },
+  {
+    "path": "v3\\rton\\engine\\initial-head.txt",
+    "pre": "ab2011b1d940760050803faa7e4c5fd3e1c5a40d20e58b4f1de640dfde78aaa8",
+    "post": "ab2011b1d940760050803faa7e4c5fd3e1c5a40d20e58b4f1de640dfde78aaa8"
+  },
+  {
+    "path": "v3\\rton\\engine\\initial-status.txt",
+    "pre": "3a7d72f624c846062c8cac532cfe3eee8c0ac0b0c5c8561c941727b04f03b7cb",
+    "post": "3a7d72f624c846062c8cac532cfe3eee8c0ac0b0c5c8561c941727b04f03b7cb"
+  },
+  {
+    "path": "v3\\rton\\engine\\network_v1_1.py",
+    "pre": "a2fd418d93a974c2d1f7576d5c013ccdaa703bbf59610d7d6b4bfcd6361d1e53",
+    "post": "21b3f2a327f98acd742d9bbf2ef357879bdf1d2e870646de055f8fc810664b90"
+  },
+  {
+    "path": "v3\\rton\\engine\\red.txt",
+    "pre": "34c0460370fc317233b0349ee7b2438b9be627236c1b90f9bd037c2f258f7d58",
+    "post": "34c0460370fc317233b0349ee7b2438b9be627236c1b90f9bd037c2f258f7d58"
+  },
+  {
+    "path": "v3\\rton\\engine\\sequence.py",
+    "pre": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852",
+    "post": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852"
+  },
+  {
+    "path": "v3\\rton\\engine\\SHA256.txt",
+    "pre": "cfd700694bff6c9efc1650c8f35afa0ec147e3f5f9080aaf4997506f86651edb",
+    "post": "cfd700694bff6c9efc1650c8f35afa0ec147e3f5f9080aaf4997506f86651edb"
+  },
+  {
+    "path": "v3\\rton\\engine\\test_sequence.py",
+    "pre": "609b33c45706289aefb374201c995f16f1cb419a02495d6f252d19086d4e6e70",
+    "post": "609b33c45706289aefb374201c995f16f1cb419a02495d6f252d19086d4e6e70"
+  },
+  {
+    "path": "v3\\rton\\integration\\baseline-tests-exit.txt",
+    "pre": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "post": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "v3\\rton\\integration\\baseline-tests.txt",
+    "pre": "7c13c67dc548b3c28bff4f68cc77119e3364cb97a93a9e516e58902c1c7b6acc",
+    "post": "7c13c67dc548b3c28bff4f68cc77119e3364cb97a93a9e516e58902c1c7b6acc"
+  },
+  {
+    "path": "v3\\rton\\integration\\certified_v1_1.py",
+    "pre": "d51e5d23107f25a2703f2e2d0a5ebe41c945975c33c1f077bf6773b3cd0d83d9",
+    "post": "1c510622787e0ef0b46933013052f4d082e3fd2d1054e8d8c0592036feb238ea"
+  },
+  {
+    "path": "v3\\rton\\integration\\DELIVERY-R05.md",
+    "pre": "3ada9992bf96d83d3d992ebbf5a4b24eb7d2ffced5901f77ab00b86d777ccb64",
+    "post": "3ada9992bf96d83d3d992ebbf5a4b24eb7d2ffced5901f77ab00b86d777ccb64"
+  },
+  {
+    "path": "v3\\rton\\integration\\DELIVERY-R1.md",
+    "pre": "1e115207894d6aa2fb053cd2f8a78a2f4f79e2c1177663d7daf2e634c70be875",
+    "post": "1e115207894d6aa2fb053cd2f8a78a2f4f79e2c1177663d7daf2e634c70be875"
+  },
+  {
+    "path": "v3\\rton\\integration\\DELIVERY_034.md",
+    "pre": null,
+    "post": "92c8c54ff43ddea7fb9e046c21bd36b075632bedf004646bc11ba7e444ab2ed6"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\compare.exit",
+    "pre": null,
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\compare.py",
+    "pre": null,
+    "post": "0f85911a7279af15f020bdbc7fa531341ecd0a66c1a0c5c32c98975f982ebf48"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\compare.txt",
+    "pre": null,
+    "post": "5308b5040bafa7a0a45c56f8d06a520d9031139d2530b0a7e31923ffd499c341"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\final.exit",
+    "pre": null,
+    "post": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\final.txt",
+    "pre": null,
+    "post": "e3f90e3bf1a4ad94981c17a67d1e7523481b987d825cb8e77f40bb6228b91d96"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\final2.exit",
+    "pre": null,
+    "post": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\final2.txt",
+    "pre": null,
+    "post": "88bd90e735877fab2f368c76f6778fd43153fdc72f49c00a736cf664e1573a14"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\green.exit",
+    "pre": null,
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\green.txt",
+    "pre": null,
+    "post": "03c3cb2a4f7bef50a1745a2fc93dc5b7a286a3787ce9c5af5557552dfdbe79f8"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\oracle-comparison.json",
+    "pre": null,
+    "post": "410865fc4c896d344f641d40c9f05e37299b9e24dc7bb6f0148f5b80ca5f6b2c"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\post-manifest.json",
+    "pre": null,
+    "post": "de0e64cef57921d438c522d39d81f44dcd5c91d5b7e6093b2f2a785496b8131c"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\pre.json",
+    "pre": null,
+    "post": "614fb5e0d7b60f61f12f114ecea5807431b6bedc50d67309b89b21d4c0c08e80"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\primitives.json",
+    "pre": null,
+    "post": "c939d498a3dd2318b93f4a2e92fdafcd1bd4d235d8b131febf73b9c1f1db1e62"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\raw-cli.exit",
+    "pre": null,
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\raw-cli.txt",
+    "pre": null,
+    "post": "ac2a5a14346bbb52486c44434d4031baee985972b85c9a9530b1bbfb5deb1cca"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\red.exit",
+    "pre": null,
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\red.txt",
+    "pre": null,
+    "post": "9e15bde223f18725410c5f6c6fccafdce58ea51fa18049b2b80659ba24b98aec"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\red2.exit",
+    "pre": null,
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\red2.txt",
+    "pre": null,
+    "post": "9f1e2d740ff25bd6c6281be5ec131505044106db3402519da2b044db73b93ff8"
+  },
+  {
+    "path": "v3\\rton\\integration\\evidence_034\\status.txt",
+    "pre": null,
+    "post": "3a7d72f624c846062c8cac532cfe3eee8c0ac0b0c5c8561c941727b04f03b7cb"
+  },
+  {
+    "path": "v3\\rton\\integration\\preservation-R05.json",
+    "pre": "f84eb16414878382243f77cdfcad155da0f9fb22abea31d6d9168022a4aad7b3",
+    "post": "f84eb16414878382243f77cdfcad155da0f9fb22abea31d6d9168022a4aad7b3"
+  },
+  {
+    "path": "v3\\rton\\integration\\primitive-comparison.json",
+    "pre": "c939d498a3dd2318b93f4a2e92fdafcd1bd4d235d8b131febf73b9c1f1db1e62",
+    "post": "c939d498a3dd2318b93f4a2e92fdafcd1bd4d235d8b131febf73b9c1f1db1e62"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\comparison-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\comparison-log.txt",
+    "pre": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa",
+    "post": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\comparison.json",
+    "pre": "4effad0c0e57f148eed2b25738928fa759d51dbeb5c2a43eeac550065d26a99a",
+    "post": "4effad0c0e57f148eed2b25738928fa759d51dbeb5c2a43eeac550065d26a99a"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\coverage-availability.txt",
+    "pre": "4a6326c6ede0a4f09963ee7ecd5ec5e3f28a5e61c92ed9812533b816cf565e38",
+    "post": "4a6326c6ede0a4f09963ee7ecd5ec5e3f28a5e61c92ed9812533b816cf565e38"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-comparison-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-comparison-log.txt",
+    "pre": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa",
+    "post": "790b7d548e04a4420b49a8ad809fbf91938224ac9172ce49bd56a7bed74451fa"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-raw-cli-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-raw-cli.txt",
+    "pre": "5a95494882b1abdb5db9cff85505c9119ced1b74fbbf8cc47bc4c98df91340c6",
+    "post": "5a95494882b1abdb5db9cff85505c9119ced1b74fbbf8cc47bc4c98df91340c6"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-tests-exit.txt",
+    "pre": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "post": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\final-tests.txt",
+    "pre": "14a79eb2a58ccfa5a32ba386a08c32721a1f4ebb2d717a1f04598316964e2089",
+    "post": "14a79eb2a58ccfa5a32ba386a08c32721a1f4ebb2d717a1f04598316964e2089"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\green-exit.txt",
+    "pre": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "post": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\green.txt",
+    "pre": "d227bcb31e237425f7c5c379506463e69a80aa42d4f6826990c17de7940d098d",
+    "post": "d227bcb31e237425f7c5c379506463e69a80aa42d4f6826990c17de7940d098d"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\green2-exit.txt",
+    "pre": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "post": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\green2.txt",
+    "pre": "c1a50d4dcdf1bf59c5ea4bb5f3b29998e8f93151238bcc5acdeb40382a34ca79",
+    "post": "c1a50d4dcdf1bf59c5ea4bb5f3b29998e8f93151238bcc5acdeb40382a34ca79"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\post-manifest.json",
+    "pre": "ce556148e305141c09e230786caeec51ea39df107e399178a294d9702e6546c1",
+    "post": "ce556148e305141c09e230786caeec51ea39df107e399178a294d9702e6546c1"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\pre.json",
+    "pre": "424dc590c34aaad8591df92e9be08008ed1c8ff66a358b676f5f4d1850e82950",
+    "post": "424dc590c34aaad8591df92e9be08008ed1c8ff66a358b676f5f4d1850e82950"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\raw-cli-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\raw-cli.txt",
+    "pre": "38ade8d1bd1e83b03b39a3dd7efd737790e9f2a139f3b854c754cedf57344c78",
+    "post": "38ade8d1bd1e83b03b39a3dd7efd737790e9f2a139f3b854c754cedf57344c78"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red-exit.txt",
+    "pre": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+    "post": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red.txt",
+    "pre": "f01abc248dca4649dd5432b04dacba7027ee3a84ed1e6eeabad5a958dfcf8d40",
+    "post": "f01abc248dca4649dd5432b04dacba7027ee3a84ed1e6eeabad5a958dfcf8d40"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red2-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red2.txt",
+    "pre": "c7b684eb74e191fc5c0498f5fe64eeb1ec9b5ff55a8b0ba97a55a4ea75a68b18",
+    "post": "c7b684eb74e191fc5c0498f5fe64eeb1ec9b5ff55a8b0ba97a55a4ea75a68b18"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red3-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\r1_evidence\\red3.txt",
+    "pre": "7ce2af291d1fc3d53c794589c8550a47ec989662cd3e87be24966bbe4cd8c30f",
+    "post": "7ce2af291d1fc3d53c794589c8550a47ec989662cd3e87be24966bbe4cd8c30f"
+  },
+  {
+    "path": "v3\\rton\\integration\\raw-cli-exit.txt",
+    "pre": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "post": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "v3\\rton\\integration\\raw-cli.txt",
+    "pre": "8714069dc98c53d88f3fe2d6c4aa922bc96d48c5d3cde4b4b46798140956a322",
+    "post": "8714069dc98c53d88f3fe2d6c4aa922bc96d48c5d3cde4b4b46798140956a322"
+  },
+  {
+    "path": "v3\\rton\\integration\\SHA256-R05.json",
+    "pre": "e282b49d99eac81de0cff6af15743a3903f9d13587b264f006e9ebaec9053400",
+    "post": "e282b49d99eac81de0cff6af15743a3903f9d13587b264f006e9ebaec9053400"
+  },
+  {
+    "path": "v3\\rton\\integration\\test_contract_v1_1.py",
+    "pre": "c45195c7b944b05b9a32c7fef46de16558caddca6d597db2172626e4a038e36e",
+    "post": "c45195c7b944b05b9a32c7fef46de16558caddca6d597db2172626e4a038e36e"
+  },
+  {
+    "path": "v3\\rton\\integration\\test_strict_034.py",
+    "pre": null,
+    "post": "f4730ac58e28233b364a259f406dd2fb7bf316bcac7ddc51f4ded17b2c0bc893"
+  },
+  {
+    "path": "v3\\rton\\integration\\verify_r1.py",
+    "pre": "5d4f4888b9046181ee18ce2bf7c639a635ffd0e2646d75c0930a47a16d60a700",
+    "post": "5d4f4888b9046181ee18ce2bf7c639a635ffd0e2646d75c0930a47a16d60a700"
+  },
+  {
+    "path": "v3\\rton\\oracle\\fixtures.py",
+    "pre": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e",
+    "post": "fb17d61f051abf50d591bf3cbe2f7416bee987b04600955bf765149fbe2d7a5e"
+  },
+  {
+    "path": "v3\\rton\\oracle\\geometry.py",
+    "pre": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6",
+    "post": "cf69dd610c7711945a5f3a5832d86d9e1cf20b499e06e34e4511f9362154a8c6"
+  },
+  {
+    "path": "v3\\rton\\oracle\\integration_spec.py",
+    "pre": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00",
+    "post": "6507e2630af55401723c7692ae787e2ca7dbacaca4974d362bc0066b6b8fed00"
+  },
+  {
+    "path": "v3\\rton\\oracle\\rational.py",
+    "pre": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4",
+    "post": "3c84c19ba0d5666b93ba406a7ac03b9c4967eac5f7d834de14a70102b73a47a4"
+  },
+  {
+    "path": "v3\\rton\\oracle\\reference.py",
+    "pre": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a",
+    "post": "5517bfba4a812340bc7eecd6496657c8924b9ec563f64c9f2c09d1d2fd0e139a"
+  },
+  {
+    "path": "v3\\rton\\oracle\\test_oracle.py",
+    "pre": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a",
+    "post": "18409a3cda46b56c955327a1536606a9f5c4fde8c45ac8c943a2e5b54c01265a"
+  }
+]

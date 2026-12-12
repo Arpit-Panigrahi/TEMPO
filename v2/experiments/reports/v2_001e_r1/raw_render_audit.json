@@ -1,0 +1,1111 @@
+{
+  "browser_version": "Chrome/158.0.8127.37",
+  "raw_independent_parse_s": 56.597,
+  "catalog_load_ms": {
+    "metrica_game_1": 1434.11,
+    "DFL-MAT-J03WMX": 6028.63
+  },
+  "pixel_parity": {
+    "metrica_game_1": [
+      {
+        "period": 1,
+        "source_frame_id": 1,
+        "canonical_index": 0,
+        "flip180": true,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0104,
+        "mean_player_err_px": 0.0027,
+        "worst_player": {
+          "team": "home",
+          "shirt": "11",
+          "raw_m": [
+            0.0861,
+            35.1982
+          ],
+          "exp_px": [
+            768.238,
+            273.121
+          ],
+          "drawn_px": [
+            768.248,
+            273.121
+          ],
+          "err_px": 0.0104
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            47.7456,
+            41.6779
+          ],
+          "exp_px": [
+            441.465,
+            317.549
+          ],
+          "drawn_px": [
+            441.466,
+            317.549
+          ],
+          "err_px": 0.0009
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 101,
+        "canonical_index": 100,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0103,
+        "mean_player_err_px": 0.0026,
+        "worst_player": {
+          "team": "home",
+          "shirt": "11",
+          "raw_m": [
+            0.7434,
+            35.1988
+          ],
+          "exp_px": [
+            54.003,
+            256.687
+          ],
+          "drawn_px": [
+            53.993,
+            256.687
+          ],
+          "err_px": 0.0103
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            50.9628,
+            35.2016
+          ],
+          "exp_px": [
+            398.328,
+            256.668
+          ],
+          "drawn_px": [
+            398.327,
+            256.668
+          ],
+          "err_px": 0.0003
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 617,
+        "canonical_index": 616,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0083,
+        "mean_player_err_px": 0.0022,
+        "worst_player": {
+          "team": "home",
+          "shirt": "11",
+          "raw_m": [
+            10.6187,
+            34.7684
+          ],
+          "exp_px": [
+            121.712,
+            259.638
+          ],
+          "drawn_px": [
+            121.704,
+            259.638
+          ],
+          "err_px": 0.0083
+        },
+        "ball": {
+          "observed": false,
+          "ghost_drawn": false
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 1001,
+        "canonical_index": 1000,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0095,
+        "mean_player_err_px": 0.0042,
+        "worst_player": {
+          "team": "home",
+          "shirt": "11",
+          "raw_m": [
+            4.8877,
+            33.998
+          ],
+          "exp_px": [
+            82.419,
+            264.92
+          ],
+          "drawn_px": [
+            82.409,
+            264.92
+          ],
+          "err_px": 0.0095
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            46.7817,
+            7.8193
+          ],
+          "exp_px": [
+            369.66,
+            444.411
+          ],
+          "drawn_px": [
+            369.659,
+            444.411
+          ],
+          "err_px": 0.0011
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 2289,
+        "canonical_index": 2288,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0104,
+        "mean_player_err_px": 0.0077,
+        "worst_player": {
+          "team": "away",
+          "shirt": "25",
+          "raw_m": [
+            104.5349,
+            35.292
+          ],
+          "exp_px": [
+            765.639,
+            256.048
+          ],
+          "drawn_px": [
+            765.649,
+            256.048
+          ],
+          "err_px": 0.0104
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            96.3123,
+            36.5493
+          ],
+          "exp_px": [
+            709.262,
+            247.427
+          ],
+          "drawn_px": [
+            709.27,
+            247.427
+          ],
+          "err_px": 0.0087
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 48980,
+        "canonical_index": 48979,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0103,
+        "mean_player_err_px": 0.0057,
+        "worst_player": {
+          "team": "away",
+          "shirt": "25",
+          "raw_m": [
+            104.1736,
+            32.927
+          ],
+          "exp_px": [
+            763.162,
+            272.263
+          ],
+          "drawn_px": [
+            763.173,
+            272.263
+          ],
+          "err_px": 0.0103
+        },
+        "ball": {
+          "observed": false,
+          "ghost_drawn": false
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 71268,
+        "canonical_index": 71267,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0072,
+        "mean_player_err_px": 0.001,
+        "worst_player": {
+          "team": "home",
+          "shirt": "11",
+          "raw_m": [
+            16.1227,
+            22.0667
+          ],
+          "exp_px": [
+            159.45,
+            346.726
+          ],
+          "drawn_px": [
+            159.443,
+            346.726
+          ],
+          "err_px": 0.0072
+        },
+        "ball": {
+          "observed": false,
+          "ghost_drawn": false
+        }
+      },
+      {
+        "period": 2,
+        "source_frame_id": 71269,
+        "canonical_index": 71268,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0107,
+        "mean_player_err_px": 0.0031,
+        "worst_player": {
+          "team": "home",
+          "shirt": "11",
+          "raw_m": [
+            106.343,
+            35.834
+          ],
+          "exp_px": [
+            778.036,
+            252.332
+          ],
+          "drawn_px": [
+            778.047,
+            252.332
+          ],
+          "err_px": 0.0107
+        },
+        "ball": {
+          "observed": false,
+          "ghost_drawn": false
+        }
+      },
+      {
+        "period": 2,
+        "source_frame_id": 72135,
+        "canonical_index": 72134,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0097,
+        "mean_player_err_px": 0.0023,
+        "worst_player": {
+          "team": "away",
+          "shirt": "25",
+          "raw_m": [
+            3.5795,
+            35.1934
+          ],
+          "exp_px": [
+            73.448,
+            256.724
+          ],
+          "drawn_px": [
+            73.439,
+            256.724
+          ],
+          "err_px": 0.0097
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            51.8858,
+            34.1863
+          ],
+          "exp_px": [
+            404.656,
+            263.629
+          ],
+          "drawn_px": [
+            404.656,
+            263.629
+          ],
+          "err_px": 0.0001
+        }
+      },
+      {
+        "period": 2,
+        "source_frame_id": 145006,
+        "canonical_index": 145005,
+        "flip180": true,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0085,
+        "mean_player_err_px": 0.0057,
+        "worst_player": {
+          "team": "home",
+          "shirt": "11",
+          "raw_m": [
+            94.9788,
+            37.1579
+          ],
+          "exp_px": [
+            117.616,
+            286.558
+          ],
+          "drawn_px": [
+            117.607,
+            286.558
+          ],
+          "err_px": 0.0085
+        },
+        "ball": {
+          "observed": false,
+          "ghost_drawn": false
+        }
+      }
+    ],
+    "DFL-MAT-J03WMX": [
+      {
+        "period": 1,
+        "source_frame_id": 10000,
+        "canonical_index": 0,
+        "flip180": true,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0094,
+        "mean_player_err_px": 0.0025,
+        "worst_player": {
+          "team": "home",
+          "shirt": "20",
+          "raw_m": [
+            99.87,
+            34.25
+          ],
+          "exp_px": [
+            84.08,
+            266.62
+          ],
+          "drawn_px": [
+            84.07,
+            266.62
+          ],
+          "err_px": 0.0094
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            52.68,
+            33.83
+          ],
+          "exp_px": [
+            407.633,
+            263.741
+          ],
+          "drawn_px": [
+            407.633,
+            263.741
+          ],
+          "err_px": 0.0
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 10061,
+        "canonical_index": 61,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.009,
+        "mean_player_err_px": 0.0029,
+        "worst_player": {
+          "team": "home",
+          "shirt": "20",
+          "raw_m": [
+            97.51,
+            34.57
+          ],
+          "exp_px": [
+            717.474,
+            260.998
+          ],
+          "drawn_px": [
+            717.483,
+            260.998
+          ],
+          "err_px": 0.009
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            58.84,
+            41.78
+          ],
+          "exp_px": [
+            452.337,
+            211.563
+          ],
+          "drawn_px": [
+            452.338,
+            211.563
+          ],
+          "err_px": 0.0013
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 11008,
+        "canonical_index": 1008,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0081,
+        "mean_player_err_px": 0.0029,
+        "worst_player": {
+          "team": "home",
+          "shirt": "20",
+          "raw_m": [
+            92.98,
+            38.12
+          ],
+          "exp_px": [
+            686.414,
+            236.658
+          ],
+          "drawn_px": [
+            686.422,
+            236.658
+          ],
+          "err_px": 0.0081
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            68.3,
+            57.46
+          ],
+          "exp_px": [
+            517.198,
+            104.055
+          ],
+          "drawn_px": [
+            517.201,
+            104.055
+          ],
+          "err_px": 0.0031
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 15000,
+        "canonical_index": 5000,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0096,
+        "mean_player_err_px": 0.0034,
+        "worst_player": {
+          "team": "away",
+          "shirt": "27",
+          "raw_m": [
+            4.36,
+            29.3
+          ],
+          "exp_px": [
+            78.8,
+            297.131
+          ],
+          "drawn_px": [
+            78.791,
+            297.131
+          ],
+          "err_px": 0.0096
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            19.59,
+            1.05
+          ],
+          "exp_px": [
+            183.223,
+            490.825
+          ],
+          "drawn_px": [
+            183.217,
+            490.825
+          ],
+          "err_px": 0.0066
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 30000,
+        "canonical_index": 20000,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0085,
+        "mean_player_err_px": 0.0027,
+        "worst_player": {
+          "team": "away",
+          "shirt": "27",
+          "raw_m": [
+            9.74,
+            37.6
+          ],
+          "exp_px": [
+            115.688,
+            240.223
+          ],
+          "drawn_px": [
+            115.679,
+            240.223
+          ],
+          "err_px": 0.0085
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            56.73,
+            68.4
+          ],
+          "exp_px": [
+            437.87,
+            29.046
+          ],
+          "drawn_px": [
+            437.871,
+            29.046
+          ],
+          "err_px": 0.0008
+        }
+      },
+      {
+        "period": 1,
+        "source_frame_id": 80707,
+        "canonical_index": 70707,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0107,
+        "mean_player_err_px": 0.0023,
+        "worst_player": {
+          "team": "away",
+          "shirt": "27",
+          "raw_m": [
+            -0.98,
+            33.69
+          ],
+          "exp_px": [
+            42.187,
+            267.032
+          ],
+          "drawn_px": [
+            42.176,
+            267.032
+          ],
+          "err_px": 0.0107
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            36.64,
+            67.18
+          ],
+          "exp_px": [
+            300.125,
+            37.411
+          ],
+          "drawn_px": [
+            300.122,
+            37.411
+          ],
+          "err_px": 0.0032
+        }
+      },
+      {
+        "period": 2,
+        "source_frame_id": 100000,
+        "canonical_index": 70708,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0091,
+        "mean_player_err_px": 0.0024,
+        "worst_player": {
+          "team": "away",
+          "shirt": "27",
+          "raw_m": [
+            98.22,
+            33.97
+          ],
+          "exp_px": [
+            722.342,
+            265.112
+          ],
+          "drawn_px": [
+            722.351,
+            265.112
+          ],
+          "err_px": 0.0091
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            52.57,
+            33.54
+          ],
+          "exp_px": [
+            409.347,
+            268.06
+          ],
+          "drawn_px": [
+            409.347,
+            268.06
+          ],
+          "err_px": 0.0
+        }
+      },
+      {
+        "period": 2,
+        "source_frame_id": 100001,
+        "canonical_index": 70709,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0091,
+        "mean_player_err_px": 0.0024,
+        "worst_player": {
+          "team": "away",
+          "shirt": "27",
+          "raw_m": [
+            98.15,
+            33.97
+          ],
+          "exp_px": [
+            721.862,
+            265.112
+          ],
+          "drawn_px": [
+            721.871,
+            265.112
+          ],
+          "err_px": 0.0091
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            51.87,
+            33.5
+          ],
+          "exp_px": [
+            404.548,
+            268.334
+          ],
+          "drawn_px": [
+            404.548,
+            268.334
+          ],
+          "err_px": 0.0001
+        }
+      },
+      {
+        "period": 2,
+        "source_frame_id": 101001,
+        "canonical_index": 71709,
+        "flip180": false,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0092,
+        "mean_player_err_px": 0.0036,
+        "worst_player": {
+          "team": "away",
+          "shirt": "27",
+          "raw_m": [
+            98.64,
+            35.9
+          ],
+          "exp_px": [
+            725.221,
+            251.879
+          ],
+          "drawn_px": [
+            725.231,
+            251.879
+          ],
+          "err_px": 0.0092
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            81.95,
+            59.62
+          ],
+          "exp_px": [
+            610.788,
+            89.245
+          ],
+          "drawn_px": [
+            610.794,
+            89.245
+          ],
+          "err_px": 0.0059
+        }
+      },
+      {
+        "period": 2,
+        "source_frame_id": 175258,
+        "canonical_index": 145966,
+        "flip180": true,
+        "viewport": "1440x900@dpr1",
+        "status": "PASS",
+        "players_checked": 22,
+        "max_player_err_px": 0.0081,
+        "mean_player_err_px": 0.0018,
+        "worst_player": {
+          "team": "home",
+          "shirt": "20",
+          "raw_m": [
+            11.7,
+            35.12
+          ],
+          "exp_px": [
+            688.608,
+            272.585
+          ],
+          "drawn_px": [
+            688.616,
+            272.585
+          ],
+          "err_px": 0.0081
+        },
+        "ball": {
+          "observed": true,
+          "raw_m": [
+            57.45,
+            45.84
+          ],
+          "exp_px": [
+            374.928,
+            346.086
+          ],
+          "drawn_px": [
+            374.927,
+            346.086
+          ],
+          "err_px": 0.001
+        }
+      }
+    ]
+  },
+  "multi_viewport_pixel_parity": [
+    {
+      "viewport": "820x1180@dpr1",
+      "backing_w": 752,
+      "rect_w": 752,
+      "status": "PASS",
+      "players_checked": 22,
+      "max_player_err_px": 0.0,
+      "mean_player_err_px": 0.0,
+      "worst_player": {
+        "team": "away",
+        "shirt": "38",
+        "raw_m": [
+          45.48,
+          51.77
+        ],
+        "exp_px": [
+          331.757,
+          131.507
+        ],
+        "drawn_px": [
+          331.757,
+          131.507
+        ],
+        "err_px": 0.0
+      },
+      "ball": {
+        "observed": true,
+        "raw_m": [
+          68.3,
+          57.46
+        ],
+        "exp_px": [
+          475.577,
+          95.647
+        ],
+        "drawn_px": [
+          475.577,
+          95.647
+        ],
+        "err_px": 0.0
+      }
+    },
+    {
+      "viewport": "640x720@dpr2",
+      "backing_w": 1176,
+      "rect_w": 588,
+      "status": "PASS",
+      "players_checked": 22,
+      "max_player_err_px": 0.0,
+      "mean_player_err_px": 0.0,
+      "worst_player": {
+        "team": "away",
+        "shirt": "38",
+        "raw_m": [
+          45.48,
+          51.77
+        ],
+        "exp_px": [
+          259.387,
+          102.883
+        ],
+        "drawn_px": [
+          259.387,
+          102.883
+        ],
+        "err_px": 0.0
+      },
+      "ball": {
+        "observed": true,
+        "raw_m": [
+          68.3,
+          57.46
+        ],
+        "exp_px": [
+          371.903,
+          74.828
+        ],
+        "drawn_px": [
+          371.903,
+          74.828
+        ],
+        "err_px": 0.0
+      }
+    }
+  ],
+  "negative_crosscheck_self_test": {
+    "caught_shift_5px": "Player ('away', '15') error 4.9995 px > 1.0",
+    "caught_ghost_ball_0_0": "Ghost ball drawn when raw ball missing: {'x': 0.0, 'y': 0.0, 'r': 6.5}"
+  },
+  "raw_event_alignment_checks": {
+    "metrica_game_1": {
+      "resolved": [
+        {
+          "event_id": "row:2",
+          "expected_period": 1,
+          "expected_raw_start_frame": 1,
+          "ui_frame_detail": "1 (canonical #0)"
+        },
+        {
+          "event_id": "row:35",
+          "expected_period": 1,
+          "expected_raw_start_frame": 2289,
+          "ui_frame_detail": "2289 (canonical #2288)"
+        },
+        {
+          "event_id": "row:893",
+          "expected_period": 2,
+          "expected_raw_start_frame": 72135,
+          "ui_frame_detail": "72135 (canonical #72134)"
+        }
+      ],
+      "row_1_unresolved_no_jump": true
+    },
+    "DFL-MAT-J03WMX": {
+      "resolved": [
+        {
+          "event_id": "18226500000007",
+          "expected_period": 1,
+          "expected_raw_frame": 10061,
+          "raw_delta_s": -0.019,
+          "ui_frame_detail": "10061 (canonical #61)"
+        },
+        {
+          "event_id": "18226500000017",
+          "expected_period": 1,
+          "expected_raw_frame": 11008,
+          "raw_delta_s": 0.0,
+          "ui_frame_detail": "11008 (canonical #1008)"
+        },
+        {
+          "event_id": "18226500000878",
+          "expected_period": 2,
+          "expected_raw_frame": 100001,
+          "raw_delta_s": 0.01,
+          "ui_frame_detail": "100001 (canonical #70709)"
+        },
+        {
+          "event_id": "18226500000905",
+          "expected_period": 2,
+          "expected_raw_frame": 101001,
+          "raw_delta_s": 0.0,
+          "ui_frame_detail": "101001 (canonical #71709)"
+        }
+      ],
+      "unresolved_no_jump": [
+        "18226500000006",
+        "18226500000028"
+      ]
+    }
+  },
+  "layout_1280x720_transport": {
+    "innerW": 1280,
+    "innerH": 720,
+    "scrollW": 1265,
+    "allCoreTransportAboveFold": true,
+    "boxes": {
+      "half1Btn": {
+        "top": 74,
+        "bottom": 118,
+        "h": 44
+      },
+      "half2Btn": {
+        "top": 74,
+        "bottom": 118,
+        "h": 44
+      },
+      "pitchCanvas": {
+        "top": 193.8,
+        "bottom": 548.8,
+        "h": 355
+      },
+      "scrubBar": {
+        "top": 573.8,
+        "bottom": 617.8,
+        "h": 44
+      },
+      "prevFrameBtn": {
+        "top": 652,
+        "bottom": 696,
+        "h": 44
+      },
+      "playPauseBtn": {
+        "top": 652,
+        "bottom": 696,
+        "h": 44
+      },
+      "nextFrameBtn": {
+        "top": 652,
+        "bottom": 696,
+        "h": 44
+      },
+      "speedSelect": {
+        "top": 652,
+        "bottom": 696,
+        "h": 44
+      },
+      "flipViewBtn": {
+        "top": 652,
+        "bottom": 696,
+        "h": 44
+      }
+    }
+  },
+  "responsive_and_zoom": [
+    {
+      "mode": "viewport",
+      "label": "1920x1080",
+      "scrollW": 1905,
+      "innerW": 1920,
+      "selectRight": 816.40625,
+      "topbarRight": 1866.5
+    },
+    {
+      "mode": "viewport",
+      "label": "820x1180",
+      "scrollW": 820,
+      "innerW": 820,
+      "selectRight": 581.78125,
+      "topbarRight": 804
+    },
+    {
+      "mode": "viewport",
+      "label": "640x720_dpr2",
+      "scrollW": 640,
+      "innerW": 640,
+      "selectRight": 615,
+      "topbarRight": 628
+    },
+    {
+      "mode": "viewport",
+      "label": "320x720",
+      "scrollW": 320,
+      "innerW": 320,
+      "selectRight": 295,
+      "topbarRight": 308
+    },
+    {
+      "mode": "cdp_page_scale_2x_pinch_only",
+      "visualViewportScale": 2,
+      "visualViewportW": 632.5,
+      "scrollW": 1265,
+      "innerW": 1280
+    }
+  ],
+  "fault_injection_browser": {
+    "init_503_state": {
+      "playDisabled": true,
+      "half1": "false",
+      "caption": "Unavailable",
+      "retryVisible": true
+    },
+    "p2_503_kept_p1": {
+      "half1": "true",
+      "half2": "false",
+      "frameDetail": "1 (canonical #0)",
+      "caption": "First half \u00b7 Paused \u00b7 Source clock: 0.04 s"
+    },
+    "p2_retry_recovered": {
+      "bannerHidden": true,
+      "caption": "Second half \u00b7 Paused \u00b7 Source clock: 2850.76 s"
+    }
+  },
+  "screenshots": [
+    "v2\\experiments\\reports\\v2_001e_r1\\screenshots\\e_r1_1440x900_metrica_missing_ball_616.png",
+    "v2\\experiments\\reports\\v2_001e_r1\\screenshots\\e_r1_1280x720_transport_above_fold.png",
+    "v2\\experiments\\reports\\v2_001e_r1\\screenshots\\e_r1_1920x1080_events_and_snapshot.png",
+    "v2\\experiments\\reports\\v2_001e_r1\\screenshots\\e_r1_820x1180_tablet.png",
+    "v2\\experiments\\reports\\v2_001e_r1\\screenshots\\e_r1_640x720_dpr2.png",
+    "v2\\experiments\\reports\\v2_001e_r1\\screenshots\\e_r1_320x720_narrow.png"
+  ],
+  "main_session_errors": {
+    "console_errors": 0,
+    "runtime_exceptions": 0,
+    "external_requests": 0,
+    "failed_requests": 0
+  }
+}

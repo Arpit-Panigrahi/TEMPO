@@ -1,0 +1,118 @@
+{
+  "D_raw_opens": 0,
+  "basis_sha256": {
+    "data/idsse/LOCAL_PROVENANCE.json": "8ae97b82fe3068820f5d7bd8cbeaa32a4429f900d57d312f1147608936568812",
+    "data/idsse/MANIFEST.json": "753f46d09269319b45b68c339eff5fcea36b31769d9b43794b399dea7243e13d",
+    "docs/v2/V2_001B_R1.md": "e21dbc9f1473df399f0b2cd8e79993c8ede39b0246057286b2b6e7c80c634745",
+    "v2/data/idsse_oracle.py": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612",
+    "v2/data/providers/idsse.py": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "v2/experiments/reports/v2_001b_r1/idsse_full_match.json": "23c9717876fafada467b0b84d09ff38067e176fcea485991388045a9c1158e6f",
+    "v3/rton/empirical/phase2_051/governance/INDEX_ALLOWLIST_051.json": "c5e1555da7c04bee0cec4c7dc703717a595ed4b841bc26dcbc2655bfbbaa5b65",
+    "v3/rton/empirical/phase2_051/governance/PHASE1_CLOSURE_051.json": "c131d6302fcc4f81e6ad6da867974c11f604e32c265bad34fd7021b730c9aca6",
+    "v3/rton/empirical/phase2_052/acceptance/DIAGNOSTIC_INDEX_POLICY_052.json": "9ceab64930e7be0c931e9dad2e9aa572672e41c62629f32fdede4680401b6aed",
+    "v3/rton/empirical/phase2_052/acceptance/Phase2_GATE_052.json": "bdd3f2a42a894043d42a88c099e9d9157879959c07f7d0ca2e1cf901d69f45b3",
+    "v3/rton/empirical/phase2_054/acceptance/Phase2_GATE_054.json": "476457214e45441497238106267f063c23044a8c6434ca430adf74a33d09175b",
+    "v3/rton/empirical/phase2_054/source/DIAGNOSTIC_054.json": "a22a8b6991c4f0d2aba2de53560e02ea7a6ded422e7cc5f646d95ea6fdc064cd",
+    "v3/rton/empirical/phase2_054/source/DIAGNOSTIC_READY_054.json": "daf1cf70395a8287dc3eb0f6ca41a7f06917cbb74da1d0f7319b2b6746136215"
+  },
+  "blocked_paths": [
+    "C:\\Users\\arpit\\Desktop\\fcie\\DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "C:\\Users\\arpit\\Desktop\\fcie\\DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_523ebca75648eeb7916e67b7\\arrays.npz",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_523ebca75648eeb7916e67b7\\meta.json",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_c3b61a161516a95ab0dbd221\\arrays.npz",
+    "C:\\Users\\arpit\\Desktop\\fcie\\v2\\runtime\\cache\\DFL-MAT-J03WMX_c3b61a161516a95ab0dbd221\\meta.json"
+  ],
+  "deny_all_other_payload_paths": true,
+  "diagnostic": {
+    "first_65536_sha256": "1e05e0bbe89a5829baabd63f1a354609741454724a0974b82073ac6805cda822",
+    "latch": "fresh CREATE_NEW under phase2_055/source before open",
+    "max_attempts": 1,
+    "max_input_bytes": 4194304,
+    "max_reads": 1,
+    "max_source_opens": 1,
+    "monotonic_seconds": 30,
+    "partial_sha256": "b54a0089fc7d723745e1831c43e8198414b63bc079bf92c6c690aa30ee777a8a",
+    "retries": 0,
+    "scope": "Sanitized XML schema markers and exact safe bounded printable descriptive Type or local fixture plus digest. No Type vocabulary gate, identifiers or coordinates. Reject DTD, entity declarations and external resolution. Match pre-open path and read-only handle stat, recheck after read.",
+    "win32_job_memory_bytes": 2147483648
+  },
+  "git_head": "0d60361e9eec379898cbb2bb67270901d7c1c41c",
+  "grant": "TEMPO R18/055 owner go twice, scoped diagnostic, independently verified event-free roster, and conditional index",
+  "index": {
+    "combined_index_selection_seconds": 1200,
+    "latch": "fresh CREATE_NEW only after INDEX_APPROVAL_055.json, drawing on one unused 053/054 conditional pass",
+    "max_attempts": 1,
+    "max_input_bytes": 2147483648,
+    "max_source_opens": 1,
+    "monotonic_seconds": 600,
+    "prior_conditional_source_opens": 0,
+    "prior_latches_reset": false,
+    "retries": 0,
+    "status": "WITHHELD",
+    "win32_job_memory_bytes": 2147483648
+  },
+  "match_id": "DFL-MAT-J03WMX",
+  "rights": {
+    "attribution": "Deutsche Fu?ball Liga (DFL) / Sportec Solutions AG",
+    "basis": "Retained published-license records and owner-supplied local provenance",
+    "citation": "Bassek, M., Rein, R., Weber, H., & Memmert, D. (2025). An integrated dataset of spatiotemporal and event data in elite soccer. Scientific Data, 12(1), 195.",
+    "dataset_doi": "10.6084/m9.figshare.28196177",
+    "license": "CC BY 4.0",
+    "paper_doi": "10.1038/s41597-025-04505-y",
+    "publisher_checksum_verified": false,
+    "redistribution_authorized": false
+  },
+  "schema_version": "rton.empirical.early_policy.v055",
+  "source_admission_status": "BLOCKED",
+  "static_metadata_allowlist": [],
+  "static_metadata_candidate": {
+    "historical_local_sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9",
+    "max_input_bytes": 16777216,
+    "monotonic_seconds": 30,
+    "path": "C:\\Users\\arpit\\Desktop\\fcie\\DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    "reason": "Both V2 readers parse the entire document and select known nodes without auditing remaining elements or attributes. Retained provenance proves standalone file identity and roster role but supplies no inventory establishing absence of event or outcome payload or safe isolation from it.",
+    "role": "standalone MatchInformation document used by independent V2 roster and pitch readers",
+    "stat_fields": [
+      "st_dev",
+      "st_ino",
+      "st_size",
+      "st_mtime_ns",
+      "st_ctime_ns"
+    ],
+    "stat_fingerprint": [
+      6351961206402772446,
+      5629499534750486,
+      11930,
+      1796123318986266500,
+      1796123317386074800
+    ],
+    "status": "BLOCKED_EVENT_FREE_GRAMMAR_UNVERIFIED"
+  },
+  "status": "TRACKING_DIAGNOSTIC_ONLY",
+  "tracking_allowlist": [
+    {
+      "file_attributes": 32,
+      "hard_link_count": 1,
+      "path": "C:\\Users\\arpit\\Desktop\\fcie\\DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "prior_local_sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49",
+      "publisher_checksum_verified": false,
+      "relative_path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "role": "standalone_observed_tracking_xml",
+      "stat_fields": [
+        "st_dev",
+        "st_ino",
+        "st_size",
+        "st_mtime_ns",
+        "st_ctime_ns"
+      ],
+      "stat_fingerprint": [
+        6351961206402772446,
+        15762598696224673,
+        418524833,
+        1796124000374902000,
+        1796123331126054000
+      ]
+    }
+  ]
+}

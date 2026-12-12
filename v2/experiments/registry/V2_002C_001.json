@@ -1,0 +1,762 @@
+{
+  "experiment_id": "V2_002C_001",
+  "ticket": "V2-002C",
+  "output_class": "ASSUMPTION_CONDITIONAL",
+  "model_version": "v2-002c.passing.1",
+  "prerequisites": [
+    "V2_002A_001",
+    "V2_002B_001"
+  ],
+  "config_path": "v2/experiments/reports/v2_002c/run_config.json",
+  "summary_path": "v2/experiments/reports/v2_002c/summary_002c.json",
+  "per_match_outputs": {
+    "metrica_game_1": {
+      "match_id": "metrica_game_1",
+      "provider": "metrica",
+      "runtime_s": 6.589,
+      "eligible_002a_anchors_checked": 617,
+      "anchor_status_counts": {
+        "evaluated": 617
+      },
+      "baselines": {
+        "velocity_aware": {
+          "home": {
+            "total_candidate_rows_in_distance_scope_checked": 6787,
+            "valid_candidates": 5369,
+            "unavailable_reasons": {
+              "above_max_pass_distance": 1217,
+              "below_min_pass_distance": 201
+            },
+            "proportion_positive_clearance": 0.576271,
+            "clearance_margin_s": {
+              "count": 5369,
+              "median": 0.1803,
+              "q25": -0.5098,
+              "q75": 0.7811,
+              "iqr": 1.2909,
+              "min": -2.4998,
+              "max": 8.4851
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 5369,
+              "median": 0.4537,
+              "q25": -0.3415,
+              "q75": 1.1573,
+              "iqr": 1.4987,
+              "min": -2.4864,
+              "max": 8.7929
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 5069,
+              "median": 0.8099,
+              "q25": 0.1122,
+              "q75": 1.5168,
+              "iqr": 1.4046,
+              "min": -1.2755,
+              "max": 2.6105
+            },
+            "pass_distance_m": {
+              "count": 5369,
+              "median": 21.2481,
+              "q25": 13.241,
+              "q75": 29.2754,
+              "iqr": 16.0344,
+              "min": 1.0184,
+              "max": 39.9974
+            },
+            "active_ball_only": null
+          },
+          "away": {
+            "total_candidate_rows_in_distance_scope_checked": 6787,
+            "valid_candidates": 5367,
+            "unavailable_reasons": {
+              "below_min_pass_distance": 170,
+              "above_max_pass_distance": 1250
+            },
+            "proportion_positive_clearance": 0.595118,
+            "clearance_margin_s": {
+              "count": 5367,
+              "median": 0.2654,
+              "q25": -0.4863,
+              "q75": 0.9171,
+              "iqr": 1.4034,
+              "min": -2.5051,
+              "max": 8.4302
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 5367,
+              "median": 0.4916,
+              "q25": -0.3095,
+              "q75": 1.2343,
+              "iqr": 1.5438,
+              "min": -2.5051,
+              "max": 10.1862
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 5030,
+              "median": 0.7009,
+              "q25": 0.0678,
+              "q75": 1.4313,
+              "iqr": 1.3635,
+              "min": -1.2497,
+              "max": 2.6133
+            },
+            "pass_distance_m": {
+              "count": 5367,
+              "median": 19.9688,
+              "q25": 12.5042,
+              "q75": 28.5793,
+              "iqr": 16.0751,
+              "min": 1.0092,
+              "max": 39.9925
+            },
+            "active_ball_only": null
+          }
+        },
+        "position_only": {
+          "home": {
+            "total_candidate_rows_in_distance_scope_checked": 6787,
+            "valid_candidates": 5369,
+            "unavailable_reasons": {
+              "above_max_pass_distance": 1217,
+              "below_min_pass_distance": 201
+            },
+            "proportion_positive_clearance": 0.26653,
+            "clearance_margin_s": {
+              "count": 5369,
+              "median": -0.5731,
+              "q25": -1.2577,
+              "q75": 0.0464,
+              "iqr": 1.304,
+              "min": -3.3119,
+              "max": 7.5588
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 5369,
+              "median": -0.3262,
+              "q25": -1.0866,
+              "q75": 0.3715,
+              "iqr": 1.4582,
+              "min": -3.3119,
+              "max": 7.8657
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 5369,
+              "median": 1.7707,
+              "q25": 1.1034,
+              "q75": 2.4396,
+              "iqr": 1.3362,
+              "min": 0.0849,
+              "max": 3.3331
+            },
+            "pass_distance_m": {
+              "count": 5369,
+              "median": 21.2481,
+              "q25": 13.241,
+              "q75": 29.2754,
+              "iqr": 16.0344,
+              "min": 1.0184,
+              "max": 39.9974
+            },
+            "active_ball_only": null
+          },
+          "away": {
+            "total_candidate_rows_in_distance_scope_checked": 6787,
+            "valid_candidates": 5367,
+            "unavailable_reasons": {
+              "below_min_pass_distance": 170,
+              "above_max_pass_distance": 1250
+            },
+            "proportion_positive_clearance": 0.310229,
+            "clearance_margin_s": {
+              "count": 5367,
+              "median": -0.4988,
+              "q25": -1.2248,
+              "q75": 0.1088,
+              "iqr": 1.3336,
+              "min": -3.3146,
+              "max": 3.9927
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 5367,
+              "median": -0.2948,
+              "q25": -1.0769,
+              "q75": 0.4149,
+              "iqr": 1.4917,
+              "min": -3.3146,
+              "max": 5.3585
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 5367,
+              "median": 1.6641,
+              "q25": 1.042,
+              "q75": 2.3816,
+              "iqr": 1.3396,
+              "min": 0.0841,
+              "max": 3.3327
+            },
+            "pass_distance_m": {
+              "count": 5367,
+              "median": 19.9688,
+              "q25": 12.5042,
+              "q75": 28.5793,
+              "iqr": 16.0751,
+              "min": 1.0092,
+              "max": 39.9925
+            },
+            "active_ball_only": null
+          }
+        }
+      },
+      "pilot_parameter_sensitivity": [
+        {
+          "ball_speed_mps": 8.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.342723,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": -0.4523,
+            "q25": -1.6332,
+            "q75": 0.3618,
+            "iqr": 1.995,
+            "min": -3.5106,
+            "max": 3.0171
+          }
+        },
+        {
+          "ball_speed_mps": 8.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.342723,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": -0.4499,
+            "q25": -1.6332,
+            "q75": 0.3618,
+            "iqr": 1.995,
+            "min": -3.5106,
+            "max": 3.0173
+          }
+        },
+        {
+          "ball_speed_mps": 12.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.558685,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": 0.1272,
+            "q25": -0.6037,
+            "q75": 0.7449,
+            "iqr": 1.3486,
+            "min": -1.9562,
+            "max": 3.0897
+          }
+        },
+        {
+          "ball_speed_mps": 12.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.558685,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": 0.1296,
+            "q25": -0.6037,
+            "q75": 0.7449,
+            "iqr": 1.3486,
+            "min": -1.9562,
+            "max": 3.0897
+          }
+        },
+        {
+          "ball_speed_mps": 18.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.741784,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": 0.479,
+            "q25": -0.0021,
+            "q75": 0.8991,
+            "iqr": 0.9011,
+            "min": -0.9863,
+            "max": 3.4551
+          }
+        },
+        {
+          "ball_speed_mps": 18.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 213,
+          "positive_clearance_proportion": 0.746479,
+          "clearance_margin_s": {
+            "count": 213,
+            "median": 0.479,
+            "q25": -0.0006,
+            "q75": 0.8991,
+            "iqr": 0.8997,
+            "min": -0.9863,
+            "max": 3.4551
+          }
+        }
+      ],
+      "artifacts": {
+        "passing_anchors": "v2/experiments/reports/v2_002c/metrica_passing_anchors.jsonl",
+        "passing_candidates": "v2/experiments/reports/v2_002c/metrica_passing_candidates.jsonl",
+        "pilot_example": "v2/experiments/reports/v2_002c/metrica_pilot_example.json"
+      }
+    },
+    "DFL-MAT-J03WMX": {
+      "match_id": "DFL-MAT-J03WMX",
+      "provider": "idsse",
+      "runtime_s": 8.186,
+      "eligible_002a_anchors_checked": 1167,
+      "anchor_status_counts": {
+        "excluded_airborne_ball": 177,
+        "excluded_inactive_ball": 477,
+        "evaluated": 513
+      },
+      "baselines": {
+        "velocity_aware": {
+          "home": {
+            "total_candidate_rows_in_distance_scope_checked": 5643,
+            "valid_candidates": 4513,
+            "unavailable_reasons": {
+              "above_max_pass_distance": 1023,
+              "below_min_pass_distance": 107
+            },
+            "proportion_positive_clearance": 0.555506,
+            "clearance_margin_s": {
+              "count": 4513,
+              "median": 0.1525,
+              "q25": -0.5785,
+              "q75": 0.8093,
+              "iqr": 1.3878,
+              "min": -2.5239,
+              "max": 6.0863
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 4513,
+              "median": 0.3398,
+              "q25": -0.4312,
+              "q75": 1.0971,
+              "iqr": 1.5283,
+              "min": -2.5215,
+              "max": 7.8386
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 4176,
+              "median": 0.8047,
+              "q25": 0.1303,
+              "q75": 1.5351,
+              "iqr": 1.4047,
+              "min": -1.2871,
+              "max": 2.5849
+            },
+            "pass_distance_m": {
+              "count": 4513,
+              "median": 21.3002,
+              "q25": 12.9962,
+              "q75": 29.7851,
+              "iqr": 16.7889,
+              "min": 1.0102,
+              "max": 39.995
+            },
+            "active_ball_only": {
+              "valid_candidates": 4513,
+              "proportion_positive_clearance": 0.555506,
+              "clearance_margin_s": {
+                "count": 4513,
+                "median": 0.1525,
+                "q25": -0.5785,
+                "q75": 0.8093,
+                "iqr": 1.3878,
+                "min": -2.5239,
+                "max": 6.0863
+              }
+            }
+          },
+          "away": {
+            "total_candidate_rows_in_distance_scope_checked": 5643,
+            "valid_candidates": 4410,
+            "unavailable_reasons": {
+              "below_min_pass_distance": 142,
+              "above_max_pass_distance": 1091
+            },
+            "proportion_positive_clearance": 0.534921,
+            "clearance_margin_s": {
+              "count": 4410,
+              "median": 0.1008,
+              "q25": -0.663,
+              "q75": 0.7841,
+              "iqr": 1.4471,
+              "min": -2.4037,
+              "max": 6.3919
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 4410,
+              "median": 0.2989,
+              "q25": -0.5104,
+              "q75": 1.0754,
+              "iqr": 1.5858,
+              "min": -2.4037,
+              "max": 7.3913
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 4113,
+              "median": 0.8636,
+              "q25": 0.1676,
+              "q75": 1.5785,
+              "iqr": 1.4109,
+              "min": -1.2806,
+              "max": 2.5813
+            },
+            "pass_distance_m": {
+              "count": 4410,
+              "median": 21.5706,
+              "q25": 13.4932,
+              "q75": 30.3797,
+              "iqr": 16.8865,
+              "min": 1.0005,
+              "max": 39.9692
+            },
+            "active_ball_only": {
+              "valid_candidates": 4410,
+              "proportion_positive_clearance": 0.534921,
+              "clearance_margin_s": {
+                "count": 4410,
+                "median": 0.1008,
+                "q25": -0.663,
+                "q75": 0.7841,
+                "iqr": 1.4471,
+                "min": -2.4037,
+                "max": 6.3919
+              }
+            }
+          }
+        },
+        "position_only": {
+          "home": {
+            "total_candidate_rows_in_distance_scope_checked": 5643,
+            "valid_candidates": 4513,
+            "unavailable_reasons": {
+              "above_max_pass_distance": 1023,
+              "below_min_pass_distance": 107
+            },
+            "proportion_positive_clearance": 0.268558,
+            "clearance_margin_s": {
+              "count": 4513,
+              "median": -0.5848,
+              "q25": -1.3002,
+              "q75": 0.0371,
+              "iqr": 1.3374,
+              "min": -3.1862,
+              "max": 4.9863
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 4513,
+              "median": -0.418,
+              "q25": -1.167,
+              "q75": 0.2649,
+              "iqr": 1.4319,
+              "min": -3.1862,
+              "max": 5.848
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 4513,
+              "median": 1.775,
+              "q25": 1.083,
+              "q75": 2.4821,
+              "iqr": 1.3991,
+              "min": 0.0842,
+              "max": 3.3329
+            },
+            "pass_distance_m": {
+              "count": 4513,
+              "median": 21.3002,
+              "q25": 12.9962,
+              "q75": 29.7851,
+              "iqr": 16.7889,
+              "min": 1.0102,
+              "max": 39.995
+            },
+            "active_ball_only": {
+              "valid_candidates": 4513,
+              "proportion_positive_clearance": 0.268558,
+              "clearance_margin_s": {
+                "count": 4513,
+                "median": -0.5848,
+                "q25": -1.3002,
+                "q75": 0.0371,
+                "iqr": 1.3374,
+                "min": -3.1862,
+                "max": 4.9863
+              }
+            }
+          },
+          "away": {
+            "total_candidate_rows_in_distance_scope_checked": 5643,
+            "valid_candidates": 4410,
+            "unavailable_reasons": {
+              "below_min_pass_distance": 142,
+              "above_max_pass_distance": 1091
+            },
+            "proportion_positive_clearance": 0.244444,
+            "clearance_margin_s": {
+              "count": 4410,
+              "median": -0.6743,
+              "q25": -1.3757,
+              "q75": -0.0135,
+              "iqr": 1.3622,
+              "min": -3.1763,
+              "max": 4.7526
+            },
+            "endpoint_opponent_margin_s": {
+              "count": 4410,
+              "median": -0.4659,
+              "q25": -1.2317,
+              "q75": 0.2251,
+              "iqr": 1.4568,
+              "min": -3.1556,
+              "max": 5.4493
+            },
+            "receiver_endpoint_readiness_s": {
+              "count": 4410,
+              "median": 1.7976,
+              "q25": 1.1244,
+              "q75": 2.5316,
+              "iqr": 1.4072,
+              "min": 0.0834,
+              "max": 3.3308
+            },
+            "pass_distance_m": {
+              "count": 4410,
+              "median": 21.5706,
+              "q25": 13.4932,
+              "q75": 30.3797,
+              "iqr": 16.8865,
+              "min": 1.0005,
+              "max": 39.9692
+            },
+            "active_ball_only": {
+              "valid_candidates": 4410,
+              "proportion_positive_clearance": 0.244444,
+              "clearance_margin_s": {
+                "count": 4410,
+                "median": -0.6743,
+                "q25": -1.3757,
+                "q75": -0.0135,
+                "iqr": 1.3622,
+                "min": -3.1763,
+                "max": 4.7526
+              }
+            }
+          }
+        }
+      },
+      "pilot_parameter_sensitivity": [
+        {
+          "ball_speed_mps": 8.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.362319,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": -0.387,
+            "q25": -1.5978,
+            "q75": 0.3292,
+            "iqr": 1.927,
+            "min": -3.6188,
+            "max": 4.7101
+          }
+        },
+        {
+          "ball_speed_mps": 8.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.362319,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": -0.3861,
+            "q25": -1.5978,
+            "q75": 0.3297,
+            "iqr": 1.9275,
+            "min": -3.6188,
+            "max": 4.7101
+          }
+        },
+        {
+          "ball_speed_mps": 12.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.601449,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": 0.1654,
+            "q25": -0.5013,
+            "q75": 0.7244,
+            "iqr": 1.2257,
+            "min": -2.0085,
+            "max": 4.7518
+          }
+        },
+        {
+          "ball_speed_mps": 12.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.608696,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": 0.1654,
+            "q25": -0.4943,
+            "q75": 0.7244,
+            "iqr": 1.2187,
+            "min": -2.0069,
+            "max": 4.7518
+          }
+        },
+        {
+          "ball_speed_mps": 18.0,
+          "path_step_m": 0.5,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.797101,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": 0.5985,
+            "q25": 0.1477,
+            "q75": 0.9097,
+            "iqr": 0.762,
+            "min": -0.9822,
+            "max": 4.7795
+          }
+        },
+        {
+          "ball_speed_mps": 18.0,
+          "path_step_m": 1.0,
+          "pilot_anchors": 12,
+          "valid_candidates": 138,
+          "positive_clearance_proportion": 0.804348,
+          "clearance_margin_s": {
+            "count": 138,
+            "median": 0.6032,
+            "q25": 0.1477,
+            "q75": 0.9097,
+            "iqr": 0.762,
+            "min": -0.9714,
+            "max": 4.7795
+          }
+        }
+      ],
+      "artifacts": {
+        "passing_anchors": "v2/experiments/reports/v2_002c/idsse_passing_anchors.jsonl",
+        "passing_candidates": "v2/experiments/reports/v2_002c/idsse_passing_candidates.jsonl",
+        "pilot_example": "v2/experiments/reports/v2_002c/idsse_pilot_example.json"
+      }
+    }
+  },
+  "limitations": [
+    "Assumed constant ground ball speed s=12.0 m/s and discrete path sampling <=0.5m; upper bound to continuous minimum.",
+    "Passer, receiver, possession, and attacking team unknown; both teams evaluated symmetrically.",
+    "Metrica ball_z_m and ball_in_play unavailable (assumption-conditional ground context)."
+  ],
+  "recorded_at_utc": "2026-12-03T05:21:42.323722+00:00",
+  "claim_status": "exploratory",
+  "annotation_gate_status": "BLOCKED",
+  "v2_001_status": "REJECTED/OPEN (OWNER_DIRECTION_OVERRIDE)",
+  "git_revision": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "dirty": true,
+  "dataset_manifest": {
+    "metrica_home_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Home_Team.csv",
+      "size_bytes": 32782961,
+      "sha256": "0a3d0eff7785950379c587d3597b86a2d91c2492281b4652e1abb97c99b6b364"
+    },
+    "metrica_away_csv": {
+      "path": "data/metrica/Sample_Game_1_RawTrackingData_Away_Team.csv",
+      "size_bytes": 32782073,
+      "sha256": "0a3df68a92af0290ede472e62de3b6489ddee29223da09bdf0cf76c8e0ab0618"
+    },
+    "metrica_events_csv": {
+      "path": "data/metrica/Sample_Game_1_RawEventsData.csv",
+      "size_bytes": 139446,
+      "sha256": "097dda6345e17390dca095331458fd00e47960c480c76f4356fd4edf2575ef05"
+    },
+    "idsse_matchinfo_xml": {
+      "path": "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 11930,
+      "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9"
+    },
+    "idsse_events_xml": {
+      "path": "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 776578,
+      "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00"
+    },
+    "idsse_positions_xml": {
+      "path": "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+      "size_bytes": 418524833,
+      "sha256": "d3dd92e509421a6466acb0a083c009035f1751bc5fd9ef42ffa8f20d01cf7d49"
+    }
+  },
+  "source_code_sha256": {
+    "v2/api/__init__.py": "4b779dbfa9195425b37e78072adebf23958dc0a3392fc214e7773c4ab96fffeb",
+    "v2/api/__main__.py": "1d4b9c1fd4367fbaa9b1902d0e8940d8170e3a02fc0f1baec0e7facc52421ea4",
+    "v2/api/app.py": "b4b1e6d53d515fd7535800c12aa554ec21191cef5b229344606f2f32fabe4b81",
+    "v2/contracts/events.py": "94f488f224de27bd2a6c34ab2679a1d442c8ab7f2e4f836ab5706344d38b52f8",
+    "v2/contracts/features.py": "2917408b2fd2717b3963b9134d2300f6b40adf7c9fd07f0b736ee3362ef1cfa9",
+    "v2/contracts/invariants.py": "a9abf95f69dfaa2bbfce52a6c4084c0aeb2f59f99ff792f81736e4b89f83ecae",
+    "v2/contracts/labels.py": "e01e440e64490d11e8698d4b4d3689836217e4402425dd3be6b48c0a8aeded57",
+    "v2/contracts/tracking.py": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4",
+    "v2/data/catalog.py": "a340bc4923e7766504d1c5565b0eeef9a70a58329c3423046b70c0c6dad067b4",
+    "v2/data/idsse_oracle.py": "987e704aa2b00c128ba108da09d132c2c2cfcc5736febf8d7e604d67978be612",
+    "v2/data/integrity.py": "b81fea3c4aa54da8f323b2a732d2fb2a4f45f61d33d7014796ae7079fe5b96ff",
+    "v2/data/providers/idsse.py": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "v2/data/providers/metrica.py": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3",
+    "v2/data/raw_oracle.py": "c4abe8364039b61d1e4579041c9659cc4316f1f7b332f51a20a1b2131aae7c30",
+    "v2/data/validate.py": "63a8ff02e2df44ded05eac892f7227b33ed3bb5cd90834322d222a0be5c7c843",
+    "v2/features/arrival.py": "2dd79a454fb3fe03f1e92c957ec0ac0541066eec8df047b145850741522d39b3",
+    "v2/features/geometry.py": "b9101a9c0a93e300927148bb41efbe4858f2d4f2b38c999871eb9768966e6754",
+    "v2/features/kinematics.py": "8c74e2f9a874f19361f272956f3dae3da458c07236ffafa73553302c5824014f",
+    "v2/features/passing.py": "f8c569ec4b62a46ca488963fc999c6ba5442b39ee165dc3e92dfffd1b54fea84",
+    "v2/features/structure.py": "e7a47a03b25b2f885bc0cb1790124db3e289c2ed006e08373eead62b9c6a7c7a",
+    "v2/research/annotation.py": "19182cabe238af2d3faaf4f3a2b3a2069880116636e278620d8a2e89e94ea6fd",
+    "v2/research/experiments.py": "92bc4a506b70986bd151deae6dec9de6222f62b9e59149201ee2f53b66af2dd5",
+    "v2/research/sampling.py": "1c91c794ec36fc1dc3d4e43f65080599198e58eae78b569557ba8dc2d0171e30",
+    "v2/tests/test_api_v2.py": "3232fb186ebcf9db930a23fe3014ab4f435b21ebc07b938b47aa270f6607277e",
+    "v2/tests/test_idsse.py": "8a228feafff08d40dee0fc41c8f5a02a5215f99eaefda0cf59971f0cad0c3233",
+    "v2/tests/test_metrica.py": "c3bdc8b093694ed39fa4fe9834367e4c55723d474a2c8ac20b9b40c8faf0c5d3",
+    "v2/tests/test_r1.py": "324da2b8dc529e0c8ee1dee26f4dc8f06e41ec46ed649cff20cc3201f564765e",
+    "v2/tests/test_research_002a.py": "f1af35469677bdc19c945480d2e82147f64fa49ca11c9b4490ef1435eb8bdbf1",
+    "v2/tests/test_research_002b.py": "61c90f27e401bbcb493c1b81e7f795cb96e9b6d026f4795ffd1fe9f7f8f59233",
+    "v2/tests/test_research_002c.py": "59e44f316a2740ded75b0fa43fba15379304c711c8620643d94cb6f0c19ba1cb",
+    "v2/tests/test_web_v2.py": "1cd54c6b1183ba939d426cdaa378a97bc8ee3ca0a6b675d3552cd7522a14bb21"
+  },
+  "match_grouping": {
+    "primary_optical": [
+      "DFL-MAT-J03WMX"
+    ],
+    "external_provider_shift": [
+      "metrica_game_1"
+    ],
+    "split_policy": "by_match_only_no_labels_yet"
+  },
+  "runtime": {
+    "total_combined_bc_s": 299.994,
+    "peak_memory_bytes": 545783808
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.0",
+    "numpy": "2.3.5"
+  }
+}

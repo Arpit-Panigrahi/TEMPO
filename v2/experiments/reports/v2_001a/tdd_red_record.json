@@ -1,0 +1,9 @@
+{
+  "record_type": "transcribed from observed tool output",
+  "command": "python -B -m pytest v2/tests -q -p no:cacheprovider --basetemp=v2/experiments/reports/v2_001a/tmp_red",
+  "exit_code": 1,
+  "result": "collection error: ModuleNotFoundError: No module named v2.data",
+  "runtime_reported_by_pytest_s": 0.77,
+  "first_green": "9 passed in 0.86s; exit 0",
+  "coverage": "BLOCKED: coverage module not installed; no installation attempted"
+}

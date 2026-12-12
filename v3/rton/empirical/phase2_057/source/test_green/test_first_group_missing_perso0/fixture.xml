@@ -1,0 +1,1 @@
+<PutDataRequest MessageTime="" RequestId="" TransmissionComplete="" TransmissionSuspended=""><Positions EventTime=""><MetaData MatchId="DFL-MAT-J03WMX" Type="pitch-size"><PitchSize X="105" Y="68"/></MetaData><FrameSet  TeamId="HOME" GameSection="firstHalf" MatchId="DFL-MAT-J03WMX"><Frame N="10000" T="2019-01-01T00:00:00Z" X="1" Y="2"/></FrameSet></Positions></PutDataRequest>

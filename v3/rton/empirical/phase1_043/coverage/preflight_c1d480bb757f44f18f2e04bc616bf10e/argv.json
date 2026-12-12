@@ -1,0 +1,11 @@
+[
+    "-B",
+    "-m",
+    "pytest",
+    "v3/rton/empirical/phase1_043/coverage/test_oracle_042.py",
+    "v3/rton/empirical/phase1_043/coverage/test_tracer_043.py",
+    "-vv",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=v3\\rton\\empirical\\phase1_043\\coverage\\preflight_c1d480bb757f44f18f2e04bc616bf10e/tmp"
+]

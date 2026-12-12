@@ -1,0 +1,189 @@
+{
+  "oracle_loaded_after_prod": [],
+  "analytic_edge_cases": {
+    "oblique_clear": {
+      "exec_status": "VALID",
+      "expected": "VALID",
+      "flight_opp_b1": {
+        "time": "13/4",
+        "distance_squared": "2",
+        "contact": false
+      },
+      "match": true
+    },
+    "dwell_boundary_valid": {
+      "status": "VALID",
+      "expected": "VALID",
+      "match": true
+    },
+    "dwell_mid_just_short": {
+      "status": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    "dwell_final_just_short": {
+      "status": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    "collinear_equiv": {
+      "exec_status": "VALID",
+      "key_match": true,
+      "match": true
+    }
+  },
+  "tangency_and_parallel": {
+    "tangent_eq_1": {
+      "status": "INVALID",
+      "opp": {
+        "time": "1",
+        "distance_squared": "1",
+        "contact": true
+      },
+      "match": true
+    },
+    "outside_1e_12": {
+      "status": "VALID",
+      "opp": {
+        "time": "1",
+        "distance_squared": "1000000000002000000000001/1000000000000000000000000",
+        "contact": false
+      },
+      "match": true
+    },
+    "parallel_a_zero": {
+      "status": "VALID",
+      "opp": {
+        "time": "0",
+        "distance_squared": "1",
+        "contact": false
+      },
+      "match": true
+    }
+  },
+  "partition_fixture": {
+    "cand_A": "INVALID",
+    "cand_B": "INVALID",
+    "cand_net_E": "INVALID",
+    "base_joint_E": "INVALID",
+    "base_relaxed_E": "INVALID",
+    "base_blocks_A": [
+      "INVALID",
+      "VALID"
+    ],
+    "base_blocks_B": [
+      "INVALID",
+      "VALID"
+    ],
+    "match": true
+  },
+  "baseline_tangency_and_drift": {
+    "release": {
+      "status": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    "tangent": {
+      "status": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    "inside": {
+      "status": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    "outside": {
+      "status": "VALID",
+      "expected": "VALID",
+      "match": true
+    },
+    "final": {
+      "status": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    },
+    "drift_1_100": {
+      "status": "INVALID",
+      "expected": "INVALID",
+      "match": true
+    }
+  },
+  "adversarial_vs_independent": {
+    "mixed_1_2_pass_and_perm": {
+      "match": true
+    },
+    "capped_5": {
+      "match": true
+    }
+  },
+  "seeded_32_vs_independent": {
+    "total": 32,
+    "mismatches": [],
+    "match": true
+  },
+  "latent_vs_partition_check": {
+    "oracle_edge_split_partition_E_independent_edge": "VALID",
+    "oracle_edge0_statuses": [
+      "VALID",
+      "INVALID"
+    ],
+    "oracle_edge1_statuses": [
+      "INVALID",
+      "VALID"
+    ],
+    "baseline_latent_joint_E": "INVALID",
+    "baseline_latent_relaxed_E": "VALID",
+    "cand_latent_E": "INVALID",
+    "match": true
+  },
+  "malformed_plan_5_exact": {
+    "plan": {
+      "id": "m_chain",
+      "initial_holder": "a1",
+      "ball_path": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          10,
+          0
+        ],
+        [
+          4,
+          10,
+          0
+        ]
+      ],
+      "passes": [
+        {
+          "passer": "a1",
+          "receiver": "a2",
+          "release": 1,
+          "receive": 2
+        },
+        {
+          "passer": "a1",
+          "receiver": "a2",
+          "release": 3,
+          "receive": "7/2"
+        }
+      ]
+    },
+    "candidate": {
+      "status": "INVALID",
+      "reason": "chain, team, timing or dwell violation",
+      "evidence": {}
+    },
+    "oracle": "ValueError: plan['m_chain']: second pass passer must equal first pass receiver",
+    "match": true
+  }
+}

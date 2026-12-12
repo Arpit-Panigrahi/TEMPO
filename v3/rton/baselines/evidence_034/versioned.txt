@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.0.3, pluggy-1.6.0
+rootdir: C:\Users\arpit\Desktop\fcie\v3\rton\baselines
+configfile: pytest.ini
+collected 278 items
+
+v3\rton\baselines\test_comparator.py ................................... [ 12%]
+........................................................................ [ 38%]
+........................................................................ [ 64%]
+...........                                                              [ 68%]
+v3\rton\baselines\test_production_adapter.py ........................... [ 78%]
+..............                                                           [ 83%]
+v3\rton\baselines\test_regressions_034.py .............................. [ 93%]
+.................                                                        [100%]
+
+============================= 278 passed in 1.22s =============================

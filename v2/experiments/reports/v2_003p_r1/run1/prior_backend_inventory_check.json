@@ -1,0 +1,2992 @@
+{
+  "v2/api/science.py": {
+    "expected": "22cded205c1b3889165d1ce9330101203fc274982ab3e30a98f136a481e70094",
+    "actual": "22cded205c1b3889165d1ce9330101203fc274982ab3e30a98f136a481e70094",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/preflight_20261203T060921064512Z.json": {
+    "expected": "e240dad6ba8b45222aa2d8ac42efe1f4794a527912af78c26655c01fc318a140",
+    "actual": "e240dad6ba8b45222aa2d8ac42efe1f4794a527912af78c26655c01fc318a140",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/cache_smoke.json": {
+    "expected": "e435b044fc949fd847bd5b005e3c7f310ceab7e700b87935f784af757f4dfef5",
+    "actual": "e435b044fc949fd847bd5b005e3c7f310ceab7e700b87935f784af757f4dfef5",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/DFL-MAT-J03WMX_smoke.json": {
+    "expected": "e9a9dd43363ede3b76f81051fd23b2a87345e1a6ef9d747177c8c19856d6f1bb",
+    "actual": "e9a9dd43363ede3b76f81051fd23b2a87345e1a6ef9d747177c8c19856d6f1bb",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/final_summary.json": {
+    "expected": "b27bc5f76d71f8766f61abfe0b417cb337d98e4b96663c8f62b664889196dfee",
+    "actual": "b27bc5f76d71f8766f61abfe0b417cb337d98e4b96663c8f62b664889196dfee",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/metrica_game_1_smoke.json": {
+    "expected": "827582bd9a9f03a65a0d31a1fdaf00aba10f7c0d271ce69a4e43803c7bc27ced",
+    "actual": "827582bd9a9f03a65a0d31a1fdaf00aba10f7c0d271ce69a4e43803c7bc27ced",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/preservation.json": {
+    "expected": "5df4931a9417fa1916cc8a35cb5f8dc90a48efe287b0ce01ee5989801e79afd0",
+    "actual": "5df4931a9417fa1916cc8a35cb5f8dc90a48efe287b0ce01ee5989801e79afd0",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/run_real_final.py": {
+    "expected": "86b4df7e7709f3daae423f01626f1c8292bcf6202bcb6ea0caa67f669dfe97af",
+    "actual": "86b4df7e7709f3daae423f01626f1c8292bcf6202bcb6ea0caa67f669dfe97af",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/run_real_smoke.py": {
+    "expected": "af5a7576fd7314833dfb8aa3f45628ea557e7641742055c2260be8041a0108f6",
+    "actual": "af5a7576fd7314833dfb8aa3f45628ea557e7641742055c2260be8041a0108f6",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/suite_1.json": {
+    "expected": "43e26170268aded34c574bb4735155a38e7c53ab748bd36f70619a0e96268ded",
+    "actual": "43e26170268aded34c574bb4735155a38e7c53ab748bd36f70619a0e96268ded",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/suite_final.json": {
+    "expected": "bee67dcefb19b6a7d581826303dbae3a254329f9b4c0f371459abb3c02e0940c",
+    "actual": "bee67dcefb19b6a7d581826303dbae3a254329f9b4c0f371459abb3c02e0940c",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/final/cache_smoke.json": {
+    "expected": "cc77db25d9da53a4ea0209646a4c1d6692b07628dc310c605ba0ebc3abbdddb8",
+    "actual": "cc77db25d9da53a4ea0209646a4c1d6692b07628dc310c605ba0ebc3abbdddb8",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/final/DFL-MAT-J03WMX_smoke.json": {
+    "expected": "89d0212eb6bc786540dfdf0a37cea92e6b1a2e5e94a1e01269d6225775a7f276",
+    "actual": "89d0212eb6bc786540dfdf0a37cea92e6b1a2e5e94a1e01269d6225775a7f276",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/final/idsse_valid_passing.json": {
+    "expected": "109cdb42269f09e2dd9846489658f557dfec0752cfdfe284aef65975f055898e",
+    "actual": "109cdb42269f09e2dd9846489658f557dfec0752cfdfe284aef65975f055898e",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_003p/backend/final/metrica_game_1_smoke.json": {
+    "expected": "7e174f9113b858a9cdbb3960009bc3b89802f845f9cdf917a8217ed261d43145",
+    "actual": "7e174f9113b858a9cdbb3960009bc3b89802f845f9cdf917a8217ed261d43145",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red2/test_layers_exact_key_and_pari0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red2/test_layers_exact_key_and_pari0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red2/test_layers_exact_key_and_pari0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red2/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red2/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red2/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red1/test_metadata_reload_is_cohere0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red1/test_metadata_reload_is_cohere0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red1/test_metadata_reload_is_cohere0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red1/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red1/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_red1/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "actual": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_source_removal_and_captur0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_source_removal_and_captur0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_source_removal_and_captur0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_source_removal_and_captur0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_source_removal_and_captur0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_source_removal_and_captur0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_reach_passing_hand_oracle0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_reach_passing_hand_oracle0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_reach_passing_hand_oracle0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_reach_passing_hand_oracle0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_reach_passing_hand_oracle0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_reach_passing_hand_oracle0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_old_metadata_pin_new_fram0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_old_metadata_pin_new_fram0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_old_metadata_pin_new_fram0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_old_metadata_pin_new_fram0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_old_metadata_pin_new_fram0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_old_metadata_pin_new_fram0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "actual": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_metadata_reload_is_cohere0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_metadata_reload_is_cohere0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_metadata_reload_is_cohere0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "actual": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_layers_exact_key_and_pari0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_layers_exact_key_and_pari0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_layers_exact_key_and_pari0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_forecast_horizons_and_tem0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_forecast_horizons_and_tem0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_forecast_horizons_and_tem0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_forecast_horizons_and_tem0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_forecast_horizons_and_tem0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_forecast_horizons_and_tem0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_cache_bounded_and_snapsho0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_cache_bounded_and_snapsho0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_cache_bounded_and_snapsho0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_cache_bounded_and_snapsho0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_cache_bounded_and_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green4/test_cache_bounded_and_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_reach_passing_hand_oracle0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_reach_passing_hand_oracle0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_reach_passing_hand_oracle0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_reach_passing_hand_oracle0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_reach_passing_hand_oracle0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_reach_passing_hand_oracle0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_metadata_reload_is_cohere0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_metadata_reload_is_cohere0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_metadata_reload_is_cohere0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "actual": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_layers_exact_key_and_pari0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_layers_exact_key_and_pari0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_layers_exact_key_and_pari0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_cache_bounded_and_snapsho0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_cache_bounded_and_snapsho0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_cache_bounded_and_snapsho0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_cache_bounded_and_snapsho0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_cache_bounded_and_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green3/test_cache_bounded_and_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_metadata_reload_is_cohere0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_metadata_reload_is_cohere0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_metadata_reload_is_cohere0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "actual": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_layers_exact_key_and_pari0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_layers_exact_key_and_pari0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_layers_exact_key_and_pari0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green2/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green1/test_metadata_reload_is_cohere0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green1/test_metadata_reload_is_cohere0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green1/test_metadata_reload_is_cohere0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green1/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green1/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_green1/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "actual": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie1/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie1/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie1/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie2/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie2/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie2/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie3/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie3/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie3/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie4/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie4/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie4/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie5/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie5/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_anchor_corruption_all_fie5/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "d8063ae702d7291befecc064316492257b26ebe24eaa0733cd95e6a274c4edea",
+    "actual": "d8063ae702d7291befecc064316492257b26ebe24eaa0733cd95e6a274c4edea",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows1/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows1/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows1/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "f53e01f9bca4e7328f47cb398057a8ac1f2e5ea713a24a6e916471097ce5d107",
+    "actual": "f53e01f9bca4e7328f47cb398057a8ac1f2e5ea713a24a6e916471097ce5d107",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows2/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows2/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows2/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "18c72acfed1dfb553a37be521c1465fc2cf4526f666112340b37985c349b9838",
+    "actual": "18c72acfed1dfb553a37be521c1465fc2cf4526f666112340b37985c349b9838",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows3/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows3/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_keys_clocks_fail_rows3/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "fa9ea0f12e5578fff8e8efe23cc339ef17860246ba732177088f0695e326c248",
+    "actual": "fa9ea0f12e5578fff8e8efe23cc339ef17860246ba732177088f0695e326c248",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_metadata_and_source_h0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_metadata_and_source_h0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_bad_metadata_and_source_h0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ad89128cd391c2e59aaba451dd8f5c97dce0096b7ac5489fa87e53ead17c4cd7",
+    "actual": "ad89128cd391c2e59aaba451dd8f5c97dce0096b7ac5489fa87e53ead17c4cd7",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_ball_independent_of_playe0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_ball_independent_of_playe0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "5e31c45f332d92b23649e4d68dddc09e6b418c492291d3f677334428ca932475",
+    "actual": "5e31c45f332d92b23649e4d68dddc09e6b418c492291d3f677334428ca932475",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_ball_independent_of_playe0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "339b7b57d69f1c9fab481905c709fb7490dc0c6dc7e90275baf03828b1e00bdf",
+    "actual": "339b7b57d69f1c9fab481905c709fb7490dc0c6dc7e90275baf03828b1e00bdf",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cli_integrity_failure_non0/bad.json": {
+    "expected": "1dea508c0960b4bb8502a239f0afb9444702405732f2ac07f970bb640c2e9a37",
+    "actual": "1dea508c0960b4bb8502a239f0afb9444702405732f2ac07f970bb640c2e9a37",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no1/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no1/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no1/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no2/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no2/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no2/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no3/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no3/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no3/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no4/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no4/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no4/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no5/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no5/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_and_oracle_no5/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_dimensions_ke0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_dimensions_ke0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_constructor_dimensions_ke0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_events_swapped_missing_an0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "b7148db0c08d57cf25b80fa34354996ab1c67935759e5cde02082dba5d52bc94",
+    "actual": "b7148db0c08d57cf25b80fa34354996ab1c67935759e5cde02082dba5d52bc94",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_events_swapped_missing_an0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_events_swapped_missing_an0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_event_no_snap_and_period_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "5bd3008bec692fc7eb97cf321cc0bb3a24407d29dffbfe3df646d0cf5c7d46f8",
+    "actual": "5bd3008bec692fc7eb97cf321cc0bb3a24407d29dffbfe3df646d0cf5c7d46f8",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_event_no_snap_and_period_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_event_no_snap_and_period_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_full_join_masks_identity_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_full_join_masks_identity_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_full_join_masks_identity_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_oracle_detects_corr0/idsse_cli.json": {
+    "expected": "e0ba5aff54324c334c80709bcbb6f497bea849ab3a770c6739a6ff3488ddae40",
+    "actual": "e0ba5aff54324c334c80709bcbb6f497bea849ab3a770c6739a6ff3488ddae40",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_synthetic_full_pipe0/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5671d8fb8146592ec8c0ae290651a9600816b8f637db2370dae9339f736cf9e3",
+    "actual": "5671d8fb8146592ec8c0ae290651a9600816b8f637db2370dae9339f736cf9e3",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_synthetic_full_pipe0/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_synthetic_full_pipe0/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_independent_oracle_detect0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_independent_oracle_detect0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_independent_oracle_detect0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_clock_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_clock_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_clock_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_dtype_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_dtype_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_dtype_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_finite_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_finite_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_finite_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_invalid0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_invalid0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_invalid0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_key_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_key_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_key_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_mask_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_mask_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_mask_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_members0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_members0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_members0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_roster_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_roster_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_roster_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_shape_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_shape_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_malformed_columns_shape_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_nan_cannot_pass_oracle0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_nan_cannot_pass_oracle0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_nan_cannot_pass_oracle0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_out_of_bounds_retained_an0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_out_of_bounds_retained_an0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "c863d43cf3087d9c6753f72ad3c474f1c8a95cad9b21fcd4afc907fe752be934",
+    "actual": "c863d43cf3087d9c6753f72ad3c474f1c8a95cad9b21fcd4afc907fe752be934",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_out_of_bounds_retained_an0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "222e5bc546539711ea1783d2152da65d7d242242dc97d3fad0ad33487f005bc9",
+    "actual": "222e5bc546539711ea1783d2152da65d7d242242dc97d3fad0ad33487f005bc9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_provider_neutral_and_owne0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_provider_neutral_and_owne0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_provider_neutral_and_owne0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_shuffled_union_missing_ro0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_shuffled_union_missing_ro0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "be64021db80488d5608b689899ce74de93d4d33c7bb6d4884d1e05d9f255361f",
+    "actual": "be64021db80488d5608b689899ce74de93d4d33c7bb6d4884d1e05d9f255361f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_shuffled_union_missing_ro0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "14b1a24117c3f933a880f30d07cdab088991de8a082310aaa012a1b59d4e1c44",
+    "actual": "14b1a24117c3f933a880f30d07cdab088991de8a082310aaa012a1b59d4e1c44",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_unknown_history_nan_event0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "e3df8ee0f144ea257598c1cc679752206ebbb51e0034b6ca933d94d3824fc069",
+    "actual": "e3df8ee0f144ea257598c1cc679752206ebbb51e0034b6ca933d94d3824fc069",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_unknown_history_nan_event0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_unknown_history_nan_event0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_validator_output_allowlis0/already_exists.json": {
+    "expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "actual": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_wrong_event_index_cannot_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_wrong_event_index_cannot_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_wrong_event_index_cannot_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_v2_web_serving_security_h0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_v2_web_serving_security_h0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_v2_web_serving_security_h0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_v2_web_serving_security_h0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_v2_web_serving_security_h0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_v2_web_serving_security_h0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_source_removal_and_captur0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_source_removal_and_captur0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_source_removal_and_captur0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_source_removal_and_captur0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_source_removal_and_captur0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_source_removal_and_captur0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_reach_passing_hand_oracle0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_reach_passing_hand_oracle0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_reach_passing_hand_oracle0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_reach_passing_hand_oracle0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_reach_passing_hand_oracle0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_reach_passing_hand_oracle0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_reloading_truncate0/full/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_reloading_truncate0/full/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "06b6db67971a9aa088bbf7e2d75cedf8ededbca34fa1b8a785b4fafc3c151767",
+    "actual": "06b6db67971a9aa088bbf7e2d75cedf8ededbca34fa1b8a785b4fafc3c151767",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_reloading_truncate0/full/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "d3f37b0dd0c7c230989d14688044ca3db697dd9549abe6ae2456940242d630ae",
+    "actual": "d3f37b0dd0c7c230989d14688044ca3db697dd9549abe6ae2456940242d630ae",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_reloading_truncate0/prefix/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_reloading_truncate0/prefix/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "310cad1326a39462fe8227dbbb4b8b1d59722f1e7ac42113f4018cba5558dfba",
+    "actual": "310cad1326a39462fe8227dbbb4b8b1d59722f1e7ac42113f4018cba5558dfba",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_reloading_truncate0/prefix/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "02e56ffea80b6248392c1cc6b06a2cb60d30da3bf00afea4fa1f2b8aa05095de",
+    "actual": "02e56ffea80b6248392c1cc6b06a2cb60d30da3bf00afea4fa1f2b8aa05095de",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_gap_events_and_tra0/a/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_gap_events_and_tra0/a/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "c0fd06ea1066b2221a570685234ac45398a661797b13e9660fb2f13466471e64",
+    "actual": "c0fd06ea1066b2221a570685234ac45398a661797b13e9660fb2f13466471e64",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_gap_events_and_tra0/a/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "395bb4356c88b9ccd79b858209babf244840d97b1743e8a5a0db5793c1f7cc3f",
+    "actual": "395bb4356c88b9ccd79b858209babf244840d97b1743e8a5a0db5793c1f7cc3f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_gap_events_and_tra0/b/Sample_Game_1_RawEventsData.csv": {
+    "expected": "fcb5fc2e37fd17ec37b57d505d2508d78c96685ee8c6a3b2087a3386d9f0173c",
+    "actual": "fcb5fc2e37fd17ec37b57d505d2508d78c96685ee8c6a3b2087a3386d9f0173c",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_gap_events_and_tra0/b/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "742f49e0fc22cc93df97e7c55c6a60ce236bfdfb9e4df69c760f73ec0845227f",
+    "actual": "742f49e0fc22cc93df97e7c55c6a60ce236bfdfb9e4df69c760f73ec0845227f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_gap_events_and_tra0/b/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "30ca6fd0bb9a656edfa073b67563b8daa2d364d880b2c82e20cba7210745d8be",
+    "actual": "30ca6fd0bb9a656edfa073b67563b8daa2d364d880b2c82e20cba7210745d8be",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_gap_events_and_tra0/c/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_gap_events_and_tra0/c/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "e181570e88c2ed3511e18dc60380b528c32d0afba5a9b82c98cd3642b9c9bbee",
+    "actual": "e181570e88c2ed3511e18dc60380b528c32d0afba5a9b82c98cd3642b9c9bbee",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_prefix_gap_events_and_tra0/c/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "6dd227f1fc25a59e92f48d9bab1a42159a840268739a1effb1f87186ea6a0e33",
+    "actual": "6dd227f1fc25a59e92f48d9bab1a42159a840268739a1effb1f87186ea6a0e33",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_old_metadata_pin_new_fram0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_old_metadata_pin_new_fram0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_old_metadata_pin_new_fram0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_old_metadata_pin_new_fram0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_old_metadata_pin_new_fram0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_old_metadata_pin_new_fram0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "actual": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_metadata_reload_is_cohere0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_metadata_reload_is_cohere0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_metadata_reload_is_cohere0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "actual": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_layers_exact_key_and_pari0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_layers_exact_key_and_pari0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_layers_exact_key_and_pari0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/conflict/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/conflict/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/conflict/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "c2e9378f81b604b789017a1f39946872f89fee36b436b3ed4a68f14aa12b323e",
+    "actual": "c2e9378f81b604b789017a1f39946872f89fee36b436b3ed4a68f14aa12b323e",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/dtd/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "f1e9010a8b337af93e97382ecf75cd18e571757add6dd36a62f0b5634fce5415",
+    "actual": "f1e9010a8b337af93e97382ecf75cd18e571757add6dd36a62f0b5634fce5415",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/dtd/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/dtd/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/dup/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/dup/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/dup/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "391eb9d01c5de196302031207a3400a7cad1ec833e2defce20c252a8beaa780e",
+    "actual": "391eb9d01c5de196302031207a3400a7cad1ec833e2defce20c252a8beaa780e",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/full/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/full/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/full/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/noninc/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/noninc/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/noninc/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "e4463b723117e912a83a3501590b0de90872a22f36d200c0102c3cccd1c67575",
+    "actual": "e4463b723117e912a83a3501590b0de90872a22f36d200c0102c3cccd1c67575",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/p1/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/p1/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_prefix_invariance_a0/p1/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "73af843786f22c14ed4ce092fd93961904876191dccd87ac75ec7c2bf6ee6c2b",
+    "actual": "73af843786f22c14ed4ce092fd93961904876191dccd87ac75ec7c2bf6ee6c2b",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_oracle_detects_corr0/src/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_oracle_detects_corr0/src/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_oracle_detects_corr0/src/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_exact_20ms_midpoint0/ulp/DFL_02_01_matchinformation_SYN.xml": {
+    "expected": "f2c37538e5c1d8139e0542b4d0fab4e64f24b97c0be1faed28ddf969a91939ad",
+    "actual": "f2c37538e5c1d8139e0542b4d0fab4e64f24b97c0be1faed28ddf969a91939ad",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_exact_20ms_midpoint0/ulp/DFL_03_02_events_raw_SYN.xml": {
+    "expected": "fe1137fd82875eca36497e9909f199be3b0f51bd912cd382451dca7a4e5f4c05",
+    "actual": "fe1137fd82875eca36497e9909f199be3b0f51bd912cd382451dca7a4e5f4c05",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_idsse_exact_20ms_midpoint0/ulp/DFL_04_03_positions_raw_SYN.xml": {
+    "expected": "acba3be4d7471661c30c24299931383c2580258ac20dd55529b349903600193f",
+    "actual": "acba3be4d7471661c30c24299931383c2580258ac20dd55529b349903600193f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_forecast_horizons_and_tem0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_forecast_horizons_and_tem0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_forecast_horizons_and_tem0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_forecast_horizons_and_tem0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_forecast_horizons_and_tem0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_forecast_horizons_and_tem0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cli_integrity_failure_non0/source/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cli_integrity_failure_non0/source/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cli_integrity_failure_non0/source/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_catalog_immutable_snapsho0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_catalog_immutable_snapsho0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_catalog_immutable_snapsho0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_catalog_immutable_snapsho0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_catalog_immutable_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_catalog_immutable_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_catalog_immutable_snapsho0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_catalog_immutable_snapsho0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/meta.json": {
+    "expected": "fee01b679b5b2445414600ecc5659522df596dc03240aa33dfad2b8ac3d73b1e",
+    "actual": "fee01b679b5b2445414600ecc5659522df596dc03240aa33dfad2b8ac3d73b1e",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cache_bounded_and_snapsho0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cache_bounded_and_snapsho0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cache_bounded_and_snapsho0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cache_bounded_and_snapsho0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cache_bounded_and_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_cache_bounded_and_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/cache/DFL-MAT-SYNTH1_51b93c248d8a3f9371b71d29/arrays.npz": {
+    "expected": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "actual": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/cache/DFL-MAT-SYNTH1_51b93c248d8a3f9371b71d29/meta.json": {
+    "expected": "aad754ccdb685ec56720a17c01d5abf471d5ffdfa0b78f713d94be5f970d2fd4",
+    "actual": "aad754ccdb685ec56720a17c01d5abf471d5ffdfa0b78f713d94be5f970d2fd4",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_security_bounds_corru0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/meta.json": {
+    "expected": "f13c8190ab21757db5863c8c93cb5bb8d7bbeb4e39d3b4ce55b98c71274b243f",
+    "actual": "f13c8190ab21757db5863c8c93cb5bb8d7bbeb4e39d3b4ce55b98c71274b243f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/cache/DFL-MAT-SYNTH1_51b93c248d8a3f9371b71d29/arrays.npz": {
+    "expected": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "actual": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/cache/DFL-MAT-SYNTH1_51b93c248d8a3f9371b71d29/meta.json": {
+    "expected": "aad754ccdb685ec56720a17c01d5abf471d5ffdfa0b78f713d94be5f970d2fd4",
+    "actual": "aad754ccdb685ec56720a17c01d5abf471d5ffdfa0b78f713d94be5f970d2fd4",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_frames_parity_seek_ch0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/meta.json": {
+    "expected": "f13c8190ab21757db5863c8c93cb5bb8d7bbeb4e39d3b4ce55b98c71274b243f",
+    "actual": "f13c8190ab21757db5863c8c93cb5bb8d7bbeb4e39d3b4ce55b98c71274b243f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/cache/DFL-MAT-SYNTH1_51b93c248d8a3f9371b71d29/arrays.npz": {
+    "expected": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "actual": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/cache/DFL-MAT-SYNTH1_51b93c248d8a3f9371b71d29/meta.json": {
+    "expected": "88a1f31c255af348b1fbe236f07f30b783fd059d45d7061162d7d8417e10661a",
+    "actual": "88a1f31c255af348b1fbe236f07f30b783fd059d45d7061162d7d8417e10661a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_event_authoritative_a0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/meta.json": {
+    "expected": "fee01b679b5b2445414600ecc5659522df596dc03240aa33dfad2b8ac3d73b1e",
+    "actual": "fee01b679b5b2445414600ecc5659522df596dc03240aa33dfad2b8ac3d73b1e",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/cache/DFL-MAT-SYNTH1_51b93c248d8a3f9371b71d29/arrays.npz": {
+    "expected": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "actual": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/cache/DFL-MAT-SYNTH1_51b93c248d8a3f9371b71d29/meta.json": {
+    "expected": "aad754ccdb685ec56720a17c01d5abf471d5ffdfa0b78f713d94be5f970d2fd4",
+    "actual": "aad754ccdb685ec56720a17c01d5abf471d5ffdfa0b78f713d94be5f970d2fd4",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full2/test_api_catalog_metadata_capa0/cache/metrica_syn_d921299ceca5ff6cc61cdbe1/meta.json": {
+    "expected": "f13c8190ab21757db5863c8c93cb5bb8d7bbeb4e39d3b4ce55b98c71274b243f",
+    "actual": "f13c8190ab21757db5863c8c93cb5bb8d7bbeb4e39d3b4ce55b98c71274b243f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie1/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie1/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie1/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie2/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie2/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie2/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie3/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie3/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie3/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie4/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie4/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie4/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie5/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie5/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_anchor_corruption_all_fie5/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "d8063ae702d7291befecc064316492257b26ebe24eaa0733cd95e6a274c4edea",
+    "actual": "d8063ae702d7291befecc064316492257b26ebe24eaa0733cd95e6a274c4edea",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows1/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows1/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows1/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "f53e01f9bca4e7328f47cb398057a8ac1f2e5ea713a24a6e916471097ce5d107",
+    "actual": "f53e01f9bca4e7328f47cb398057a8ac1f2e5ea713a24a6e916471097ce5d107",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows2/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows2/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows2/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "18c72acfed1dfb553a37be521c1465fc2cf4526f666112340b37985c349b9838",
+    "actual": "18c72acfed1dfb553a37be521c1465fc2cf4526f666112340b37985c349b9838",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows3/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows3/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_keys_clocks_fail_rows3/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "fa9ea0f12e5578fff8e8efe23cc339ef17860246ba732177088f0695e326c248",
+    "actual": "fa9ea0f12e5578fff8e8efe23cc339ef17860246ba732177088f0695e326c248",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_metadata_and_source_h0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_metadata_and_source_h0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_bad_metadata_and_source_h0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ad89128cd391c2e59aaba451dd8f5c97dce0096b7ac5489fa87e53ead17c4cd7",
+    "actual": "ad89128cd391c2e59aaba451dd8f5c97dce0096b7ac5489fa87e53ead17c4cd7",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_ball_independent_of_playe0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_ball_independent_of_playe0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "5e31c45f332d92b23649e4d68dddc09e6b418c492291d3f677334428ca932475",
+    "actual": "5e31c45f332d92b23649e4d68dddc09e6b418c492291d3f677334428ca932475",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_ball_independent_of_playe0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "339b7b57d69f1c9fab481905c709fb7490dc0c6dc7e90275baf03828b1e00bdf",
+    "actual": "339b7b57d69f1c9fab481905c709fb7490dc0c6dc7e90275baf03828b1e00bdf",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_cli_integrity_failure_non0/bad.json": {
+    "expected": "3714ecd7276ee4725bed722f0bf83e99caf90ca986570ed41e9648cc25ffde06",
+    "actual": "3714ecd7276ee4725bed722f0bf83e99caf90ca986570ed41e9648cc25ffde06",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no1/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no1/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no1/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no2/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no2/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no2/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no3/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no3/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no3/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no4/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no4/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no4/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no5/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no5/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_and_oracle_no5/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_dimensions_ke0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_dimensions_ke0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_constructor_dimensions_ke0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_events_swapped_missing_an0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "b7148db0c08d57cf25b80fa34354996ab1c67935759e5cde02082dba5d52bc94",
+    "actual": "b7148db0c08d57cf25b80fa34354996ab1c67935759e5cde02082dba5d52bc94",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_events_swapped_missing_an0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_events_swapped_missing_an0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_event_no_snap_and_period_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "5bd3008bec692fc7eb97cf321cc0bb3a24407d29dffbfe3df646d0cf5c7d46f8",
+    "actual": "5bd3008bec692fc7eb97cf321cc0bb3a24407d29dffbfe3df646d0cf5c7d46f8",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_event_no_snap_and_period_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_event_no_snap_and_period_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_full_join_masks_identity_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_full_join_masks_identity_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_full_join_masks_identity_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_oracle_detects_corr0/idsse_cli.json": {
+    "expected": "80e236d185b8fe213f426afb6e6eed082f42a961db6fcb00f0adadcdc4ecace9",
+    "actual": "80e236d185b8fe213f426afb6e6eed082f42a961db6fcb00f0adadcdc4ecace9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_synthetic_full_pipe0/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5671d8fb8146592ec8c0ae290651a9600816b8f637db2370dae9339f736cf9e3",
+    "actual": "5671d8fb8146592ec8c0ae290651a9600816b8f637db2370dae9339f736cf9e3",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_synthetic_full_pipe0/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_synthetic_full_pipe0/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_independent_oracle_detect0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_independent_oracle_detect0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_independent_oracle_detect0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_clock_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_clock_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_clock_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_dtype_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_dtype_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_dtype_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_finite_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_finite_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_finite_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_invalid0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_invalid0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_invalid0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_key_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_key_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_key_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_mask_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_mask_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_mask_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_members0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_members0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_members0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_roster_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_roster_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_roster_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_shape_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_shape_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_malformed_columns_shape_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_nan_cannot_pass_oracle0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_nan_cannot_pass_oracle0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_nan_cannot_pass_oracle0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_out_of_bounds_retained_an0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_out_of_bounds_retained_an0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "c863d43cf3087d9c6753f72ad3c474f1c8a95cad9b21fcd4afc907fe752be934",
+    "actual": "c863d43cf3087d9c6753f72ad3c474f1c8a95cad9b21fcd4afc907fe752be934",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_out_of_bounds_retained_an0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "222e5bc546539711ea1783d2152da65d7d242242dc97d3fad0ad33487f005bc9",
+    "actual": "222e5bc546539711ea1783d2152da65d7d242242dc97d3fad0ad33487f005bc9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_provider_neutral_and_owne0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_provider_neutral_and_owne0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_provider_neutral_and_owne0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_shuffled_union_missing_ro0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_shuffled_union_missing_ro0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "be64021db80488d5608b689899ce74de93d4d33c7bb6d4884d1e05d9f255361f",
+    "actual": "be64021db80488d5608b689899ce74de93d4d33c7bb6d4884d1e05d9f255361f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_shuffled_union_missing_ro0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "14b1a24117c3f933a880f30d07cdab088991de8a082310aaa012a1b59d4e1c44",
+    "actual": "14b1a24117c3f933a880f30d07cdab088991de8a082310aaa012a1b59d4e1c44",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_unknown_history_nan_event0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "e3df8ee0f144ea257598c1cc679752206ebbb51e0034b6ca933d94d3824fc069",
+    "actual": "e3df8ee0f144ea257598c1cc679752206ebbb51e0034b6ca933d94d3824fc069",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_unknown_history_nan_event0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_unknown_history_nan_event0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_validator_output_allowlis0/already_exists.json": {
+    "expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "actual": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_wrong_event_index_cannot_0/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_wrong_event_index_cannot_0/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_wrong_event_index_cannot_0/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_v2_web_serving_security_h0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_v2_web_serving_security_h0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_v2_web_serving_security_h0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_v2_web_serving_security_h0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_v2_web_serving_security_h0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_v2_web_serving_security_h0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_reloading_truncate0/full/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_reloading_truncate0/full/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "06b6db67971a9aa088bbf7e2d75cedf8ededbca34fa1b8a785b4fafc3c151767",
+    "actual": "06b6db67971a9aa088bbf7e2d75cedf8ededbca34fa1b8a785b4fafc3c151767",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_reloading_truncate0/full/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "d3f37b0dd0c7c230989d14688044ca3db697dd9549abe6ae2456940242d630ae",
+    "actual": "d3f37b0dd0c7c230989d14688044ca3db697dd9549abe6ae2456940242d630ae",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_reloading_truncate0/prefix/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_reloading_truncate0/prefix/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "310cad1326a39462fe8227dbbb4b8b1d59722f1e7ac42113f4018cba5558dfba",
+    "actual": "310cad1326a39462fe8227dbbb4b8b1d59722f1e7ac42113f4018cba5558dfba",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_reloading_truncate0/prefix/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "02e56ffea80b6248392c1cc6b06a2cb60d30da3bf00afea4fa1f2b8aa05095de",
+    "actual": "02e56ffea80b6248392c1cc6b06a2cb60d30da3bf00afea4fa1f2b8aa05095de",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_gap_events_and_tra0/a/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_gap_events_and_tra0/a/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "c0fd06ea1066b2221a570685234ac45398a661797b13e9660fb2f13466471e64",
+    "actual": "c0fd06ea1066b2221a570685234ac45398a661797b13e9660fb2f13466471e64",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_gap_events_and_tra0/a/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "395bb4356c88b9ccd79b858209babf244840d97b1743e8a5a0db5793c1f7cc3f",
+    "actual": "395bb4356c88b9ccd79b858209babf244840d97b1743e8a5a0db5793c1f7cc3f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_gap_events_and_tra0/b/Sample_Game_1_RawEventsData.csv": {
+    "expected": "fcb5fc2e37fd17ec37b57d505d2508d78c96685ee8c6a3b2087a3386d9f0173c",
+    "actual": "fcb5fc2e37fd17ec37b57d505d2508d78c96685ee8c6a3b2087a3386d9f0173c",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_gap_events_and_tra0/b/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "742f49e0fc22cc93df97e7c55c6a60ce236bfdfb9e4df69c760f73ec0845227f",
+    "actual": "742f49e0fc22cc93df97e7c55c6a60ce236bfdfb9e4df69c760f73ec0845227f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_gap_events_and_tra0/b/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "30ca6fd0bb9a656edfa073b67563b8daa2d364d880b2c82e20cba7210745d8be",
+    "actual": "30ca6fd0bb9a656edfa073b67563b8daa2d364d880b2c82e20cba7210745d8be",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_gap_events_and_tra0/c/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_gap_events_and_tra0/c/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "e181570e88c2ed3511e18dc60380b528c32d0afba5a9b82c98cd3642b9c9bbee",
+    "actual": "e181570e88c2ed3511e18dc60380b528c32d0afba5a9b82c98cd3642b9c9bbee",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_prefix_gap_events_and_tra0/c/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "6dd227f1fc25a59e92f48d9bab1a42159a840268739a1effb1f87186ea6a0e33",
+    "actual": "6dd227f1fc25a59e92f48d9bab1a42159a840268739a1effb1f87186ea6a0e33",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_metadata_reload_is_cohere0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_metadata_reload_is_cohere0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_metadata_reload_is_cohere0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_metadata_reload_is_cohere0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "actual": "67c5c3461d125a642d0cf7b2f62e2a38ce4742acfa96cbeca6602a8e88e5c0ec",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_layers_exact_key_and_pari0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_layers_exact_key_and_pari0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_layers_exact_key_and_pari0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_layers_exact_key_and_pari0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/conflict/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/conflict/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/conflict/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "c2e9378f81b604b789017a1f39946872f89fee36b436b3ed4a68f14aa12b323e",
+    "actual": "c2e9378f81b604b789017a1f39946872f89fee36b436b3ed4a68f14aa12b323e",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/dtd/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "f1e9010a8b337af93e97382ecf75cd18e571757add6dd36a62f0b5634fce5415",
+    "actual": "f1e9010a8b337af93e97382ecf75cd18e571757add6dd36a62f0b5634fce5415",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/dtd/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/dtd/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/dup/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/dup/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/dup/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "391eb9d01c5de196302031207a3400a7cad1ec833e2defce20c252a8beaa780e",
+    "actual": "391eb9d01c5de196302031207a3400a7cad1ec833e2defce20c252a8beaa780e",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/full/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/full/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/full/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/noninc/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/noninc/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/noninc/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "e4463b723117e912a83a3501590b0de90872a22f36d200c0102c3cccd1c67575",
+    "actual": "e4463b723117e912a83a3501590b0de90872a22f36d200c0102c3cccd1c67575",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/p1/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/p1/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_prefix_invariance_a0/p1/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "73af843786f22c14ed4ce092fd93961904876191dccd87ac75ec7c2bf6ee6c2b",
+    "actual": "73af843786f22c14ed4ce092fd93961904876191dccd87ac75ec7c2bf6ee6c2b",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_oracle_detects_corr0/src/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_oracle_detects_corr0/src/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_oracle_detects_corr0/src/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_exact_20ms_midpoint0/ulp/DFL_02_01_matchinformation_SYN.xml": {
+    "expected": "f2c37538e5c1d8139e0542b4d0fab4e64f24b97c0be1faed28ddf969a91939ad",
+    "actual": "f2c37538e5c1d8139e0542b4d0fab4e64f24b97c0be1faed28ddf969a91939ad",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_exact_20ms_midpoint0/ulp/DFL_03_02_events_raw_SYN.xml": {
+    "expected": "fe1137fd82875eca36497e9909f199be3b0f51bd912cd382451dca7a4e5f4c05",
+    "actual": "fe1137fd82875eca36497e9909f199be3b0f51bd912cd382451dca7a4e5f4c05",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_idsse_exact_20ms_midpoint0/ulp/DFL_04_03_positions_raw_SYN.xml": {
+    "expected": "acba3be4d7471661c30c24299931383c2580258ac20dd55529b349903600193f",
+    "actual": "acba3be4d7471661c30c24299931383c2580258ac20dd55529b349903600193f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_cli_integrity_failure_non0/source/Sample_Game_1_RawEventsData.csv": {
+    "expected": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "actual": "347bf6a9e9f8c4171cdf8c3e54de6658adefe9a98e9523979c9c7334659071e9",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_cli_integrity_failure_non0/source/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "actual": "28cca57a645c048503a131afd69444b43a26ed02f024e78978248def02f2a07a",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_cli_integrity_failure_non0/source/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "actual": "8b463887dcfd87f21f5e7d75dc79f436c3f8b56765f926a777cc627f9eadaf98",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_catalog_immutable_snapsho0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_catalog_immutable_snapsho0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_catalog_immutable_snapsho0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_catalog_immutable_snapsho0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_catalog_immutable_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_catalog_immutable_snapsho0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_catalog_immutable_snapsho0/cache/metrica_syn_f118a8fd6334add315aaf90b/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_catalog_immutable_snapsho0/cache/metrica_syn_f118a8fd6334add315aaf90b/meta.json": {
+    "expected": "68aa976e92ed40708cf036f19fb07a2cb8c05aaa32b38e35b9b56bf361483b8f",
+    "actual": "68aa976e92ed40708cf036f19fb07a2cb8c05aaa32b38e35b9b56bf361483b8f",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/cache/DFL-MAT-SYNTH1_c1c0d10fd18aac6c561ff087/arrays.npz": {
+    "expected": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "actual": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/cache/DFL-MAT-SYNTH1_c1c0d10fd18aac6c561ff087/meta.json": {
+    "expected": "21158576de1d443401e89599b2814cbf3e47b379b847d678fedf78c0b9269107",
+    "actual": "21158576de1d443401e89599b2814cbf3e47b379b847d678fedf78c0b9269107",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/cache/metrica_syn_f118a8fd6334add315aaf90b/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_security_bounds_corru0/cache/metrica_syn_f118a8fd6334add315aaf90b/meta.json": {
+    "expected": "9bd51b936e44e51f289d6c7a0ad365cad116796eb989c010a44a9fff8cdda684",
+    "actual": "9bd51b936e44e51f289d6c7a0ad365cad116796eb989c010a44a9fff8cdda684",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/cache/DFL-MAT-SYNTH1_c1c0d10fd18aac6c561ff087/arrays.npz": {
+    "expected": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "actual": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/cache/DFL-MAT-SYNTH1_c1c0d10fd18aac6c561ff087/meta.json": {
+    "expected": "21158576de1d443401e89599b2814cbf3e47b379b847d678fedf78c0b9269107",
+    "actual": "21158576de1d443401e89599b2814cbf3e47b379b847d678fedf78c0b9269107",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/cache/metrica_syn_f118a8fd6334add315aaf90b/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_frames_parity_seek_ch0/cache/metrica_syn_f118a8fd6334add315aaf90b/meta.json": {
+    "expected": "9bd51b936e44e51f289d6c7a0ad365cad116796eb989c010a44a9fff8cdda684",
+    "actual": "9bd51b936e44e51f289d6c7a0ad365cad116796eb989c010a44a9fff8cdda684",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/cache/DFL-MAT-SYNTH1_c1c0d10fd18aac6c561ff087/arrays.npz": {
+    "expected": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "actual": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/cache/DFL-MAT-SYNTH1_c1c0d10fd18aac6c561ff087/meta.json": {
+    "expected": "276d4650490c7c68d0b3c729dc06e9d0de3923244dfbeb8ea90682c083af1b9b",
+    "actual": "276d4650490c7c68d0b3c729dc06e9d0de3923244dfbeb8ea90682c083af1b9b",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/cache/metrica_syn_f118a8fd6334add315aaf90b/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_event_authoritative_a0/cache/metrica_syn_f118a8fd6334add315aaf90b/meta.json": {
+    "expected": "c13b06d056d751dc8498e5b782d179c2574265a215df355dc9a2ca7d07032df6",
+    "actual": "c13b06d056d751dc8498e5b782d179c2574265a215df355dc9a2ca7d07032df6",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/idsse_syn/DFL_02_01_matchinformation_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "actual": "3c20e5778dca8873b65f4161433e226343a8eaab32970dfdf96033b5297c3848",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/idsse_syn/DFL_03_02_events_raw_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "actual": "5304d19a57081cbb3d107b13103c9997dc6ad718dcb01aa9d9a26fe332fb5bc2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/idsse_syn/DFL_04_03_positions_raw_observed_SYN_DFL-MAT-SYNTH1.xml": {
+    "expected": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "actual": "3f55c3d2643ebd411fd11dbb27349ecff37557dde8067d23a2855ed14e96f567",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/metrica_syn/Sample_Game_1_RawEventsData.csv": {
+    "expected": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "actual": "ad5ca5833599e38c6838d72057ae7cff08f8e07e5dbf881d97d3580c7ac05dff",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/metrica_syn/Sample_Game_1_RawTrackingData_Away_Team.csv": {
+    "expected": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "actual": "d84a9f070f2297bcb7d769d9816392d0d85703fb7fe61f52dcaf5720075bb3bc",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/metrica_syn/Sample_Game_1_RawTrackingData_Home_Team.csv": {
+    "expected": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "actual": "ff10b331690879e142f3867c04cb22919ec17783a9f221fc606edd48ea2e8989",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/cache/DFL-MAT-SYNTH1_c1c0d10fd18aac6c561ff087/arrays.npz": {
+    "expected": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "actual": "468adda05922073c6d384b996beb4a516a2a969d2f3c8969272cee2b6ef396f0",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/cache/DFL-MAT-SYNTH1_c1c0d10fd18aac6c561ff087/meta.json": {
+    "expected": "21158576de1d443401e89599b2814cbf3e47b379b847d678fedf78c0b9269107",
+    "actual": "21158576de1d443401e89599b2814cbf3e47b379b847d678fedf78c0b9269107",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/cache/metrica_syn_f118a8fd6334add315aaf90b/arrays.npz": {
+    "expected": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "actual": "1fa14340b0af6fd46ae003987353d78a812cea2b3d28cfc99374557a274dc1c2",
+    "matches": true
+  },
+  "v2/experiments/reports/v2_001e_review/003p_a_full1/test_api_catalog_metadata_capa0/cache/metrica_syn_f118a8fd6334add315aaf90b/meta.json": {
+    "expected": "9bd51b936e44e51f289d6c7a0ad365cad116796eb989c010a44a9fff8cdda684",
+    "actual": "9bd51b936e44e51f289d6c7a0ad365cad116796eb989c010a44a9fff8cdda684",
+    "matches": true
+  },
+  "docs/v2/V2_003P_A.md": {
+    "expected": "27a6a05fc1e97af68a68f6b37f0c47de8d9a44586487748c49ec682a9345d302",
+    "actual": "27a6a05fc1e97af68a68f6b37f0c47de8d9a44586487748c49ec682a9345d302",
+    "matches": true
+  }
+}

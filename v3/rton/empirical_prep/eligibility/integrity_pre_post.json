@@ -1,0 +1,34 @@
+{
+  "schema_version": "rton.empirical_prep.integrity.v1",
+  "owner_dir": "v3/rton/empirical_prep/eligibility",
+  "git_head_expected": "45337adf42b6a40a453b9628059c8e3caf78fc55",
+  "pre_hashes_unchanged_protected": {
+    "AGENTS.md": "8d39c1fc1468598954bff7b0cad5c0e985d9fa1b2b5b66d94d363f59db99634b",
+    "v3/rton/integration/certified_v1_1.py": "1c510622787e0ef0b46933013052f4d082e3fd2d1054e8d8c0592036feb238ea",
+    "v3/rton/physics/certified_v1_1.py": "e9399126cf4f1f21db2d43ef234f66c9f3248c5e4c1c6829f20c8b2491d0cc46",
+    "v3/rton/physics/exact_v1_1.py": "38cda5cc40b9312cb18de1866a44f1738338a24b2fed607b5ae8063d034d8edc",
+    "v3/rton/physics/primitives.py": "1a6996d9046ca82a9d0e99c1f8e6ba6d6a9db04c6d1b9c3cd53e88e7fb147715",
+    "v3/rton/engine/contract_v1_1.py": "d8e6bf89639d09f43c2ac1fb4aa35289597a42be1a5ea13a58a28ec8b0e1fdec",
+    "v3/rton/engine/sequence.py": "c079b450301d6f73b84f39084707b6d06008bb73639e40add1c6a0f7a09d4852",
+    "v3/rton/quality_gate/adapter.py": "a602f1f9c710dafdf8f725c2d7fc75dbc1ea94e831a1d6c1cd2547d9a1c0a47c",
+    "v3/rton/baselines/production_adapter.py": "8e04f1e165769eb8c655addcd24c7ba991ed9dff1fb3174ad89cd7c11e48f6a3",
+    "v3/rton/baselines/comparator.py": "6c693127cde1060cd1f094ce92dea1b49bafe7e410128a256bf992741210938f",
+    "v2/contracts/tracking.py": "5aaba5ae288166887d42e13834a7560477d508bd0d75ed6f5e7fc215f019edd4",
+    "v2/contracts/invariants.py": "a9abf95f69dfaa2bbfce52a6c4084c0aeb2f59f99ff792f81736e4b89f83ecae",
+    "v2/contracts/events.py": "94f488f224de27bd2a6c34ab2679a1d442c8ab7f2e4f836ab5706344d38b52f8",
+    "v2/data/catalog.py": "b93f70c0c6b9252cddc68ac60a5c54dfc7e6b80890d2cd2ef7bb856eea6c635f",
+    "v2/data/providers/metrica.py": "06c2f69f02ba61e2adb3989b91b953182066cfde88da2c2aaf1f31e110ba4be3",
+    "v2/data/providers/idsse.py": "a5db9a39dd3b4e4a7952871a4e0df8572d8f77768b9c8374db03136af34f6569",
+    "data/idsse/MANIFEST.json": "753f46d09269319b45b68c339eff5fcea36b31769d9b43794b399dea7243e13d",
+    "data/idsse/LOCAL_PROVENANCE.json": "8ae97b82fe3068820f5d7bd8cbeaa32a4429f900d57d312f1147608936568812",
+    "data/idsse/ATTRIBUTION.md": "059bfc4ba24e9d78c5f764cb74b505a35624b4b1df3aa3fe360e31c0522c63ac"
+  },
+  "new_eligibility_artifacts_sha256": {
+    "v3/rton/empirical_prep/eligibility/bounded_window_reader.schema.json": "800086d38d4686e2d74ddc26a603f334f0ddf54160f3c6dc6e79e8cf8d4a99dd",
+    "v3/rton/empirical_prep/eligibility/eligibility_ledger.schema.json": "d1d03f1cb79912d26d850ef5b5e560fd412b28c30229c9eede85c361b5fd2b3d",
+    "v3/rton/empirical_prep/eligibility/source_provenance_audit.json": "9bc122f453e848ff9f959db5a18e0bad4acae01d5aff9a1282ee8ccb80888f03",
+    "v3/rton/empirical_prep/eligibility/synthetic_test_cases.json": "172b3c099b42ca6342431ed0495fd2efe5463617c326b16ec82e4744593353fe",
+    "v3/rton/empirical_prep/eligibility/ELIGIBILITY_SPEC.md": "07506c117c7aa0a159f5da01605ceb74c925cf3fac55d5cc1659be9c4d75f6f4",
+    "v3/rton/empirical_prep/eligibility/DELIVERY.md": "63afd57789ad3fabd439f935f7c23163d74aca3c37c3e9df9239122b356eed7c"
+  }
+}

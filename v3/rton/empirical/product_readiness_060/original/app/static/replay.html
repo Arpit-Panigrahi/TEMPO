@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html><head><title>Tracking Viewer · SkillCorner</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<style>/* cyrillic-ext */
+
+/* cyrillic */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+</style>
+
+<style>
+  
+  
+
+  :root{
+    --bg:#161616; --panel:#0f0f0f; --panel2:#202020; --line:#262626; --line2:#3a3a3a;
+    --text:#ecebe4; --dim:#b8b8b2; --muted:#8f8f89; --accent:#32fe6b; --onAccent:#111111;
+    --pitch:#141414; --pitch2:#181818; --pitchLine:rgba(236,234,228,.4);
+    --display:'Shentox','IBM Plex Sans',sans-serif;
+    --ui:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box; accent-color:var(--accent)}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:400 14px/1.45 var(--ui);
+    display:flex; flex-direction:column; height:100vh; overflow:hidden;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{color:var(--text); text-decoration:underline}
+
+  /* ---------- header ---------- */
+  header{
+    display:flex; align-items:center; gap:20px; padding:0 18px; height:56px;
+    background:var(--panel); border-bottom:1px solid var(--line); flex:0 0 auto; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:10px; flex:0 0 auto}
+  .brand svg{display:block}
+  /* official mark + wordmark, lifted from the Dynamic Events Explorer header */
+  .logoPlate{width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0}
+  .logoPlate img{width:100%; height:100%; object-fit:contain; display:block}
+  .wordmarkImg{height:15px; display:block}
+  .vrule{width:1px; height:22px; background:var(--line2); flex:0 0 auto}
+  header h1{
+    font-family:var(--display); font-weight:600; font-size:13px; letter-spacing:.09em;
+    text-transform:uppercase; margin:0; white-space:nowrap; color:var(--text);
+  }
+  header h1 span{color:var(--muted); letter-spacing:.06em}
+  .file-btn{
+    background:var(--accent); color:var(--onAccent); border:none; padding:7px 14px; border-radius:5px;
+    cursor:pointer; font-family:var(--display); font-weight:600; font-size:12px;
+    letter-spacing:.05em; text-transform:uppercase; transition:filter .15s;
+  }
+  .file-btn:hover{filter:brightness(1.08)}
+  #fileStatus{
+    color:var(--muted); font-size:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    margin-left:auto;
+  }
+  #fileStatus b{color:var(--text); font-weight:500}
+  #fileStatus .score{
+    color:var(--text); font-family:var(--mono); font-weight:500; background:var(--panel2);
+    border:1px solid var(--line); padding:2px 8px; border-radius:5px; font-variant-numeric:tabular-nums;
+  }
+  #fileStatus .muted{color:var(--muted)}
+  .teamChip{width:10px; height:10px; border-radius:50%; display:inline-block; border:1px solid rgba(236,234,228,.3); flex:0 0 auto}
+  #closeFileBtn{
+    background:transparent; color:var(--muted); border:1px solid var(--line2); border-radius:5px;
+    padding:6px 12px; cursor:pointer; font-family:var(--display); font-weight:600; font-size:11px;
+    letter-spacing:.05em; text-transform:uppercase; display:none; transition:color .15s, border-color .15s;
+  }
+  #closeFileBtn:hover{color:var(--text); border-color:var(--text)}
+
+  /* ---------- load screen ---------- */
+  #loadArea{flex:1; margin:0; display:flex; flex-direction:column; min-height:0}
+  #dropzone{
+    flex:1; min-height:0; display:flex; align-items:center; justify-content:center;
+    text-align:center; color:var(--muted); font-size:14px; padding:40px;
+    flex-direction:column; gap:16px; overflow-y:auto;
+  }
+  #dropzone b{color:var(--text); font-weight:500}
+  .hint{font-size:12px; max-width:520px; line-height:1.6; color:var(--muted)}
+
+  .dualDrop{display:flex; gap:14px; width:100%; max-width:660px}
+  .dropSlot{
+    flex:1; background:var(--panel); border:1px solid var(--line2); border-radius:6px; padding:28px 16px;
+    text-align:center; cursor:pointer; transition:border-color .15s, background .15s;
+  }
+  .dropSlot:hover{border-color:var(--muted); background:#131313}
+  .dropSlot.drag{border-color:var(--accent); background:rgba(50,254,107,.09)}
+  .dropSlot.filled{border-color:var(--accent); background:rgba(50,254,107,.07)}
+  .dropSlot input{display:none}
+  .slotIcon{color:var(--muted); margin-bottom:10px; display:flex; justify-content:center}
+  .dropSlot.filled .slotIcon, .dropSlot.drag .slotIcon{color:var(--accent)}
+  .slotTitle{
+    font-family:var(--display); font-weight:600; font-size:12px; letter-spacing:.08em;
+    text-transform:uppercase; margin-bottom:6px; color:var(--text);
+  }
+  .slotHint{font-size:11.5px; color:var(--muted); margin-bottom:12px; line-height:1.5}
+  .slotHint code{font-family:var(--mono); font-size:11px; color:var(--dim)}
+  .slotFile{font-size:12px; font-weight:500; word-break:break-all; color:var(--text)}
+  .slotFile.empty{color:var(--muted); font-weight:400}
+  .slotFile.ok{color:var(--accent)}
+
+  #continueBtn{
+    margin-top:4px; font-size:12px; padding:11px 26px;
+    opacity:.35; cursor:not-allowed; pointer-events:none; transition:opacity .15s, background .15s;
+  }
+  #continueBtn.ready{opacity:1; cursor:pointer; pointer-events:auto; background:var(--accent); color:var(--onAccent)}
+
+  input[type=number]{
+    background:var(--panel2); color:var(--text); border:1px solid var(--line2); border-radius:5px;
+    padding:6px 8px; font-family:var(--mono); font-size:12px; width:100%;
+    font-variant-numeric:tabular-nums;
+  }
+  input[type=number]:focus{border-color:var(--accent); outline:none}
+  .hexInput{
+    background:var(--panel2); color:var(--text); border:1px solid var(--line2); border-radius:5px;
+    padding:4px 6px; font-size:11.5px; font-family:var(--mono); width:78px;
+  }
+  .hexInput:focus{border-color:var(--accent); outline:none}
+
+  #mainArea{flex:1; display:none; min-height:0; flex-direction:column}
+  #stage{flex:1; display:flex; min-height:0}
+
+  #pitchWrap{flex:1; position:relative; min-width:0; display:flex; align-items:center; justify-content:center; padding:14px}
+  #pitchCanvas{background:var(--pitch); border-radius:6px; max-width:100%; max-height:100%}
+
+  /* Absolutely positioned over the pitch so it never takes layout space from the canvas. */
+  #hud{
+    position:absolute; top:20px; left:50%; transform:translateX(-50%);
+    background:rgba(15,15,15,.78); backdrop-filter:blur(6px);
+    border:1px solid var(--line); padding:0 11px; height:26px; border-radius:13px;
+    display:flex; align-items:center; gap:10px; font-size:11.5px;
+    pointer-events:none; line-height:1; white-space:nowrap; max-width:calc(100% - 40px); overflow:hidden;
+  }
+  #hud .big{
+    font-family:var(--mono); font-size:12.5px; font-weight:500;
+    font-variant-numeric:tabular-nums; color:var(--text);
+  }
+  #hud .sub{color:var(--muted); font-size:11px}
+  #hud .sub:empty{display:none}
+  #hud .sub::before{content:""; display:inline-block; width:1px; height:10px; background:var(--line2); margin-right:10px; vertical-align:-1px}
+
+  /* ---------- side panel ---------- */
+  aside#sidePanel, aside#playersPanel{
+    width:276px; flex:0 0 276px; background:var(--panel);
+    overflow-y:auto; padding:0;
+  }
+  aside#sidePanel{border-left:1px solid var(--line)}
+  aside#playersPanel{border-right:1px solid var(--line)}
+  aside section{padding:16px 16px 18px 16px; border-bottom:1px solid var(--line)}
+  aside section:last-child{border-bottom:none}
+  aside h3{
+    font-family:var(--display); font-weight:600; font-size:12px; text-transform:uppercase;
+    letter-spacing:.1em; color:var(--text); margin:0 0 12px 0;
+  }
+  aside section.collapsible > h3{
+    display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+    margin-bottom:12px; transition:color .15s;
+  }
+  aside section.collapsible > h3:hover{color:var(--accent)}
+  aside section.collapsible > h3 .caret{
+    margin-left:auto; color:var(--muted); font-size:9px; line-height:1;
+    transition:transform .15s; transform:rotate(0deg);
+  }
+  aside section.collapsible.closed > h3{margin-bottom:0}
+  aside section.collapsible.closed > h3 .caret{transform:rotate(-90deg)}
+  aside section.collapsible.closed > .secBody{display:none}
+  .row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; font-size:12.5px}
+  .row:last-child{margin-bottom:0}
+  .row label{color:var(--dim)}
+  .note{font-size:11px; color:var(--muted); line-height:1.55}
+  select{
+    background:var(--panel2); color:var(--text); border:1px solid var(--line2); border-radius:5px;
+    padding:5px 7px; font-family:var(--ui); font-size:12px;
+  }
+  select:focus{border-color:var(--accent); outline:none}
+  input[type=color]{
+    background:var(--panel2); color:var(--text); border:1px solid var(--line2); border-radius:5px;
+    padding:2px; width:32px; height:24px; cursor:pointer;
+  }
+  input[type=range]{height:16px}
+  input[type=range].mini{width:90px}
+  .toggle{
+    width:34px; height:19px; background:var(--panel2); border:1px solid var(--line2); border-radius:20px;
+    position:relative; cursor:pointer; flex:0 0 auto; transition:background .15s, border-color .15s;
+  }
+  .toggle i{
+    position:absolute; top:2px; left:2px; width:13px; height:13px; border-radius:50%; background:var(--muted);
+    transition:.15s;
+  }
+  .toggle.on{background:rgba(50,254,107,.16); border-color:var(--accent)}
+  .toggle.on i{left:17px; background:var(--accent)}
+
+  .btnrow{display:flex; gap:6px}
+  .ctrlbtn{
+    flex:1; background:var(--panel2); border:1px solid var(--line2); color:var(--dim);
+    border-radius:5px; padding:8px 4px; cursor:pointer; font-size:14px; text-align:center;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .ctrlbtn:hover{border-color:var(--muted); color:var(--text)}
+  .ctrlbtn.primary{background:var(--accent); border-color:var(--accent); color:var(--onAccent)}
+  .ctrlbtn.primary:hover{filter:brightness(1.08); border-color:var(--accent); color:var(--onAccent)}
+
+  #legendList{max-height:none}
+  .legend-item{
+    display:flex; align-items:center; gap:9px; padding:5px 7px; border-radius:5px; cursor:pointer;
+    font-size:12px; margin-bottom:2px; transition:background .15s;
+  }
+  .legend-item:hover{background:var(--panel2)}
+  .legend-item.selected{background:var(--panel2); box-shadow:inset 0 0 0 1px var(--accent)}
+  .legend-item.selected .pid{color:var(--text)}
+  .swatch{width:11px; height:11px; border-radius:50%; flex:0 0 auto; border:1px solid rgba(236,234,228,.25)}
+  .legend-item .pid{color:var(--muted); font-family:var(--display); font-weight:600; font-variant-numeric:tabular-nums; font-size:11.5px}
+  .legend-item .role{
+    font-family:var(--display); font-weight:600; font-size:10px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--dim); min-width:22px;
+  }
+  .legend-item .mins{
+    margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .legend-item .grp{
+    font-family:var(--display); font-weight:600; font-size:10px;
+    letter-spacing:.08em; color:var(--muted); text-transform:uppercase; min-width:18px; text-align:right;
+  }
+  .legend-group{
+    font-family:var(--display); font-weight:600; font-size:10px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--muted); padding:9px 7px 4px 7px;
+    border-top:1px solid var(--line); margin-top:6px;
+  }
+  .legend-group:first-child{border-top:none; margin-top:0; padding-top:0}
+
+  /* ---------- analytics ---------- */
+  #analyticsBar{
+    flex:0 0 auto; display:flex; flex-direction:column; gap:10px; padding:10px 18px;
+    background:var(--panel); border-top:1px solid var(--line);
+  }
+  .analyticsRow{display:flex; align-items:center; gap:12px}
+  .pill{
+    background:transparent; border:1px solid var(--line2); color:var(--dim); padding:5px 13px;
+    border-radius:5px; cursor:pointer; font-family:var(--display); font-weight:600; font-size:12px;
+    letter-spacing:.05em; text-transform:uppercase;
+    transition:border-color .15s, background .15s, color .15s;
+  }
+  .pill:hover{border-color:var(--muted); color:var(--text)}
+  .pill.active{background:var(--accent); border-color:var(--accent); color:var(--onAccent)}
+
+  #voronoiStat{
+    display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px;
+    font-variant-numeric:tabular-nums; opacity:0; pointer-events:none; transition:opacity .15s;
+  }
+  #voronoiStat.show{opacity:1; pointer-events:auto}
+  #voronoiStat .teamDot{width:9px; height:9px; border-radius:50%; flex:0 0 auto; border:1px solid rgba(236,234,228,.3)}
+  #voronoiStat .statBar{
+    width:110px; height:6px; border-radius:3px; overflow:hidden; display:flex; background:var(--panel2);
+  }
+  #voronoiStat .statBarA{height:100%; transition:width .15s}
+  #voronoiStat .statBarB{height:100%; transition:width .15s}
+
+  #voronoiTrendWrap{
+    display:flex; flex-direction:column; gap:5px;
+    opacity:0; pointer-events:none; transition:opacity .15s;
+  }
+  #voronoiTrendWrap.show{opacity:1; pointer-events:auto}
+  .trendHead{
+    display:flex; justify-content:space-between; font-family:var(--display); font-weight:600;
+    font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim);
+  }
+  .trendHead .muted{color:var(--muted)}
+  #voronoiTrend{width:100%; height:56px; display:block; border-radius:4px; background:var(--panel2)}
+  .trendLabels{
+    display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted);
+    font-family:var(--mono);
+  }
+
+  /* With Voronoi off the panel gives its vertical space back to the pitch. */
+  #analyticsBar.collapsed #voronoiStat, #analyticsBar.collapsed #voronoiTrendWrap{display:none}
+
+  #timelineWrap{
+    flex:0 0 auto; padding:10px 18px 14px 18px; background:var(--panel); border-top:1px solid var(--line);
+  }
+  #scrubber{width:100%}
+  .tl-labels{
+    display:flex; justify-content:space-between; color:var(--muted); font-family:var(--mono);
+    font-size:11px; margin-top:3px; font-variant-numeric:tabular-nums;
+  }
+
+  #progressOverlay{
+    position:fixed; inset:0; background:rgba(22,22,22,.94); display:none; align-items:center; justify-content:center;
+    flex-direction:column; gap:14px; z-index:50;
+  }
+  #progressBarOuter{width:320px; height:6px; background:var(--panel2); border-radius:3px; overflow:hidden}
+  #progressBarInner{height:100%; width:0%; background:var(--accent); transition:width .1s}
+  #progressText{
+    color:var(--muted); font-family:var(--display); font-weight:600; font-size:11px;
+    letter-spacing:.1em; text-transform:uppercase;
+  }
+
+  ::-webkit-scrollbar{width:9px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#3a3a3a; border-radius:5px}
+  ::-webkit-scrollbar-thumb:hover{background:#4a4a4a}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+
+<style>aside#sidePanel,aside#playersPanel{display:none}body.layers aside#sidePanel,body.layers aside#playersPanel{display:block}#closeFileBtn{display:none!important}header h1 span{display:none}#tempoProvenance{padding:7px 16px;font:11px monospace;color:#bbc9bc;border-bottom:1px solid #344439}#tempoProvenance a{color:#32fe6b}#tempoControls{display:flex;gap:12px;align-items:center;padding:8px 16px}#tempoControls button,#tempoControls select{color:#eaf3ea;background:#16251b;border:1px solid #56785c;padding:7px}header .vrule{display:none}</style></head><body><header>
+  <a href="/matches" style="color:#32fe6b">TEMPO / Match Center</a>
+  <div class="vrule"></div>
+  <h1>Tracking Viewer <span>· XY tracking data on a pitch</span></h1>
+  <span id="fileStatus"></span>
+  <span id="matchWarning" style="color:#f0a03c; font-size:12px; display:none"></span>
+  <button id="closeFileBtn">Close file</button>
+</header>
+
+<div id="tempoProvenance">SkillCorner official Tracking Viewer | MIT | revision 4340d2745728 | source SHA256 c13f1d394db0 | <a href="/static/vendor/skillcorner/PROVENANCE.json">Exact reused components / build</a></div><div id="tempoControls"><select id="tempoEpisodes" aria-label="Episode"></select><button id="tempoLayers">Optional layers</button><section id="tempoTransport" style="display:flex;align-items:center;gap:15px">
+        
+        <div class="btnrow">
+          <button class="ctrlbtn" id="stepBackBtn" title="Previous frame (←)">⏮</button>
+          <button class="ctrlbtn primary" id="playBtn" title="Play/Pause (Space)">▶</button>
+          <button class="ctrlbtn" id="stepFwdBtn" title="Next frame (→)">⏭</button>
+        </div>
+        <div class="row" style="margin:0">
+          <label>Speed</label>
+          <select id="speedSelect">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected="">1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+            <option value="8">8×</option>
+          </select>
+        </div>
+      </section><span id="tempoStatus">Loading observed TEMPO tracking?</span></div><div id="loadArea">
+  <div id="dropzone">
+    <div class="dualDrop">
+      <div class="dropSlot" id="slotTracking">
+        <div class="slotIcon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="M12 1v4M12 19v4M1 12h4M19 12h4"></path></svg></div>
+        <div class="slotTitle">Tracking file</div>
+        <div class="slotHint"><code>.jsonl</code> / <code>.json</code><br>e.g. <code>*_tracking_extrapolated.jsonl</code></div>
+        <div class="slotFile empty" id="slotTrackingFile">Drag here or click</div>
+        <input type="file" id="slotTrackingInput" accept=".json,.jsonl,.ndjson,.txt" multiple="">
+      </div>
+      <div class="dropSlot" id="slotMatch">
+        <div class="slotIcon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg></div>
+        <div class="slotTitle">Match file</div>
+        <div class="slotHint"><code>.json</code><br>e.g. <code>*_match.json</code> (teams, players, pitch size)</div>
+        <div class="slotFile empty" id="slotMatchFile">Drag here or click</div>
+        <input type="file" id="slotMatchInput" accept=".json,.txt" multiple="">
+      </div>
+    </div>
+    <button id="continueBtn" class="file-btn">Continue to viewer</button>
+    <div class="hint">Both files are read locally in the browser — nothing is uploaded. It doesn't matter which file goes into which slot; the app detects tracking vs. match file automatically from the content.</div>
+  </div>
+</div>
+
+<div id="mainArea">
+  <div id="stage">
+    <aside id="playersPanel">
+      <section class="collapsible">
+        <h3>Players <span id="legendCount" style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0"></span><span class="caret">▼</span></h3>
+        <div class="secBody">
+          <div class="note" style="margin-bottom:10px" id="legendNote">Click a player to highlight them on the pitch.</div>
+          <div id="legendList"></div>
+        </div>
+      </section>
+    </aside>
+    <div id="pitchWrap">
+      <canvas id="pitchCanvas" data-comment-anchor="37ada22db9-canvas"></canvas>
+      <div id="hud">
+        <div class="big" id="hudClock">00:00.0</div>
+        <div class="sub" id="hudMeta">Period 1 · Frame 0</div>
+        <div class="sub" id="hudPossession"></div>
+      </div>
+    </div>
+    <aside id="sidePanel">
+
+      <section>
+        <h3>Pitch</h3>
+        <div class="row"><label>Length (m)</label><input type="number" id="pitchLenInput" class="mini" min="90" max="130" step="0.5" value="105" style="width:64px"></div>
+        <div class="row"><label>Width (m)</label><input type="number" id="pitchWidInput" class="mini" min="55" max="100" step="0.5" value="68" style="width:64px"></div>
+        <div class="note" style="margin-top:10px">Points far outside the pitch (e.g. substitutes on the bench) simply aren't drawn.</div>
+      </section>
+
+      <section class="collapsible" data-comment-anchor="b720efc9a9-section">
+        <h3>Display<span class="caret">▼</span></h3>
+        <div class="secBody">
+        <div class="row"><label>Player trails</label><div class="toggle on" id="toggleTrails"><i></i></div></div>
+        <div class="row"><label>Ball trail</label><div class="toggle on" id="toggleBallTrail"><i></i></div></div>
+        <div class="row"><label>Trail length</label><input type="range" class="mini" id="trailLen" min="3" max="60" value="15"></div>
+        <div class="row"><label>Show player labels</label><div class="toggle on" id="toggleLabels"><i></i></div></div>
+        <div class="row"><label>Label style</label>
+          <select id="labelStyleSelect">
+            <option value="number" selected="">Number</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+        <div class="row"><label>Detected positions only</label><div class="toggle" id="toggleDetectedOnly"><i></i></div></div>
+        <div class="row" id="teamColorRow">
+          <label id="teamALabel">Team A colour</label>
+          <span style="display:flex;gap:6px;align-items:center">
+            <input type="color" id="teamAColor" value="#32fe6b">
+            <input type="text" id="teamAHex" class="hexInput" maxlength="7" value="#32fe6b" placeholder="#RRGGBB">
+          </span>
+        </div>
+        <div class="row">
+          <label id="teamBLabel">Team B colour</label>
+          <span style="display:flex;gap:6px;align-items:center">
+            <input type="color" id="teamBColor" value="#7acbff">
+            <input type="text" id="teamBHex" class="hexInput" maxlength="7" value="#7acbff" placeholder="#RRGGBB">
+          </span>
+        </div>
+        <div class="note" style="margin-top:10px">If a colour swatch doesn't respond to clicks (seen on some Chrome versions), type or paste the hex code instead.</div>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <div id="analyticsBar" class="collapsed">
+    <div class="analyticsRow">
+      <button class="pill" id="voronoiBtn" title="Voronoi space-control diagram">Voronoi</button>
+      <div id="voronoiStat">
+        <span class="teamDot" id="statDotA"></span><span id="statPctA">–</span>
+        <div class="statBar"><div class="statBarA" id="statBarA"></div><div class="statBarB" id="statBarB"></div></div>
+        <span id="statPctB">–</span><span class="teamDot" id="statDotB"></span>
+      </div>
+    </div>
+    <div id="voronoiTrendWrap">
+      <div class="trendHead">
+        <span>Space control over match time <span class="muted">(smoothed)</span></span>
+        <span id="trendStatus" class="muted"></span>
+      </div>
+      <canvas id="voronoiTrend"></canvas>
+      <div class="trendLabels"><span id="trendLabelA">Team A</span><span>50%</span><span id="trendLabelB">Team B</span></div>
+    </div>
+  </div>
+
+  <div id="timelineWrap">
+    <input type="range" id="scrubber" min="0" max="0" value="0">
+    <div class="tl-labels"><span id="tlStart">00:00</span><span id="tlEnd">00:00</span></div>
+  </div>
+</div>
+
+<div id="progressOverlay">
+  <div id="progressBarOuter"><div id="progressBarInner"></div></div>
+  <div id="progressText">Loading file…</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- state ----------
+  var state = {
+    frames: [],          // dense array, index = position in file order
+    validIdx: [],         // indices into frames[] where timestamp is not null
+    pos: 0,               // pointer into validIdx
+    playing: false,
+    speed: 1,
+    fps: 10,
+    pitchLength: 105,
+    pitchWidth: 68,
+    playerTeam: new Map(),    // id -> 'A' | 'B' | 'REF' | undefined
+    allPlayerIds: [],
+    playerFrames: new Map(),  // id -> frames the player appears in (tracking coverage, not time played)
+    playerSpans: new Map(),   // id -> [{period, tMin, tMax}] — first/last sighting per period
+    showTrails: false,
+    showBallTrail: true,
+    trailLen: 15,
+    showLabels: true,
+    labelStyle: "number",   // "number" | "name" — on-pitch dot label style
+    detectedOnly: false,
+    showVoronoi: false,
+    selectedId: null,          // legend selection — highlighted on the pitch
+    voronoiTimeline: null,      // cached [{t, pct}] smoothed space-control samples across the whole match
+    voronoiTimelineRange: null, // {tMin, tMax} for placing the playback cursor on the trend chart
+    voronoiBands: null,         // one band per period — the trend chart is broken out per period, each with its own x-scale
+    lastFrameTime: null,
+    rafId: null,
+    periodsInfo: [],
+    matchInfo: null   // set from the SkillCorner match.json once both files are loaded
+  };
+  var pendingMatchJson = null; // match.json awaiting merge once tracking frames finish parsing
+  var pendingTrackingFile = null; // File staged in the "Tracking file" slot, awaiting the Continue click
+  var pendingMatchFile = null;    // { file, json } staged in the "Match file" slot
+
+  var els = {};
+  ["fileStatus","closeFileBtn","dropzone","mainArea","pitchCanvas","hud",
+   "hudClock","hudMeta","hudPossession","playBtn","stepBackBtn","stepFwdBtn","speedSelect",
+   "toggleTrails","toggleBallTrail","trailLen","toggleLabels","labelStyleSelect","toggleDetectedOnly",
+   "teamColorRow","teamAColor","teamBColor","teamAHex","teamBHex","teamALabel","teamBLabel","legendNote","legendList","legendCount","scrubber",
+   "tlStart","tlEnd","progressOverlay","progressBarInner","progressText","pitchWrap","stage",
+   "pitchLenInput","pitchWidInput","loadArea",
+   "slotTracking","slotMatch","slotTrackingInput","slotMatchInput","slotTrackingFile","slotMatchFile",
+   "continueBtn","matchWarning","voronoiBtn","analyticsBar",
+   "voronoiStat","statDotA","statDotB","statPctA","statPctB",
+   "statBarA","statBarB","voronoiTrendWrap","voronoiTrend","trendStatus","trendLabelA","trendLabelB"
+  ].forEach(function(id){ els[id] = document.getElementById(id); });
+
+  var ctx = els.pitchCanvas.getContext("2d");
+  var trendCtx = els.voronoiTrend.getContext("2d");
+  var pitchCache = null; // offscreen canvas with static pitch lines
+
+  // ---------- helpers ----------
+  function parseTimestamp(str){
+    if(!str) return null;
+    var parts = str.split(":");
+    if(parts.length < 2) return null;
+    var h = parseInt(parts[0],10)||0;
+    var m = parseInt(parts[1],10)||0;
+    var secStr = parts[2] || "0";
+    var sec = parseFloat(secStr);
+    if(isNaN(sec)) sec = 0;
+    return h*3600 + m*60 + sec;
+  }
+
+  function fmtClock(sec){
+    if(sec == null) return "--:--";
+    var m = Math.floor(sec/60);
+    var s = sec - m*60;
+    return String(m).padStart(2,"0") + ":" + s.toFixed(1).padStart(4,"0");
+  }
+
+  function fmtClockShort(sec){
+    if(sec == null) return "--:--";
+    var m = Math.floor(sec/60);
+    var s = Math.floor(sec - m*60);
+    return String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function normalizeHex(c){
+    if(!c) return null;
+    c = String(c).trim();
+    if(c.charAt(0) !== "#") c = "#" + c; // tolerate hex codes typed/pasted without the leading #
+    if(/^#[0-9a-fA-F]{6}$/.test(c)) return c.toLowerCase();
+    if(/^#[0-9a-fA-F]{3}$/.test(c)) return ("#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]).toLowerCase();
+    return null;
+  }
+
+  // full label for the side panel legend (shirt number + name, falls back to raw id)
+  function labelForPlayer(id){
+    var info = state.matchInfo && state.matchInfo.playersByTrackable.get(id);
+    if(info){
+      var n = info.number != null ? ("#" + info.number + " ") : "";
+      return (n + (info.name || String(id))).trim();
+    }
+    return String(id);
+  }
+
+  // compact label drawn next to the on-pitch dot — shirt number or short name
+  // depending on state.labelStyle, falling back to the last 4 digits of the id.
+  function shortLabelForPlayer(id){
+    var info = state.matchInfo && state.matchInfo.playersByTrackable.get(id);
+    if(state.labelStyle === "name" && info && info.name) return info.name;
+    if(info && info.number != null) return String(info.number);
+    return String(id).slice(-4);
+  }
+
+  // human-readable "who has the ball" text for the HUD (name + number if known)
+  function possessionLabel(id){
+    if(id == null) return "";
+    var info = state.matchInfo && state.matchInfo.playersByTrackable.get(id);
+    if(info){
+      var n = info.number != null ? (" #" + info.number) : "";
+      return (info.name || ("#" + id)) + n;
+    }
+    return "#" + id;
+  }
+
+  function normalizeFrame(obj){
+    var ball = obj.ball_data || obj.ball || null;
+    var playersRaw = obj.player_data || obj.players || obj.player_positions || [];
+    var players = new Array(playersRaw.length);
+    for(var i=0;i<playersRaw.length;i++){
+      var p = playersRaw[i];
+      players[i] = {
+        id: p.player_id != null ? p.player_id : (p.id != null ? p.id : (p.trackable_object != null ? p.trackable_object : p.track_id)),
+        x: p.x, y: p.y,
+        detected: p.is_detected !== undefined ? !!p.is_detected : (p.detected !== undefined ? !!p.detected : true)
+      };
+    }
+    var poss = obj.possession || {};
+    return {
+      frame: obj.frame,
+      t: parseTimestamp(obj.timestamp),
+      tStr: obj.timestamp || null,
+      period: obj.period != null ? obj.period : null,
+      ball: ball ? { x: ball.x, y: ball.y, z: ball.z, detected: ball.is_detected !== undefined ? !!ball.is_detected : true } : null,
+      possPlayer: poss.player_id != null ? poss.player_id : null,
+      possGroup: poss.group || null,
+      players: players
+    };
+  }
+
+  // ---------- file loading ----------
+  function resetState(){
+    state.frames = []; state.validIdx = []; state.pos = 0; state.playing = false;
+    state.playerTeam = new Map(); state.allPlayerIds = []; state.playerFrames = new Map(); state.playerSpans = new Map();
+    state.periodsInfo = []; state.matchInfo = null;
+    state.voronoiTimeline = null; state.voronoiTimelineRange = null; state.voronoiBands = null; voronoiTrendCache = null;
+    els.voronoiStat.classList.remove("show");
+    els.voronoiTrendWrap.classList.remove("show");
+    pendingMatchJson = null;
+    cancelPlayback();
+  }
+
+  function clearSlots(){
+    pendingTrackingFile = null; pendingMatchFile = null;
+    updateSlotUI();
+  }
+
+  function showProgress(frac, text){
+    els.progressOverlay.style.display = "flex";
+    els.progressBarInner.style.width = (frac*100).toFixed(1) + "%";
+    if(text) els.progressText.textContent = text;
+  }
+  function hideProgress(){ els.progressOverlay.style.display = "none"; }
+
+  // classifies a dropped/selected file as the (small) match.json or the tracking file,
+  // purely from its content — so it doesn't matter which of the two slots receives it.
+  async function classifyFile(f){
+    if(f.size <= 2000000){
+      try{
+        var text = await f.text();
+        var obj = JSON.parse(text);
+        if(obj && !Array.isArray(obj) && (obj.home_team || obj.players)){
+          return { type: "match", file: f, json: obj };
+        }
+      } catch(e){ /* not a standalone match.json object, fall through to tracking */ }
+    }
+    return { type: "tracking", file: f };
+  }
+
+  // stages files into the two slots (auto-routed by content); the viewer only opens
+  // once both slots are filled and the user clicks "Continue to viewer".
+  async function ingestFilesForSlots(fileList){
+    var files = Array.from(fileList || []).filter(Boolean);
+    for(var i=0;i<files.length;i++){
+      var classified = await classifyFile(files[i]);
+      if(classified.type === "match") pendingMatchFile = classified;
+      else pendingTrackingFile = classified.file;
+    }
+    updateSlotUI();
+  }
+
+  function updateSlotUI(){
+    els.slotTracking.classList.toggle("filled", !!pendingTrackingFile);
+    els.slotTrackingFile.textContent = pendingTrackingFile ? pendingTrackingFile.name : "Drag here or click";
+    els.slotTrackingFile.classList.toggle("empty", !pendingTrackingFile);
+    els.slotTrackingFile.classList.toggle("ok", !!pendingTrackingFile);
+
+    els.slotMatch.classList.toggle("filled", !!pendingMatchFile);
+    els.slotMatchFile.textContent = pendingMatchFile ? pendingMatchFile.file.name : "Drag here or click";
+    els.slotMatchFile.classList.toggle("empty", !pendingMatchFile);
+    els.slotMatchFile.classList.toggle("ok", !!pendingMatchFile);
+
+    var ready = !!pendingTrackingFile && !!pendingMatchFile;
+    els.continueBtn.classList.toggle("ready", ready);
+    els.continueBtn.disabled = !ready;
+  }
+
+  function continueToViewer(){
+    if(!(pendingTrackingFile && pendingMatchFile)) return;
+    var matchJson = pendingMatchFile.json;
+    // handleFile() calls resetState() synchronously (which clears pendingMatchJson) before
+    // kicking off the async FileReader — so set it *after* that call returns, still
+    // well before the reader's onload/finishLoad fires.
+    handleFile(pendingTrackingFile);
+    pendingMatchJson = matchJson;
+  }
+
+  function handleFile(file){
+    if(!file) return;
+    resetState();
+    showProgress(0, "Reading " + file.name + "…");
+    els.fileStatus.textContent = file.name;
+
+    var reader = new FileReader();
+    reader.onerror = function(){
+      hideProgress();
+      alert("Could not read the file.");
+    };
+    reader.onload = function(e){
+      var text = e.target.result;
+      var trimmed = text.trimStart();
+      if(trimmed.charAt(0) === "["){
+        showProgress(0.3, "Parsing JSON array…");
+        setTimeout(function(){ parseJsonArray(text); }, 10);
+      } else {
+        parseJsonLines(text);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function parseJsonArray(text){
+    var arr;
+    try { arr = JSON.parse(text); }
+    catch(err){ hideProgress(); alert("Could not parse JSON: " + err.message); return; }
+    if(!Array.isArray(arr)){
+      if(Array.isArray(arr.data)) arr = arr.data;
+      else if(Array.isArray(arr.tracking_data)) arr = arr.tracking_data;
+      else if(Array.isArray(arr.frames)) arr = arr.frames;
+      else { hideProgress(); alert("No frame array found in the JSON file."); return; }
+    }
+    var total = arr.length, i = 0, frames = new Array(total);
+    var CHUNK = 3000;
+    function step(){
+      var end = Math.min(i+CHUNK, total);
+      for(; i<end; i++) frames[i] = normalizeFrame(arr[i]);
+      showProgress(i/total, "Processing frames " + i + " / " + total);
+      if(i < total) setTimeout(step, 0);
+      else finishLoad(frames);
+    }
+    step();
+  }
+
+  function parseJsonLines(text){
+    var lines = text.split("\n");
+    var total = lines.length;
+    var frames = [];
+    var i = 0;
+    var CHUNK = 4000;
+    function step(){
+      var end = Math.min(i+CHUNK, total);
+      for(; i<end; i++){
+        var line = lines[i];
+        if(!line || !line.trim()) continue;
+        var obj;
+        try { obj = JSON.parse(line); } catch(err){ continue; }
+        frames.push(normalizeFrame(obj));
+      }
+      showProgress(i/total, "Processing line " + i + " / " + total);
+      if(i < total) setTimeout(step, 0);
+      else finishLoad(frames);
+    }
+    step();
+  }
+
+  var lastStatsStr = "";
+
+  // builds the header's team-vs-team overview (colour chip + name + score + colour chip)
+  // so it's obvious at a glance which colour belongs to which side. Re-run whenever the
+  // team colour pickers change so the chips never go stale.
+  function renderMatchHeader(statsStr){
+    if(statsStr !== undefined) lastStatsStr = statsStr;
+    if(!state.matchInfo) return;
+    var mi = state.matchInfo;
+    var matchIdStr = mi.matchId != null ? ("· Match " + escapeHtml(mi.matchId) + " ") : "";
+    els.fileStatus.innerHTML =
+      '<span class="teamChip" style="background:' + els.teamAColor.value + '"></span>' +
+      '<b>' + escapeHtml(mi.homeName) + '</b>' +
+      '<span class="score">' + escapeHtml(mi.scoreStr) + '</span>' +
+      '<b>' + escapeHtml(mi.awayName) + '</b>' +
+      '<span class="teamChip" style="background:' + els.teamBColor.value + '"></span>' +
+      '<span class="muted">' + matchIdStr + '· ' + escapeHtml(lastStatsStr) + '</span>';
+  }
+
+  // merges SkillCorner match metadata (teams, kit colours, player roster, pitch size)
+  // into the current session so team colours/labels/pitch size are set automatically.
+  function applyMatchInfo(matchJson){
+    if(!matchJson) return;
+    var home = matchJson.home_team || {};
+    var away = matchJson.away_team || {};
+    var homeKit = matchJson.home_team_kit || {};
+    var awayKit = matchJson.away_team_kit || {};
+    var players = matchJson.players || matchJson.player_roster || [];
+
+    // Which id links match.json players[] to tracking player_data[].player_id varies by
+    // export: some use trackable_object, others (seen with data_version=3.0) use the
+    // player's own `id`. Index both so either convention resolves.
+    var playersByTrackable = new Map();
+    players.forEach(function(p){
+      var info = {
+        name: p.short_name || ((p.first_name||"") + " " + (p.last_name||"")).trim(),
+        number: p.number != null ? p.number : null,
+        teamId: p.team_id,
+        role: p.player_role ? p.player_role.acronym : null
+      };
+      if(p.trackable_object != null) playersByTrackable.set(p.trackable_object, info);
+      if(p.id != null) playersByTrackable.set(p.id, info);
+    });
+
+    var homeName = home.short_name || home.name || home.acronym || "Home";
+    var awayName = away.short_name || away.name || away.acronym || "Away";
+    var scoreStr = (matchJson.home_team_score != null && matchJson.away_team_score != null)
+      ? (matchJson.home_team_score + " : " + matchJson.away_team_score) : "vs";
+
+    state.matchInfo = {
+      home: home, away: away,
+      homeName: homeName, awayName: awayName, scoreStr: scoreStr,
+      matchId: matchJson.id != null ? matchJson.id : null,
+      playersByTrackable: playersByTrackable,
+      title: homeName + " " + scoreStr + " " + awayName
+    };
+
+    if(matchJson.pitch_length) els.pitchLenInput.value = matchJson.pitch_length;
+    if(matchJson.pitch_width) els.pitchWidInput.value = matchJson.pitch_width;
+    state.pitchLength = parseFloat(els.pitchLenInput.value) || 105;
+    state.pitchWidth = parseFloat(els.pitchWidInput.value) || 68;
+
+    // Kit colours from match.json are deliberately NOT applied to the two pickers — real
+    // jersey hexes are often near-identical or near-black and read badly on the dark pitch.
+    // The viewer's defaults (Team A #32fe6b / Team B #7acbff) stay put; recolour by hand.
+    var homeColor = null;
+    var awayColor = null;
+    if(homeColor) els.teamAColor.value = homeColor;
+    if(awayColor) els.teamBColor.value = awayColor;
+    syncHexInputs();
+
+    state.allPlayerIds.forEach(function(id){
+      var info = playersByTrackable.get(id);
+      if(!info) return;
+      if(home.id != null && info.teamId === home.id) state.playerTeam.set(id, "A");
+      else if(away.id != null && info.teamId === away.id) state.playerTeam.set(id, "B");
+    });
+  }
+
+  function finishLoad(frames){
+    showProgress(0.98, "Analyzing data…");
+    setTimeout(function(){
+      state.frames = frames;
+      var validIdx = [];
+      var idSet = new Set();
+      var frameCount = new Map();
+      var spans = new Map();
+      var lastT = null, deltas = [];
+      var periodSeen = {};
+      var periodsOrder = [];
+      for(var i=0;i<frames.length;i++){
+        var f = frames[i];
+        if(f.t != null){
+          validIdx.push(i);
+          if(lastT != null){
+            var d = f.t - lastT;
+            if(d > 0 && d < 1) deltas.push(d);
+          }
+          lastT = f.t;
+          if(f.period != null && !periodSeen[f.period]){
+            periodSeen[f.period] = true; periodsOrder.push(f.period);
+          }
+        } else {
+          lastT = null;
+        }
+        for(var j=0;j<f.players.length;j++){
+          var p = f.players[j];
+          if(p.id == null) continue;
+          idSet.add(p.id);
+          frameCount.set(p.id, (frameCount.get(p.id) || 0) + 1);
+          // Time on pitch is the span between first and last sighting in each period, NOT the
+          // number of tracked frames: single-camera tracking loses players who are off-camera
+          // (a keeper is undetected for long stretches while play is up the other end), so a
+          // frame count badly understates minutes played.
+          if(f.t != null){
+            var sp = spans.get(p.id);
+            if(!sp){ sp = []; spans.set(p.id, sp); }
+            var cur = sp[sp.length-1];
+            if(!cur || cur.period !== f.period){ sp.push({ period: f.period, tMin: f.t, tMax: f.t }); }
+            else { cur.tMax = f.t; }
+          }
+        }
+      }
+      state.playerFrames = frameCount;
+      state.playerSpans = spans;
+      state.validIdx = validIdx;
+      state.pos = 0;
+      state.pitchLength = parseFloat(els.pitchLenInput.value) || 105;
+      state.pitchWidth = parseFloat(els.pitchWidInput.value) || 68;
+      state.periodsInfo = periodsOrder;
+
+      if(deltas.length){
+        deltas.sort(function(a,b){return a-b;});
+        var median = deltas[Math.floor(deltas.length/2)];
+        if(median > 0) state.fps = Math.round((1/median)*100)/100;
+      }
+
+      var ids = Array.from(idSet).sort(function(a,b){
+        return (typeof a === "number" && typeof b === "number") ? a-b : String(a).localeCompare(String(b));
+      });
+      state.allPlayerIds = ids;
+
+      if(pendingMatchJson){
+        applyMatchInfo(pendingMatchJson);
+        pendingMatchJson = null;
+      }
+
+      if(state.matchInfo){
+        var matched = ids.filter(function(id){ return state.matchInfo.playersByTrackable.has(id); }).length;
+        var rate = ids.length ? matched / ids.length : 0;
+        if(rate < 0.3){
+          els.matchWarning.textContent = "⚠ Match file may not correspond to the tracking file (only " + matched + "/" + ids.length + " players matched)";
+          els.matchWarning.style.display = "inline";
+        } else {
+          els.matchWarning.style.display = "none";
+        }
+      } else {
+        els.matchWarning.style.display = "none";
+      }
+
+      hideProgress();
+      els.loadArea.style.display = "none";
+      els.mainArea.style.display = "flex";
+      els.closeFileBtn.style.display = "inline-block";
+      var statsStr = validIdx.length.toLocaleString() + " frames with data  ·  ~" + state.fps.toFixed(1) + " Hz  ·  " + ids.length + " players";
+      if(state.matchInfo){
+        renderMatchHeader(statsStr);
+      } else {
+        els.fileStatus.textContent = els.fileStatus.textContent + "  ·  " + statsStr;
+      }
+
+      buildLegend();
+      resizeCanvases();
+      drawTimeline();
+      renderFrame();
+    }, 10);
+  }
+
+  // Team A/B are the viewer's own slots; once a match file names the sides, show those names
+  // everywhere the slots are surfaced (colour rows, legend groups, the assignment hint).
+  function teamName(slot){
+    var mi = state.matchInfo;
+    if(mi){
+      if(slot === "A" && mi.homeName) return mi.homeName;
+      if(slot === "B" && mi.awayName) return mi.awayName;
+    }
+    return slot === "A" ? "Team A" : slot === "B" ? "Team B" : slot === "REF" ? "Referees" : "Unassigned";
+  }
+  function updateTeamLabels(){
+    els.teamALabel.textContent = teamName("A") + " colour";
+    els.teamBLabel.textContent = teamName("B") + " colour";
+    els.legendNote.textContent = "Click a player to highlight them on the pitch.";
+  }
+
+  // ---------- legend ----------
+  // Outfield roles run back-to-front so the list reads like a team sheet; anything the match
+  // file doesn't name falls to the bottom of its team.
+  var ROLE_ORDER = ["GK","LB","LCB","CB","RCB","RB","LWB","RWB","DM","LDM","RDM","CM","LCM","RCM","AM","LM","RM","LW","RW","LF","CF","RF","ST","SS"];
+  function roleRank(role){
+    if(!role) return 999;
+    var i = ROLE_ORDER.indexOf(String(role).toUpperCase());
+    return i < 0 ? 998 : i;
+  }
+  function minutesForPlayer(id){
+    var sp = state.playerSpans.get(id);
+    if(!sp || !sp.length) return 0;
+    var secs = 0;
+    sp.forEach(function(s){ secs += Math.max(0, s.tMax - s.tMin); });
+    return secs / 60;
+  }
+  // share of that on-pitch window in which the player was actually tracked
+  function coverageForPlayer(id){
+    var mins = minutesForPlayer(id);
+    if(mins <= 0) return null;
+    var tracked = (state.playerFrames.get(id) || 0) / Math.max(0.001, state.fps) / 60;
+    return Math.min(1, tracked / mins);
+  }
+  function roleForPlayer(id){
+    var info = state.matchInfo && state.matchInfo.playersByTrackable.get(id);
+    return info && info.role ? info.role : null;
+  }
+  // Team A first, then B, then referees, then unassigned; within a team by position, then by
+  // minutes on pitch descending (starters above substitutes).
+  function legendSortKey(id){
+    var t = state.playerTeam.get(id);
+    var teamRank = t === "A" ? 0 : t === "B" ? 1 : t === "REF" ? 2 : 3;
+    return [teamRank, roleRank(roleForPlayer(id)), -minutesForPlayer(id)];
+  }
+  function sortedPlayerIds(){
+    return state.allPlayerIds.slice().sort(function(a,b){
+      var ka = legendSortKey(a), kb = legendSortKey(b);
+      for(var i=0;i<ka.length;i++){ if(ka[i] !== kb[i]) return ka[i] - kb[i]; }
+      return String(labelForPlayer(a)).localeCompare(String(labelForPlayer(b)));
+    });
+  }
+
+  function buildLegend(){
+    updateTeamLabels();
+    var html = "";
+    var lastTeam = null;
+    sortedPlayerIds().forEach(function(id){
+      var t = state.playerTeam.get(id);
+      if(t !== lastTeam){
+        lastTeam = t;
+        var heading = teamName(t);
+        html += '<div class="legend-group">' + heading + '</div>';
+      }
+      var role = roleForPlayer(id);
+      var mins = minutesForPlayer(id);
+      var cov = coverageForPlayer(id);
+      var minsTitle = mins >= 0.05
+        ? ("On pitch ~" + mins.toFixed(0) + " min" + (cov != null ? "  ·  tracked in " + Math.round(cov*100) + "% of it" : ""))
+        : "";
+      html += '<div class="legend-item" data-id="' + id + '" title="' + escapeHtml(minsTitle) + '">' +
+        '<div class="swatch" data-swatch="' + id + '"></div>' +
+        '<span class="pid">' + escapeHtml(labelForPlayer(id)) + '</span>' +
+        '<span class="role">' + (role ? escapeHtml(role) : "") + '</span>' +
+        '<span class="mins">' + (mins >= 0.05 ? mins.toFixed(0) + "'" : "") + '</span>' +
+        '<span class="grp" data-grp="' + id + '"></span>' +
+        '</div>';
+    });
+    els.legendList.innerHTML = html;
+    els.legendCount.textContent = "(" + state.allPlayerIds.length + ")";
+    refreshLegendColors();
+    refreshLegendSelection();
+
+    els.legendList.querySelectorAll(".legend-item").forEach(function(row){
+      row.addEventListener("click", function(){
+        var id = matchIdType(row.getAttribute("data-id"));
+        state.selectedId = (String(state.selectedId) === String(id)) ? null : id;
+        refreshLegendSelection();
+        renderFrame();
+      });
+    });
+  }
+
+  function refreshLegendSelection(){
+    els.legendList.querySelectorAll(".legend-item").forEach(function(row){
+      row.classList.toggle("selected", state.selectedId != null &&
+        row.getAttribute("data-id") === String(state.selectedId));
+    });
+  }
+
+  function matchIdType(idAttr){
+    for(var i=0;i<state.allPlayerIds.length;i++){
+      if(String(state.allPlayerIds[i]) === idAttr) return state.allPlayerIds[i];
+    }
+    return idAttr;
+  }
+
+  function colorForPlayer(id){
+    var team = state.playerTeam.get(id);
+    if(team === "A") return els.teamAColor.value;
+    if(team === "B") return els.teamBColor.value;
+    if(team === "REF") return "#cdcbc4";
+    return "#56564f";
+  }
+
+  function refreshLegendColors(){
+    els.legendList.querySelectorAll("[data-swatch]").forEach(function(sw){
+      var id = matchIdType(sw.getAttribute("data-swatch"));
+      sw.style.background = colorForPlayer(id);
+    });
+    els.legendList.querySelectorAll("[data-grp]").forEach(function(g){
+      var id = matchIdType(g.getAttribute("data-grp"));
+      g.textContent = state.playerTeam.get(id) || "–";
+    });
+  }
+
+  // ---------- pitch drawing ----------
+  function resizeCanvases(){
+    var wrap = els.pitchWrap;
+    var w = Math.max(300, wrap.clientWidth - 20);
+    var h = Math.max(200, wrap.clientHeight - 20);
+    var targetRatio = state.pitchLength / state.pitchWidth;
+    var cw = w, ch = w / targetRatio;
+    if(ch > h){ ch = h; cw = h * targetRatio; }
+    els.pitchCanvas.width = Math.round(cw * devicePixelRatio);
+    els.pitchCanvas.height = Math.round(ch * devicePixelRatio);
+    els.pitchCanvas.style.width = Math.round(cw) + "px";
+    els.pitchCanvas.style.height = Math.round(ch) + "px";
+    pitchCache = null;
+
+  }
+
+  function getTransform(){
+    var W = els.pitchCanvas.width, H = els.pitchCanvas.height;
+    var margin = 0.06 * Math.min(W,H);
+    var scale = Math.min((W - margin*2)/state.pitchLength, (H - margin*2)/state.pitchWidth);
+    return { ox: W/2, oy: H/2, scale: scale };
+  }
+
+  function toPx(x,y,tr){ return [tr.ox + x*tr.scale, tr.oy - y*tr.scale]; }
+
+  function buildPitchCache(){
+    var W = els.pitchCanvas.width, H = els.pitchCanvas.height;
+    var oc = document.createElement("canvas");
+    oc.width = W; oc.height = H;
+    var c = oc.getContext("2d");
+    var tr = getTransform();
+    var L = state.pitchLength, Wd = state.pitchWidth;
+
+    // turf stripes
+    var stripes = 12;
+    for(var i=0;i<stripes;i++){
+      c.fillStyle = (i%2===0) ? "#141414" : "#191919";
+      var x0 = -L/2 + i*(L/stripes);
+      var p0 = toPx(x0, Wd/2, tr), p1 = toPx(x0 + L/stripes, -Wd/2, tr);
+      c.fillRect(p0[0], p0[1], p1[0]-p0[0], p1[1]-p0[1]);
+    }
+
+    c.strokeStyle = "rgba(236,234,228,.9)";
+    c.lineWidth = Math.max(1.5, tr.scale*0.03);
+    c.lineCap = "round";
+
+    function rectM(x,y,w,h){
+      var a = toPx(x-w/2, y+h/2, tr), b = toPx(x+w/2, y-h/2, tr);
+      c.strokeRect(a[0], a[1], b[0]-a[0], b[1]-a[1]);
+    }
+    function lineM(x1,y1,x2,y2){
+      var a = toPx(x1,y1,tr), b = toPx(x2,y2,tr);
+      c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke();
+    }
+    function circleM(x,y,r,a0,a1){
+      var center = toPx(x,y,tr);
+      c.beginPath();
+      c.ellipse(center[0], center[1], r*tr.scale, r*tr.scale, 0, a0||0, a1||Math.PI*2);
+      c.stroke();
+    }
+
+    // outer boundary
+    rectM(0,0,L,Wd);
+    // halfway line
+    lineM(0, Wd/2, 0, -Wd/2);
+    // center circle + spot
+    circleM(0,0,9.15);
+    c.fillStyle = "rgba(236,234,228,.9)";
+    var cs = toPx(0,0,tr); c.beginPath(); c.arc(cs[0],cs[1], Math.max(2,tr.scale*0.05), 0, Math.PI*2); c.fill();
+
+    [ -1, 1 ].forEach(function(side){
+      var gx = side * L/2;
+      var dir = -side;
+      // penalty area 40.32 x 16.5
+      rectM(gx + dir*16.5/2, 0, 16.5, 40.32);
+      // goal area 18.32 x 5.5
+      rectM(gx + dir*5.5/2, 0, 5.5, 18.32);
+      // penalty spot
+      var sp = toPx(gx + dir*11, 0, tr);
+      c.beginPath(); c.arc(sp[0], sp[1], Math.max(2,tr.scale*0.05), 0, Math.PI*2); c.fill();
+      // goal (small rectangle behind line)
+      var ga = toPx(gx, 3.66, tr), gb = toPx(gx + dir*2.4, -3.66, tr);
+      c.strokeRect(Math.min(ga[0],gb[0]), Math.min(ga[1],gb[1]), Math.abs(gb[0]-ga[0])||2, Math.abs(gb[1]-ga[1]));
+      // penalty arc (approx via clipped circle)
+      var ang = side>0 ? [Math.PI*0.72, Math.PI*1.28] : [ -Math.PI*0.28, Math.PI*0.28];
+      circleM(gx + dir*11, 0, 9.15, ang[0], ang[1]);
+      // corner arcs
+      [1,-1].forEach(function(cs2){
+        var ca = toPx(gx, cs2*Wd/2, tr);
+        var mid = toPx(0, 0, tr);
+        // sweep only the quadrant that faces the middle of the pitch
+        var a1 = (mid[0] >= ca[0]) ? 0 : Math.PI;
+        var a2 = (mid[1] >= ca[1]) ? Math.PI/2 : -Math.PI/2;
+        var d = a2 - a1;
+        while(d > Math.PI) d -= Math.PI*2;
+        while(d < -Math.PI) d += Math.PI*2;
+        c.beginPath();
+        c.arc(ca[0], ca[1], Math.max(3,tr.scale*1), a1, a1 + d, d < 0);
+        c.stroke();
+      });
+    });
+
+    pitchCache = oc;
+  }
+
+  // ---------- analytics: Voronoi (space-control) diagram ----------
+  // Built via half-plane clipping (Sutherland-Hodgman against each perpendicular
+  // bisector) rather than Fortune's algorithm — with ~30 points per frame this is
+  // simple, has no external dependency, and is plenty fast to redo every frame.
+  function pitchRectPoly(){
+    var L = state.pitchLength, W = state.pitchWidth;
+    return [{x:-L/2,y:-W/2},{x:L/2,y:-W/2},{x:L/2,y:W/2},{x:-L/2,y:W/2}];
+  }
+
+  // clips a convex polygon to the half-plane { X | dot(X-M, N) <= 0 }
+  function clipHalfPlane(poly, mx, my, nx, ny){
+    var out = [];
+    var n = poly.length;
+    if(!n) return out;
+    for(var i=0;i<n;i++){
+      var cur = poly[i], prev = poly[(i+n-1)%n];
+      var curD = (cur.x-mx)*nx + (cur.y-my)*ny;
+      var prevD = (prev.x-mx)*nx + (prev.y-my)*ny;
+      var curIn = curD <= 1e-9;
+      var prevIn = prevD <= 1e-9;
+      if(curIn !== prevIn){
+        var t = prevD / (prevD - curD);
+        out.push({ x: prev.x + (cur.x-prev.x)*t, y: prev.y + (cur.y-prev.y)*t });
+      }
+      if(curIn) out.push(cur);
+    }
+    return out;
+  }
+
+  // returns [{id, poly}] — poly is the pitch-clipped Voronoi cell (in pitch metres) for each point
+  function computeVoronoiCells(points){
+    var cells = [];
+    for(var i=0;i<points.length;i++){
+      var pi = points[i];
+      var poly = pitchRectPoly();
+      for(var j=0;j<points.length && poly.length;j++){
+        if(j === i) continue;
+        var pj = points[j];
+        var nx = pj.x - pi.x, ny = pj.y - pi.y;
+        if(nx === 0 && ny === 0) continue; // coincident points — no bisector, nothing to clip
+        var mx = (pi.x+pj.x)/2, my = (pi.y+pj.y)/2;
+        poly = clipHalfPlane(poly, mx, my, nx, ny);
+      }
+      cells.push({ id: pi.id, poly: poly });
+    }
+    return cells;
+  }
+
+  // shoelace formula — polygon area in whatever units its coordinates are in (pitch metres here)
+  function polygonArea(poly){
+    var area = 0, n = poly.length;
+    for(var i=0;i<n;i++){
+      var a = poly[i], b = poly[(i+1)%n];
+      area += a.x*b.y - b.x*a.y;
+    }
+    return Math.abs(area)/2;
+  }
+
+  function voronoiPointsForFrame(f){
+    return f.players.filter(function(p){
+      return p.id != null && p.x != null && p.y != null && (!state.detectedOnly || p.detected);
+    });
+  }
+
+  // Team A's share of pitch area (0-100), or null if either team has no on-pitch cell this frame.
+  function frameTeamAreaPct(f){
+    var pts = voronoiPointsForFrame(f);
+    if(pts.length < 2) return null;
+    var cells = computeVoronoiCells(pts);
+    var aArea = 0, bArea = 0;
+    cells.forEach(function(c){
+      if(c.poly.length < 3) return;
+      var team = state.playerTeam.get(c.id);
+      if(team === "A") aArea += polygonArea(c.poly);
+      else if(team === "B") bArea += polygonArea(c.poly);
+    });
+    var total = aArea + bArea;
+    return total > 0 ? (aArea/total*100) : null;
+  }
+
+  function drawVoronoi(f, tr){
+    var pts = voronoiPointsForFrame(f);
+    if(pts.length < 2){ updateVoronoiStat(null); return; }
+    var cells = computeVoronoiCells(pts);
+    var aArea = 0, bArea = 0;
+    cells.forEach(function(c){
+      if(c.poly.length < 3) return;
+      var col = colorForPlayer(c.id);
+      ctx.beginPath();
+      c.poly.forEach(function(pt, idx){
+        var px = toPx(pt.x, pt.y, tr);
+        if(idx === 0) ctx.moveTo(px[0], px[1]); else ctx.lineTo(px[0], px[1]);
+      });
+      ctx.closePath();
+      ctx.fillStyle = col; ctx.globalAlpha = 0.22; ctx.fill();
+      ctx.strokeStyle = col; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.2; ctx.stroke();
+      var team = state.playerTeam.get(c.id);
+      if(team === "A") aArea += polygonArea(c.poly);
+      else if(team === "B") bArea += polygonArea(c.poly);
+    });
+    ctx.globalAlpha = 1;
+    var total = aArea + bArea;
+    updateVoronoiStat(total > 0 ? (aArea/total*100) : null);
+  }
+
+  // ---------- analytics: space-control stat + match-time trend ----------
+  function updateVoronoiStat(pctA){
+    if(pctA == null){
+      els.statPctA.textContent = "–"; els.statPctB.textContent = "–";
+      els.statBarA.style.width = "50%"; els.statBarB.style.width = "50%";
+      return;
+    }
+    var pctB = 100 - pctA;
+    els.statPctA.textContent = pctA.toFixed(0) + "%";
+    els.statPctB.textContent = pctB.toFixed(0) + "%";
+    els.statBarA.style.width = pctA + "%";
+    els.statBarB.style.width = pctB + "%";
+  }
+
+  function refreshVoronoiUiColors(){
+    els.statDotA.style.background = els.teamAColor.value;
+    els.statDotB.style.background = els.teamBColor.value;
+    els.statBarA.style.background = els.teamAColor.value;
+    els.statBarB.style.background = els.teamBColor.value;
+    els.trendLabelA.textContent = state.matchInfo ? state.matchInfo.homeName : "Team A";
+    els.trendLabelB.textContent = state.matchInfo ? state.matchInfo.awayName : "Team B";
+  }
+
+  var voronoiTrendCache = null; // offscreen canvas: the static smoothed trend line
+
+  // samples the whole match (not just the visible frame) to plot a smoothed space-control
+  // trend — downsampled to ~500 points and rolling-averaged so the line reads as a trend,
+  // not per-frame jitter. Deferred one tick so "Computing…" actually paints before the work runs.
+  function buildVoronoiTimeline(){
+    var idxs = state.validIdx;
+    if(!idxs.length) return;
+    els.trendStatus.textContent = "Computing…";
+    setTimeout(function(){
+      var n = idxs.length;
+      var targetSamples = Math.min(500, n);
+      var step = Math.max(1, Math.floor(n/targetSamples));
+      var raw = [];
+      for(var i=0;i<n;i+=step){
+        var f = state.frames[idxs[i]];
+        raw.push({ t: f.t, period: f.period, pct: frameTeamAreaPct(f) });
+      }
+      var lastF = state.frames[idxs[n-1]];
+      if(!raw.length || raw[raw.length-1].t !== lastF.t){
+        raw.push({ t: lastF.t, period: lastF.period, pct: frameTeamAreaPct(lastF) });
+      }
+
+      var win = Math.min(9, raw.length);
+      var half = Math.floor(win/2);
+      var smoothed = raw.map(function(pt, i){
+        if(pt.pct == null) return { t: pt.t, period: pt.period, pct: null };
+        var sum = 0, count = 0;
+        for(var k=Math.max(0,i-half); k<=Math.min(raw.length-1,i+half); k++){
+          if(raw[k].pct != null){ sum += raw[k].pct; count++; }
+        }
+        return { t: pt.t, period: pt.period, pct: count ? sum/count : null };
+      });
+
+      state.voronoiTimeline = smoothed;
+      state.voronoiTimelineRange = { tMin: raw[0].t, tMax: raw[raw.length-1].t };
+      state.voronoiBands = buildTrendBands(smoothed);
+      els.trendStatus.textContent = "";
+      drawVoronoiTrendCache();
+      drawVoronoiCursor();
+    }, 10);
+  }
+
+  // Each period gets its own band on the x-axis, sized by how many samples it holds and
+  // separated by a gutter, so P1 and P2 read as distinct passages of play rather than one
+  // continuous line spanning the half-time break.
+  var TREND_GAP = 12; // css px between bands
+  function buildTrendBands(pts){
+    var groups = [];
+    pts.forEach(function(p){
+      var last = groups[groups.length-1];
+      if(!last || last.period !== p.period){
+        groups.push({ period: p.period, tMin: p.t, tMax: p.t, count: 1 });
+      } else {
+        last.tMax = p.t; last.count++;
+      }
+    });
+    // fold stray single-sample groups (period flicker, clipped files) into the previous band
+    // rather than dropping them — a dropped band would leave its samples unmappable.
+    for(var i=groups.length-1; i>0; i--){
+      if(groups[i].count === 1){
+        groups[i-1].tMax = groups[i].tMax;
+        groups[i-1].count += 1;
+        groups.splice(i,1);
+      }
+    }
+    if(!groups.length) return null;
+    var total = groups.reduce(function(s,g){ return s + g.count; }, 0);
+    groups.forEach(function(g){ g.frac = g.count/total; });
+    return groups;
+  }
+
+  // returns {x0, x1, tMin, tMax} in device px for a band index, given canvas width W
+  function bandRect(bands, i, W){
+    var gap = TREND_GAP * devicePixelRatio;
+    var usable = W - gap*(bands.length-1);
+    var x = 0;
+    for(var k=0;k<i;k++){ x += bands[k].frac*usable + gap; }
+    return { x0:x, x1:x + bands[i].frac*usable };
+  }
+
+  function trendXFor(t, period, W){
+    var bands = state.voronoiBands;
+    if(!bands || !bands.length){
+      var r = state.voronoiTimelineRange;
+      return (t - r.tMin)/Math.max(1e-6, r.tMax - r.tMin) * W;
+    }
+    var i = -1;
+    for(var k=0;k<bands.length;k++){ if(bands[k].period === period){ i = k; break; } }
+    if(i < 0) return null; // unmappable period — caller skips rather than mis-plotting into band 0
+    var b = bands[i], rect = bandRect(bands, i, W);
+    var span = Math.max(1e-6, b.tMax - b.tMin);
+    var frac = Math.min(1, Math.max(0, (t - b.tMin)/span));
+    return rect.x0 + frac*(rect.x1 - rect.x0);
+  }
+
+  function sizeTrendCanvas(){
+    var w = els.voronoiTrend.clientWidth || els.voronoiTrendWrap.clientWidth;
+    els.voronoiTrend.width = Math.round(Math.max(1,w) * devicePixelRatio);
+    els.voronoiTrend.height = Math.round(56 * devicePixelRatio);
+  }
+
+  function drawVoronoiTrendCache(){
+    if(!state.voronoiTimeline || !state.voronoiTimeline.length) return;
+    sizeTrendCanvas();
+    var W = els.voronoiTrend.width, H = els.voronoiTrend.height;
+    var oc = document.createElement("canvas");
+    oc.width = W; oc.height = H;
+    var c = oc.getContext("2d");
+    c.fillStyle = "#202020";
+    c.fillRect(0,0,W,H);
+
+    var margin = 4*devicePixelRatio;
+    var plotH = H - margin*2;
+    var midY = margin + plotH*0.5;
+    var pts = state.voronoiTimeline;
+    var bands = state.voronoiBands;
+    function yFor(pct){ return margin + (1 - pct/100) * plotH; }
+
+    // per-band plot area: gutter left blank, 50% guide + period label drawn inside each band
+    var rects = [];
+    if(bands && bands.length){
+      bands.forEach(function(b, i){ rects.push(bandRect(bands, i, W)); });
+    } else {
+      rects.push({ x0:0, x1:W });
+    }
+
+    rects.forEach(function(r, i){
+      c.fillStyle = "#1b1b1b";
+      c.fillRect(r.x0, 0, r.x1 - r.x0, H);
+      c.strokeStyle = "rgba(236,234,228,.16)";
+      c.lineWidth = 1;
+      c.setLineDash([3,3]);
+      c.beginPath(); c.moveTo(r.x0, midY); c.lineTo(r.x1, midY); c.stroke();
+      c.setLineDash([]);
+      if(bands && bands.length > 1){
+        c.fillStyle = "rgba(236,234,228,.9)";
+        c.font = "500 " + (9.5*devicePixelRatio) + "px 'IBM Plex Mono', ui-monospace, monospace";
+        c.textAlign = "left"; c.textBaseline = "top";
+        c.fillText("P" + (bands[i].period != null ? bands[i].period : i+1), r.x0 + 5*devicePixelRatio, 4*devicePixelRatio);
+      }
+    });
+
+    var teamAColor = els.teamAColor.value, teamBColor = els.teamBColor.value;
+    c.lineWidth = 1.6 * devicePixelRatio;
+    c.lineJoin = "round"; c.lineCap = "round";
+    for(var i=0;i<pts.length-1;i++){
+      var p0 = pts[i], p1 = pts[i+1];
+      if(p0.pct == null || p1.pct == null) continue;
+      if(p0.period !== p1.period) continue; // never bridge the gutter between periods
+      var x0 = trendXFor(p0.t, p0.period, W), x1 = trendXFor(p1.t, p1.period, W);
+      if(x0 == null || x1 == null) continue;
+      c.strokeStyle = (p0.pct + p1.pct)/2 >= 50 ? teamAColor : teamBColor;
+      c.beginPath();
+      c.moveTo(x0, yFor(p0.pct));
+      c.lineTo(x1, yFor(p1.pct));
+      c.stroke();
+    }
+
+    voronoiTrendCache = oc;
+  }
+
+  function drawVoronoiCursor(){
+    if(!voronoiTrendCache) return;
+    var W = els.voronoiTrend.width, H = els.voronoiTrend.height;
+    trendCtx.clearRect(0,0,W,H);
+    trendCtx.drawImage(voronoiTrendCache, 0, 0);
+    var f = currentFrame();
+    if(!f || !state.voronoiTimelineRange) return;
+    var x = trendXFor(f.t, f.period, W);
+    if(x == null) return;
+    trendCtx.strokeStyle = "rgba(236,234,228,.85)";
+    trendCtx.lineWidth = 1.5*devicePixelRatio;
+    trendCtx.beginPath();
+    trendCtx.moveTo(x, 0); trendCtx.lineTo(x, H);
+    trendCtx.stroke();
+  }
+
+  // team assignment / detected-only changes invalidate the cached trend — recompute
+  // immediately if it's currently visible, otherwise just clear it for next time.
+  function invalidateVoronoiTimeline(){
+    state.voronoiTimeline = null;
+    state.voronoiTimelineRange = null;
+    state.voronoiBands = null;
+    voronoiTrendCache = null;
+    if(state.showVoronoi) buildVoronoiTimeline();
+  }
+
+  // ---------- rendering ----------
+  function currentFrame(){
+    if(!state.validIdx.length) return null;
+    var idx = state.validIdx[Math.max(0, Math.min(state.pos, state.validIdx.length-1))];
+    return state.frames[idx];
+  }
+
+  function trailFrames(n){
+    var out = [];
+    var f0 = currentFrame();
+    if(!f0) return out;
+    for(var k=0;k<n;k++){
+      var p = state.pos - k;
+      if(p < 0) break;
+      var idx = state.validIdx[p];
+      var f = state.frames[idx];
+      if(f.period !== f0.period) break;
+      out.push(f);
+    }
+    return out;
+  }
+
+  function renderFrame(){
+    if(!pitchCache) buildPitchCache();
+    var W = els.pitchCanvas.width, H = els.pitchCanvas.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.drawImage(pitchCache, 0, 0);
+    var tr = getTransform();
+    var f = currentFrame();
+    if(!f){ updateHud(null); return; }
+
+    if(state.showVoronoi){
+      drawVoronoi(f, tr);
+      if(state.voronoiTimeline) drawVoronoiCursor();
+    }
+
+    var trail = (state.showTrails || state.showBallTrail) ? trailFrames(state.trailLen) : [f];
+
+    // player trails
+    if(state.showTrails){
+      var byId = {};
+      trail.forEach(function(fr, k){
+        fr.players.forEach(function(p){
+          if(p.id == null) return;
+          if(!byId[p.id]) byId[p.id] = [];
+          byId[p.id].push(p);
+        });
+      });
+      Object.keys(byId).forEach(function(idKey){
+        var id = matchIdType(idKey);
+        var pts = byId[idKey];
+        var col = colorForPlayer(id);
+        for(var i=0;i<pts.length-1;i++){
+          var a = toPx(pts[i].x, pts[i].y, tr), b = toPx(pts[i+1].x, pts[i+1].y, tr);
+          ctx.strokeStyle = col; ctx.globalAlpha = 0.35 * (1 - i/pts.length);
+          ctx.lineWidth = Math.max(1, tr.scale*0.015);
+          ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+        }
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    // ball trail
+    if(state.showBallTrail){
+      var ballPts = trail.map(function(fr){ return fr.ball; });
+      for(var bi=0;bi<ballPts.length-1;bi++){
+        if (!ballPts[bi] || !ballPts[bi+1]) continue;
+        var ba = toPx(ballPts[bi].x, ballPts[bi].y, tr), bb = toPx(ballPts[bi+1].x, ballPts[bi+1].y, tr);
+        ctx.strokeStyle = "#ecebe4"; ctx.globalAlpha = 0.3 * (1 - bi/ballPts.length);
+        ctx.lineWidth = Math.max(1, tr.scale*0.012);
+        ctx.beginPath(); ctx.moveTo(ba[0],ba[1]); ctx.lineTo(bb[0],bb[1]); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // possession ring
+    var possId = f.possPlayer;
+
+    // players
+    f.players.forEach(function(p){
+      if(p.id == null || p.x == null || p.y == null) return;
+      if(state.detectedOnly && !p.detected) return;
+      var pos = toPx(p.x, p.y, tr);
+      var r = Math.max(4.5, tr.scale*0.9);
+      var col = colorForPlayer(p.id);
+      var isSel = state.selectedId != null && String(p.id) === String(state.selectedId);
+      if(isSel) r = r * 1.35;
+
+      ctx.globalAlpha = (state.selectedId != null && !isSel) ? 0.3 : (p.detected ? 1 : 0.55);
+      ctx.beginPath(); ctx.arc(pos[0], pos[1], r, 0, Math.PI*2);
+      ctx.fillStyle = col; ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = p.detected ? "rgba(236,234,228,.85)" : "rgba(236,234,228,.35)";
+      if(!p.detected){ ctx.setLineDash([2,2]); }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if(isSel){
+        ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.arc(pos[0], pos[1], r+6, 0, Math.PI*2);
+        ctx.strokeStyle = "#ecebe4"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(pos[0], pos[1], r+11, 0, Math.PI*2);
+        ctx.strokeStyle = "rgba(236,234,228,.35)"; ctx.lineWidth = 1; ctx.stroke();
+      }
+
+      if(p.id === possId){
+        ctx.beginPath(); ctx.arc(pos[0], pos[1], r+4, 0, Math.PI*2);
+        ctx.strokeStyle = "#32fe6b"; ctx.lineWidth = 2; ctx.stroke();
+      }
+
+      if(state.showLabels || isSel){
+        ctx.font = "500 " + Math.max(9, r*0.85) + "px 'IBM Plex Mono', ui-monospace, monospace";
+        ctx.fillStyle = "rgba(236,234,228,.92)";
+        ctx.textAlign = "center";
+        ctx.fillText(shortLabelForPlayer(p.id), pos[0], pos[1] - r - 5);
+      }
+      ctx.globalAlpha = 1;
+    });
+
+    // ball
+    if(f.ball && f.ball.x != null){
+      var bp = toPx(f.ball.x, f.ball.y, tr);
+      var br = Math.max(3, tr.scale*0.35) + (f.ball.z ? Math.min(6,Math.max(0,f.ball.z))*0.6 : 0);
+      ctx.globalAlpha = f.ball.detected ? 1 : 0.5;
+      ctx.beginPath(); ctx.arc(bp[0], bp[1], br, 0, Math.PI*2);
+      ctx.fillStyle = "#ecebe4"; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = "#111"; ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    updateHud(f);
+  }
+
+  function updateHud(f){
+    if(!f){ els.hudClock.textContent = "--:--"; els.hudMeta.textContent = "No data"; els.hudPossession.textContent=""; return; }
+    els.hudClock.textContent = f.tStr || fmtClock(f.t);
+    els.hudMeta.textContent = "Period " + (f.period != null ? f.period : "?") + " · Frame " + f.frame;
+    els.hudPossession.textContent = !f.ball ? "Ball missing - hidden" : f.possGroup ? ("Possession: " + f.possGroup + (f.possPlayer!=null? " – "+possessionLabel(f.possPlayer):"")) : "";
+    els.scrubber.value = state.pos;
+  }
+
+  // ---------- timeline ----------
+  function drawTimeline(){
+    if(!state.frames.length) return;
+    els.scrubber.max = state.validIdx.length - 1;
+    els.scrubber.value = state.pos;
+    var first = state.frames[state.validIdx[0]];
+    var last = state.frames[state.validIdx[state.validIdx.length-1]];
+    els.tlStart.textContent = first ? (first.tStr || fmtClockShort(first.t)) : "";
+    els.tlEnd.textContent = last ? (last.tStr || fmtClockShort(last.t)) : "";
+  }
+
+  // ---------- playback ----------
+  function cancelPlayback(){
+    if(state.rafId){ cancelAnimationFrame(state.rafId); state.rafId = null; }
+    state.lastFrameTime = null;
+  }
+
+  function play(){
+    if(!state.validIdx.length) return;
+    state.playing = true;
+    els.playBtn.textContent = "⏸";
+    state.lastFrameTime = performance.now();
+    var acc = 0;
+    function tick(now){
+      if(!state.playing) return;
+      var dt = (now - state.lastFrameTime)/1000;
+      state.lastFrameTime = now;
+      acc += dt * state.fps * state.speed;
+      var advanced = false;
+      while(acc >= 1){
+        acc -= 1;
+        if(state.pos < state.validIdx.length - 1){ state.pos++; advanced = true; }
+        else { state.playing = false; els.playBtn.textContent = "▶"; break; }
+      }
+      if(advanced) renderFrame();
+      if(state.playing) state.rafId = requestAnimationFrame(tick);
+    }
+    state.rafId = requestAnimationFrame(tick);
+  }
+
+  function pause(){
+    state.playing = false;
+    els.playBtn.textContent = "▶";
+    cancelPlayback();
+  }
+
+  // ---------- events ----------
+  els.closeFileBtn.addEventListener("click", function(){
+    pause();
+    resetState();
+    clearSlots();
+    state.showVoronoi = false;
+    state.selectedId = null;
+    els.voronoiBtn.classList.remove("active");
+    els.analyticsBar.classList.add("collapsed");
+    els.voronoiStat.classList.remove("show");
+    els.voronoiTrendWrap.classList.remove("show");
+    els.mainArea.style.display = "none";
+    els.loadArea.style.display = "flex";
+    els.closeFileBtn.style.display = "none";
+    els.fileStatus.textContent = "";
+    els.matchWarning.style.display = "none";
+  });
+
+  // ---------- two-slot file staging ----------
+  [els.slotTracking, els.slotMatch].forEach(function(slotEl, idx){
+    var input = idx === 0 ? els.slotTrackingInput : els.slotMatchInput;
+    slotEl.addEventListener("click", function(){ input.click(); });
+    input.addEventListener("change", function(e){
+      ingestFilesForSlots(e.target.files);
+      input.value = "";
+    });
+    ["dragenter","dragover"].forEach(function(ev){
+      slotEl.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); slotEl.classList.add("drag"); });
+    });
+    slotEl.addEventListener("dragleave", function(e){ e.preventDefault(); slotEl.classList.remove("drag"); });
+    slotEl.addEventListener("drop", function(e){
+      e.preventDefault(); e.stopPropagation();
+      slotEl.classList.remove("drag");
+      ingestFilesForSlots(e.dataTransfer.files);
+    });
+  });
+  els.continueBtn.addEventListener("click", continueToViewer);
+
+  document.addEventListener("dragover", function(e){ e.preventDefault(); });
+  document.addEventListener("drop", function(e){
+    if(els.mainArea.style.display !== "flex") return;
+    e.preventDefault();
+  });
+
+  els.playBtn.addEventListener("click", function(){ state.playing ? pause() : play(); });
+  els.stepBackBtn.addEventListener("click", function(){ pause(); state.pos = Math.max(0, state.pos-1); renderFrame(); });
+  els.stepFwdBtn.addEventListener("click", function(){ pause(); state.pos = Math.min(state.validIdx.length-1, state.pos+1); renderFrame(); });
+  els.speedSelect.addEventListener("change", function(){ state.speed = parseFloat(els.speedSelect.value); });
+
+  els.scrubber.addEventListener("input", function(){
+    pause();
+    state.pos = parseInt(els.scrubber.value,10) || 0;
+    renderFrame();
+  });
+
+  function bindToggle(el, key, extra){
+    el.addEventListener("click", function(){
+      state[key] = !state[key];
+      el.classList.toggle("on", state[key]);
+      if(extra) extra();
+      renderFrame();
+    });
+  }
+  bindToggle(els.toggleTrails, "showTrails");
+  bindToggle(els.toggleBallTrail, "showBallTrail");
+  bindToggle(els.toggleLabels, "showLabels");
+  els.labelStyleSelect.addEventListener("change", function(){
+    state.labelStyle = els.labelStyleSelect.value;
+    renderFrame();
+  });
+  bindToggle(els.toggleDetectedOnly, "detectedOnly", invalidateVoronoiTimeline);
+
+  els.voronoiBtn.addEventListener("click", function(){
+    state.showVoronoi = !state.showVoronoi;
+    els.voronoiBtn.classList.toggle("active", state.showVoronoi);
+    els.voronoiStat.classList.toggle("show", state.showVoronoi);
+    els.voronoiTrendWrap.classList.toggle("show", state.showVoronoi);
+    // The panel only occupies vertical space while Voronoi is on; toggling hands the
+    // freed space back to #stage via the same resize path a window resize uses.
+    els.analyticsBar.classList.toggle("collapsed", !state.showVoronoi);
+    if(state.showVoronoi){
+      refreshVoronoiUiColors();
+      if(!state.voronoiTimeline) buildVoronoiTimeline();
+      else { drawVoronoiTrendCache(); drawVoronoiCursor(); }
+    }
+    if(els.mainArea.style.display === "flex"){
+      resizeCanvases(); drawTimeline();
+      if(state.showVoronoi && state.voronoiTimeline){ drawVoronoiTrendCache(); drawVoronoiCursor(); }
+    }
+    renderFrame();
+  });
+
+  els.trailLen.addEventListener("input", function(){ state.trailLen = parseInt(els.trailLen.value,10); renderFrame(); });
+  function onPitchSizeChange(){
+    state.pitchLength = parseFloat(els.pitchLenInput.value) || 105;
+    state.pitchWidth = parseFloat(els.pitchWidInput.value) || 68;
+    if(els.mainArea.style.display === "flex"){ resizeCanvases(); renderFrame(); }
+  }
+  document.querySelectorAll("aside section.collapsible > h3").forEach(function(hd){
+    hd.addEventListener("click", function(){ hd.parentNode.classList.toggle("closed"); });
+  });
+  els.pitchLenInput.addEventListener("change", onPitchSizeChange);
+  els.pitchWidInput.addEventListener("change", onPitchSizeChange);
+  function syncHexInputs(){
+    els.teamAHex.value = els.teamAColor.value;
+    els.teamBHex.value = els.teamBColor.value;
+  }
+  function onTeamColorChange(){
+    refreshLegendColors(); renderMatchHeader(); renderFrame(); syncHexInputs();
+    if(state.frames && state.frames.length){ drawTimeline(); }
+    if(state.showVoronoi){
+      refreshVoronoiUiColors();
+      if(state.voronoiTimeline){ drawVoronoiTrendCache(); drawVoronoiCursor(); }
+    }
+  }
+  // Browser support for <input type=color> events is inconsistent — some fire "input"
+  // continuously while the native picker is open, others only "change" on close. Bind both
+  // as the fast path, but don't rely on them: Chrome has been observed to simply not apply
+  // the picked colour to .value at all for some colour inputs (reproduced: the second swatch's
+  // underlying value never changes on Chrome even though the native picker opens and a colour
+  // is picked; both swatches work fine on Safari). The polling below only helps for cases where
+  // .value *did* change but no event fired — it can't help when .value itself never updates, so
+  // the hex text inputs (wired further down) are the guaranteed-to-work fallback for that case.
+  ["input","change"].forEach(function(ev){
+    els.teamAColor.addEventListener(ev, onTeamColorChange);
+    els.teamBColor.addEventListener(ev, onTeamColorChange);
+  });
+  var lastTeamAColor = els.teamAColor.value, lastTeamBColor = els.teamBColor.value;
+  setInterval(function(){
+    if(els.mainArea.style.display !== "flex") return;
+    var changed = false;
+    if(els.teamAColor.value !== lastTeamAColor){ lastTeamAColor = els.teamAColor.value; changed = true; }
+    if(els.teamBColor.value !== lastTeamBColor){ lastTeamBColor = els.teamBColor.value; changed = true; }
+    if(changed) onTeamColorChange();
+  }, 200);
+
+  // guaranteed-to-work fallback: type/paste a hex code directly, bypassing the native picker
+  function applyHexInput(hexEl, colorEl){
+    var norm = normalizeHex(hexEl.value.trim());
+    if(norm){
+      colorEl.value = norm;
+      if(colorEl === els.teamAColor) lastTeamAColor = norm; else lastTeamBColor = norm;
+      onTeamColorChange();
+    } else {
+      hexEl.value = colorEl.value; // invalid input — revert to the current valid colour
+    }
+  }
+  els.teamAHex.addEventListener("change", function(){ applyHexInput(els.teamAHex, els.teamAColor); });
+  els.teamBHex.addEventListener("change", function(){ applyHexInput(els.teamBHex, els.teamBColor); });
+  els.teamAHex.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); applyHexInput(els.teamAHex, els.teamAColor); els.teamAHex.blur(); } });
+  els.teamBHex.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); applyHexInput(els.teamBHex, els.teamBColor); els.teamBHex.blur(); } });
+
+  document.addEventListener("keydown", function(e){
+    if(els.mainArea.style.display !== "flex") return;
+    if(e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+    if(e.code === "Space"){ e.preventDefault(); state.playing ? pause() : play(); }
+    else if(e.code === "ArrowRight"){ pause(); state.pos = Math.min(state.validIdx.length-1, state.pos+1); renderFrame(); }
+    else if(e.code === "ArrowLeft"){ pause(); state.pos = Math.max(0, state.pos-1); renderFrame(); }
+  });
+
+  window.addEventListener("resize", function(){
+    if(els.mainArea.style.display === "flex"){
+      resizeCanvases(); drawTimeline(); renderFrame();
+      if(state.showVoronoi && state.voronoiTimeline){ drawVoronoiTrendCache(); drawVoronoiCursor(); }
+    }
+  });
+
+  // expose for headless testing
+  window.__viewer = {
+    state: state, handleFile: handleFile, normalizeFrame: normalizeFrame, renderFrame: renderFrame,
+    finishLoad: finishLoad, applyMatchInfo: applyMatchInfo,
+    buildLegend: buildLegend, refreshLegendColors: refreshLegendColors,
+    ingestFilesForSlots: ingestFilesForSlots, continueToViewer: continueToViewer,
+    getSlots: function(){ return { tracking: pendingTrackingFile, match: pendingMatchFile }; },
+    setPendingMatchJson: function(mj){ pendingMatchJson = mj; }
+  };
+})();
+</script>
+<script src="/static/replay_adapter.js"></script></body></html>

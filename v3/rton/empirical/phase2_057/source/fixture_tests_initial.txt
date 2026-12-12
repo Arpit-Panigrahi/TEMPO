@@ -1,0 +1,72 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.0.3, pluggy-1.6.0
+rootdir: C:\Users\arpit\Desktop\fcie
+configfile: pyproject.toml
+plugins: anyio-4.12.1, platformdirs-4.13.3, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 18 items
+
+v3\rton\empirical\phase2_057\source\test_source_057.py ............F.... [ 94%]
+.                                                                        [100%]
+
+================================== FAILURES ===================================
+___________________________ test_release_candidate ____________________________
+sqlite3.ProgrammingError: Cannot operate on a closed database.
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('C:/Users/arpit/Desktop/fcie/v3/rton/empirical/phase2_057/source/fixture_temp/test_release_candidate0')
+fixture = b'pitch-size'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FF967602B0>
+
+    def test_release_candidate(tmp_path, fixture, monkeypatch):
+        from . import release_057
+        from .pins_057 import SOURCE_SHA
+    
+        roster = {'players': {}, 'official_teams': []}
+        groups = []
+        for side in ('home', 'away'):
+            for index in range(20):
+                person = f'{side}{index}'
+                roster['players'][token(KEY, 'person', person)] = [token(KEY, 'team', side), f'{side}{index:02}']
+                groups.append(group(person, side))
+        groups.extend(group(f'X{i}', 'HOME') for i in range(6))
+        groups.append(group('B', 'ball', suffix=' Z="0" BallStatus="1"'))
+        groups.append(group('B', 'ball', section='secondHalf', frames=
+                            '<Frame N="100000" T="2019-01-01T00:00:01Z" X="1" Y="1" Z="0" BallStatus="1"/>'))
+        source, stage = tmp_path / 'fixture.xml', tmp_path / 'stage.sqlite'
+        data = xml(''.join(groups), fixture)
+        source.write_bytes(data)
+        entry = {'stat_fingerprint': stamp(source.stat()), 'prior_local_sha256': digest(data)}
+        audit = {'source_opens': 0, 'source_reads': 0, 'source_bytes': 0}
+        deadline = time.monotonic() + 10
+        parse_stage(source, stage, entry, deadline, audit, roster, KEY, fixture)
+        monkeypatch.setattr(release_057, 'EXPECTED_COUNTS', {'1': 1, '2': 1})
+        monkeypatch.setattr(release_057, 'EXPECTED_SPANS', [(1, 10000, 10000, 0, 0), (2, 100000, 100000, 1000000, 1000000)])
+        index = tmp_path / 'index'
+>       assert len(release_057.build_index(stage, index, entry, audit, deadline)) == len(SOURCE_SHA)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+v3\rton\empirical\phase2_057\source\test_source_057.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+stage = WindowsPath('C:/Users/arpit/Desktop/fcie/v3/rton/empirical/phase2_057/source/fixture_temp/test_release_candidate0/stage.sqlite')
+directory = WindowsPath('C:/Users/arpit/Desktop/fcie/v3/rton/empirical/phase2_057/source/fixture_temp/test_release_candidate0/index')
+entry = {'prior_local_sha256': 'e4c4a08213d7bdbcee212c32a9f7945e5631235bc85d5b7befb22454fea420b6', 'stat_fingerprint': [6351961206402772446, 23362423067135628, 7763, 1797018457190860300, 1797018457190355100]}
+audit = {'active_ball_frames': 2, 'categories': {'ball': {'count': 2, 'evidence_sha256': 'ad6e1dbf23160ffb63c856532642b700ad0d...dd800d844bd7519292aad8caa50e60', 'first_offset': 208}}, 'coordinate_units': 'source_centred_metres', 'frames': 48, ...}
+deadline = 695977.7938691
+
+    def build_index(stage, directory, entry, audit, deadline):
+        stage_gate(audit)
+        if file_digest(stage) != audit['stage_sha256']:
+            raise ValueError('STAGE_DIGEST_MISMATCH')
+        directory.mkdir()
+        path = directory / 'rows.sqlite'
+>       with sqlite3.connect(path, uri=True) as db:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.ProgrammingError: Cannot operate on a closed database.
+
+v3\rton\empirical\phase2_057\source\release_057.py:43: ProgrammingError
+=========================== short test summary info ===========================
+FAILED v3/rton/empirical/phase2_057/source/test_source_057.py::test_release_candidate
+======================== 1 failed, 17 passed in 0.92s =========================

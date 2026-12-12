@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEMPO V2 — Match Replay &amp; Factual Inspection</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/v2/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainWorkspace">Skip to match replay workspace</a>
+
+  <div class="app-shell">
+    <header class="topbar" aria-label="Match selection and clock">
+      <div class="brand-match-group">
+        <h1 class="brand-title">TEMPO Match Viewer</h1>
+        <label class="field-label" for="matchSelect">
+          <span>Match</span>
+          <select id="matchSelect" class="match-select" aria-label="Select match">
+            <option value="">Loading matches...</option>
+          </select>
+        </label>
+        <span id="providerCaption" class="clock-sub"></span>
+      </div>
+
+      <div class="half-clock-group">
+        <div class="half-switcher" role="group" aria-label="Select half">
+          <button type="button" id="half1Btn" class="btn btn-half" aria-pressed="true" disabled>First half</button>
+          <button type="button" id="half2Btn" class="btn btn-half" aria-pressed="false" disabled>Second half</button>
+        </div>
+
+        <div class="clock-box" aria-label="Current playback time">
+          <div id="primaryClock" class="clock-primary">--:--.--</div>
+          <div id="clockCaption" class="clock-sub">Paused · Select a match</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="statusBanner" class="status-banner is-info" role="status" aria-live="polite" hidden>
+      <span id="statusBannerText"></span>
+      <button type="button" id="retryBtn" class="btn" hidden>Retry loading</button>
+    </div>
+
+    <div id="liveAnnouncer" class="sr-only" role="status" aria-live="polite"></div>
+
+    <main id="mainWorkspace" class="workspace-grid" tabindex="-1">
+      <!-- Primary Pitch & Video-Player Transport -->
+      <section class="panel pitch-stage" aria-label="Match pitch replay">
+        <div class="pitch-meta-bar">
+          <span id="orientationPill" class="orientation-pill">Attacking direction: unknown</span>
+          <span id="pitchDimsLabel">Pitch dimensions: loading...</span>
+        </div>
+
+        <div id="canvasContainer" class="canvas-frame">
+          <canvas id="pitchCanvas" width="960" height="622" tabindex="0"
+            role="img" aria-label="Football pitch showing observed player and ball positions. Click a player or use the player list to inspect details."></canvas>
+        </div>
+
+        <div class="transport-area" aria-label="Playback controls">
+          <div class="scrub-row">
+            <span id="scrubStartLabel" class="scrub-time-end">00:00</span>
+            <div class="scrub-track-wrap">
+              <div id="eventMarkerRail" class="event-marker-rail" aria-hidden="true"></div>
+              <input type="range" id="scrubBar" class="scrub-slider"
+                min="0" max="0" value="0" step="1" disabled
+                aria-label="Half playback position">
+            </div>
+            <span id="scrubEndLabel" class="scrub-time-end">00:00</span>
+          </div>
+          <p id="timelineDisclosureNote" class="help-strip">
+            Timeline position and event marks reflect observed frames within the selected half.
+          </p>
+
+          <div class="transport-buttons">
+            <div class="btn-group">
+              <button type="button" id="prevFrameBtn" class="btn" disabled>Previous frame</button>
+              <button type="button" id="playPauseBtn" class="btn btn-primary" disabled>Play</button>
+              <button type="button" id="nextFrameBtn" class="btn" disabled>Next frame</button>
+            </div>
+
+            <div class="btn-group">
+              <label class="field-label" for="speedSelect">
+                <span>Speed</span>
+                <select id="speedSelect" class="speed-select" aria-label="Playback speed" disabled>
+                  <option value="0.5">Half speed</option>
+                  <option value="1" selected>Normal</option>
+                  <option value="2">Double speed</option>
+                </select>
+              </label>
+
+              <button type="button" id="flipViewBtn" class="btn btn-toggle" aria-pressed="false" disabled>
+                Flip view 180°
+              </button>
+            </div>
+          </div>
+
+          <div class="legend-strip" aria-label="Pitch key">
+            <span class="legend-item"><span class="swatch-home" aria-hidden="true"></span><span id="legendHome">Home team (circle)</span></span>
+            <span class="legend-item"><span class="swatch-away" aria-hidden="true"></span><span id="legendAway">Away team (square)</span></span>
+            <span class="legend-item"><span class="swatch-ball" aria-hidden="true"></span><span>Ball</span></span>
+          </div>
+
+          <p class="help-strip">
+            Keyboard: press Space on the pitch or scrubber to play or pause, Left or Right arrow to step one frame, or Home and End to jump to the start or end of the half.
+          </p>
+        </div>
+      </section>
+
+      <!-- Factual Inspection & Event Navigation Panel -->
+      <aside class="inspector-column" aria-label="Factual inspection and events panel">
+        <section class="panel analysis-controls" aria-label="Scientific analysis">
+          <label for="analysisSelect">Analysis</label>
+          <select id="analysisSelect">
+            <option value="off">Off - factual replay</option><option value="shape">Team shape</option>
+            <option value="space">Space &amp; reach</option><option value="passing">Passing lanes</option>
+            <option value="relations">Player relationships</option><option value="changes">Changes over time</option>
+            <option value="candidates">Candidate moments</option><option value="forecast">Movement forecast</option>
+          </select>
+          <div id="analysisPanel" hidden>
+            <div class="analysis-options">
+              <label id="analysisPlayerField" hidden>Player <select id="analysisPlayer"><option value="">Choose a player</option></select></label>
+              <label id="analysisTeamField" hidden>Team <select id="analysisTeam"><option value="home">Home</option><option value="away">Away</option></select></label>
+              <label id="analysisLookbackField" hidden>Look back <select id="analysisLookback"><option value="0.4">0.4 seconds</option><option value="1" selected>1 second</option><option value="2">2 seconds</option><option value="5">5 seconds</option></select></label>
+              <label id="analysisHorizonField" hidden>Forecast ahead <select id="analysisHorizon"><option value="0.4">0.4 seconds</option><option value="1" selected>1 second</option><option value="2">2 seconds</option></select></label>
+              <label id="analysisBaselineField" hidden>Model <select id="analysisBaseline"><option value="F1_constant_velocity">Constant velocity</option><option value="F0_stationary">Stationary</option><option value="F2_accel_limited_physics">Acceleration limited</option><option value="F3_reactive_proximity">Reactive proximity</option></select></label>
+            </div>
+            <p id="analysisStatus" role="status" aria-live="polite"></p>
+            <dl id="analysisValues" class="fact-list"></dl>
+            <button id="analysisRetry" type="button" class="btn" hidden>Retry analysis</button>
+          </div>
+          <details class="analysis-help"><summary>About analysis</summary><p>Choose an analysis while paused. Results describe or model the observed positions; not validated predictions of match outcomes.</p><p>Candidate moments are exploratory, not confirmed breakdowns. Saved rankings and benchmark results await provenance verification.</p></details>
+        </section>
+
+        <section class="panel" aria-labelledby="playerInspectHeading">
+          <h2 id="playerInspectHeading" class="section-heading">Selected Player</h2>
+          <p id="playerEmptyPrompt" class="clock-sub">Click any player on the pitch or choose one from the player list below.</p>
+
+          <dl id="playerFacts" class="fact-list" hidden>
+            <dt>Team</dt>
+            <dd id="factPlayerTeam">Not available</dd>
+            <dt>Shirt / Label</dt>
+            <dd id="factPlayerLabel">Not available</dd>
+            <dt>Position (m)</dt>
+            <dd id="factPlayerPos">Not available</dd>
+            <dt>Speed (m/s)</dt>
+            <dd id="factPlayerVel">Not available</dd>
+            <dt>Status</dt>
+            <dd id="factPlayerStatus">Not available</dd>
+          </dl>
+
+          <div id="playerUnavailableNotice" class="inline-warning" hidden>
+            Player position unavailable in this frame.
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="matchFactsHeading">
+          <h2 id="matchFactsHeading" class="section-heading">Match &amp; Ball Facts</h2>
+          <dl class="fact-list">
+            <dt>Ball</dt>
+            <dd id="factBallState">Not available</dd>
+            <dt id="factBallZTerm">Ball height</dt>
+            <dd id="factBallZ">Not available</dd>
+            <dt id="factBallPlayTerm">Ball in play</dt>
+            <dd id="factBallPlay">Not available</dd>
+            <dt>Players observed</dt>
+            <dd id="factObservedCount">Not available</dd>
+            <dt>Attacking direction</dt>
+            <dd id="factDirection">Attacking direction: unknown</dd>
+            <dt>Pitch measurement</dt>
+            <dd id="factPitchProv">Not available</dd>
+          </dl>
+
+          <div id="ballUnavailableNotice" class="inline-warning" hidden>
+            Ball position unavailable in this frame.
+          </div>
+          <div id="frameQualityNotice" class="inline-warning" hidden></div>
+        </section>
+
+        <!-- V2-001D-2/D-3 Factual Match Events & Navigation (visible alongside pitch on desktop) -->
+        <section id="timelineHostSlot" class="d2-timeline-slot" data-phase="V2-001D-2" aria-label="Match events">
+          <details id="eventsDisclosure" class="disclosure">
+            <summary><span>Match events (<span id="eventsSummaryCount">loading...</span>)</span></summary>
+            <div class="disclosure-body events-body">
+              <div class="events-controls">
+                <label class="event-filter-label" for="eventSearchInput">
+                  <span>Find an event</span>
+                  <input id="eventSearchInput" type="search" class="event-search-input"
+                    placeholder="e.g. shot, pass, #11" autocomplete="off">
+                </label>
+
+                <label class="event-filter-label" for="eventCategorySelect">
+                  <span>Event type</span>
+                  <select id="eventCategorySelect" class="speed-select">
+                    <option value="all">All events</option>
+                  </select>
+                </label>
+
+                <div class="half-switcher" role="group" aria-label="Filter events by half">
+                  <button type="button" id="eventsThisHalfBtn" class="btn btn-half" aria-pressed="true">This half</button>
+                  <button type="button" id="eventsBothHalvesBtn" class="btn btn-half" aria-pressed="false">Both halves</button>
+                </div>
+              </div>
+
+              <div id="eventsStatusRow" class="events-status-row">
+                <span id="eventsStatusText" class="clock-sub">Loading match events...</span>
+                <button type="button" id="eventsRetryBtn" class="btn" hidden>Retry loading events</button>
+              </div>
+
+              <ul id="eventsList" class="events-list" aria-label="Matching events"></ul>
+
+              <div class="events-footer">
+                <button type="button" id="moreEventsBtn" class="btn" hidden>More events</button>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <details id="rosterDisclosure" class="disclosure">
+          <summary><span>Select player from list (<span id="rosterSummaryCount">0</span>)</span></summary>
+          <div class="disclosure-body">
+            <div id="rosterList" class="roster-grid" role="group" aria-label="Observed players in current frame"></div>
+          </div>
+        </details>
+
+        <details id="moreDetailsDisclosure" class="disclosure">
+          <summary>More data details</summary>
+          <div class="disclosure-body">
+            <pre id="analysisMethods" class="analysis-methods"></pre>
+            <dl class="fact-list">
+              <dt>Source provider</dt>
+              <dd id="detailProvider">Not available</dd>
+              <dt>Match reference</dt>
+              <dd id="detailMatchId">Not available</dd>
+              <dt>Source frame</dt>
+              <dd id="detailFrameId">Not available</dd>
+              <dt>Source timestamp</dt>
+              <dd id="detailSourceTs">Not available</dd>
+              <dt>Velocity method</dt>
+              <dd id="detailVelMethod">Not available</dd>
+              <dt>Selected event</dt>
+              <dd id="detailSelectedEvent">None selected</dd>
+              <dt>Data snapshot</dt>
+              <dd id="detailSnapshotPolicy">Playing loaded match data. Changes to source files require reloading the match.</dd>
+              <dt>Quality flags</dt>
+              <dd id="detailQualityFlags">Not available</dd>
+            </dl>
+          </div>
+        </details>
+        <details class="panel direction-options">
+          <summary>View &amp; attacking direction</summary>
+          <p>Confirm this half only, using the pitch as recorded. This is your display context, not verified provider data.</p>
+          <label>Home attacks <select id="directionHome"><option value="unknown">Not known</option><option value="min">Left goal (x = 0)</option><option value="max">Right goal (x = pitch length)</option></select></label>
+          <p>Away is confirmed opposite. Other halves stay unknown until you confirm them separately.</p>
+          <label>View orientation <select id="directionView"><option value="recorded">As recorded</option><option value="home_right">Home attacks right</option><option value="flipped">Flipped 180 degrees</option></select></label>
+          <button id="directionReset" class="btn" type="button">Clear this half</button>
+          <p id="directionEvidence"></p>
+        </details>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/v2/static/pitch_geometry.js"></script>
+  <script src="/v2/static/frame_buffer.js"></script>
+  <script src="/v2/static/playback_clock.js"></script>
+  <script src="/v2/static/pitch_renderer.js"></script>
+  <script src="/v2/static/event_nav.js"></script>
+  <script src="/v2/static/science_layer.js"></script>
+  <script src="/v2/static/analysis_controller.js"></script>
+  <script src="/v2/static/direction_context.js"></script>
+  <script src="/v2/static/app.js"></script>
+</body>
+</html>

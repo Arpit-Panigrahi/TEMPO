@@ -1,0 +1,23 @@
+{
+  "status": "BLOCKED",
+  "reason": "Full suite explicitly creates new synthetic disk caches (test_web_v2.py:797, test_api_v2.py:155); no new caches instruction forbids execution without scope clarification.",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "v2/tests",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=C:\\Users\\arpit\\Desktop\\fcie\\v2\\experiments\\reports\\v2_001b\\rton_final_036_v2_regression"
+  ],
+  "exit": null,
+  "output_path_safe_and_absent": true,
+  "target": "C:\\Users\\arpit\\Desktop\\fcie\\v2\\experiments\\reports\\v2_001b\\rton_final_036_v2_regression",
+  "previous_failed_tests": [
+    "test_idsse_oracle_detects_corruptions_and_cli_exits",
+    "test_cli_integrity_failure_nonzero"
+  ],
+  "collected": false
+}

@@ -1,0 +1,1 @@
+{"core": {"covered": 121, "executable": 129, "percent": 93.8}, "exit": 0, "note": "Core covers policy, parser, stat and bounded capture. Windows launcher and worker verified by actual Job run, untraced.", "whole_module_fixture_trace": {"covered": 124, "executable": 183, "percent": 67.76}}

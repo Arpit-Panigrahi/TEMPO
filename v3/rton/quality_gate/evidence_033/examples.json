@@ -1,0 +1,240 @@
+{
+  "clean_admitted_example": {
+    "admitted": true,
+    "complete": true,
+    "quality_ok": true,
+    "reasons": [
+      "ADMITTED"
+    ],
+    "world": {
+      "id": "w_clean_033",
+      "complete": true,
+      "quality_ok": true,
+      "player_paths": {
+        "a1": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            0
+          ]
+        ],
+        "a2": [
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            4,
+            10,
+            8
+          ]
+        ],
+        "b1": [
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            4,
+            -4,
+            22
+          ]
+        ]
+      }
+    },
+    "eligibility": {
+      "admitted": true,
+      "complete": true,
+      "quality_ok": true,
+      "scenario_world_valid": true,
+      "stale_flags_valid": true,
+      "future_input_detected": false,
+      "invalid_timestamp_detected": false,
+      "reasons": [
+        "ADMITTED"
+      ]
+    },
+    "provenance": {
+      "contract_version": "rton.quality_gate.v1",
+      "quality_api_version": "rton.kinematics.quality.v1",
+      "world_id": "w_clean_033",
+      "path_origin": "explicit_rational_declaration",
+      "inferred_from_measurements": false,
+      "auto_float_to_fraction_conversion": false,
+      "hypothetical_path_distinct_from_observed_future": true,
+      "future_ground_truth_used": false,
+      "epistemic_note": "Evaluating complete [0, H] hypothetical scenario_world paths validates an independently declared counterfactual trajectory, distinct from inspecting observed future measurements or future ground truth.",
+      "roster_ids": [
+        "a1",
+        "a2",
+        "b1"
+      ],
+      "prefix_cutoff_sec": 0.28,
+      "prefix_cutoff_exact": "1261007895663739/4503599627370496",
+      "evaluation_frame_index": 7,
+      "input_mutated": false
+    }
+  },
+  "decimal_future_cutoff_rejected_example": {
+    "admitted": false,
+    "complete": false,
+    "quality_ok": false,
+    "reasons": [
+      "FUTURE_INPUT_DETECTED"
+    ],
+    "world": {
+      "id": "w_clean_033",
+      "complete": false,
+      "quality_ok": false,
+      "player_paths": {
+        "a1": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            0
+          ]
+        ],
+        "a2": [
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            4,
+            10,
+            8
+          ]
+        ],
+        "b1": [
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            4,
+            -4,
+            22
+          ]
+        ]
+      }
+    },
+    "eligibility": {
+      "admitted": false,
+      "complete": false,
+      "quality_ok": false,
+      "scenario_world_valid": true,
+      "stale_flags_valid": true,
+      "future_input_detected": true,
+      "invalid_timestamp_detected": false,
+      "reasons": [
+        "FUTURE_INPUT_DETECTED"
+      ]
+    },
+    "provenance": {
+      "contract_version": "rton.quality_gate.v1",
+      "quality_api_version": "rton.kinematics.quality.v1",
+      "world_id": "w_clean_033",
+      "path_origin": "explicit_rational_declaration",
+      "inferred_from_measurements": false,
+      "auto_float_to_fraction_conversion": false,
+      "hypothetical_path_distinct_from_observed_future": true,
+      "future_ground_truth_used": false,
+      "epistemic_note": "Evaluating complete [0, H] hypothetical scenario_world paths validates an independently declared counterfactual trajectory, distinct from inspecting observed future measurements or future ground truth.",
+      "roster_ids": [
+        "a1",
+        "a2",
+        "b1"
+      ],
+      "prefix_cutoff_sec": 0.28,
+      "prefix_cutoff_exact": "1261007895663739/4503599627370496",
+      "evaluation_frame_index": 7,
+      "input_mutated": false
+    }
+  },
+  "corrupt_spike_abstained_example": {
+    "admitted": false,
+    "complete": true,
+    "quality_ok": false,
+    "reasons": [
+      "QUALITY_NOT_OK"
+    ],
+    "world": {
+      "id": "w_clean_033",
+      "complete": true,
+      "quality_ok": false,
+      "player_paths": {
+        "a1": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            0
+          ]
+        ],
+        "a2": [
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            4,
+            10,
+            8
+          ]
+        ],
+        "b1": [
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            4,
+            -4,
+            22
+          ]
+        ]
+      }
+    },
+    "eligibility": {
+      "admitted": false,
+      "complete": true,
+      "quality_ok": false,
+      "scenario_world_valid": true,
+      "stale_flags_valid": true,
+      "future_input_detected": false,
+      "invalid_timestamp_detected": false,
+      "reasons": [
+        "QUALITY_NOT_OK"
+      ]
+    },
+    "b1_player_flag": {
+      "complete": true,
+      "quality_ok": false,
+      "eligible": false,
+      "raw_valid": true,
+      "reasons": [
+        "GROSS_STEP_ABSTENTION"
+      ]
+    }
+  }
+}
