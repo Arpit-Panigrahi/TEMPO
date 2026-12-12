@@ -1,0 +1,8 @@
+﻿Baseline at 85686b8, Windows, Python 3.14.0
+python -B -X utf8 -m pytest tests -q -p no:cacheprovider
+Exit 0. 107 passed, 0 failed, 0 skipped, 1 warning in 90.01s.
+python -B -X utf8 -m pytest v2/tests -q -p no:cacheprovider
+Exit 1. 89 passed, 2 failed, 0 skipped, 1 warning in 6.07s.
+FAILED v2/tests/test_idsse.py::test_idsse_oracle_detects_corruptions_and_cli_exits
+FAILED v2/tests/test_r1.py::test_cli_integrity_failure_nonzero
+Both V2 failures rejected pytest's temporary output path outside the allowed report directories.

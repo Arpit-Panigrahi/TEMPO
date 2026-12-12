@@ -1,0 +1,14 @@
+﻿Local baseline comparison at 272695d, Windows, Python 3.14.0
+
+Suite         Baseline P/F/S  Duration  After P/F/S  Duration
+tests         107/0/0         90.01 s   107/0/0      80.28 s
+v2/tests      89/2/0           6.07 s    89/2/0       5.94 s
+
+Commands used before and after:
+python -B -X utf8 -m pytest tests -q -p no:cacheprovider
+python -B -X utf8 -m pytest v2/tests -q -p no:cacheprovider
+
+The failing tests and errors were identical:
+- v2/tests/test_idsse.py::test_idsse_oracle_detects_corruptions_and_cli_exits
+- v2/tests/test_r1.py::test_cli_integrity_failure_nonzero
+Both fail because pytest's default temporary output path is outside the allowed report directories.
