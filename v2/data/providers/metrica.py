@@ -132,7 +132,9 @@ def join_teams(home, away, keys, nh, na):
     return xy, times, clocks, present, conflicts
 
 
-def load_match(directory, match_id='metrica_game_1', length=105., width=68., directions=None):
+def load_match(directory, match_id='metrica_game_1', length=105., width=68., directions=None, game=1):
+    if type(game) is not int or game < 1:
+        raise ValueError('invalid Metrica sample game number')
     if not match_id or not np.isfinite([length, width]).all() or min(length, width) <= 0:
         raise ValueError('invalid match identity/pitch dimensions')
     directions = dict(directions or {})
@@ -140,8 +142,8 @@ def load_match(directory, match_id='metrica_game_1', length=105., width=68., dir
         if period < 1 or team not in ('home', 'away') or direction not in ('unknown', 'left_to_right', 'right_to_left'):
             raise ValueError('invalid direction declaration')
     base = Path(directory)
-    paths = [base/f'Sample_Game_1_RawTrackingData_{s}_Team.csv' for s in ('Home', 'Away')]
-    paths.append(base/'Sample_Game_1_RawEventsData.csv')
+    paths = [base/f'Sample_Game_{game}_RawTrackingData_{s}_Team.csv' for s in ('Home', 'Away')]
+    paths.append(base/f'Sample_Game_{game}_RawEventsData.csv')
     hashes = tuple((p.name, digest(p)) for p in paths)
     hp, home = read_team(paths[0], 'home', match_id, length, width)
     ap, away = read_team(paths[1], 'away', match_id, length, width)
