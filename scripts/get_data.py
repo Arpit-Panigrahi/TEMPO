@@ -35,7 +35,7 @@ import re
 import shutil
 import sys
 import time
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional, Tuple
 import urllib.error
 import urllib.request
 
@@ -327,16 +327,61 @@ def manual_instructions(match: MatchSource, f: RawFile, base: Path, expected: Op
     return '\n'.join(lines)
 
 
-def _acquire_lock(target: Path, base: Path):
-    """Exclusive per-destination lock file, or None if another run holds it."""
+def _os_lock(fd: int) -> bool:
+    """Non-blocking exclusive OS lock on byte 0 of ``fd``; released by the OS if the process dies."""
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except OSError:
+        return False
+
+
+def _os_unlock(fd: int) -> None:
+    if os.name == 'nt':
+        import msvcrt
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(fd, fcntl.LOCK_UN)
+
+
+def _acquire_lock(target: Path, base: Path) -> Optional[Tuple[int, Path]]:
+    """OS-held lock on the persistent ``<target>.lock``, or None if a live process holds it.
+
+    The lock file itself may be left over from a crashed run; that never blocks, because the
+    lock is the OS byte-range/flock lock on it, which the OS drops when its holder exits.
+    """
     lock = target.with_name(target.name + '.lock')
     target.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        with _open_new(lock, base) as f:
-            f.write(f'pid={os.getpid()} started={datetime.now(timezone.utc).isoformat()}\n'.encode())
-    except FileExistsError:
+    _guard(lock, base)
+    fd = os.open(lock, os.O_RDWR | os.O_CREAT | _BINARY | _NOFOLLOW, 0o644)
+    st, lst = os.fstat(fd), os.lstat(lock)
+    if (st.st_ino, st.st_dev) != (lst.st_ino, lst.st_dev) or _is_link(lock):
+        os.close(fd)
+        raise DataBoundaryError(f'{lock} changed while opening; refusing to use it')
+    if not _os_lock(fd):
+        os.close(fd)
         return None
-    return lock
+    info = f'pid={os.getpid()} started={datetime.now(timezone.utc).isoformat()}\n'.encode()
+    os.lseek(fd, 0, os.SEEK_SET)
+    os.write(fd, info)
+    os.ftruncate(fd, len(info))
+    return fd, lock
+
+
+def _release_lock(handle: Tuple[int, Path]) -> None:
+    fd, _ = handle
+    try:
+        _os_unlock(fd)
+    finally:
+        os.close(fd)  # the .lock file stays; it carries no state once unlocked
 
 
 def process(match: MatchSource, f: RawFile, base: Path, checksums: Dict[str, dict], lfs: Dict[str, str],
@@ -353,13 +398,13 @@ def process(match: MatchSource, f: RawFile, base: Path, checksums: Dict[str, dic
         _guard(target.with_name(target.name + suffix), base)
     lock = _acquire_lock(target, base)
     if lock is None:
-        print(f'  LOCKED {f.relpath}: another get_data.py run holds {target.name}.lock; skipped. '
-              'If no other run is active, delete that lock file and rerun.')
+        print(f'  LOCKED {f.relpath}: {target.name} is in use by another live get_data.py process; '
+              'skipped. Rerun after it finishes.')
         return 'locked'
     try:
         return _process(match, f, base, target, checksums, lfs, seeds, False)
     finally:
-        _remove(lock, base)
+        _release_lock(lock)
 
 
 def _process(match: MatchSource, f: RawFile, base: Path, target: Path, checksums: Dict[str, dict],

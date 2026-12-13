@@ -376,17 +376,63 @@ def test_second_invocation_on_same_file_is_skipped_while_first_holds_lock(gd, mo
     first.join(10)
     out = capsys.readouterr().out
     assert results['first'] == 0 and 'LOCKED metrica/a.csv' in out
-    assert len(gd.calls) == 1 and not lock.exists()
+    assert len(gd.calls) == 1 and lock.is_file()  # the file persists; only the OS lock is released
     assert (gd.data / 'metrica' / 'a.csv').read_bytes() == b'publisher bytes'
 
 
-def test_stale_lock_is_reported_with_instructions(gd, capsys):
+def test_leftover_lock_file_from_dead_run_does_not_block(gd, capsys):
     (gd.data / 'metrica').mkdir()
-    (gd.data / 'metrica' / 'a.csv.lock').write_text('pid=1', encoding='utf-8')
-    assert gd.main([]) == 1
-    out = capsys.readouterr().out
-    assert 'LOCKED' in out and 'delete that lock file' in out and gd.calls == []
-    assert (gd.data / 'metrica' / 'a.csv.lock').exists()  # never stolen
+    lock = gd.data / 'metrica' / 'a.csv.lock'
+    lock.write_text('pid=1 started=long-ago\n', encoding='utf-8')  # no live process holds the OS lock
+    assert gd.main([]) == 0
+    assert 'LOCKED' not in capsys.readouterr().out and len(gd.calls) == 1
+    assert (gd.data / 'metrica' / 'a.csv').read_bytes() == b'publisher bytes'
+    assert lock.is_file()
+
+
+_CRASHING_HOLDER = r"""
+import importlib.util, json, sys, time
+from pathlib import Path
+script, base, url, n, total = sys.argv[1], Path(sys.argv[2]), sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
+spec = importlib.util.spec_from_file_location('gd_child', script)
+gd = importlib.util.module_from_spec(spec); spec.loader.exec_module(gd)
+target = base / 'metrica' / 'a.csv'
+assert gd._acquire_lock(target, base) is not None
+blob = bytes(range(256)) * 4096
+part = target.with_name('a.csv.part')
+part.write_bytes(blob[:n])
+part.with_name('a.csv.part.meta').write_text(
+    json.dumps({'url': url, 'total': total, 'etag': '"v1"', 'last_modified': None}), encoding='utf-8')
+print('READY', flush=True)
+time.sleep(120)
+"""
+
+
+def test_hard_killed_lock_holder_does_not_block_resume(gd, server, monkeypatch, capsys):
+    import subprocess
+    import sys
+    httpd, url = server
+    monkeypatch.setattr(gd, 'download', _load_script().download)  # the real network path
+    src = MatchSource('m1', 'metrica_csv', 'metrica', (RawFile('metrica/a.csv', url),), 'test', 'lic', 'origin', 1)
+    monkeypatch.setattr(gd, 'MATCHES', (src,))
+    gd.CHECKSUMS_PATH.write_text(json.dumps({'files': {'metrica/a.csv': {'sha256': BLOB_SHA}}}), encoding='utf-8')
+    child = subprocess.Popen(
+        [sys.executable, '-c', _CRASHING_HOLDER, str(ROOT / 'scripts' / 'get_data.py'), str(gd.data), url,
+         '300000', str(len(BLOB))], stdout=subprocess.PIPE, text=True)
+    try:
+        assert child.stdout.readline().strip() == 'READY'
+        assert gd.main([]) == 1  # a live holder in another process: skipped, nothing touched
+        assert 'LOCKED metrica/a.csv' in capsys.readouterr().out and httpd.cfg['requests'] == []
+    finally:
+        child.kill()  # hard kill: no finally/cleanup runs in the child
+        child.wait(10)
+        child.stdout.close()
+    lock = gd.data / 'metrica' / 'a.csv.lock'
+    assert lock.is_file() and (gd.data / 'metrica' / 'a.csv.part').stat().st_size == 300_000
+    assert gd.main([]) == 0
+    assert (gd.data / 'metrica' / 'a.csv').read_bytes() == BLOB
+    req = httpd.cfg['requests'][0]
+    assert req['Range'] == 'bytes=300000-' and req['If-Range'] == '"v1"' and len(httpd.cfg['requests']) == 1
 
 
 def test_restart_drops_stale_bytes_before_writing_new_sidecar(server, tmp_path, monkeypatch):
