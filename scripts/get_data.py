@@ -73,9 +73,7 @@ def save_checksums(path: Path, files: Dict[str, dict]) -> None:
         'idsse_citation': IDSSE_CITATION,
         'files': {k: files[k] for k in sorted(files)},
     }
-    tmp = path.with_suffix('.json.tmp')
-    tmp.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    os.replace(tmp, path)
+    _write_atomic(path, json.dumps(doc, indent=2, ensure_ascii=False) + '\n', path.parent)
 
 
 def fetch_mirror_lfs_hashes() -> Dict[str, str]:
@@ -88,6 +86,74 @@ def fetch_mirror_lfs_hashes() -> Dict[str, str]:
         print(f'  note: could not read mirror LFS hashes ({exc}); recorded checksums still apply')
         return {}
     return {f'idsse/{e["path"]}': e['lfs']['oid'] for e in tree if e.get('lfs', {}).get('oid')}
+
+
+# ---- writable paths: boundary-checked, never through a link, created exclusively ---------------
+#
+# Every file this script writes (final target, .part/.verify/.seed staging, .meta sidecars and
+# their .tmp, .bad, .lock, the checksums temp file) goes through _guard: the path itself must not
+# be a symlink or junction, and its real location must stay inside the allowed base directory.
+# New files are created with O_EXCL (and O_NOFOLLOW where the OS has it), so a link planted at
+# the path makes creation fail instead of writing through it.
+
+AUX_SUFFIXES = ('.part', '.part.meta', '.part.meta.tmp', '.verify', '.verify.meta', '.verify.meta.tmp',
+                '.seed', '.bad', '.lock')
+_NOFOLLOW = getattr(os, 'O_NOFOLLOW', 0)
+_BINARY = getattr(os, 'O_BINARY', 0)
+
+
+def _is_link(path: Path) -> bool:
+    return os.path.islink(path) or bool(getattr(os.path, 'isjunction', lambda _: False)(path))
+
+
+def _guard(path: Path, base: Optional[Path] = None) -> Path:
+    """Refuse a writable path that is a link/junction or whose real location leaves ``base``."""
+    root = Path(os.path.realpath(base if base is not None else path.parent))
+    if _is_link(path):
+        raise DataBoundaryError(f'{path} is a link or junction; refusing to write through it')
+    real = Path(os.path.realpath(path.parent)) / path.name
+    try:
+        real.relative_to(root)
+    except ValueError:
+        raise DataBoundaryError(f'{path} resolves to {real}, outside {root}') from None
+    return path
+
+
+def _open_new(path: Path, base: Optional[Path] = None):
+    """Create ``path`` exclusively for binary writing; fails if anything (even a link) is there."""
+    _guard(path, base)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | _BINARY | _NOFOLLOW, 0o644)
+    return os.fdopen(fd, 'wb')
+
+
+def _open_append(path: Path, base: Optional[Path] = None):
+    """Open an existing regular staging file for appending, without following links."""
+    _guard(path, base)
+    fd = os.open(path, os.O_WRONLY | os.O_APPEND | _BINARY | _NOFOLLOW)
+    st, lst = os.fstat(fd), os.lstat(path)
+    if (st.st_ino, st.st_dev) != (lst.st_ino, lst.st_dev) or _is_link(path):
+        os.close(fd)
+        raise DataBoundaryError(f'{path} changed while opening; refusing to append')
+    return os.fdopen(fd, 'ab')
+
+
+def _remove(path: Path, base: Optional[Path] = None) -> None:
+    _guard(path, base)
+    path.unlink(missing_ok=True)
+
+
+def _replace(src: Path, dst: Path, base: Optional[Path] = None) -> None:
+    _guard(src, base)
+    _guard(dst, base)
+    os.replace(src, dst)
+
+
+def _write_atomic(path: Path, text: str, base: Optional[Path] = None) -> None:
+    tmp = path.with_name(path.name + '.tmp')
+    _remove(tmp, base)
+    with _open_new(tmp, base) as f:
+        f.write(text.encode('utf-8'))
+    _replace(tmp, path, base)
 
 
 # ---- streaming download with validated resume ------------------------------------------------
@@ -106,9 +172,13 @@ def _read_meta(staging: Path, url: str) -> Optional[dict]:
     return meta
 
 
-def _discard(staging: Path) -> None:
-    staging.unlink(missing_ok=True)
-    _meta_path(staging).unlink(missing_ok=True)
+def _discard(staging: Path, base: Optional[Path] = None) -> None:
+    _remove(staging, base)
+    _remove(_meta_path(staging), base)
+
+
+def _write_meta(staging: Path, meta: dict, base: Optional[Path] = None) -> None:
+    _write_atomic(_meta_path(staging), json.dumps(meta), base)
 
 
 def _validator(headers) -> Dict[str, Optional[str]]:
@@ -126,12 +196,14 @@ def _hash_file(path: Path):
     return h
 
 
-def _stream_once(url: str, staging: Path) -> str:
+def _stream_once(url: str, staging: Path, base: Optional[Path] = None) -> str:
     """One HTTP attempt. Returns the SHA-256 of the complete staged file."""
+    _guard(staging, base)
+    _guard(_meta_path(staging), base)
     have = staging.stat().st_size if staging.is_file() else 0
     meta = _read_meta(staging, url) if have else None
     if have and (meta is None or have >= meta['total']):
-        _discard(staging)  # no way to prove the staged bytes belong to the current object
+        _discard(staging, base)  # no way to prove the staged bytes belong to the current object
         have, meta = 0, None
     headers = {'User-Agent': USER_AGENT}
     if have:
@@ -142,24 +214,28 @@ def _stream_once(url: str, staging: Path) -> str:
         if have and resp.status == 206:
             m = CONTENT_RANGE.match(resp.headers.get('Content-Range', '').strip())
             if not m or int(m.group(1)) != have or m.group(3) == '*' or int(m.group(3)) != meta['total']:
-                _discard(staging)
+                _discard(staging, base)
                 raise RestartDownload(f'Content-Range {resp.headers.get("Content-Range")!r} does not continue '
                                       f'{have} of {meta["total"]} bytes')
             total = meta['total']
-            h, mode, done = _hash_file(staging), 'ab', have
+            h, done = _hash_file(staging), have
+            out = _open_append(staging, base)
             print(f'    resuming {staging.name} at {have / 1e6:.1f} MB', flush=True)
         elif resp.status == 200:
             # Fresh start, or the object changed (If-Range mismatch): start from zero.
+            # Order matters: drop the stale bytes BEFORE recording the new validator, so an
+            # interruption can never leave old bytes paired with the new object's validator.
             total = int(resp.headers.get('Content-Length') or 0)
-            v = _validator(resp.headers)
             staging.parent.mkdir(parents=True, exist_ok=True)
-            _meta_path(staging).write_text(json.dumps({'url': url, 'total': total, **v}), encoding='utf-8')
-            h, mode, done = hashlib.sha256(), 'wb', 0
+            _remove(staging, base)
+            _write_meta(staging, {'url': url, 'total': total, **_validator(resp.headers)}, base)
+            h, done = hashlib.sha256(), 0
+            out = _open_new(staging, base)
         else:
-            _discard(staging)
+            _discard(staging, base)
             raise RestartDownload(f'unexpected HTTP status {resp.status}')
         shown = -1
-        with staging.open(mode) as out:
+        with out:
             for block in iter(lambda: resp.read(CHUNK), b''):
                 out.write(block)
                 h.update(block)
@@ -170,11 +246,11 @@ def _stream_once(url: str, staging: Path) -> str:
                           f'{staging.name}', flush=True)
     if total and done != total:
         raise IOError(f'truncated download: {done} of {total} bytes')
-    _meta_path(staging).unlink(missing_ok=True)
+    _remove(_meta_path(staging), base)
     return h.hexdigest()
 
 
-def download(url: str, staging: Path) -> str:
+def download(url: str, staging: Path, base: Optional[Path] = None) -> str:
     """Stream ``url`` into ``staging`` (resuming when provably safe) and return its SHA-256.
 
     The caller verifies the digest and promotes the staging file; this function never writes
@@ -183,14 +259,14 @@ def download(url: str, staging: Path) -> str:
     last: Optional[Exception] = None
     for attempt in range(1, RETRIES + 2):
         try:
-            return _stream_once(url, staging)
+            return _stream_once(url, staging, base)
         except RestartDownload as exc:
             last = exc
             continue  # immediate retry from zero
         except urllib.error.HTTPError as exc:
             last = exc
             if exc.code == 416:
-                _discard(staging)
+                _discard(staging, base)
                 continue
             if exc.code in (401, 403, 404):
                 break
@@ -203,11 +279,12 @@ def download(url: str, staging: Path) -> str:
 
 # ---- per-file processing ---------------------------------------------------------------------
 
-def _promote(staging: Path, target: Path) -> None:
-    os.replace(staging, target)
+def _promote(staging: Path, target: Path, base: Optional[Path] = None) -> None:
+    _replace(staging, target, base)
 
 
-def seed_from(candidates: Iterable[Path], name: str, expected: Optional[str], target: Path) -> bool:
+def seed_from(candidates: Iterable[Path], name: str, expected: Optional[str], target: Path,
+              base: Optional[Path] = None) -> bool:
     """Link or copy a local copy into staging, verify it, then promote it."""
     if not expected:
         return False
@@ -216,18 +293,19 @@ def seed_from(candidates: Iterable[Path], name: str, expected: Optional[str], ta
         src = d / name
         if not src.is_file() or os.path.realpath(src) == os.path.realpath(target):
             continue
-        staging.unlink(missing_ok=True)
         target.parent.mkdir(parents=True, exist_ok=True)
+        _remove(staging, base)
         try:
-            os.link(src, staging)
+            os.link(src, staging)  # creates a new entry; fails if anything exists at staging
             how = 'hard-linked'
         except OSError:
-            shutil.copy2(src, staging)
+            with src.open('rb') as s, _open_new(staging, base) as d_out:
+                shutil.copyfileobj(s, d_out, CHUNK)
             how = 'copied'
         if sha256_file(staging) != expected:
-            staging.unlink(missing_ok=True)
+            _remove(staging, base)
             continue
-        _promote(staging, target)
+        _promote(staging, target, base)
         print(f'  {how} from {src}')
         return True
     return False
@@ -249,10 +327,43 @@ def manual_instructions(match: MatchSource, f: RawFile, base: Path, expected: Op
     return '\n'.join(lines)
 
 
+def _acquire_lock(target: Path, base: Path):
+    """Exclusive per-destination lock file, or None if another run holds it."""
+    lock = target.with_name(target.name + '.lock')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with _open_new(lock, base) as f:
+            f.write(f'pid={os.getpid()} started={datetime.now(timezone.utc).isoformat()}\n'.encode())
+    except FileExistsError:
+        return None
+    return lock
+
+
 def process(match: MatchSource, f: RawFile, base: Path, checksums: Dict[str, dict], lfs: Dict[str, str],
             seeds: List[Path], check_only: bool) -> str:
-    """Return one of ok | fetched | seeded | recorded | missing | unverified | mismatch | failed."""
+    """Return one of ok | fetched | seeded | recorded | missing | unverified | mismatch | failed | locked.
+
+    Outside --check, every auxiliary path is boundary-checked first, and the whole pipeline
+    (staging, verify, promote) runs under an exclusive ``<target>.lock``.
+    """
     target = safe_target(base, f.relpath)
+    if check_only:
+        return _process(match, f, base, target, checksums, lfs, seeds, True)
+    for suffix in AUX_SUFFIXES:
+        _guard(target.with_name(target.name + suffix), base)
+    lock = _acquire_lock(target, base)
+    if lock is None:
+        print(f'  LOCKED {f.relpath}: another get_data.py run holds {target.name}.lock; skipped. '
+              'If no other run is active, delete that lock file and rerun.')
+        return 'locked'
+    try:
+        return _process(match, f, base, target, checksums, lfs, seeds, False)
+    finally:
+        _remove(lock, base)
+
+
+def _process(match: MatchSource, f: RawFile, base: Path, target: Path, checksums: Dict[str, dict],
+             lfs: Dict[str, str], seeds: List[Path], check_only: bool) -> str:
     entry = checksums.get(f.relpath)
     publisher = lfs.get(f.relpath) or (entry or {}).get('publisher_sha256')
     expected = (entry or {}).get('sha256') or publisher
@@ -289,11 +400,11 @@ def process(match: MatchSource, f: RawFile, base: Path, checksums: Dict[str, dic
         # No recorded hash: fetch the publisher's bytes and compare, so the record comes from them.
         staging = target.with_name(target.name + '.verify')
         try:
-            fresh = download(f.url, staging)
+            fresh = download(f.url, staging, base)
         except RuntimeError as exc:
             print(manual_instructions(match, f, base, None, str(exc)))
             return 'failed'
-        _discard(staging)
+        _discard(staging, base)
         if fresh != sha:
             print(f'  MISMATCH {f.relpath}: local {sha} differs from publisher {fresh}')
             return 'mismatch'
@@ -303,22 +414,22 @@ def process(match: MatchSource, f: RawFile, base: Path, checksums: Dict[str, dic
     if check_only:
         print(f'  missing {f.relpath}')
         return 'missing'
-    if seed_from(seeds, Path(f.relpath).name, expected, target):
+    if seed_from(seeds, Path(f.relpath).name, expected, target, base):
         record(expected, 'seeded_local_copy_matching_publisher_sha256')
         return 'seeded'
     print(f'  downloading {f.url}')
     staging = target.with_name(target.name + '.part')
     try:
-        sha = download(f.url, staging)
+        sha = download(f.url, staging, base)
     except RuntimeError as exc:
         print(manual_instructions(match, f, base, expected, str(exc)))
         return 'failed'
     if expected and sha != expected:
         bad = target.with_name(target.name + '.bad')
-        os.replace(staging, bad)
+        _replace(staging, bad, base)
         print(f'  MISMATCH after download {f.relpath}: got {sha}, expected {expected} (kept as {bad.name})')
         return 'mismatch'
-    _promote(staging, target)
+    _promote(staging, target, base)
     record(sha, 'download')
     return 'fetched'
 
@@ -369,7 +480,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         save_checksums(CHECKSUMS_PATH, checksums)
         print(f'updated {CHECKSUMS_PATH}')
     print('summary: ' + ', '.join(f'{k}={v}' for k, v in sorted(results.items())))
-    bad = sum(results.get(k, 0) for k in ('missing', 'unverified', 'mismatch', 'failed'))
+    bad = sum(results.get(k, 0) for k in ('missing', 'unverified', 'mismatch', 'failed', 'locked'))
     return 1 if bad else 0
 
 

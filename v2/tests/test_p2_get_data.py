@@ -151,7 +151,7 @@ def gd(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, 'fetch_mirror_lfs_hashes', lambda: {})
     calls = []
 
-    def fake_download(url, staging):
+    def fake_download(url, staging, base=None):
         calls.append((url, staging.name))
         assert not (staging.parent / 'a.csv').exists() or staging.name.endswith('.verify')
         staging.parent.mkdir(parents=True, exist_ok=True)
@@ -221,7 +221,7 @@ def test_seed_dir_verifies_then_links(gd):
 
 
 def test_blocked_download_prints_manual_instructions(gd, monkeypatch, capsys):
-    def blocked(url, staging):
+    def blocked(url, staging, base=None):
         raise RuntimeError('download failed: HTTP Error 403: Forbidden')
     monkeypatch.setattr(gd, 'download', blocked)
     assert gd.main([]) == 1
@@ -323,3 +323,91 @@ def test_checked_in_checksums_cover_every_registered_file():
         assert len(entry['sha256']) == 64 and entry['url'].startswith('https://')
         if entry.get('publisher_sha256'):
             assert entry['publisher_sha256'] == entry['sha256']
+
+
+# ---- hardening: linked auxiliary paths, per-destination lock, sidecar ordering -------------------
+
+@pytest.mark.parametrize('suffix', ['.part', '.part.meta', '.seed', '.bad', '.lock'])
+def test_linked_auxiliary_path_is_refused(gd, capsys, suffix):
+    outside = gd.tmp / 'outside'
+    outside.mkdir()
+    (gd.data / 'metrica').mkdir()
+    if not _link_dir(gd.data / 'metrica' / f'a.csv{suffix}', outside):
+        pytest.skip('cannot create a symlink or junction here')
+    assert gd.main([]) == 1
+    assert 'REFUSED' in capsys.readouterr().out
+    assert gd.calls == [] and list(outside.iterdir()) == []
+    assert not (gd.data / 'metrica' / 'a.csv').exists()
+
+
+def test_exclusive_create_and_atomic_write_refuse_links(tmp_path):
+    gd = _load_script()
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    if not _link_dir(tmp_path / 'x.part', outside) or not _link_dir(tmp_path / 'c.json.tmp', outside):
+        pytest.skip('cannot create a symlink or junction here')
+    with pytest.raises(S.DataBoundaryError):
+        gd._open_new(tmp_path / 'x.part', tmp_path)
+    with pytest.raises(S.DataBoundaryError):
+        gd._write_atomic(tmp_path / 'c.json', '{}', tmp_path)  # the manifest temp file is linked
+    assert list(outside.iterdir()) == [] and not (tmp_path / 'c.json').exists()
+    (tmp_path / 'y.part').write_bytes(b'old')
+    with pytest.raises(FileExistsError):
+        gd._open_new(tmp_path / 'y.part', tmp_path)  # never truncates or reuses an existing file
+
+
+def test_second_invocation_on_same_file_is_skipped_while_first_holds_lock(gd, monkeypatch, capsys):
+    entered, release = threading.Event(), threading.Event()
+    real = gd.download
+
+    def slow_download(url, staging, base=None):
+        entered.set()
+        assert release.wait(10)
+        return real(url, staging)
+    monkeypatch.setattr(gd, 'download', slow_download)
+    results = {}
+    first = threading.Thread(target=lambda: results.__setitem__('first', gd.main([])))
+    first.start()
+    assert entered.wait(10)
+    lock = gd.data / 'metrica' / 'a.csv.lock'
+    assert lock.is_file()
+    assert gd.main([]) == 1  # second invocation: same destination, lock held
+    release.set()
+    first.join(10)
+    out = capsys.readouterr().out
+    assert results['first'] == 0 and 'LOCKED metrica/a.csv' in out
+    assert len(gd.calls) == 1 and not lock.exists()
+    assert (gd.data / 'metrica' / 'a.csv').read_bytes() == b'publisher bytes'
+
+
+def test_stale_lock_is_reported_with_instructions(gd, capsys):
+    (gd.data / 'metrica').mkdir()
+    (gd.data / 'metrica' / 'a.csv.lock').write_text('pid=1', encoding='utf-8')
+    assert gd.main([]) == 1
+    out = capsys.readouterr().out
+    assert 'LOCKED' in out and 'delete that lock file' in out and gd.calls == []
+    assert (gd.data / 'metrica' / 'a.csv.lock').exists()  # never stolen
+
+
+def test_restart_drops_stale_bytes_before_writing_new_sidecar(server, tmp_path, monkeypatch):
+    gd = _load_script()
+    httpd, url = server
+    httpd.cfg['etag'] = '"v2"'  # the object changed: If-Range fails and the server answers 200
+    staging = tmp_path / 'f.part'
+    staging.write_bytes(b'x' * 300_000)
+    meta = staging.with_name('f.part.meta')
+    meta.write_text(json.dumps({'url': url, 'total': len(BLOB), 'etag': '"v1"', 'last_modified': None}),
+                    encoding='utf-8')
+
+    class Interrupted(Exception):
+        pass
+
+    def crash(*args, **kwargs):
+        raise Interrupted()  # interruption between dropping the stale bytes and the new sidecar
+    monkeypatch.setattr(gd, '_write_meta', crash)
+    with pytest.raises(Interrupted):
+        gd.download(url, staging)
+    assert not staging.exists()  # stale bytes already gone: no old bytes + new validator pairing
+    monkeypatch.undo()
+    gd2 = _load_script()
+    assert gd2.download(url, staging) == BLOB_SHA and staging.read_bytes() == BLOB
