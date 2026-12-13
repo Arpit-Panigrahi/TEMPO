@@ -87,6 +87,22 @@ def test_sync_nearest_within_tolerance_and_failed_beyond():
         clock.sync(1, 0.4, tolerance_s=0)
 
 
+def test_sync_thresholds_are_inclusive():
+    m = build_match()
+    clock = P.FrameClock.from_match(m.keys, m.timestamps)
+    t = float(m.timestamps[10])
+    # Exactly at the exact threshold (1 ms) and exactly at the nearest tolerance: both inclusive,
+    # despite float rounding in the clock arithmetic.
+    assert clock.sync(1, t + P.EXACT_TOLERANCE_S).status == 'exact'
+    assert clock.sync(1, t - P.EXACT_TOLERANCE_S).status == 'exact'
+    assert clock.sync(1, t + P.EXACT_TOLERANCE_S + 1e-6).status == 'nearest_within_tolerance'
+    assert clock.sync(1, t + 0.015, tolerance_s=0.015).status == 'nearest_within_tolerance'
+    assert clock.sync(1, t - 0.015, tolerance_s=0.015).status == 'nearest_within_tolerance'
+    assert clock.sync(1, t + 0.015 + 1e-6, tolerance_s=0.015).status == 'failed'
+    # Frame-id path uses the same inclusive exact threshold.
+    assert clock.sync(1, t + P.EXACT_TOLERANCE_S, frame_id=11).status == 'exact'
+
+
 def test_sync_never_crosses_period_boundary():
     m = build_match()
     clock = P.FrameClock.from_match(m.keys, m.timestamps)
@@ -176,6 +192,19 @@ def test_declared_directions_win_over_inference():
     assert d[(2, 'home')][1] == 'inferred_period_start_centroid'
 
 
+def test_partial_declaration_derives_opponent_never_centroid():
+    # Centroids say home attacks left to right in period 1; the single declaration says otherwise.
+    m = build_match(directions={(1, 'home'): 'right_to_left'})
+    d = P.infer_directions(m)
+    assert d[(1, 'home')] == ('right_to_left', 'declared')
+    assert d[(1, 'away')] == ('left_to_right', 'derived_from_declared_opponent')
+    m = build_match(directions={(2, 'away'): 'right_to_left'})
+    d = P.infer_directions(m)
+    assert d[(2, 'away')] == ('right_to_left', 'declared')
+    assert d[(2, 'home')] == ('left_to_right', 'derived_from_declared_opponent')
+    assert d[(1, 'home')] == ('left_to_right', 'inferred_period_start_centroid')
+
+
 def test_direction_unknown_without_enough_players():
     m = build_match(n_per_team=3)
     row, = P.build_pass_table(m, [cand(start_xy=(20.0, 10.0))])
@@ -184,24 +213,27 @@ def test_direction_unknown_without_enough_players():
 
 # ---- Metrica classification -------------------------------------------------------------------
 
-@pytest.mark.parametrize('type_,sub,travel,expected', [
-    ('PASS', '', None, ('complete', 'explicit', 'pass')),
-    ('PASS', 'HEAD', None, ('complete', 'explicit', 'head')),
-    ('BALL LOST', 'INTERCEPTION', 3.0, ('incomplete', 'explicit', 'interception')),
-    ('BALL LOST', 'CROSS-INTERCEPTION', None, ('incomplete', 'explicit', 'cross-interception')),
-    ('BALL OUT', 'CROSS', 30.0, ('incomplete', 'explicit', 'cross')),
-    ('BALL LOST', '', 12.0, ('incomplete', 'inferred', 'ball_lost_unspecified')),
-    ('BALL OUT', '', 20.0, ('incomplete', 'inferred', 'ball_out_unspecified')),
-    ('BALL LOST', '', 2.0, None),       # too short to be a pass: dispossession
-    ('BALL LOST', '', None, None),      # no travel evidence
-    ('BALL LOST', 'THEFT', 10.0, None),
-    ('BALL LOST', 'CLEARANCE-INTERCEPTION', 10.0, None),
-    ('BALL OUT', 'HEAD-CLEARANCE', 10.0, None),
-    ('SHOT', 'ON TARGET-GOAL', 20.0, None),
-    ('RECOVERY', 'INTERCEPTION', 0.0, None),
+@pytest.mark.parametrize('type_,sub,expected', [
+    ('PASS', '', ('complete', 'explicit', 'pass')),
+    ('PASS', 'HEAD', ('complete', 'explicit', 'head')),
+    ('BALL LOST', 'INTERCEPTION', ('incomplete', 'explicit', 'interception')),
+    ('BALL LOST', 'CROSS-INTERCEPTION', ('incomplete', 'explicit', 'cross-interception')),
+    ('BALL LOST', 'HEAD-INTERCEPTION', ('incomplete', 'explicit', 'head-interception')),
+    ('BALL OUT', 'CROSS', ('incomplete', 'explicit', 'cross')),
+    ('BALL LOST', 'GOAL KICK', ('incomplete', 'explicit', 'goal_kick')),
+    # No affirmative pass label: excluded, never inferred from ball travel.
+    ('BALL LOST', '', None),
+    ('BALL OUT', '', None),
+    ('BALL LOST', 'HEAD', None),
+    ('BALL OUT', 'HEAD', None),
+    ('BALL LOST', 'THEFT', None),
+    ('BALL LOST', 'CLEARANCE-INTERCEPTION', None),
+    ('BALL OUT', 'HEAD-CLEARANCE', None),
+    ('SHOT', 'ON TARGET-GOAL', None),
+    ('RECOVERY', 'INTERCEPTION', None),
 ])
-def test_classify_metrica(type_, sub, travel, expected):
-    assert P.classify_metrica(type_, sub, travel) == expected
+def test_classify_metrica_requires_affirmative_pass_label(type_, sub, expected):
+    assert P.classify_metrica(type_, sub) == expected
 
 
 def _write_metrica(path, game, events):
@@ -225,18 +257,22 @@ def test_metrica_csv_game_2_pass_table(tmp_path):
         ['Home', 'PASS', '', 1, 1, .04, 2, .08, 'Player7', 'Player9', .5, .5, .6, .5],
         ['Away', 'BALL LOST', 'INTERCEPTION', 1, 2, .08, 3, .12, 'Player7', '', .5, .5, .4, .5],
         ['Away', 'BALL LOST', 'THEFT', 1, 3, .12, 3, .12, 'Player7', '', .5, .5, .5, .5],
-        ['Home', 'BALL OUT', '', 2, 5, .20, 6, .24, 'Player7', '', .5, .5, .9, .1],
+        ['Home', 'BALL OUT', '', 2, 5, .20, 6, .24, 'Player7', '', .5, .5, .9, .1],  # unlabelled: excluded
+        ['Home', 'BALL OUT', 'CROSS', 2, 5, .20, 6, .24, 'Player7', '', .5, .5, .9, .1],
         ['Home', 'PASS', '', 2, 6, .24, 9, .36, 'Player7', 'Player9', .5, .5, .6, .5],
     ])
-    m = load_metrica(tmp_path, match_id='metrica_game_2', game=2)
+    m = load_metrica(tmp_path, game=2)
+    assert m.match_id == 'metrica_game_2'
+    assert m.players[0].player_id == 'metrica:metrica_game_2:home:Player7'
     rows = P.build_pass_table(m, P.metrica_candidates(m))
     assert [r.outcome for r in rows] == ['complete', 'incomplete', 'incomplete', 'complete']
+    assert all(r.pass_evidence == 'explicit' for r in rows)
     a, b, c, d = rows
     assert a.kind == 'free_kick' and a.receiver_id == 'metrica:metrica_game_2:home:Player9'
     assert (a.release_frame, a.end_frame, a.sync_quality, a.end_sync) == (1, 2, 'exact', 'exact')
     assert a.start_xy == pytest.approx((52.5, 34.0)) and a.end_xy == pytest.approx((63.0, 34.0))
     assert b.team == 'away' and b.receiver_id is None and b.pass_evidence == 'explicit'
-    assert c.period == 2 and c.pass_evidence == 'inferred' and c.release_frame == 5
+    assert c.period == 2 and c.kind == 'cross' and c.release_frame == 5
     assert d.end_sync == 'failed'  # end frame 9 does not exist in period 2
     with pytest.raises(FileNotFoundError):
         load_metrica(tmp_path, match_id='metrica_game_1')  # game 1 files are absent
@@ -274,7 +310,12 @@ def _write_idsse(base):
         ev('2', '15:30:01.010', '<Play Player="H2" Team="H" Recipient="H1" Evaluation="unsuccessful"><Pass/></Play>'),
         ev('3', '15:30:02.000', '<Play Player="A1" Team="A" Evaluation="successful"><Cross/></Play>'),
         ev('4', '15:30:03.000', '<Play Player="A1" Team="A"><Pass/></Play>'),
-        ev('5', '15:30:03.500', '<TacklingGame Winner="H1"/>'),
+        ev('D1', '15:30:00.500', '<Delete/>'),
+        ev('D2', '15:30:03.200', '<Delete/>'),
+        ev('0', '15:29:58.000', '<Play Player="H1" Team="H" Recipient="H2" Evaluation="successfullyCompleted">'
+                                '<Pass/></Play>'),
+        ev('00', '15:29:59.000', '<TacklingGame Winner="A1"/>'),  # before tracking: cannot sync
+        ev('5', '15:30:03.520', '<TacklingGame Winner="H1"/>'),
         ev('6', '15:30:30.000', '<Play Player="H1" Team="H" Evaluation="unsuccessful"><Pass/></Play>'),
         ev('7', '16:30:00.000', '<KickOff GameSection="secondHalf"><Play Player="A1" Team="A" '
                                 'Evaluation="successfullyCompleted"><Pass/></Play></KickOff>'),
@@ -288,7 +329,10 @@ def test_idsse_candidates_outcomes_receivers_and_sync(tmp_path):
     mid = _write_idsse(tmp_path)
     m = load_idsse(tmp_path, match_id=mid)
     rows = {r.event_id: r for r in P.build_pass_table(m, P.idsse_candidates(m, {'home': 'H', 'away': 'A'}))}
-    assert set(rows) == {'1', '2', '3', '4', '6', '7'}  # the tackle is not a pass
+    assert set(rows) == {'0', '1', '2', '3', '4', '6', '7'}  # tackles and deletes are not passes
+    # End events skip <Delete/> records and events that do not sync within tolerance.
+    assert rows['0'].sync_quality == 'failed' and rows['0'].end_frame == 10000
+    assert rows['4'].end_frame == 10088 and rows['4'].end_sync == 'exact'
     k = rows['1']
     assert (k.kind, k.outcome, k.team) == ('KickOff', 'complete', 'home')
     assert k.receiver_id == f'idsse:{mid}:home:H2' and k.sync_quality == 'exact'

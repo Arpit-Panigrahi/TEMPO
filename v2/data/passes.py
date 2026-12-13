@@ -28,10 +28,12 @@ from v2.contracts.tracking import transform_direction
 
 EXACT_TOLERANCE_S = 1e-3  # 1 ms: the resolution of the coarsest event clock (IDSSE ISO 8601)
 DEFAULT_TOLERANCE_S = 0.02  # half a frame at 25 Hz
+TOLERANCE_EPS_S = 1e-9  # both thresholds are inclusive; absorbs float rounding of clock arithmetic
 OUTCOMES = ('complete', 'incomplete', 'unknown')
 SYNC_STATES = ('exact', 'nearest_within_tolerance', 'failed')
 DIRECTIONS = ('left_to_right', 'right_to_left', 'unknown')
 MIN_PLAYERS_FOR_DIRECTION = 7
+_FLIP = {'left_to_right': 'right_to_left', 'right_to_left': 'left_to_right'}
 
 XY = Optional[Tuple[float, float]]
 
@@ -46,7 +48,7 @@ class PassCandidate:
     outcome: str
     outcome_source: str  # provider label the outcome was read from
     kind: str
-    pass_evidence: str  # 'explicit' (provider says pass) | 'inferred' (turnover with travel)
+    pass_evidence: str  # 'explicit': the provider labels it a pass (the only value P2 emits)
     start_time_s: Optional[float]
     start_frame_id: Optional[int] = None
     end_time_s: Optional[float] = None
@@ -141,7 +143,7 @@ class FrameClock:
                 if time_s is None:
                     return SyncResult('exact', i, frame_id, None)
                 delta = t_frame - time_s
-                if abs(delta) <= EXACT_TOLERANCE_S:
+                if abs(delta) <= EXACT_TOLERANCE_S + TOLERANCE_EPS_S:
                     return SyncResult('exact', i, frame_id, delta)
         if time_s is None or not math.isfinite(time_s):
             return SyncResult('failed')
@@ -149,9 +151,9 @@ class FrameClock:
         best = [k for k in (j - 1, j) if 0 <= k < len(ptimes)]
         k = min(best, key=lambda q: abs(ptimes[q] - time_s))
         delta = float(ptimes[k] - time_s)
-        if abs(delta) <= EXACT_TOLERANCE_S:
+        if abs(delta) <= EXACT_TOLERANCE_S + TOLERANCE_EPS_S:
             return SyncResult('exact', int(pidx[k]), int(pfids[k]), delta)
-        if abs(delta) <= tolerance_s:
+        if abs(delta) <= tolerance_s + TOLERANCE_EPS_S:
             return SyncResult('nearest_within_tolerance', int(pidx[k]), int(pfids[k]), delta)
         return SyncResult('failed', None, None, delta)
 
@@ -159,9 +161,10 @@ class FrameClock:
 def infer_directions(match) -> Dict[Tuple[int, str], Tuple[str, str]]:
     """Attacking direction per (period, team) as (direction, source).
 
-    Declared directions on the match win. Otherwise the team whose outfield centroid is
-    further left at the first frame of a period with enough tracked players per team is
-    taken to attack left to right (teams start in their own halves at kick-off).
+    Declared directions on the match win. If only one team's direction is declared, it is
+    kept and the other team attacks the opposite way. Otherwise the team whose outfield
+    centroid is further left at the first frame of a period with enough tracked players per
+    team is taken to attack left to right (teams start in their own halves at kick-off).
     """
     teams = [p.team_id for p in match.players]
     home = np.array([t == 'home' for t in teams])
@@ -170,9 +173,14 @@ def infer_directions(match) -> Dict[Tuple[int, str], Tuple[str, str]]:
     out: Dict[Tuple[int, str], Tuple[str, str]] = {}
     for p in sorted(set(periods.tolist())):
         declared = {t: match.directions.get((p, t), 'unknown') for t in ('home', 'away')}
-        if all(d != 'unknown' for d in declared.values()):
-            for t, d in declared.items():
-                out[(p, t)] = (d, 'declared')
+        known = {t: d for t, d in declared.items() if d in _FLIP}
+        if known:
+            for t in ('home', 'away'):
+                if t in known:
+                    out[(p, t)] = (known[t], 'declared')
+                else:
+                    other = 'away' if t == 'home' else 'home'
+                    out[(p, t)] = (_FLIP[known[other]], 'derived_from_declared_opponent')
             continue
         idx = np.flatnonzero(periods == p)
         found = None
@@ -255,7 +263,6 @@ def summarize(rows: Sequence[PassRow]) -> Dict[str, object]:
         'passes': n,
         **by,
         'explicit': sum(r.pass_evidence == 'explicit' for r in rows),
-        'inferred': sum(r.pass_evidence == 'inferred' for r in rows),
         'sync': sync,
         'sync_failure_rate': (sync['failed'] / n) if n else 0.0,
         'end_sync_failed': sum(r.end_sync == 'failed' for r in rows),
@@ -311,11 +318,13 @@ def _idsse_play(raw: Dict[str, str]) -> Optional[Tuple[str, str, List[str]]]:
     return None
 
 
-def idsse_candidates(match, team_ids: Optional[Mapping[str, str]] = None) -> List[PassCandidate]:
+def idsse_candidates(match, team_ids: Optional[Mapping[str, str]] = None,
+                     tolerance_s: float = DEFAULT_TOLERANCE_S) -> List[PassCandidate]:
     """Pass and cross attempts (DFL ``Play`` events) from an IDSSE match.
 
-    DFL raw events carry no end time or end location, so the end is the next synced event of
-    the same period, and the end location is the tracked ball there.
+    DFL raw events carry no end time or end location, so the end is the next event of the same
+    period that is not a ``<Delete/>`` record and that syncs to a frame within ``tolerance_s``;
+    the end location is the tracked ball there.
     """
     team_ids = dict(team_ids or {})
     role_of_team = {v: k for k, v in team_ids.items()}
@@ -323,11 +332,16 @@ def idsse_candidates(match, team_ids: Optional[Mapping[str, str]] = None) -> Lis
     events = sorted((e for e in match.events if e.semantic_status != 'invalid_source'
                      and e.start.source_timestamp_s is not None),
                     key=lambda e: (e.start.period, e.start.source_timestamp_s))
+    events = [e for e in events if 'deleted_source_event' not in e.semantic_reasons
+              and _raw(e).get('__child_tag__') != 'Delete']
+    clock = FrameClock.from_match(match.keys, match.timestamps)
+    synced = [clock.sync(e.start.period, e.start.source_timestamp_s, None, tolerance_s).status != 'failed'
+              for e in events]
     out: List[PassCandidate] = []
     for n, ev in enumerate(events):
         raw = _raw(ev)
         play = _idsse_play(raw)
-        if play is None or 'deleted_source_event' in ev.semantic_reasons:
+        if play is None:
             continue
         prefix, kind, _ = play
         if prefix == 'Play.':
@@ -347,8 +361,8 @@ def idsse_candidates(match, team_ids: Optional[Mapping[str, str]] = None) -> Lis
         rec_player = person_role.get(recipient) if recipient else None
         rec_id = rec_player.player_id if rec_player is not None else None
         start_t = ev.start.source_timestamp_s
-        nxt = next((e for e in events[n + 1:] if e.start.period == ev.start.period
-                    and e.start.source_timestamp_s is not None and start_t is not None
+        nxt = next((e for e, ok in zip(events[n + 1:], synced[n + 1:]) if ok
+                    and e.start.period == ev.start.period and start_t is not None
                     and e.start.source_timestamp_s > start_t), None)
         # X-/Y-Position agree with tracked ball better than the *-Source-* fields (P2 check).
         x, y = _num(raw.get('X-Position')), _num(raw.get('Y-Position'))
@@ -371,9 +385,10 @@ def idsse_candidates(match, team_ids: Optional[Mapping[str, str]] = None) -> Lis
 
 # ---- Metrica (CSV games 1-2, EPTS/JSON game 3 normalised to the same field names) -------------
 
-METRICA_PASS_TOKENS = {'INTERCEPTION', 'CROSS', 'DEEP BALL', 'GOAL KICK', 'HEAD', 'OFFSIDE', 'THROUGH BALL'}
+# Subtype tokens that affirmatively label a failed BALL LOST / BALL OUT as a pass attempt.
+# A bare HEAD or an empty subtype is not pass evidence (it can be a dispossession or a header).
+METRICA_PASS_TOKENS = {'INTERCEPTION', 'CROSS', 'DEEP BALL', 'GOAL KICK', 'OFFSIDE', 'THROUGH BALL'}
 METRICA_NON_PASS_TOKENS = {'CLEARANCE', 'THEFT', 'FORCED', 'END HALF', 'REFEREE HIT', 'WOODWORK', 'WOODWORK-GOAL'}
-INFERRED_MIN_TRAVEL_M = 5.0
 
 
 def metrica_xy(x: Optional[float], y: Optional[float], length: float, width: float) -> XY:
@@ -383,8 +398,13 @@ def metrica_xy(x: Optional[float], y: Optional[float], length: float, width: flo
     return (x * length, (1.0 - y) * width)
 
 
-def classify_metrica(type_: str, subtype: str, travel_m: Optional[float]) -> Optional[Tuple[str, str, str]]:
-    """Return (outcome, evidence, kind) for a Metrica event, or None if it is not a pass attempt."""
+def classify_metrica(type_: str, subtype: str) -> Optional[Tuple[str, str, str]]:
+    """Return (outcome, evidence, kind) for a Metrica event, or None if it is not a pass attempt.
+
+    Only provider labels count: ``PASS`` is complete; ``BALL LOST``/``BALL OUT`` is an
+    incomplete pass only when its subtype names a pass (``METRICA_PASS_TOKENS``). Unlabelled
+    turnovers are excluded, never inferred from ball travel.
+    """
     t = (type_ or '').strip().upper()
     s = (subtype or '').strip().upper()
     tokens = {x.strip() for x in s.split('-') if x.strip()}
@@ -397,8 +417,6 @@ def classify_metrica(type_: str, subtype: str, travel_m: Optional[float]) -> Opt
         return None
     if tokens & METRICA_PASS_TOKENS:
         return 'incomplete', 'explicit', kind
-    if not tokens and travel_m is not None and travel_m >= INFERRED_MIN_TRAVEL_M:
-        return 'incomplete', 'inferred', f'{t.lower().replace(" ", "_")}_unspecified'
     return None
 
 
@@ -424,8 +442,7 @@ def metrica_candidates(match, fields_of: Optional[Callable[[object], Mapping[str
             continue
         start = metrica_xy(_num(raw.get('Start X')), _num(raw.get('Start Y')), L, W)
         end = metrica_xy(_num(raw.get('End X')), _num(raw.get('End Y')), L, W)
-        travel = None if start is None or end is None else math.hypot(end[0] - start[0], end[1] - start[1])
-        cls = classify_metrica(raw.get('Type', ''), raw.get('Subtype', ''), travel)
+        cls = classify_metrica(raw.get('Type', ''), raw.get('Subtype', ''))
         if cls is None:
             continue
         outcome, evidence, kind = cls
