@@ -99,3 +99,18 @@ v2/experiments/reports/v2_001b/rton_phase1_041_v2_regression/
 /.claude/
 /.gemini/
 /.impeccable/
+
+# P2 raw match data (lives under TEMPO_DATA_DIR; never committed)
+/DFL_*.xml
+/data/**/Sample_Game_*
+/data/idsse/*.xml
+/data/derived/
+/data/**/*.part
+/data/**/*.part.meta
+/data/**/*.verify
+/data/**/*.verify.meta
+/data/**/*.meta.tmp
+/data/**/*.seed
+/data/**/*.bad
+/data/**/*.lock
+/data/checksums.json.tmp
