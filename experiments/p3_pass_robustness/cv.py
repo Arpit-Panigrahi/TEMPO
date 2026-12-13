@@ -26,6 +26,16 @@ MODELS: Dict[str, Tuple[Tuple[str, ...], Tuple[str, ...]]] = {
 }
 
 
+# Post-hoc, exploratory (not pre-registered): a more flexible baseline, to see whether the
+# label only corrects B1's linear-in-logit pitch-control and distance terms.
+FLEX = ('ppcf_logit_sq', 'ppcf', 'distance_sq', 'distance_x_angle')
+EXPLORATORY: Dict[str, Tuple[Tuple[str, ...], Tuple[str, ...]]] = {
+    'B1x': (B0 + PPCF + FLEX, ()),
+    'Rx': (B0 + PPCF + FLEX, LABEL_DUMMIES),
+}
+MODELS_ALL = {**MODELS, **EXPLORATORY}
+
+
 def make_model(continuous: Sequence[str], unscaled: Sequence[str]) -> Pipeline:
     cont_idx = list(range(len(continuous)))
     raw_idx = list(range(len(continuous), len(continuous) + len(unscaled)))
@@ -37,7 +47,7 @@ def make_model(continuous: Sequence[str], unscaled: Sequence[str]) -> Pipeline:
 
 
 def design(table: Dict[str, np.ndarray], model: str) -> np.ndarray:
-    cont, raw = MODELS[model]
+    cont, raw = MODELS_ALL[model]
     return np.column_stack([table[c] for c in cont + raw]).astype(float)
 
 
@@ -55,7 +65,7 @@ def lomo_predict(table: Dict[str, np.ndarray], model: str, eval_matches: Sequenc
     pred = np.full(len(y), np.nan)
     X = design(table, model)
     for _, tr, te in lomo_splits(table['match_id'], eval_matches):
-        clf = make_model(*MODELS[model]).fit(X[tr], y[tr])
+        clf = make_model(*MODELS_ALL[model]).fit(X[tr], y[tr])
         pred[te] = clf.predict_proba(X[te])[:, 1]
     return pred
 
