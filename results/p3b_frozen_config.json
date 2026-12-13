@@ -1,0 +1,1128 @@
+{
+  "dev_match": "metrica_game_1",
+  "seed": 20261213,
+  "sample_moments": 60,
+  "eligible_dev_moments": 928,
+  "dev_exclusions": {
+    "tstar_outside_period": 2,
+    "no_release_detected": 28,
+    "duplicate_release": 1
+  },
+  "criterion": "max normalised entropy of pooled option labels over all teammates at t*, unknown<=5%, ties (within 0.01) to the setting closest to RTON defaults",
+  "outcomes_used": false,
+  "outcomes_used_note": "Moments come from the outcome-blind detector over all Game 1 passes; options are every tracked teammate at t*; no outcome, receiver, end location or outcome-based eligibility is read.",
+  "frozen_settings": {
+    "contact_radius_m": "7/4",
+    "capture_speed_limit_mps": "12",
+    "shift_pos_m": "1",
+    "shift_vel_mps": "1",
+    "min_dwell_s": "1/5",
+    "receive_step_s": "1/10",
+    "ball_speed_min_mps": 4.0,
+    "ball_speed_max_mps": 30.0,
+    "max_flight_s": "4",
+    "min_target_distance_m": 1.0,
+    "grid": "1/100"
+  },
+  "chosen_row": {
+    "settings": {
+      "contact_radius_m": "7/4",
+      "capture_speed_limit_mps": "12",
+      "shift_pos_m": "1",
+      "shift_vel_mps": "1",
+      "min_dwell_s": "1/5",
+      "receive_step_s": "1/10",
+      "ball_speed_min_mps": 4.0,
+      "ball_speed_max_mps": 30.0,
+      "max_flight_s": "4",
+      "min_target_distance_m": 1.0,
+      "grid": "1/100"
+    },
+    "counts": {
+      "robust": 153,
+      "fragile": 290,
+      "closed": 157
+    },
+    "n_options": 600,
+    "unknown_rate": 0.0,
+    "entropy": 0.956365192942444,
+    "mean_seconds_per_moment": 21.268574653334994
+  },
+  "grid": [
+    {
+      "settings": {
+        "contact_radius_m": "1/2",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 461,
+        "fragile": 71,
+        "closed": 68
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.6388127161718736,
+      "mean_seconds_per_moment": 19.887027565005702
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1/2",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 335,
+        "fragile": 213,
+        "closed": 52
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8237728115534034,
+      "mean_seconds_per_moment": 23.825781751676306
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1/2",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 282,
+        "fragile": 266,
+        "closed": 52
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8441942520923343,
+      "mean_seconds_per_moment": 19.754173596657346
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1/2",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 511,
+        "fragile": 78,
+        "closed": 11
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.43262577555719656,
+      "mean_seconds_per_moment": 6.4646511216744935
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1/2",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 378,
+        "fragile": 222
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.5998073091663122,
+      "mean_seconds_per_moment": 8.136294883330509
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1/2",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 327,
+        "fragile": 273
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.6272382917757083,
+      "mean_seconds_per_moment": 9.812638551660347
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1/2",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 519,
+        "fragile": 71,
+        "closed": 10
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.40618447825561466,
+      "mean_seconds_per_moment": 5.32028628832583
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1/2",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 387,
+        "fragile": 213
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.5920987923534897,
+      "mean_seconds_per_moment": 7.607320285002546
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1/2",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 335,
+        "fragile": 265
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.6247209401191895,
+      "mean_seconds_per_moment": 9.522981308338542
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 364,
+        "fragile": 114,
+        "closed": 122
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8580166703171126,
+      "mean_seconds_per_moment": 15.918846961673504
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 242,
+        "fragile": 295,
+        "closed": 63
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8664865233595364,
+      "mean_seconds_per_moment": 15.465861176654775
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 156,
+        "fragile": 392,
+        "closed": 52
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.7648754503524663,
+      "mean_seconds_per_moment": 15.898598329996457
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 408,
+        "fragile": 123,
+        "closed": 69
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.7608215786067866,
+      "mean_seconds_per_moment": 11.646060531664018
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 273,
+        "fragile": 321,
+        "closed": 6
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.6726498515104418,
+      "mean_seconds_per_moment": 11.08874998833635
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 178,
+        "fragile": 422
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.553437705636157,
+      "mean_seconds_per_moment": 10.116797768336255
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 416,
+        "fragile": 119,
+        "closed": 65
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.7423635885697856,
+      "mean_seconds_per_moment": 9.640559535002103
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 277,
+        "fragile": 318,
+        "closed": 5
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.6673956153097876,
+      "mean_seconds_per_moment": 8.838247671672919
+    },
+    {
+      "settings": {
+        "contact_radius_m": "1",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 185,
+        "fragile": 415
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.5623099605106047,
+      "mean_seconds_per_moment": 9.20365795333831
+    },
+    {
+      "settings": {
+        "contact_radius_m": "3/2",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 305,
+        "fragile": 82,
+        "closed": 213
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8953059809785436,
+      "mean_seconds_per_moment": 20.41573511000024
+    },
+    {
+      "settings": {
+        "contact_radius_m": "3/2",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 193,
+        "fragile": 293,
+        "closed": 114
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.937912606490123,
+      "mean_seconds_per_moment": 17.968061625002882
+    },
+    {
+      "settings": {
+        "contact_radius_m": "3/2",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 108,
+        "fragile": 427,
+        "closed": 65
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.7204629563237143,
+      "mean_seconds_per_moment": 16.857391186663882
+    },
+    {
+      "settings": {
+        "contact_radius_m": "3/2",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 338,
+        "fragile": 101,
+        "closed": 161
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8885982973469664,
+      "mean_seconds_per_moment": 17.30863581833158
+    },
+    {
+      "settings": {
+        "contact_radius_m": "3/2",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 217,
+        "fragile": 328,
+        "closed": 55
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8347019301059367,
+      "mean_seconds_per_moment": 13.77036212500728
+    },
+    {
+      "settings": {
+        "contact_radius_m": "3/2",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 123,
+        "fragile": 465,
+        "closed": 12
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.5467395060426974,
+      "mean_seconds_per_moment": 12.690135408338392
+    },
+    {
+      "settings": {
+        "contact_radius_m": "3/2",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 343,
+        "fragile": 105,
+        "closed": 152
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8852388597194452,
+      "mean_seconds_per_moment": 16.437046600005125
+    },
+    {
+      "settings": {
+        "contact_radius_m": "3/2",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 222,
+        "fragile": 329,
+        "closed": 49
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8209769502349253,
+      "mean_seconds_per_moment": 12.754544131663472
+    },
+    {
+      "settings": {
+        "contact_radius_m": "3/2",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 128,
+        "fragile": 463,
+        "closed": 9
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.5394005931808724,
+      "mean_seconds_per_moment": 10.953727879999981
+    },
+    {
+      "settings": {
+        "contact_radius_m": "7/4",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 270,
+        "fragile": 90,
+        "closed": 240
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.9197173235750931,
+      "mean_seconds_per_moment": 22.988331115003287
+    },
+    {
+      "settings": {
+        "contact_radius_m": "7/4",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 153,
+        "fragile": 290,
+        "closed": 157
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.956365192942444,
+      "mean_seconds_per_moment": 21.268574653334994
+    },
+    {
+      "settings": {
+        "contact_radius_m": "7/4",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 96,
+        "fragile": 414,
+        "closed": 90
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.7589710953471603,
+      "mean_seconds_per_moment": 18.51896947833593
+    },
+    {
+      "settings": {
+        "contact_radius_m": "7/4",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 302,
+        "fragile": 99,
+        "closed": 199
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.9183165508625992,
+      "mean_seconds_per_moment": 19.908693941668997
+    },
+    {
+      "settings": {
+        "contact_radius_m": "7/4",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 176,
+        "fragile": 326,
+        "closed": 98
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8985536524533376,
+      "mean_seconds_per_moment": 17.112677630000203
+    },
+    {
+      "settings": {
+        "contact_radius_m": "7/4",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 109,
+        "fragile": 454,
+        "closed": 37
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.6304632179685633,
+      "mean_seconds_per_moment": 14.104161303344881
+    },
+    {
+      "settings": {
+        "contact_radius_m": "7/4",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 303,
+        "fragile": 103,
+        "closed": 194
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.9217009353241646,
+      "mean_seconds_per_moment": 19.126804828329476
+    },
+    {
+      "settings": {
+        "contact_radius_m": "7/4",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 178,
+        "fragile": 329,
+        "closed": 93
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.8910719677468784,
+      "mean_seconds_per_moment": 15.855705788337703
+    },
+    {
+      "settings": {
+        "contact_radius_m": "7/4",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 110,
+        "fragile": 455,
+        "closed": 35
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.6249284504440776,
+      "mean_seconds_per_moment": 12.536996794990651
+    },
+    {
+      "settings": {
+        "contact_radius_m": "2",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 242,
+        "fragile": 85,
+        "closed": 273
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.9114888432584963,
+      "mean_seconds_per_moment": 24.59640691665894
+    },
+    {
+      "settings": {
+        "contact_radius_m": "2",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 128,
+        "fragile": 276,
+        "closed": 196
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.9578095531868365,
+      "mean_seconds_per_moment": 22.891616613336375
+    },
+    {
+      "settings": {
+        "contact_radius_m": "2",
+        "capture_speed_limit_mps": "12",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 86,
+        "fragile": 400,
+        "closed": 114
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.7867068437771394,
+      "mean_seconds_per_moment": 20.424667750007938
+    },
+    {
+      "settings": {
+        "contact_radius_m": "2",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 273,
+        "fragile": 91,
+        "closed": 236
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.9205848114393891,
+      "mean_seconds_per_moment": 21.977909039989267
+    },
+    {
+      "settings": {
+        "contact_radius_m": "2",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 148,
+        "fragile": 308,
+        "closed": 144
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.9376169899256505,
+      "mean_seconds_per_moment": 19.732077093337043
+    },
+    {
+      "settings": {
+        "contact_radius_m": "2",
+        "capture_speed_limit_mps": "18",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 98,
+        "fragile": 440,
+        "closed": 62
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.6899124364991609,
+      "mean_seconds_per_moment": 16.147394046664704
+    },
+    {
+      "settings": {
+        "contact_radius_m": "2",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1/4",
+        "shift_vel_mps": "1/4",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 278,
+        "fragile": 89,
+        "closed": 233
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.9164569599421559,
+      "mean_seconds_per_moment": 21.506071638333378
+    },
+    {
+      "settings": {
+        "contact_radius_m": "2",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "1",
+        "shift_vel_mps": "1",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 153,
+        "fragile": 310,
+        "closed": 137
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.9347034109224526,
+      "mean_seconds_per_moment": 18.331130046671024
+    },
+    {
+      "settings": {
+        "contact_radius_m": "2",
+        "capture_speed_limit_mps": "24",
+        "shift_pos_m": "2",
+        "shift_vel_mps": "2",
+        "min_dwell_s": "1/5",
+        "receive_step_s": "1/10",
+        "ball_speed_min_mps": 4.0,
+        "ball_speed_max_mps": 30.0,
+        "max_flight_s": "4",
+        "min_target_distance_m": 1.0,
+        "grid": "1/100"
+      },
+      "counts": {
+        "robust": 98,
+        "fragile": 442,
+        "closed": 60
+      },
+      "n_options": 600,
+      "unknown_rate": 0.0,
+      "entropy": 0.6839102736823852,
+      "mean_seconds_per_moment": 14.562039755001509
+    }
+  ],
+  "calibration_seconds": 3433.8
+}
