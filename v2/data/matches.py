@@ -17,11 +17,17 @@ import time
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from v2.data import passes as P
-from v2.data.sources import MATCHES, MatchSource, data_dir, get_source
+from v2.data.sources import MATCHES, MatchSource, data_dir, get_source, verify_inputs
 
 
-def load(source: MatchSource, base: Optional[Path] = None):
-    """Load one match with the existing V2 provider adapter for its format."""
+def load(source: MatchSource, base: Optional[Path] = None, verify: bool = True):
+    """Load one match with the existing V2 provider adapter for its format.
+
+    With ``verify`` (the default), every raw file is hashed and checked against
+    data/checksums.json before any parser sees it.
+    """
+    if verify:
+        verify_inputs(source, base)
     d = source.directory(base)
     if source.provider == 'idsse':
         from v2.data.providers.idsse import load_match
@@ -35,11 +41,13 @@ def load(source: MatchSource, base: Optional[Path] = None):
     raise ValueError(f'unsupported provider {source.provider!r}')
 
 
-def candidates(source: MatchSource, match, base: Optional[Path] = None) -> List[P.PassCandidate]:
+def candidates(source: MatchSource, match, base: Optional[Path] = None,
+               tolerance_s: float = P.DEFAULT_TOLERANCE_S) -> List[P.PassCandidate]:
     if source.provider == 'idsse':
         from v2.data.providers.idsse import discover_idsse_files, parse_match_information
         info = parse_match_information(discover_idsse_files(source.directory(base), source.match_id).match_info)
-        return P.idsse_candidates(match, {'home': info['home_team_id'], 'away': info['away_team_id']})
+        return P.idsse_candidates(match, {'home': info['home_team_id'], 'away': info['away_team_id']},
+                                  tolerance_s)
     if source.provider == 'metrica_csv':
         return P.metrica_candidates(match)
     if source.provider == 'metrica_epts':
@@ -52,7 +60,7 @@ def candidates(source: MatchSource, match, base: Optional[Path] = None) -> List[
 def pass_table(source: MatchSource, base: Optional[Path] = None,
                tolerance_s: float = P.DEFAULT_TOLERANCE_S) -> Tuple[object, Tuple[P.PassRow, ...]]:
     match = load(source, base)
-    return match, P.build_pass_table(match, candidates(source, match, base), tolerance_s)
+    return match, P.build_pass_table(match, candidates(source, match, base, tolerance_s), tolerance_s)
 
 
 def direction_check(match) -> Optional[bool]:
@@ -164,7 +172,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     sub = ap.add_subparsers(dest='cmd', required=True)
     for name in ('summary', 'export'):
         sp = sub.add_parser(name)
-        sp.add_argument('--match', action='append', help='match id (repeatable); default all')
+        sp.add_argument('--match', action='append', choices=[m.match_id for m in MATCHES],
+                        metavar='MATCH_ID', help='match id (repeatable); default all. One of: '
+                        + ', '.join(m.match_id for m in MATCHES))
         sp.add_argument('--tolerance', type=float, default=P.DEFAULT_TOLERANCE_S,
                         help=f'sync tolerance in seconds (default {P.DEFAULT_TOLERANCE_S})')
         if name == 'summary':

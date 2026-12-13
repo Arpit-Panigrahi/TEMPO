@@ -7,9 +7,11 @@ Single source of truth shared by ``scripts/get_data.py`` (download + checksum) a
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
+import json
 import os
 from pathlib import Path
-from typing import Optional, Tuple
+from typing import Dict, Optional, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATA_DIR = Path(r'C:\Users\arpit\Desktop\fcie\data')
@@ -95,14 +97,91 @@ MATCHES: Tuple[MatchSource, ...] = (
 )
 
 
+class DataBoundaryError(ValueError):
+    """A data path would land somewhere raw data must not go (for example, tracked repo files)."""
+
+
+class UnverifiedInputError(ValueError):
+    """A raw input file has no recorded checksum or does not match it."""
+
+
+def _real(path: Path) -> Path:
+    # os.path.realpath follows symlinks and, on Windows, junctions.
+    return Path(os.path.realpath(path))
+
+
+def _within(child: Path, parent: Path) -> bool:
+    try:
+        child.relative_to(parent)
+        return True
+    except ValueError:
+        return False
+
+
+def check_data_dir(base: Path) -> Path:
+    """Refuse a data directory inside the repository unless it is the gitignored ``data/``."""
+    real, repo = _real(base), _real(REPO_ROOT)
+    if _within(real, repo) and real != _real(REPO_ROOT / 'data'):
+        raise DataBoundaryError(f'TEMPO_DATA_DIR {base} is inside the repository; use {REPO_ROOT / "data"} '
+                                'or a directory outside the repository')
+    return base
+
+
 def data_dir() -> Path:
     """``TEMPO_DATA_DIR`` if set, else the workstation default, else ``<repo>/data``."""
     env = os.environ.get('TEMPO_DATA_DIR', '').strip()
     if env:
-        return Path(env)
+        return check_data_dir(Path(env))
     if DEFAULT_DATA_DIR.is_dir():
-        return DEFAULT_DATA_DIR
-    return REPO_ROOT / 'data'
+        return check_data_dir(DEFAULT_DATA_DIR)
+    return check_data_dir(REPO_ROOT / 'data')
+
+
+def safe_target(base: Path, relpath: str) -> Path:
+    """The write destination for ``relpath``; refused if its real location leaves ``base``."""
+    rel = Path(relpath)
+    if rel.is_absolute() or '..' in rel.parts:
+        raise DataBoundaryError(f'invalid relative data path {relpath!r}')
+    target = base / rel
+    # Resolve the deepest existing ancestor (or the file itself) so junctions/symlinks count.
+    probe = target
+    while not probe.exists() and probe != probe.parent:
+        probe = probe.parent
+    real_probe = _real(probe)
+    real_target = real_probe / target.relative_to(probe) if probe != target else real_probe
+    if not _within(real_target, _real(base)):
+        raise DataBoundaryError(f'{target} resolves to {real_target}, outside TEMPO_DATA_DIR {base}')
+    return target
+
+
+def load_checksums(path: Optional[Path] = None) -> Dict[str, dict]:
+    p = path or CHECKSUMS_PATH
+    if not p.is_file():
+        return {}
+    return dict(json.loads(p.read_text(encoding='utf-8')).get('files', {}))
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def verify_inputs(source: 'MatchSource', base: Optional[Path] = None,
+                  checksums: Optional[Dict[str, dict]] = None) -> None:
+    """Hash every raw file of ``source`` and compare it with data/checksums.json before parsing."""
+    root = base or data_dir()
+    sums = load_checksums() if checksums is None else checksums
+    for f in source.files:
+        expected = (sums.get(f.relpath) or {}).get('sha256')
+        if not expected:
+            raise UnverifiedInputError(f'{f.relpath}: no checksum recorded in {CHECKSUMS_PATH.name}; '
+                                       'run python scripts/get_data.py')
+        got = sha256_file(root / f.relpath)
+        if got != expected:
+            raise UnverifiedInputError(f'{f.relpath}: sha256 {got} does not match recorded {expected}')
 
 
 def get_source(match_id: str) -> MatchSource:

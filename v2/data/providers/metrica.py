@@ -132,9 +132,11 @@ def join_teams(home, away, keys, nh, na):
     return xy, times, clocks, present, conflicts
 
 
-def load_match(directory, match_id='metrica_game_1', length=105., width=68., directions=None, game=1):
+def load_match(directory, match_id=None, length=105., width=68., directions=None, game=1):
     if type(game) is not int or game < 1:
         raise ValueError('invalid Metrica sample game number')
+    if match_id is None:
+        match_id = f'metrica_game_{game}'
     if not match_id or not np.isfinite([length, width]).all() or min(length, width) <= 0:
         raise ValueError('invalid match identity/pitch dimensions')
     directions = dict(directions or {})
