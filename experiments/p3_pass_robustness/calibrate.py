@@ -83,7 +83,9 @@ def run() -> Dict[str, object]:
     chosen = choose(rows)
     frozen = {'dev_match': DEV_MATCH, 'seed': SEED, 'sample_size': len(sample),
               'eligible_dev_passes': n_eligible, 'criterion': 'max normalised label entropy, unknown<=5%, '
-              'ties (within 0.01) to the setting closest to RTON defaults', 'outcomes_used': False,
+              'ties (within 0.01) to the setting closest to RTON defaults',
+              # Corrected after review: targets and eligibility were outcome-dependent upstream.
+              'outcomes_used': True,
               'frozen_settings': chosen['settings'], 'chosen_row': chosen, 'grid': rows,
               'calibration_seconds': round(time.time() - t0, 1)}
     FROZEN_PATH.write_text(json.dumps(frozen, indent=2), encoding='utf-8')

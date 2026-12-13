@@ -4,7 +4,8 @@
   "sample_size": 200,
   "eligible_dev_passes": 953,
   "criterion": "max normalised label entropy, unknown<=5%, ties (within 0.01) to the setting closest to RTON defaults",
-  "outcomes_used": false,
+  "outcomes_used": true,
+  "outcomes_used_note": "Corrected after independent review. The calibration criterion (label entropy) never read y, but its inputs depended on outcomes: each Game 1 pass was labelled against an outcome-dependent target (actual receiver if complete, realised end point if incomplete), and eligibility (target_unavailable) used different rules per outcome. Outcomes were therefore used upstream of the calibration objective. The original file said false, which was wrong.",
   "frozen_settings": {
     "contact_radius_m": "3/2",
     "capture_speed_limit_mps": "12",
