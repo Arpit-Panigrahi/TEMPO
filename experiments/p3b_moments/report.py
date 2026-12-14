@@ -10,6 +10,8 @@ from experiments.p3_pass_robustness.paths import RESULTS_DIR
 from . import moments as M
 
 OUT = RESULTS_DIR / 'p3b_experiment.md'
+REVIEW = RESULTS_DIR / 'p3b_review.md'  # hand-written; never generated
+REVIEW_START, REVIEW_END = '<!-- review-top:start -->', '<!-- review-top:end -->'
 MODELS = (('B0', 'B0 carrier'), ('B1', 'B1 = B0 + pitch-control summaries'),
           ('R', 'R = B1 + RTON option-set counts'), ('A', 'A = B0 + RTON counts (ablation)'))
 LABEL_EXCL = ('period_end', 'outcome_unknown')
@@ -74,6 +76,45 @@ def _results_block(res: Dict[str, object], y_name: str, rate_name: str) -> List[
     return L
 
 
+def review_top() -> List[str]:
+    """The marked independent-review section of results/p3b_review.md, embedded verbatim."""
+    text = REVIEW.read_text(encoding='utf-8')
+    if REVIEW_START not in text or REVIEW_END not in text:
+        raise RuntimeError(f'{REVIEW} lacks the review-top markers')
+    return [text.split(REVIEW_START, 1)[1].split(REVIEW_END, 1)[0].strip(), '']
+
+
+def _posthoc_block(ph: Dict[str, object]) -> List[str]:
+    c = lambda k: _ci(ph[k])  # noqa: E731
+    L = ['## POST-HOC: stronger baseline B1+ and lower-bound sensitivity', '',
+         '**Post-hoc, added after the independent review; not pre-registered; cannot change the decision.** '
+         'Code: `experiments/p3b_moments/posthoc.py`. B1+ = B1 + teammate pitch-control mean, median and min; '
+         'counts above 0.70 / 0.80 / 0.90 / 0.95 / 0.99; number of forward teammates; teammates whose nearest '
+         'opponent is beyond 3 m and 5 m; opponents in the (10, 15] m ring around the carrier. All from the same '
+         'one-row t* snapshot. Same folds, model and bootstrap as the primary.', '']
+    L += _table(['model', 'n', 'log-loss', 'Brier', 'ROC-AUC', 'ECE'],
+                [[k, _n(ph['pooled'][k]['n']), _f(ph['pooled'][k]['log_loss']), _f(ph['pooled'][k]['brier']),
+                  _f(ph['pooled'][k]['auc'], 3), _f(ph['pooled'][k]['ece'], 3)]
+                 for k in ('B1', 'R', 'B1p', 'Rp')])
+    bc = ph['Rp_vs_B1p_by_completion']
+    lb = ph['lower_bound_sensitivity']
+    L += ['', '(B1p = B1+, Rp = B1+ + RTON counts.)', '',
+          f"- B1+ − B1: {c('B1p_vs_B1')}",
+          f"- **(B1+ + RTON) − B1+, all 9 matches: {c('Rp_vs_B1p')}**",
+          f"- (B1+ + RTON) − B1+, IDSSE only: {c('Rp_vs_B1p_idsse')}",
+          f"- (B1+ + RTON) − B1+, Metrica only: {c('Rp_vs_B1p_metrica')} (two matches; not informative)",
+          f"- (B1+ + RTON) − B1+, ball tracked and carrier ≤ 2 m from it at t* ({_n(ph['ball_near_n'])} moments; "
+          f"both models refitted on the subset): {c('Rp_vs_B1p_ball_near')}. Excluded: {_n(ph['ball_far_n'])} "
+          f"with the carrier > 2 m from the ball, {_n(ph['ball_untracked_n'])} with the ball untracked.",
+          f"- Mean per-moment (B1+ + RTON) − B1+ log-loss: incomplete passes {bc['incomplete']['mean_delta']:+.5f} "
+          f"(n = {_n(bc['incomplete']['n'])}), complete passes {bc['complete']['mean_delta']:+.5f} "
+          f"(n = {_n(bc['complete']['n'])}).",
+          f"- **Turnover lower-bound sensitivity:** dropping the {lb['dropped_positives']} of "
+          f"{_n(lb['positives'])} positives whose clock-mapped loss falls before t* and refitting, registered "
+          f"R − B1 = {_ci(lb['R_vs_B1'])}. The registered `turnover_3s` definition is unchanged.", '']
+    return L
+
+
 def write(p: Dict[str, object]) -> None:
     prim, comp = p['primary'], p['secondary_outcome']
     for res, y in ((prim, 'turnover_3s'), (comp, 'completion')):
@@ -84,7 +125,10 @@ def write(p: Dict[str, object]) -> None:
         comp['per_match_rate'][m] = c['completes'] / c['completion_n'] if c['completion_n'] else None
     pc = prim['primary']['ci']
     fr = p['frozen']
-    L: List[str] = ['# P3b experiment: does the RTON option set at a possession moment predict a turnover?', '',
+    L: List[str] = ['# P3b experiment: does the RTON option set at a possession moment predict a turnover?', '']
+    L += review_top()
+    L += ['Interpretation, limitations and deviations (hand-written, never generated): '
+          '[results/p3b_review.md](p3b_review.md).', '',
                     'Pre-registration: [results/p3b_plan.md](p3b_plan.md), committed in `ee4a5fb` before any '
                     'evaluation match was detected, labelled or joined to an outcome. Frozen calibration: '
                     f"`results/p3b_frozen_config.json`, committed in `{p['frozen_commit']}` before any evaluation "
@@ -107,6 +151,8 @@ def write(p: Dict[str, object]) -> None:
     L += _results_block(comp, 'completion', 'completion rate')
 
     d = p['distributions']
+    if p.get('posthoc'):
+        L += [''] + _posthoc_block(p['posthoc'])
     L += ['', '## Option sets and label distributions', '',
           'Per moment, every tracked teammate of the carrier at t* is one RTON option.', '']
     rs = p['option_reasons']
@@ -202,4 +248,6 @@ def write(p: Dict[str, object]) -> None:
           f"mean {os_['mean_per_moment']:.1f} s per moment (median {os_['median']:.1f}, p95 {os_['p95']:.1f}), "
           f"{os_['cpu_hours']:.1f} CPU-hours in total. Wall time of the invocation that wrote this file "
           f"(cached stages show ~0): " + ', '.join(f"{k[:-2]} {v / 60:.1f} min" for k, v in tm.items()) + '.']
+    L += ['', '## Interpretation, limitations and deviations', '',
+          'See [results/p3b_review.md](p3b_review.md) (hand-written; not produced by `run.py`).']
     OUT.write_text('\n'.join(L) + '\n', encoding='utf-8')

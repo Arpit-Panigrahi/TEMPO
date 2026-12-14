@@ -28,6 +28,7 @@ from . import evaluate as V
 from . import features as Fe
 from . import optionrun as O
 from . import outcomes as Out
+from . import posthoc as PH
 from . import secondary as S2
 
 EVAL_MATCHES = tuple(m for m in E.ALL_MATCHES if m != E.DEV_MATCH)
@@ -170,7 +171,9 @@ def main(argv=None) -> int:
                 loss_times.append(yy['loss_after_tstar_s'])
             if yy['completion'] is None:
                 label_excl[mid]['completion_unknown'] += 1
-            rows.append({'match_id': mid, 'key': m.key(), **full[m.key()], **yy})
+            # POST-HOC (posthoc.py): extra t* snapshot features for the B1+ baseline; never in FEATURES.
+            extra = PH.plus_features(Fe.snapshot(trk, m.tstar_idx), m.carrier_id, m.direction)
+            rows.append({'match_id': mid, 'key': m.key(), **extra, **full[m.key()], **yy})
     timing['join_s'] = time.time() - t
 
     print('[6/7] leave-one-match-out evaluation', flush=True)
@@ -178,6 +181,8 @@ def main(argv=None) -> int:
     table = build_table(rows)
     primary = V.evaluate(table, 'turnover_3s', EVAL_MATCHES, IDSSE, METRICA)
     secondary_y = V.evaluate(table, 'completion', EVAL_MATCHES, IDSSE, METRICA)
+    posthoc = PH.run(rows, EVAL_MATCHES, IDSSE, METRICA)  # POST-HOC, cannot change the decision
+    (cache_dir() / 'p3b_rows.json').write_text(json.dumps(rows, default=str), encoding='utf-8')
     timing['evaluation_s'] = time.time() - t
 
     sec = None
@@ -207,7 +212,7 @@ def main(argv=None) -> int:
         'sampled': any(sum(m.match_id == mid for m in labelled) < sum(m.match_id == mid for m in moments)
                        for mid in EVAL_MATCHES),
         'primary': primary, 'secondary_outcome': secondary_y, 'distributions': distributions(rows),
-        'secondary': sec, 'timing': timing,
+        'secondary': sec, 'posthoc': posthoc, 'timing': timing,
         'environment': {'python': platform.python_version(), 'machine': platform.machine(),
                         'workers': args.workers},
     }
