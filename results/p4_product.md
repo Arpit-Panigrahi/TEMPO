@@ -9,7 +9,7 @@ The Match Center now replays any of the 10 matches and stops 0.2 s before each a
 | **Closed** | no modelled defender reaction leaves the pass on | closed | red | square |
 | Not assessed | too close to the carrier to rate as a pass | none | grey | dashed ring |
 
-Next to the pitch are the counts ("4 safe · 2 risky · 4 closed") and a **turnover-risk badge** for the next 3 s from P3b model R. The badge has a plain-English explanation on hover or tap. A collapsed, visually separate **"After the pass"** panel shows who the ball went to, whether the pass was completed and whether a turnover followed within 3 s. A small honesty line links to the research status and the independent review.
+Next to the pitch are the counts ("4 safe · 2 risky · 4 closed") and a badge, **"Chance of losing the ball around this pass"** (up to ~3 s after this moment, approximate timing), from P3b model R. The badge has a plain-English explanation on hover or tap. A collapsed, visually separate **"After the pass"** panel shows who the ball went to, whether the pass was completed and whether the ball was lost. Its arrow and ring are drawn only while it is open. A small honesty line links to the research status and the independent review. It also says the gain is not yet shown to hold across data providers.
 
 Code: [`v3/rton/empirical/product_readiness_064/`](../v3/rton/empirical/product_readiness_064). This is an additive successor: the 063 and 060 factories are unchanged and still run.
 
@@ -29,13 +29,19 @@ python -B -X utf8 -m v3.rton.empirical.product_readiness_064.build_moments
 
 This writes `TEMPO_DATA_DIR/cache/p4/<match>_moments.json`, which is never committed to git. If a match has not been built, its API answers 503 with this command, and the match picker greys the match out.
 
-**Keyboard.** <kbd>→</kbd> / <kbd>N</kbd> goes to the next moment, <kbd>←</kbd> / <kbd>P</kbd> to the previous one, and <kbd>Space</kbd> / <kbd>K</kbd> plays or pauses. Clicking a tick on the timeline jumps to that moment; clicking elsewhere seeks the replay. The URL `?match=<id>&moment=<n>` opens a specific moment.
+**Keyboard.**
+- <kbd>→</kbd> / <kbd>N</kbd> goes to the next moment and <kbd>←</kbd> / <kbd>P</kbd> to the previous one.
+- <kbd>Space</kbd> / <kbd>K</kbd> plays or pauses. On a focused button or on the "After the pass" disclosure, Space (and Enter) activates that control instead.
+- The timeline is a focusable slider (`role="slider"`): arrows move ±5 s, Page Up/Down ±1 min, Home/End go to the start and end of the match.
+- A visually hidden `aria-live` line announces each moment, for example "Moment 12 of 640: 4 safe, 2 risky, 4 closed; estimated risk 9%; options: #7 safe, #10 risky, …".
+
+Clicking a tick on the timeline jumps to that moment; clicking elsewhere seeks the replay. The URL `?match=<id>&moment=<n>` opens a specific moment.
 
 ## What was built
 
 | piece | file | notes |
 | --- | --- | --- |
-| Risk model freeze | `fit_risk_model.py` → `risk_model_064.json` (13 KB) | Model R refitted from `cache/p3/p3b_rows.json` with the P3b estimator. Holds 9 leave-one-match-out folds plus one 9-match model for Game 1. It stores only scaler means/scales, coefficients and intercepts. `--check` refits and compares byte-for-byte. |
+| Risk model freeze | `fit_risk_model.py` → `risk_model_064.json` (13 KB) | Model R refitted from `cache/p3/p3b_rows.json` with the P3b estimator. Holds 9 leave-one-match-out folds plus one 9-match model for Game 1. It stores only scaler means/scales, coefficients, intercepts and each model's **training-only** turnover rate (`base_rate`). `--check` refits and compares byte-for-byte. |
 | Held-out scoring | `risk.py` | `model_for(M)` returns fold M for an evaluation match and the 9-match model for `metrica_game_1`. It raises `InSampleModelError` if the chosen model's `trained_on` contains M. |
 | Moment caches | `build_moments.py` | 7,816 evaluation moments (the P3b cached option labels at the frozen setting `73dece0878`) plus Game 1's 60 calibration moments. For Game 1, the target-free t* features and the outcome come from the P3b code. An assertion confirms that the cached labels reproduce P3b's option counts for every evaluation moment. |
 | Data access | `store.py` | Lazy per-match loading, LRU of 4 tracking arrays (int16 decimetres), with encoded responses cached as bytes. |
@@ -59,9 +65,15 @@ Unknown matches, moments, periods and chunks return 404; invalid query values re
 
 ## How the risk numbers relate to the research result
 
-- **Every risk on the screen is a P3b out-of-fold prediction.** For an evaluation match M, the badge uses the fold trained on the other 8 matches. Scoring the 7,795 analysed moments with the JSON reproduces `experiments.p3b_moments.evaluate.lomo_predict` (max |Δ| = 1.1e-16) and the registered pooled log-loss of 0.3771. The screen therefore shows nothing that P3b did not already score out of sample.
+- **Every risk on the screen comes from a model that never saw that match**, but not every displayed number was scored in P3b. For an evaluation match M, the badge uses the fold trained on the other 8 matches. For the 7,795 moments P3b analysed, scoring with the JSON reproduces `experiments.p3b_moments.evaluate.lomo_predict` (max |Δ| = 1.1e-16) and the registered pooled log-loss of 0.3771. The screen also shows 81 predictions that P3b did not score:
+  - 21 evaluation moments whose `turnover_3s` is undetermined (period end or unknown outcome), so P3b excluded them;
+  - Game 1's 60 calibration moments, scored with the 9-match model.
+
+  These use the same frozen models, but no P3b result covers them.
+- **The badge colour and "typical rate" use training data only.** The badge is coloured high (≥ 1.5×) or low (≤ 0.6×) relative to the turnover rate of the scoring model's training matches. That is the 8 other matches for an evaluation match, and the 9 evaluation matches for Game 1. The explanation's "typical rate" is the same number. Before the review fix, both used the pooled 9-match rate, which includes the scored match's own outcomes. The fix changes the badge class of 122 of the 7,876 moments.
+- **What the badge measures.** The registered label `turnover_3s` counts a loss up to 3 s after t*. Loss times come from provider events mapped onto the tracking clock, so they are approximate. 28 positives are stamped before t* (for example Köln v Bayern moment 19, −0.92 s). The label is unchanged. The screen calls the badge "Chance of losing the ball around this pass (up to ~3 s after this moment · approximate timing)". For those 28 moments the after panel says "Ball lost around the pass (clock shows 0.9 s before this moment; event timing is approximate)" instead of describing a turnover that followed.
 - **Metrica Game 1 is the calibration match.** No risk model was trained on it; it uses the 9-match model. It was, however, used to choose the RTON settings, so its badge carries a "development match" tag and its explanation says so. It has only the 60 calibration moments.
-- **What the badge is and is not.** It is model R: carrier position and speed, nearby opponents, pitch-control summaries and the four option counts. The largest coefficients are the carrier's distance to goal and field position (P3b, per standard deviation: +1.12 and +1.25). The option counts are smaller: n_robust −0.16 and n_robust_fwd −0.22. Most of the variation in the badge therefore comes from where the carrier is, not from the safe/risky/closed counts. The research claim is only that the counts add a small increment: R − B1 = −0.0033 log-loss [−0.0054, −0.0009], under 1% of baseline. Against the stronger post-hoc baseline B1+ the increment is −0.0024 [−0.0044, −0.00001], and it is not distinguishable from zero on IDSSE alone ([review](p3b_review.md)). The honesty line says this in one sentence.
+- **What the badge is and is not.** It is model R: carrier position and speed, nearby opponents, pitch-control summaries and the four option counts. The largest coefficients are the carrier's distance to goal and field position (P3b, per standard deviation: +1.12 and +1.25). The option counts are smaller: n_robust −0.16 and n_robust_fwd −0.22. Most of the variation in the badge therefore comes from where the carrier is, not from the safe/risky/closed counts. The research claim is only that the counts add a small increment: R − B1 = −0.0033 log-loss [−0.0054, −0.0009], under 1% of baseline. Against the stronger post-hoc baseline B1+ the increment is −0.0024 [−0.0044, −0.00001], and it is not distinguishable from zero on IDSSE alone ([review](p3b_review.md)). The footer says the gain is not yet shown to hold across data providers. The badge explanation lists the inputs, including the carrier's speed.
 - **Calibration of the displayed risks** (pooled over the 9 evaluation matches, 7,795 moments, quintiles of the displayed risk):
 
   | quintile | displayed risk range | mean displayed | observed turnover_3s |
@@ -96,12 +108,13 @@ In [`p4_screens/`](p4_screens), captured from headless Chrome 158 against the re
 | file | what it shows |
 | --- | --- |
 | `desktop_DFL-MAT-J03WMX_moment.png` | 1440 px, IDSSE (Köln v Bayern), a paused moment |
-| `desktop_DFL-MAT-J03WMX_after_open.png` | the same, with the risk explanation and the "After the pass" panel open |
+| `desktop_DFL-MAT-J03WMX_after_open.png` | the same, with the risk explanation and the "After the pass" panel open (arrow and ring to the receiver) |
+| `desktop_DFL-MAT-J03WMX_after_closed.png` | the same after closing the panel: the arrow and ring are gone |
 | `desktop_DFL-MAT-J03WOY_moment.png` | 1440 px, IDSSE (Düsseldorf v Rostock) |
 | `desktop_metrica_game_2_moment.png` | 1440 px, Metrica Game 2 |
 | `desktop_metrica_game_2_playing.png` | 1440 px, replay playing (team colours, no overlay) |
 | `desktop_metrica_game_1_moment.png` | 1440 px, Game 1 with the "development match" tag |
-| `mobile_DFL-MAT-J03WMX_moment.png`, `mobile_DFL-MAT-J03WMX_after_open.png` | 390 px, vertical pitch, IDSSE |
+| `mobile_DFL-MAT-J03WMX_moment.png`, `mobile_DFL-MAT-J03WMX_after_open.png`, `mobile_DFL-MAT-J03WMX_after_closed.png` | 390 px, vertical pitch with the legend above it, IDSSE |
 | `mobile_DFL-MAT-J03WOY_moment.png` | 390 px, IDSSE |
 | `mobile_metrica_game_2_moment.png` | 390 px, Metrica |
 
@@ -111,20 +124,22 @@ Endpoints were timed with the Phase 059 harness (the same method as the 063 rece
 
 | endpoint | warm p50 ms | warm p95 ms | contended p95 ms (3 runs) | contended ≥150 ms |
 | --- | ---: | ---: | --- | ---: |
-| catalog | 6.5 | 7.8 | 96 / 254 / 57 | 4 / 60 |
-| Match Center page | 3.4 | 14.3 | 97 / 68 / 54 | 0 / 60 |
-| moments, J03WMX (568 KB) | 3.9 | 17.5 | 102 / 67 / 137 | 1 / 60 |
-| moments, J03WOY | 3.2 | 5.0 | 83 / 73 / 56 | 0 / 60 |
-| moments, metrica_game_2 | 4.6 | 31.3 | 89 / 55 / 59 | 0 / 60 |
-| after, J03WMX / J03WOY / metrica_game_2 | 2.7 / 2.8 / 7.0 | 5.2 / 4.9 / 11.3 | ≤ 152 | 0 / 2 / 3 of 60 |
-| frames (cached chunk), J03WMX / J03WOY / metrica_game_2 | 3.1 / 3.0 / 6.5 | 5.6 / 9.6 / 8.2 | ≤ 193 | 4 / 1 / 0 of 60 |
-| frames (first request for a chunk), 3 matches | 7.6–8.0 | 9.4–18.7 | ≤ 115 | 0 / 0 / 2 of 60 |
+| catalog | 3.0 | 5.0 | 113 / 76 / 68 | 0 / 60 |
+| Match Center page | 3.5 | 5.2 | 58 / 129 / 94 | 1 / 60 |
+| moments, J03WMX (568 KB) | 4.2 | 5.3 | 77 / 119 / 89 | 0 / 60 |
+| moments, J03WOY | 3.0 | 4.8 | 91 / 67 / 95 | 1 / 60 |
+| moments, metrica_game_2 | 2.9 | 4.2 | 95 / 80 / 104 | 0 / 60 |
+| after, J03WMX / J03WOY / metrica_game_2 | 3.2 / 2.4 / 2.4 | 22.4 / 4.0 / 4.3 | ≤ 155 | 0 / 0 / 3 of 60 |
+| frames (cached chunk), J03WMX / J03WOY / metrica_game_2 | 2.9 / 3.1 / 2.6 | 5.5 / 6.8 / 3.4 | ≤ 115 | 0 / 0 / 3 of 60 |
+| frames (first request for a chunk), 3 matches | 3.1–3.3 | 4.5–5.6 | ≤ 169 | 0 / 3 / 2 of 60 |
 
-- **Every endpoint's warm p95 is under 150 ms** (the largest is 31 ms).
-- **Cold.** The first moments request for a match loads its tracking and encodes the payload: about 0.4 s for an IDSSE match. The page warms the tracking in the background on match selection.
-- **Contended** (process pinned to 4 logical CPUs shared with 4 busy-loop workers; 3 independent runs). 17 of 840 requests (2.0%) reached 150 ms. They are spread across endpoints that only return pre-encoded bytes, so they reflect scheduler and framework overhead, not endpoint work. In the 20 requests right after the workers start (recorded as `contended_settle_catalog`, excluded from the table), 2, 10 and 4 requests exceeded 150 ms. That start-up transient probably explains much of the 063 note (5 of 20). The 063 note concerned the episode endpoint, which 064 does not change.
+Rerun after the review fixes (receipt overwritten).
+
+- **Every endpoint's warm p95 is under 150 ms** (the largest is 22 ms).
+- **Cold.** The first moments request for a match loads its tracking and encodes the payload: 0.42–0.57 s. The page warms the tracking in the background on match selection.
+- **Contended** (process pinned to 4 logical CPUs shared with 4 busy-loop workers; 3 independent runs). 13 of 840 requests (1.5%) reached 150 ms. They are spread across endpoints that only return pre-encoded bytes, so they reflect scheduler and framework overhead, not endpoint work. In the 20 requests right after the workers start (recorded as `contended_settle_catalog`, excluded from the table), 4, 4 and 4 requests exceeded 150 ms. That start-up transient probably explains much of the 063 note (5 of 20). The 063 note concerned the episode endpoint, which 064 does not change.
 - **The encoding fix.** The first frame encoding sent JSON integers, and a first request for a new chunk reached about 200 ms under contention. Frames are now base64 int16, about 2× smaller and cheap to encode.
-- **In the browser.** A moment jump, timed in the page from the key event to two animation frames later (overlay painted), took a median of 15.2 ms, p95 16.0 ms and max 16.6 ms over 28 jumps on 4 matches at 2 widths. The synchronous jump plus overlay render inside the page is 0.3–1 ms. The overlay is drawn from the t* positions already in the moments payload, so a jump needs no request. Receipt: [`receipts/browser_p4.json`](../v3/rton/empirical/product_readiness_064/receipts/browser_p4.json).
+- **In the browser.** A moment jump, timed in the page from the key event to two animation frames later (overlay painted), took a median of 11.0 ms, p95 15.8 ms and max 21.7 ms over 28 jumps on 4 matches at 2 widths. The synchronous jump plus overlay render inside the page is 0.3–1 ms. The overlay is drawn from the t* positions already in the moments payload, so a jump needs no request. Receipt: [`receipts/browser_p4.json`](../v3/rton/empirical/product_readiness_064/receipts/browser_p4.json).
 
 ## Tests
 
@@ -136,11 +151,11 @@ The baselines are unchanged. The counts below are after this work.
 | `v2/tests` | 157 passed, 2 failed (the known temp-path validator failures), 6 skipped |
 | `experiments/p3_pass_robustness/tests` | 29 passed |
 | `experiments/p3b_moments/tests` | 32 passed |
-| `v3/rton/empirical/product_readiness_064/tests` (new) | 36 passed |
-| `node --test .../064/ui/overlay_regression.cjs` (new) | 15 passed |
+| `v3/rton/empirical/product_readiness_064/tests` (new) | 37 passed |
+| `node --test .../064/ui/overlay_regression.cjs` (new) | 23 passed |
 | `v3/rton/empirical/product_readiness_063/test_workstation.py` | 6 passed |
 | 063/062 node regressions (`case_regression.cjs`, `integrated_replay_regression.cjs`) | pass |
-| Chrome check `browser_p4.py` (new) | 4 matches × 2 widths, 0 console errors, 0 failed requests, 0 external requests |
+| Chrome check `browser_p4.py` (new) | 4 matches × 2 widths, 0 console errors, 0 failed requests, 0 external requests. On 7 match/width pairs: after-panel pixel round trip, real Space/Enter on the disclosure, slider keys, live summary |
 
 **New backend tests** (`tests/test_api_p4.py`, `tests/test_model_and_pages_p4.py`) use synthetic tracking and moments under real match ids, with the committed model. They cover:
 - the catalog;
@@ -186,10 +201,25 @@ python -B -X utf8 -m v3.rton.empirical.product_readiness_064.fit_risk_model --ch
 python -B -X utf8 v3/rton/empirical/product_readiness_064/browser_p4.py "C:/Program Files/Google/Chrome/Application/chrome.exe"
 ```
 
+## Review fixes (Codex, at `e39ae68`)
+
+| # | finding | fix | regression test |
+| --- | --- | --- | --- |
+| 1 | Closing "After the pass" left the arrow and ring on the pitch | Every toggle repaints. Post-t* layers are gated by `showAfterLayers(open, after)`. | JS: the gate, and the default draw list carries no outcome field. Chrome: the canvas SHA-256 after closing equals the pre-pass hash at every match and width. |
+| 2 | Badge class and "typical rate" used the pooled rate including the scored match | Per-fold training-only `base_rate` in the JSON (Game 1: its 9-match model's rate). No hard-coded fallback. | Python: the rate for M equals the training-rows mean and differs from the pooled rate; the API serves the fold's rate. JS: the class follows the fold's rate. |
+| 3 | Label shown as strictly future; 28 positives have the loss stamped before t* | Badge wording changed (label untouched). Negative loss times say "Ball lost around the pass (clock shows 0.9 s before this moment; event timing is approximate)". | JS: the −0.92 s case; the badge text no longer says "next/within 3 s". |
+| 4 | Honesty copy | Footer: gain not yet shown across providers. 81 unscored predictions disclosed above. Tooltip lists speed. Default pane: "Pass detected ~0.2 s later (found from ball movement after the fact)". | JS and Chrome: tooltip and pane text. |
+| 5 | Keyboard / accessibility | Space/Enter on the disclosure stop propagation. Timeline `role="slider"` with arrows, Page Up/Down, Home/End. Hidden `aria-live` moment summary. | JS: key mapping, slider maths across halves, summary text. Chrome: real CDP key presses. |
+| 6 | 390 px layout | Title ellipsis with a `title` tooltip, Prev/Next captions, compact legend above the pitch, 48 px timeline with a 14 px snap on coarse pointers (nearest tick wins). | Chrome: ellipsis, tooltip and legend visible at 390 px; screenshots. |
+| 7 | Stale request race | Chunk cache keyed by match with a generation token; a failure removes only its own entry. | JS: a late failure of match A keeps B's entry, and a late success of A is not stored. |
+
+The Chrome check also found a bug that was already there: the first replay frame could step back before kick-off (the rAF timestamp precedes `performance.now()`), which requested chunk −1. `dt` is now clamped at 0, `seek` clamps its position, and negative chunks are never requested.
+
 ## Limitations
 
 - **Moments are retrospective.** t* is located from later ball motion, and passes the detector misses lean towards incompletes (review findings a and b). The screen says "Moments are located after the fact. Not validated for live use."
-- **All 7,816 labelled evaluation moments are on the timeline.** P3b's analysed set is 7,795. The other 21 have `turnover_3s` undetermined (period end or unknown outcome); their badge shows a risk and their after-the-fact panel says the turnover could not be determined.
+- **All 7,816 labelled evaluation moments are on the timeline.** P3b's analysed set is 7,795. The other 21 have `turnover_3s` undetermined (period end or unknown outcome). Their badge shows a risk that no P3b result covers, and their after panel says the turnover could not be determined.
+- **Loss timing is approximate.** 28 positives have the loss stamped up to about 1 s before t*, which is provider event-clock noise. The registered label counts them; the screen describes them as "around the pass".
 - **The pass target is a best effort.** IDSSE fills `intended_receiver_id` of an incomplete pass with the opponent who won the ball, so only a same-team receiver counts as the target. Otherwise the panel says the target is not recorded and the arrow points to the recorded end location. For completed passes the arrow points to the receiver's position at t*, not to the end location, because IDSSE event times carry about ±1 s of clock noise.
 - **Game 1 has only 60 moments** (the calibration sample). Its risk comes from a model that never saw it, but the option settings were tuned on it.
 - **Toy physics, as in P3/P3b.** Labels come from straight, constant-speed 2-D ball flights and nine world shifts of the opponents. "Safe" means safe under that model only.
