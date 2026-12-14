@@ -62,6 +62,7 @@ def test_risk_for_each_match_comes_from_a_model_trained_without_it(client, store
         assert match_id not in rm['trained_on'] and len(rm['trained_on']) == n_train
         fold = spec['folds'][match_id] if kind == 'held_out' else spec['development']
         assert rm['trained_on'] == fold['trained_on']
+        assert rm['base_rate'] == round(fold['base_rate'], 4)   # training-only rate, not a pooled one
         raw = store.raw(match_id)['moments']
         X = np.array([[m['features'][f] for f in spec['features']] for m in raw])
         z = (X - np.array(fold['mean'])) / np.array(fold['scale'])

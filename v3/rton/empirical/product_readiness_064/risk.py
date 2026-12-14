@@ -31,6 +31,7 @@ class FoldModel:
     scale: np.ndarray
     coef: np.ndarray
     intercept: float
+    base_rate: float          # turnover rate of this model's training rows only
 
     def score(self, rows: Sequence[Mapping[str, float]]) -> np.ndarray:
         if not rows:
@@ -40,14 +41,14 @@ class FoldModel:
         return 1.0 / (1.0 + np.exp(-logit))
 
     def describe(self) -> Dict[str, object]:
-        return {'kind': self.kind, 'trained_on': list(self.trained_on), 'excludes': self.match_id}
+        return {'kind': self.kind, 'trained_on': list(self.trained_on), 'excludes': self.match_id,
+                'base_rate': round(self.base_rate, 4)}
 
 
 class RiskModel:
     def __init__(self, spec: Mapping[str, object]):
         self.spec = spec
         self.features = tuple(spec['features'])
-        self.base_rate = float(spec['base_rate'])
         self.development_match = str(spec['development_match'])
 
     @classmethod
@@ -70,4 +71,5 @@ class RiskModel:
             raise InSampleModelError(f'model for {match_id} was trained on {match_id}')
         return FoldModel(match_id=match_id, kind=kind, trained_on=tuple(s['trained_on']), features=self.features,
                          mean=np.asarray(s['mean'], dtype=float), scale=np.asarray(s['scale'], dtype=float),
-                         coef=np.asarray(s['coef'], dtype=float), intercept=float(s['intercept']))
+                         coef=np.asarray(s['coef'], dtype=float), intercept=float(s['intercept']),
+                         base_rate=float(s['base_rate']))

@@ -53,9 +53,11 @@ def load_table(rows_path: Path):
     return X, y, mids
 
 
-def export(model, trained_on: Sequence[str], n_train: int) -> Dict[str, object]:
+def export(model, trained_on: Sequence[str], n_train: int, base_rate: float) -> Dict[str, object]:
     sc, lr = model.named_steps['scale'], model.named_steps['lr']
-    return {'trained_on': sorted(trained_on), 'n_train': int(n_train),
+    # base_rate: turnover rate of the TRAINING rows only; the screen's "typical rate" and
+    # badge thresholds use it, so no outcome of the scored match reaches the pre-pass view.
+    return {'trained_on': sorted(trained_on), 'n_train': int(n_train), 'base_rate': float(base_rate),
             'mean': sc.mean_.tolist(), 'scale': sc.scale_.tolist(),
             'coef': lr.coef_[0].tolist(), 'intercept': float(lr.intercept_[0])}
 
@@ -71,8 +73,8 @@ def fit(rows_path: Path) -> Dict[str, object]:
     folds = {}
     for held in EVAL_MATCHES:
         tr = mids != held
-        folds[held] = export(V.make_model().fit(X[tr], y[tr]), sorted(set(mids[tr])), tr.sum())
-    dev = export(V.make_model().fit(X, y), sorted(set(mids)), len(y))
+        folds[held] = export(V.make_model().fit(X[tr], y[tr]), sorted(set(mids[tr])), tr.sum(), y[tr].mean())
+    dev = export(V.make_model().fit(X, y), sorted(set(mids)), len(y), y.mean())
     return {
         'name': 'P3b model R (B1 + RTON option-set counts)', 'outcome': 'turnover_3s',
         'features': list(FEATURES),
@@ -80,7 +82,9 @@ def fit(rows_path: Path) -> Dict[str, object]:
         'source': 'TEMPO_DATA_DIR/cache/p3/p3b_rows.json (experiments.p3b_moments.run)',
         'source_sha256': hashlib.sha256(rows_path.read_bytes()).hexdigest(),
         'n_rows': int(len(y)), 'base_rate': float(y.mean()),
+        # Descriptive only (never shown on the screen): per-match rate and row count.
         'per_match_rate': {m: float(y[mids == m].mean()) for m in EVAL_MATCHES},
+        'per_match_n': {m: int((mids == m).sum()) for m in EVAL_MATCHES},
         'development_match': E.DEV_MATCH, 'folds': folds, 'development': dev,
     }
 
@@ -95,6 +99,7 @@ def verify(spec: Dict[str, object], rows_path: Path) -> Dict[str, float]:
     for held in EVAL_MATCHES:
         f = spec['folds'][held]
         assert held not in f['trained_on'], held
+        assert abs(f['base_rate'] - y[mids != held].mean()) < 1e-12, held
         ours[mids == held] = score(f, X[mids == held])
     max_abs = float(np.max(np.abs(ours - ref)))
     p = np.clip(ours, 1e-15, 1 - 1e-15)

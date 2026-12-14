@@ -165,8 +165,8 @@ class MatchStore:
                                    'unassessed': sum(v is None for v in labels.values())},
                         'risk': risk, 'snap': snap})
         body = _dumps({'match': self.match_header(match_id),
-                       'risk_model': None if fold is None else {**fold.describe(),
-                                                                'base_rate': round(self.model.base_rate, 4)},
+                       # base_rate in describe() is the fold's training-only rate (excludes this match).
+                       'risk_model': None if fold is None else fold.describe(),
                        'moments': out})
         with self._lock:
             self._moments_bytes[match_id] = body
