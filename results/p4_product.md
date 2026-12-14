@@ -35,7 +35,7 @@ This writes `TEMPO_DATA_DIR/cache/p4/<match>_moments.json`, which is never commi
 - The timeline is a focusable slider (`role="slider"`): arrows move ±5 s, Page Up/Down ±1 min, Home/End go to the start and end of the match.
 - A visually hidden `aria-live` line announces each moment, for example "Moment 12 of 640: 4 safe, 2 risky, 4 closed; estimated risk 9%; options: #7 safe, #10 risky, …".
 
-Clicking a tick on the timeline jumps to that moment; clicking elsewhere seeks the replay. The URL `?match=<id>&moment=<n>` opens a specific moment.
+A tap or click on the timeline **seeks to that time**. A "Nearest moment: N · mm:ss (x s later/earlier)" button then jumps to the closest moment. With a mouse, a click picks a tick directly only when that tick is isolated (no neighbouring tick within 12 px) and within 6 px of the click; touch always seeks. The URL `?match=<id>&moment=<n>` opens a specific moment.
 
 ## What was built
 
@@ -115,6 +115,7 @@ In [`p4_screens/`](p4_screens), captured from headless Chrome 158 against the re
 | `desktop_metrica_game_2_playing.png` | 1440 px, replay playing (team colours, no overlay) |
 | `desktop_metrica_game_1_moment.png` | 1440 px, Game 1 with the "development match" tag |
 | `mobile_DFL-MAT-J03WMX_moment.png`, `mobile_DFL-MAT-J03WMX_after_open.png`, `mobile_DFL-MAT-J03WMX_after_closed.png` | 390 px, vertical pitch with the legend above it, IDSSE |
+| `mobile_DFL-MAT-J03WMX_tap_seek.png` | 390 px after a tap on the timeline: replay paused at the tapped time, with the nearest-moment button |
 | `mobile_DFL-MAT-J03WOY_moment.png` | 390 px, IDSSE |
 | `mobile_metrica_game_2_moment.png` | 390 px, Metrica |
 
@@ -139,7 +140,7 @@ Rerun after the review fixes (receipt overwritten).
 - **Cold.** The first moments request for a match loads its tracking and encodes the payload: 0.42–0.57 s. The page warms the tracking in the background on match selection.
 - **Contended** (process pinned to 4 logical CPUs shared with 4 busy-loop workers; 3 independent runs). 13 of 840 requests (1.5%) reached 150 ms. They are spread across endpoints that only return pre-encoded bytes, so they reflect scheduler and framework overhead, not endpoint work. In the 20 requests right after the workers start (recorded as `contended_settle_catalog`, excluded from the table), 4, 4 and 4 requests exceeded 150 ms. That start-up transient probably explains much of the 063 note (5 of 20). The 063 note concerned the episode endpoint, which 064 does not change.
 - **The encoding fix.** The first frame encoding sent JSON integers, and a first request for a new chunk reached about 200 ms under contention. Frames are now base64 int16, about 2× smaller and cheap to encode.
-- **In the browser.** A moment jump, timed in the page from the key event to two animation frames later (overlay painted), took a median of 11.0 ms, p95 15.8 ms and max 21.7 ms over 28 jumps on 4 matches at 2 widths. The synchronous jump plus overlay render inside the page is 0.3–1 ms. The overlay is drawn from the t* positions already in the moments payload, so a jump needs no request. Receipt: [`receipts/browser_p4.json`](../v3/rton/empirical/product_readiness_064/receipts/browser_p4.json).
+- **In the browser.** A moment jump, timed in the page from the key event to two animation frames later (overlay painted), took a median of 12.1 ms, p95 16.2 ms and max 24.6 ms over 28 jumps on 4 matches at 2 widths. The synchronous jump plus overlay render inside the page is 0.3–1 ms. The overlay is drawn from the t* positions already in the moments payload, so a jump needs no request. Receipt: [`receipts/browser_p4.json`](../v3/rton/empirical/product_readiness_064/receipts/browser_p4.json).
 
 ## Tests
 
@@ -152,10 +153,10 @@ The baselines are unchanged. The counts below are after this work.
 | `experiments/p3_pass_robustness/tests` | 29 passed |
 | `experiments/p3b_moments/tests` | 32 passed |
 | `v3/rton/empirical/product_readiness_064/tests` (new) | 37 passed |
-| `node --test .../064/ui/overlay_regression.cjs` (new) | 23 passed |
+| `node --test .../064/ui/overlay_regression.cjs` (new) | 25 passed |
 | `v3/rton/empirical/product_readiness_063/test_workstation.py` | 6 passed |
 | 063/062 node regressions (`case_regression.cjs`, `integrated_replay_regression.cjs`) | pass |
-| Chrome check `browser_p4.py` (new) | 4 matches × 2 widths, 0 console errors, 0 failed requests, 0 external requests. On 7 match/width pairs: after-panel pixel round trip, real Space/Enter on the disclosure, slider keys, live summary |
+| Chrome check `browser_p4.py` (new) | 4 matches × 2 widths, 0 console errors, 0 failed requests, 0 external requests. On 7 match/width pairs: after-panel pixel round trip, real Space/Enter on the disclosure, slider keys, live summary, tap-to-seek with the nearest-moment button (touch emulation at 390 px). At 390 px it also checks a held old-match request that fails after a match switch |
 
 **New backend tests** (`tests/test_api_p4.py`, `tests/test_model_and_pages_p4.py`) use synthetic tracking and moments under real match ids, with the committed model. They cover:
 - the catalog;
@@ -210,10 +211,19 @@ python -B -X utf8 v3/rton/empirical/product_readiness_064/browser_p4.py "C:/Prog
 | 3 | Label shown as strictly future; 28 positives have the loss stamped before t* | Badge wording changed (label untouched). Negative loss times say "Ball lost around the pass (clock shows 0.9 s before this moment; event timing is approximate)". | JS: the −0.92 s case; the badge text no longer says "next/within 3 s". |
 | 4 | Honesty copy | Footer: gain not yet shown across providers. 81 unscored predictions disclosed above. Tooltip lists speed. Default pane: "Pass detected ~0.2 s later (found from ball movement after the fact)". | JS and Chrome: tooltip and pane text. |
 | 5 | Keyboard / accessibility | Space/Enter on the disclosure stop propagation. Timeline `role="slider"` with arrows, Page Up/Down, Home/End. Hidden `aria-live` moment summary. | JS: key mapping, slider maths across halves, summary text. Chrome: real CDP key presses. |
-| 6 | 390 px layout | Title ellipsis with a `title` tooltip, Prev/Next captions, compact legend above the pitch, 48 px timeline with a 14 px snap on coarse pointers (nearest tick wins). | Chrome: ellipsis, tooltip and legend visible at 390 px; screenshots. |
+| 6 | 390 px layout | Title ellipsis with a `title` tooltip, Prev/Next captions, compact legend above the pitch, 48 px timeline. Tap-to-seek replaced the touch snap after the re-check (below). | Chrome: ellipsis, tooltip and legend visible at 390 px; screenshots. |
 | 7 | Stale request race | Chunk cache keyed by match with a generation token; a failure removes only its own entry. | JS: a late failure of match A keeps B's entry, and a late success of A is not stored. |
 
 The Chrome check also found a bug that was already there: the first replay frame could step back before kick-off (the rAF timestamp precedes `performance.now()`), which requested chunk −1. `dt` is now clamped at 0, `seek` clamps its position, and negative chunks are never requested.
+
+### Re-check at `5c2f799` (two LOW items)
+
+| # | finding | fix | regression test |
+| --- | --- | --- | --- |
+| 1 | Seek callback set the status line without checking the active match | Every match load, seek, jump and play takes a ticket from a view guard (match + generation). Async status, overlay and panel updates run through `whenCurrent(guard, ticket, …)`, so late replies for an older ticket are dropped. | JS: hold match A's frame request, switch to B, reject A: no error on B; a superseded seek in the same match is dropped. Chrome at 390 px: the same with a real held `fetch`; status empty, B at moment 1. |
+| 2 | Taps on the dense tick strip picked a moment seconds away | A tap or click seeks to the tapped time. A tick is picked only on a fine pointer, within 6 px, with neighbouring ticks at least 12 px away. A "Nearest moment" button shows the closest moment and its offset and jumps on tap. The paused panel says "Paused between moments …". | JS: `timelinePick` (dense, touch, isolated, 11.6 vs 12 px) and the chip text. Chrome: at 390 px with touch emulation, a real tap halfway between two moments seeks to within ¾ px of the tapped time and selects no moment; the button jumps to the nearest moment. On desktop, an isolated tick (Game 1) is still picked directly. |
+
+The Chrome harness now uses its own launcher. Teardown sends `Browser.close` without waiting for a reply, then terminates and kills Chrome with 5 s timeouts, so it cannot hang. The app's global limit of 120 requests/min per IP is reset before each page load in this scripted run, because the scripted run is faster than any person.
 
 ## Limitations
 
