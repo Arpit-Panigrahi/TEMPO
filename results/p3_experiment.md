@@ -16,16 +16,16 @@
 > - **LOW: calibration tie-break.** A contact radius of 1.75 m (outside the grid) beats the frozen 1.5 m on the calibration objective by more than the 0.01 tie tolerance, so the frozen choice sits at a grid edge that was not optimal on its own criterion.
 > - **Verified OK:** CV fold integrity, the paired match-level bootstrap, and the reported numbers reproduce.
 >
-> **Reviewer's leak-free estimates** (target = nearest teammate at release, not the actual receiver):
+> **Reviewer's release-time target proxies** (target = nearest teammate at release, not the actual receiver; not fully leak-free):
 >
 > | estimate | R − B1 log-loss |
 > | --- | --- |
 > | Metrica, nearest-teammate proxy | −0.0031 |
 > | nine-match nearest-teammate proxy | −0.0021 [−0.0034, −0.0003], **conditional on the look-ahead IDSSE snaps** |
 >
-> These are an order of magnitude smaller than the reported −0.0141, and the nine-match one still inherits the snap look-ahead.
+> These are an order of magnitude smaller than the reported −0.0141. The nine-match proxy is conditional on the retrospective IDSSE snaps. Changing the target rule alone removed about 64% of the gain on the matched cohort; the contributions of the other leakage paths (end-location baselines, snap look-ahead) were not isolated.
 >
-> **Status of P3:** the pre-registered decision rule was applied correctly to the data it was given, but the data encoded the outcome. The P3 result is withdrawn as a predictive claim and kept only as a record of retrospective association.
+> **Status of P3:** the pre-registered decision rule was applied correctly to the data it was given, but the label's target and the baselines used outcome-dependent information. The P3 result is withdrawn as a predictive claim and kept only as a record of retrospective association.
 
 ---
 

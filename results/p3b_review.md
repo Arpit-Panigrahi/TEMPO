@@ -52,7 +52,7 @@ Nothing in this file changes the pre-registered P3b decision (`results/p3b_plan.
 - **The decision is "adds value", but the effect is small.**
   - R − B1 is −0.0033 log-loss, 0.9% of B1's 0.3804.
   - Pooled ROC-AUC moves from 0.687 to 0.693, and Brier from 0.1147 to 0.1141.
-  - For scale, the P3 headline was −0.0141, and the P3 reviewer's leak-free proxy was −0.0021 [−0.0034, −0.0003]. P3b lands near the proxy.
+  - For scale, the P3 headline was −0.0141. Changing only P3's target rule removed about 64% of that on the matched cohort, and the other leakage paths were not isolated. The P3 reviewer's nine-match release-time target proxy, conditional on the retrospective IDSSE snaps, was −0.0021 [−0.0034, −0.0003]. P3b lands near that proxy.
 - **The direction is consistent with the idea.** More robust options at t* go with fewer turnovers. The turnover rate falls from 0.210 with 0 robust options to 0.045 with 5 or more. In R, `n_robust` (−0.155) and `n_robust_fwd` (−0.216) have negative coefficients.
 - **The result is not uniform across matches.**
   - 7 of 9 held-out matches improve; DFL-MAT-J03WN1 (+0.0041) and J03WOH (+0.0023) get worse.
@@ -79,7 +79,12 @@ Nothing in this file changes the pre-registered P3b decision (`results/p3b_plan.
   - IDSSE event times have about ±1 s of clock noise.
   - There is no lower bound on the loss time (review finding c, and the sensitivity above).
   - The median t*-to-loss time is 1.86 s.
-- **The secondary two-pass count is not comparable with P3.** P3b's 418 of 10,800 plans, in 117 of 300 frames, use the P3b frozen settings (contact 7/4 m, shifts ±1 m and ±1 m/s), not P3's (3/2 m, ±1/4). The registered-horizon rule removed P3's common-horizon artefact, but the change of settings dominates the difference in count.
+- **The secondary two-pass count is not comparable with P3.** P3b's 418 of 10,800 plans, in 117 of 300 frames, P3's 40 of 10,800 plans, in 21 frames, differ from P3b's in three ways at once:
+  - the frozen settings: P3b uses contact 7/4 m and shifts of ±1 m and ±1 m/s, against P3's 3/2 m and ±1/4;
+  - the horizon rule: each plan's own registered horizon, against P3's common extended horizon;
+  - the sampled moments: t* snapshots, against release frames.
+
+  The contributions of these three changes to the rise from 40 to 418 were not isolated.
 - **Calibration.**
   - It used 60 Game 1 moments (600 options) per setting.
   - Contact 2 m (0.958) tied with the frozen 7/4 m (0.956) within the 0.01 tolerance.

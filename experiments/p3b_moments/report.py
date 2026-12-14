@@ -237,7 +237,7 @@ def write(p: Dict[str, object]) -> None:
               'horizon, no extended hold.', '',
               f"- joint E = VALID: {_n(s2['joint_valid'])} plans; relaxed E = VALID: {_n(s2['relaxed_valid'])} plans",
               f"- **joint ≠ relaxed: {_n(s2['plans_differ'])} plans in {s2['frames_differ']} frames** "
-              '(P3, with a common extended horizon: 40 plans in 21 frames)', '']
+              '(P3: 40 plans in 21 frames, with different settings, a common extended horizon and different sampled moments; not comparable)', '']
         for e in s2['examples'][:5]:
             L.append(f"- `{e['frame']}` plan `{e['plan']}` (horizon {e['horizon']} s): joint {e['joint_E']}, "
                      f"relaxed {e['relaxed_E']}, block witnesses {e['block_witnesses']}")

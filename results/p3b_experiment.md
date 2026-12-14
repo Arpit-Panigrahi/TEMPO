@@ -364,7 +364,7 @@ Calibration grid (pooled option labels over all teammates of the sampled moments
 300 t* frames (300 with plans), 10,800 two-pass plans. Each plan is checked on its own with its registered horizon (last reception + min dwell); no common horizon, no extended hold.
 
 - joint E = VALID: 6,497 plans; relaxed E = VALID: 6,915 plans
-- **joint ≠ relaxed: 418 plans in 117 frames** (P3, with a common extended horizon: 40 plans in 21 frames)
+- **joint ≠ relaxed: 418 plans in 117 frames** (P3: 40 plans in 21 frames, with different settings, a common extended horizon and different sampled moments; not comparable)
 
 - `metrica_game_2|row:80` plan `metrica:metrica_game_2:home:Player2>metrica:metrica_game_2:home:Player6@1,11/5` (horizon 12/5 s): joint INVALID, relaxed VALID, block witnesses [['pos_ny'], ['pos_nx', 'pos_py', 'vel_nx', 'vel_py']]
 - `metrica_game_2|row:80` plan `metrica:metrica_game_2:home:Player2>metrica:metrica_game_2:home:Player6@1,13/5` (horizon 14/5 s): joint INVALID, relaxed VALID, block witnesses [['pos_ny'], ['pos_nx', 'pos_py', 'vel_nx', 'vel_py']]
