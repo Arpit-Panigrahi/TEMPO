@@ -279,6 +279,65 @@ test('replay never steps before kick-off (no negative chunk requests)', () => {
   assert.match(ctl, /if \(!\(chunk >= 0\)\) return Promise\.reject/);
 });
 
+test('re-check 1: a held old-match frame request that fails after a match switch shows no error', async () => {
+  // Same wiring as the controller's seek(): chunk cache + view guard + whenCurrent -> status line.
+  const held = [];
+  const cache = O.createChunkCache((m, p, c) => new Promise((res, rej) => held.push({ m, res, rej })));
+  const guard = O.createViewGuard();
+  let status = '';
+  const seek = (p, c) => {
+    status = 'Loading replay...';
+    const ticket = guard.next();
+    return O.whenCurrent(guard, ticket, cache.load(p, c), () => { status = ''; }, (e) => { status = e.message; });
+  };
+  guard.next('A'); cache.reset('A');
+  const oldSeek = seek(1, 3);                          // request for match A is held
+  await Promise.resolve(); await Promise.resolve();
+  guard.next('B'); cache.reset('B');                  // user switches to match B
+  status = '';                                        // B loaded fine
+  held[0].rej(new Error('A frames failed'));          // A's request now fails
+  await oldSeek;
+  assert.equal(status, '', 'no error from match A on match B');
+  // A superseded seek in the same match is dropped too; the current one still reports.
+  const s1 = seek(1, 4); const s2 = seek(1, 5);
+  await Promise.resolve(); await Promise.resolve();
+  held[1].rej(new Error('first seek failed')); await s1;
+  assert.equal(status, 'Loading replay...');
+  held[2].rej(new Error('second seek failed')); await s2;
+  assert.equal(status, 'second seek failed');
+  // The controller routes every async status/overlay/panel update through the guard.
+  const ctl = fs.readFileSync(path.join(__dirname, 'match_center.js'), 'utf8');
+  const seekSrc = ctl.slice(ctl.indexOf('function seek('), ctl.indexOf('function stop('));
+  assert.match(seekSrc, /var ticket = newTicket\(\);\s*\n\s*O\.whenCurrent\(state\.view, ticket, loadChunk/);
+  assert.doesNotMatch(seekSrc, /loadChunk\([^)]*\)\)?\.(then|catch)/);
+  assert.match(ctl, /O\.whenCurrent\(state\.view, ticket, loadChunk\(state\.period/);
+  assert.match(ctl, /token !== state\.loadToken \|\| !state\.view\.current\(ticket\)/);
+});
+
+test('re-check 2: dense or touch timelines seek; only isolated ticks are picked on desktop', () => {
+  const ms = [{ n: 0, period: 1, clock_s: 100 }, { n: 1, period: 1, clock_s: 104 }, { n: 2, period: 1, clock_s: 400 },
+    { n: 3, period: 2, clock_s: 100 }];
+  // 1 px per s: moments 0 and 1 are 4 px apart (dense) -> seek; moment 2 is isolated -> pick.
+  assert.equal(O.timelinePick(ms, 1, 101, 1, false), -1);
+  assert.equal(O.timelinePick(ms, 1, 403, 1, false), 2);
+  assert.equal(O.timelinePick(ms, 1, 410, 1, false), -1);        // more than 6 px away: seek
+  assert.equal(O.timelinePick(ms, 1, 400, 1, true), -1);         // touch: always seek
+  assert.equal(O.timelinePick(ms, 1, 100, 2.9, false), -1);      // neighbour 11.6 px away: too dense
+  assert.equal(O.timelinePick(ms, 1, 100, 3, false), 0);         // exactly 12 px from its neighbour: allowed
+  assert.equal(O.timelinePick(ms, 2, 100, 1, false), 3);         // other period's moments do not crowd it
+  assert.equal(O.timelinePick(ms, 1, 400, 0, false), -1);
+  assert.equal(O.MIN_TICK_GAP_PX, 12);
+  const c = O.nearestChip(ms, 1, 395);
+  assert.deepEqual([c.index, c.n], [2, 2]);
+  assert.equal(c.text, 'Nearest moment: 3 \u00b7 06:40 (5.0 s later)');
+  assert.equal(O.nearestChip(ms, 1, 130).text, 'Nearest moment: 2 \u00b7 01:44 (26 s earlier)');
+  assert.equal(O.nearestChip(ms, 2, 100).text, 'Nearest moment: 4 \u00b7 46:40 (here)');
+  assert.equal(O.nearestChip([], 1, 0), null);
+  const ctl = fs.readFileSync(path.join(__dirname, 'match_center.js'), 'utf8');
+  assert.match(ctl, /O\.timelinePick\(state\.data\.moments, p\.period, clock, rect\.width \/ p\.duration_s, coarse\)/);
+  assert.doesNotMatch(ctl, /\(coarse \? 14 : 7\)/);
+});
+
 test('frame payload decoding: base64 little-endian int16, negatives included', () => {
   const vals = [0, 1, -1, 1050, -9999, 32767, -32768];
   const buf = Buffer.alloc(vals.length * 2);

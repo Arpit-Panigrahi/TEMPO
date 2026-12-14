@@ -330,6 +330,61 @@
     };
   }
 
+  // ------------------------------------------------------------ view guard ---
+  /**
+   * Async UI updates (status line, overlay, moment panel) must only land on the view that asked
+   * for them. A ticket records the match and a generation; every new match load, seek, jump or
+   * play takes a new ticket, so a late reply for an older one is dropped.
+   */
+  function createViewGuard() {
+    var gen = 0, matchId = null;
+    return {
+      next: function (m) { if (m !== undefined) matchId = m; gen += 1; return { gen: gen, match: matchId }; },
+      current: function (t) { return !!t && t.gen === gen && t.match === matchId; }
+    };
+  }
+
+  /** Run onOk / onErr for `promise` only if `ticket` is still current. Returns a settled promise. */
+  function whenCurrent(guard, ticket, promise, onOk, onErr) {
+    return promise.then(function (v) {
+      if (guard.current(ticket) && onOk) onOk(v);
+    }, function (e) {
+      if (guard.current(ticket) && onErr) onErr(e);
+    });
+  }
+
+  // --------------------------------------------------------- timeline picks ---
+  var MIN_TICK_GAP_PX = 12;   // precise tick selection only when ticks are this far apart
+  var TICK_HIT_PX = 6;
+
+  /**
+   * Moment index picked by a click at `clockS` on period `period`'s track, or -1 to seek.
+   * Touch (coarse pointer) always seeks; elsewhere a tick is picked only if it is within
+   * TICK_HIT_PX of the click and its neighbours are at least MIN_TICK_GAP_PX away.
+   */
+  function timelinePick(moments, period, clockS, pxPerS, coarse) {
+    if (coarse || !(pxPerS > 0)) return -1;
+    var i = nearestMoment(moments, period, clockS, TICK_HIT_PX / pxPerS);
+    if (i < 0) return -1;
+    var t = moments[i].clock_s;
+    for (var j = 0; j < moments.length; j++) {
+      if (j === i || moments[j].period !== period) continue;
+      if (Math.abs(moments[j].clock_s - t) * pxPerS < MIN_TICK_GAP_PX) return -1;
+    }
+    return i;
+  }
+
+  /** The closest moment to a replay position in the same period, with its signed offset. */
+  function nearestChip(moments, period, clockS) {
+    var i = nearestMoment(moments, period, clockS, Infinity);
+    if (i < 0) return null;
+    var dt = moments[i].clock_s - clockS;
+    var a = Math.abs(dt);
+    var when = a < 0.05 ? 'here' : (a < 10 ? a.toFixed(1) : String(Math.round(a))) + ' s ' + (dt > 0 ? 'later' : 'earlier');
+    return { index: i, n: moments[i].n, dt: dt,
+      text: 'Nearest moment: ' + (moments[i].n + 1) + ' \u00b7 ' + fmtClock(period, moments[i].clock_s) + ' (' + when + ')' };
+  }
+
   /** Base64 little-endian int16 (frame chunk payload) to an Int16Array. */
   function decodeI16(b64) {
     var bin = atob(b64), n = bin.length >> 1, out = new Int16Array(n);
@@ -443,7 +498,9 @@
     pct: pct, riskText: riskText, riskLevel: riskLevel, riskExplanation: riskExplanation,
     RISK_LABEL: RISK_LABEL, RISK_SUB: RISK_SUB, momentMeta: momentMeta, momentSummary: momentSummary,
     showAfterLayers: showAfterLayers, globalPos: globalPos, fromGlobal: fromGlobal, totalDuration: totalDuration,
-    sliderKey: sliderKey, createChunkCache: createChunkCache,
+    sliderKey: sliderKey, createChunkCache: createChunkCache, createViewGuard: createViewGuard,
+    whenCurrent: whenCurrent, timelinePick: timelinePick, nearestChip: nearestChip,
+    MIN_TICK_GAP_PX: MIN_TICK_GAP_PX,
     teamName: teamName, arrowFor: arrowFor, directionText: directionText, fmtClock: fmtClock,
     buildOverlay: buildOverlay, afterText: afterText,
     keyAction: keyAction, stepMoment: stepMoment, nearestMoment: nearestMoment, decodeI16: decodeI16,

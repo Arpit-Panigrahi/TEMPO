@@ -53,6 +53,9 @@ kbd { font: 600 11px var(--mono); border: 1px solid var(--line); border-radius: 
 .timeline { display: flex; gap: 6px; height: 34px; border-radius: 6px; }
 .timeline:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-short { display: none; }
+.chip { align-self: flex-start; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--text); font-size: 12.5px; cursor: pointer; }
+.chip:hover, .chip:focus-visible { border-color: var(--accent); }
+@media (max-width: 640px) { .chip { min-height: 40px; } }
 .track { position: relative; flex: 1 1 0; min-width: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 5px; cursor: pointer; }
 .track svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .track .tick { fill: #7E887A; }

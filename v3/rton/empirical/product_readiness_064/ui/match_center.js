@@ -14,13 +14,18 @@
     before: el('beforePanel'), mTitle: el('momentTitle'), mMeta: el('momentMeta'), counts: el('counts'),
     risk: el('risk'), riskValue: el('riskValue'), riskInfo: el('riskInfo'), riskTip: el('riskTip'),
     devTag: el('devTag'), legend: el('legend'), after: el('afterPanel'), afterBody: el('afterBody'),
-    afterSummary: el('afterSummary'), live: el('liveSummary'), miniLegend: el('miniLegend')
+    afterSummary: el('afterSummary'), live: el('liveSummary'), miniLegend: el('miniLegend'),
+    chip: el('nearestChip')
   };
   var state = {
     matches: [], matchId: null, data: null, moment: null, last: null, period: 1, clock: 0,
     playing: false, chunks: null, after: {}, pitch: null, tr: null, dpr: 1, rafId: 0, loadToken: 0, vertical: false,
-    metrics: { jumps: [] }
+    metrics: { jumps: [] }, view: null, ticket: null
   };
+  // Every match load, seek, jump and play takes a new ticket; late async replies for an older
+  // ticket (another match, or a superseded seek) never touch the status line, overlay or panel.
+  state.view = O.createViewGuard();
+  function newTicket(matchId) { state.ticket = state.view.next(matchId); return state.ticket; }
 
   function api(url) {
     return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
@@ -247,11 +252,20 @@
     var rect = track.getBoundingClientRect();
     var frac = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
     var clock = frac * p.duration_s;
-    // Coarse pointers (touch) get a wider snap; the nearest tick still wins, never a neighbour.
-    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    var tol = ((coarse ? 14 : 7) / rect.width) * p.duration_s;
-    var i = O.nearestMoment(state.data.moments, p.period, clock, tol);
+    // A tap seeks to the tapped time. A moment is picked only on a fine pointer when its tick is
+    // isolated (neighbours >= 12 px away); dense strips and touch never select a distant moment.
+    var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var i = O.timelinePick(state.data.moments, p.period, clock, rect.width / p.duration_s, coarse);
+    state.metrics.lastTimeline = { mode: i >= 0 ? 'moment' : 'seek', period: p.period, clock: clock };
     if (i >= 0) jumpTo(i); else seek(p.period, clock);
+  }
+
+  function renderChip() {
+    var c = state.data && state.moment == null && !state.playing
+      ? O.nearestChip(state.data.moments, state.period, state.clock) : null;
+    ui.chip.hidden = !c;
+    ui.chip.textContent = c ? c.text : '';
+    ui.chip.dataset.index = c ? String(c.index) : '';
   }
 
   function updateTimeline() {
@@ -369,7 +383,8 @@
     ui.mTitle.textContent = (mo ? 'Moment ' : 'Last moment ') + (shown.n + 1) + ' of ' + total +
       ' \u00b7 ' + O.fmtClock(shown.period, shown.clock_s);
     ui.mMeta.textContent = mo ? O.momentMeta(match(), shown, state.vertical)
-      : 'Replay is playing. Pause at a moment to see the options.';
+      : state.playing ? 'Replay is playing. Pause at a moment to see the options.'
+        : 'Paused between moments. Use Prev / Next or the nearest-moment button to see the options.';
     var c = O.countOptions(shown.labels);
     ui.counts.textContent = '';
     ui.counts.setAttribute('aria-label', O.countsText(c));
@@ -429,11 +444,12 @@
     if (!state.data || i < 0 || i >= state.data.moments.length) return;
     var t0 = performance.now();
     stop();
+    newTicket();
     var mo = state.data.moments[i];
     state.moment = i; state.last = mo; state.period = mo.period; state.clock = mo.clock_s;
     ui.after.open = false;
     renderPanel(); renderAfter(); updateTimeline(); updateDirection(); draw();
-    announce();
+    announce(); renderChip();
     setStatus('');
     var ms = performance.now() - t0;
     state.metrics.jumps.push(ms);
@@ -452,10 +468,11 @@
     clock = Math.max(0, Math.min(periodDuration(period) || clock, clock));
     state.moment = null; state.period = period; state.clock = clock;
     ui.after.open = false;
-    renderPanel(); renderAfter(); updateTimeline(); updateDirection(); announce();
+    renderPanel(); renderAfter(); updateTimeline(); updateDirection(); announce(); renderChip();
     setStatus('Loading replay\u2026');
-    loadChunk(period, Math.floor(clock / CHUNK_S)).then(function () { setStatus(''); draw(); })
-      .catch(function (e) { setStatus(e.message); });
+    var ticket = newTicket();
+    O.whenCurrent(state.view, ticket, loadChunk(period, Math.floor(clock / CHUNK_S)),
+      function () { setStatus(''); draw(); }, function (e) { setStatus(e.message); });
     draw();
   }
 
@@ -471,10 +488,11 @@
     if (!state.data) return;
     state.playing = true;
     state.moment = null;
+    var ticket = newTicket();
     ui.after.open = false;
     ui.playIcon.textContent = '\u275a\u275a';
     ui.play.setAttribute('aria-label', 'Pause');
-    renderPanel(); renderAfter(); announce();
+    renderPanel(); renderAfter(); announce(); renderChip();
     var last = performance.now();
     var tick = function (now) {
       if (!state.playing) return;
@@ -493,10 +511,12 @@
         prefetch(state.period, state.clock);
       } else {
         setStatus('Loading replay\u2026');
-        loadChunk(state.period, Math.floor(state.clock / CHUNK_S)).catch(function (e) { setStatus(e.message); stop(); });
+        O.whenCurrent(state.view, ticket, loadChunk(state.period, Math.floor(state.clock / CHUNK_S)), null,
+          function (e) { setStatus(e.message); stop(); renderChip(); });
       }
       updateTimeline(); draw();
       if (state.playing) state.rafId = requestAnimationFrame(tick);
+      else renderChip();
     };
     state.rafId = requestAnimationFrame(tick);
   }
@@ -507,14 +527,15 @@
   function loadMatch(id, momentN) {
     var token = ++state.loadToken;
     stop();
+    var ticket = newTicket(id);
     state.matchId = id; state.data = null; state.moment = null; state.last = null;
-    state.chunks.reset(id); state.after = {}; state.period = 1; state.clock = 0;
+    state.chunks.reset(id); state.after = {}; ui.chip.hidden = true; state.period = 1; state.clock = 0;
     ui.after.open = false;
     ui.timeline.textContent = '';
     setStatus('Loading match\u2026');
     ui.prev.disabled = ui.next.disabled = ui.play.disabled = true;
     return api('/api/p4/matches/' + encodeURIComponent(id) + '/moments').then(function (d) {
-      if (token !== state.loadToken) return;
+      if (token !== state.loadToken || !state.view.current(ticket)) return;
       state.data = d;
       var info = state.matches.find(function (m) { return m.id === id; }) || {};
       ui.title.textContent = d.match.label + (d.match.role === 'development' ? ' \u00b7 development match' : '');
@@ -538,7 +559,7 @@
       }
       return info;
     }).catch(function (e) {
-      if (token !== state.loadToken) return;
+      if (token !== state.loadToken || state.matchId !== id) return;
       setStatus(e.message);
       ui.mTitle.textContent = 'This match could not be loaded';
       ui.mMeta.textContent = e.message;
@@ -563,6 +584,10 @@
       if (ev.key === ' ' || ev.key === 'Enter') ev.stopPropagation();
     });
     ui.timeline.addEventListener('keydown', onTimelineKey);
+    ui.chip.addEventListener('click', function () {
+      var i = Number(ui.chip.dataset.index);
+      if (ui.chip.dataset.index !== '' && i >= 0) jumpTo(i);
+    });
     var showTip = function (on) { ui.riskTip.hidden = !on; ui.riskInfo.setAttribute('aria-expanded', String(on)); };
     ui.riskInfo.addEventListener('click', function () { showTip(ui.riskTip.hidden); });
     ui.riskInfo.addEventListener('mouseenter', function () { showTip(true); });
