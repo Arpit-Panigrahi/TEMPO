@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0B0D0B"/>
+  <title>TEMPO · Match Center</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D0F0C'/><circle cx='16' cy='16' r='6' fill='%23C9F0B1'/></svg>"/>
+  <link rel="stylesheet" href="/static/tempo_core.css"/>
+  <link rel="stylesheet" href="/p4/ui/match_center.css"/>
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to the pitch</a>
+  <header class="bar">
+    <a class="brand" href="/matches" aria-label="TEMPO Match Center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="6" fill="#0D0F0C" stroke="#363B32"/>
+        <path d="M7 9H21M14 9V20" stroke="#C9F0B1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="9" r="2.2" fill="#FFFFFF"/><circle cx="21" cy="9" r="1.5" fill="#C9F0B1"/>
+      </svg>
+      <span>TEMPO</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/matches" aria-current="page">Match Center</a>
+      <a href="/replay">Replay</a>
+      <a href="/rton-case">Research case</a>
+    </nav>
+    <label class="picker">
+      <span class="sr-only">Match</span>
+      <select id="matchSelect" aria-label="Match" disabled><option>Loading matches…</option></select>
+    </label>
+  </header>
+
+  <main class="layout">
+    <section class="stage" id="stage" tabindex="-1" aria-label="Replay">
+      <div class="stage-head">
+        <h1 id="matchTitle">Match Center</h1>
+        <p id="dirLegend" class="dir" aria-live="polite"></p>
+      </div>
+      <div class="pitch-wrap" id="pitchWrap">
+        <canvas id="pitch" role="img" aria-label="Pitch replay"></canvas>
+        <div id="pitchStatus" class="pitch-status" role="status" aria-live="polite"></div>
+      </div>
+      <div class="transport" role="group" aria-label="Replay controls">
+        <button id="prevBtn" class="btn" type="button" aria-label="Previous moment" title="Previous moment (←)">
+          <span aria-hidden="true">◀</span><span class="btn-text">Previous moment</span></button>
+        <button id="playBtn" class="btn btn-play" type="button" aria-label="Play" title="Play / pause (Space)">
+          <span aria-hidden="true" id="playIcon">▶</span></button>
+        <button id="nextBtn" class="btn" type="button" aria-label="Next moment" title="Next moment (→)">
+          <span class="btn-text">Next moment</span><span aria-hidden="true">▶</span></button>
+        <span class="clock mono" id="clock">00:00</span>
+        <span class="hint">← → moments · Space play/pause</span>
+      </div>
+      <div class="timeline" id="timeline" aria-label="Match timeline. Ticks mark analysed moments."></div>
+    </section>
+
+    <aside class="panel" aria-label="Moment details">
+      <section class="before" id="beforePanel" aria-labelledby="beforeTitle">
+        <p class="eyebrow" id="beforeTitle">Before the pass · what TEMPO saw</p>
+        <h2 id="momentTitle">Choose a moment</h2>
+        <p id="momentMeta" class="meta">Press <kbd>→</kbd> or click a tick on the timeline. The replay stops 0.2 s before a pass.</p>
+        <div class="counts" id="counts" aria-live="polite"></div>
+        <div class="risk" id="risk" hidden>
+          <div class="risk-row">
+            <span class="risk-label">Turnover risk next 3 s</span>
+            <strong class="risk-value mono" id="riskValue">–</strong>
+            <button class="info" id="riskInfo" type="button" aria-expanded="false" aria-controls="riskTip"
+                    aria-label="What does turnover risk mean?">?</button>
+          </div>
+          <span class="dev-tag" id="devTag" hidden>development match</span>
+          <p class="tip" id="riskTip" role="tooltip" hidden></p>
+        </div>
+        <ul class="legend" id="legend" aria-label="What the shapes mean"></ul>
+      </section>
+
+      <details class="after" id="afterPanel">
+        <summary><span>After the pass · what actually happened</span></summary>
+        <div class="after-body" id="afterBody"><p class="meta">Open a moment first.</p></div>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="honesty">
+    Research prototype. Safe-option counts add a small, independently reviewed improvement over standard
+    pitch control (see <a href="/research/status">Research status</a> and the
+    <a href="/research/p3b-review">independent review</a>). Moments are located after the fact.
+    Not validated for live use.
+  </footer>
+
+  <script src="/static/skillcorner_replay_core.js"></script>
+  <script src="/p4/ui/option_overlay.js"></script>
+  <script src="/p4/ui/match_center.js"></script>
+</body>
+</html>

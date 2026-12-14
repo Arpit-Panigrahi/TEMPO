@@ -1,0 +1,323 @@
+/**
+ * TEMPO 064 \u2014 option overlay logic (pure functions + canvas drawing).
+ *
+ * Maps cached P3b RTON labels to plain-language statuses with a colour AND a shape,
+ * builds the draw list for a moment, formats counts / risk / outcome text, and decides
+ * keyboard navigation. No network access; usable from Node for tests.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.TempoOptionOverlay = factory();
+  }
+}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  // RTON label -> product status. Colour is never the only cue: each status has its own shape.
+  var STATUS = {
+    robust: { key: 'safe', text: 'Safe', color: '#5BD69A', ink: '#04140B', shape: 'circle',
+      blurb: 'Pass works in every way the defenders were modelled to react.' },
+    fragile: { key: 'risky', text: 'Risky', color: '#F2C14E', ink: '#1D1400', shape: 'triangle',
+      blurb: 'Pass works only if the defenders react in some ways.' },
+    closed: { key: 'closed', text: 'Closed', color: '#FF6B5E', ink: '#240300', shape: 'square',
+      blurb: 'No modelled defender reaction leaves this pass on.' }
+  };
+  var UNASSESSED = { key: 'unassessed', text: 'Not assessed', color: '#8A9387', ink: '#000000', shape: 'ring',
+    blurb: 'Too close to the ball carrier to rate as a pass.' };
+  var OPPONENT = '#5E665B';
+  var CARRIER = '#FFFFFF';
+  var ORDER = ['robust', 'fragile', 'closed'];
+
+  function statusFor(label) {
+    return Object.prototype.hasOwnProperty.call(STATUS, label) ? STATUS[label] : UNASSESSED;
+  }
+
+  function countOptions(labels) {
+    var c = { safe: 0, risky: 0, closed: 0, unassessed: 0 };
+    Object.keys(labels || {}).forEach(function (k) { c[statusFor(labels[k]).key] += 1; });
+    return c;
+  }
+
+  function countsText(counts) {
+    var parts = [counts.safe + ' safe', counts.risky + ' risky', counts.closed + ' closed'];
+    if (counts.unassessed) parts.push(counts.unassessed + ' not assessed');
+    return parts.join(' \u00b7 ');
+  }
+
+  function pct(p) {
+    if (p == null || !isFinite(p)) return null;
+    var v = p * 100;
+    if (v < 1) return '<1%';
+    if (v > 99) return '>99%';
+    return Math.round(v) + '%';
+  }
+
+  function riskText(risk) {
+    var v = pct(risk);
+    return v == null ? 'Turnover risk next 3 s: unavailable' : 'Turnover risk next 3 s: ' + v;
+  }
+
+  function riskLevel(risk, baseRate) {
+    if (risk == null || !isFinite(risk)) return 'none';
+    var base = baseRate || 0.14;
+    if (risk >= base * 1.5) return 'high';
+    if (risk <= base * 0.6) return 'low';
+    return 'typical';
+  }
+
+  function riskExplanation(model) {
+    var base = model && model.base_rate != null ? pct(model.base_rate) : '14%';
+    var first = 'Chance that this team loses the ball within 3 seconds, estimated only from where ' +
+      'everyone stood 0.2 s before the pass. Typical rate: ' + base + '.';
+    if (!model) return 'No risk model is available for this match.';
+    if (model.kind === 'development') {
+      return first + ' Development match: this match was used to tune the option settings; the risk ' +
+        'model itself was fitted on the other nine matches.';
+    }
+    return first + ' The model was fitted on the other ' + model.trained_on.length +
+      ' matches and never saw this one.';
+  }
+
+  function teamName(match, team) {
+    return (match && match.teams && match.teams[team]) || (team === 'home' ? 'Home' : 'Away');
+  }
+
+  /** Arrow for an attacking direction; on a vertical (rotated) pitch left-to-right points up. */
+  function arrowFor(direction, vertical) {
+    if (direction === 'left_to_right') return vertical ? '\u2191' : '\u2192';
+    if (direction === 'right_to_left') return vertical ? '\u2193' : '\u2190';
+    return '';
+  }
+
+  function directionText(match, team, direction, vertical) {
+    return teamName(match, team) + ' on the ball, attacking ' + arrowFor(direction, vertical);
+  }
+
+  function fmtClock(period, clockS) {
+    var base = period === 2 ? 45 * 60 : period > 2 ? (90 + (period - 3) * 15) * 60 : 0;
+    var s = Math.max(0, Math.floor(base + (clockS || 0)));
+    var m = Math.floor(s / 60);
+    return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  /**
+   * Draw list for a paused moment. `snap` is [[col, x_dm, y_dm], ...] (decimetres,
+   * lower-left origin); `toPx(x_m, y_m)` maps metres to canvas pixels.
+   */
+  function buildOverlay(moment, match, toPx) {
+    var players = match.players || [];
+    var ball = match.ball_col;
+    var carrierTeam = moment.team;
+    var out = [];
+    (moment.snap || []).forEach(function (e) {
+      var col = e[0];
+      var p = toPx(e[1] / 10, e[2] / 10);
+      if (col === ball) {
+        out.push({ kind: 'ball', col: col, x: p[0], y: p[1] });
+        return;
+      }
+      var info = players[col] || {};
+      if (col === moment.carrier) {
+        out.push({ kind: 'carrier', col: col, x: p[0], y: p[1], shape: 'circle', color: CARRIER,
+          ink: '#000000', label: info.shirt || '' });
+      } else if (info.team === carrierTeam) {
+        var label = Object.prototype.hasOwnProperty.call(moment.labels, String(col)) ? moment.labels[String(col)] : null;
+        var st = statusFor(label);
+        out.push({ kind: 'teammate', col: col, x: p[0], y: p[1], status: st.key, shape: st.shape,
+          color: st.color, ink: st.ink, label: info.shirt || '' });
+      } else {
+        out.push({ kind: 'opponent', col: col, x: p[0], y: p[1], shape: 'circle', color: OPPONENT,
+          ink: '#FFFFFF', label: '' });
+      }
+    });
+    // Opponents first, then teammates, then carrier and ball on top.
+    var rank = { opponent: 0, teammate: 1, carrier: 2, ball: 3 };
+    return out.sort(function (a, b) { return rank[a.kind] - rank[b.kind]; });
+  }
+
+  function afterText(after, match) {
+    if (!after) return { choice: '', result: '', turnover: '' };
+    var who = after.receiver_shirt ? '#' + after.receiver_shirt : 'a teammate';
+    var rated = after.receiver_label_at_tstar !== undefined && after.receiver_label_at_tstar !== null
+      ? ' (rated ' + statusFor(after.receiver_label_at_tstar).text.toLowerCase() + ' before the pass)'
+      : (after.receiver != null ? ' (not rated before the pass)' : '');
+    var choice = after.receiver != null ? 'Passed to ' + who + rated + '.'
+      : 'The data does not record which teammate the pass was meant for.';
+    var result = after.outcome === 'complete' ? 'The pass was completed.'
+      : after.outcome === 'incomplete' ? 'The pass did not reach a teammate.' : 'Pass outcome unknown.';
+    var turnover;
+    if (after.turnover_3s === 1) {
+      var t = after.loss_after_tstar_s;
+      turnover = 'Turnover: the ball was lost within 3 s' + (t != null && t >= 0 ? ' (after ' + t.toFixed(1) + ' s).' : '.');
+    } else if (after.turnover_3s === 0) {
+      turnover = 'No turnover within 3 s.';
+    } else {
+      turnover = 'Turnover within 3 s could not be determined.';
+    }
+    return { choice: choice, result: result, turnover: turnover };
+  }
+
+  // ------------------------------------------------------------ navigation ---
+  function keyAction(ev) {
+    if (!ev || ev.altKey || ev.ctrlKey || ev.metaKey) return null;
+    var tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return null;
+    switch (ev.key) {
+      case 'ArrowRight': case 'n': case 'N': case ']': return 'next';
+      case 'ArrowLeft': case 'p': case 'P': case '[': return 'prev';
+      case ' ': case 'k': case 'K': return tag === 'BUTTON' && ev.key === ' ' ? null : 'toggle';
+      default: return null;
+    }
+  }
+
+  function position(period, clockS) { return period * 1e6 + clockS; }
+
+  /** Index of the next/previous moment relative to the current moment or replay position. */
+  function stepMoment(moments, current, dir, period, clockS) {
+    if (!moments.length) return -1;
+    if (current != null && current >= 0) {
+      var j = current + (dir > 0 ? 1 : -1);
+      return Math.max(0, Math.min(moments.length - 1, j));
+    }
+    var here = position(period || 1, clockS || 0);
+    if (dir > 0) {
+      for (var i = 0; i < moments.length; i++) {
+        if (position(moments[i].period, moments[i].clock_s) > here + 1e-6) return i;
+      }
+      return moments.length - 1;
+    }
+    for (var k = moments.length - 1; k >= 0; k--) {
+      if (position(moments[k].period, moments[k].clock_s) < here - 1e-6) return k;
+    }
+    return 0;
+  }
+
+  /** Nearest moment within `tolS` seconds of a clicked timeline position, else -1. */
+  function nearestMoment(moments, period, clockS, tolS) {
+    var best = -1, bestD = Infinity;
+    for (var i = 0; i < moments.length; i++) {
+      if (moments[i].period !== period) continue;
+      var d = Math.abs(moments[i].clock_s - clockS);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return bestD <= tolS ? best : -1;
+  }
+
+  /** Base64 little-endian int16 (frame chunk payload) to an Int16Array. */
+  function decodeI16(b64) {
+    var bin = atob(b64), n = bin.length >> 1, out = new Int16Array(n);
+    for (var i = 0; i < n; i++) {
+      var v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8);
+      out[i] = v > 32767 ? v - 65536 : v;
+    }
+    return out;
+  }
+
+  // --------------------------------------------------------------- drawing ---
+  function shapePath(ctx, shape, x, y, r) {
+    ctx.beginPath();
+    if (shape === 'triangle') {
+      var h = r * 1.25;
+      ctx.moveTo(x, y - h);
+      ctx.lineTo(x + h * 0.95, y + h * 0.62);
+      ctx.lineTo(x - h * 0.95, y + h * 0.62);
+      ctx.closePath();
+    } else if (shape === 'square') {
+      var s = r * 0.92;
+      ctx.rect(x - s, y - s, s * 2, s * 2);
+    } else {
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    }
+  }
+
+  function drawPrimitive(ctx, p, r) {
+    ctx.save();
+    if (p.kind === 'ball') {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, Math.max(3, r * 0.42), 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = '#000000';
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+    if (p.kind === 'opponent') {
+      shapePath(ctx, 'circle', p.x, p.y, r * 0.78);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = 0.9;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(236,234,228,0.55)';
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+    if (p.kind === 'carrier') {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r + 4, 0, Math.PI * 2);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.stroke();
+    }
+    if (p.shape === 'ring') {
+      shapePath(ctx, 'circle', p.x, p.y, r * 0.85);
+      ctx.setLineDash([3, 2.5]);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = p.color;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else {
+      shapePath(ctx, p.shape, p.x, p.y, r);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+      ctx.stroke();
+      if (p.shape === 'square' && !p.label) {  // cross only where no number is drawn
+        var s = r * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(p.x - s, p.y - s); ctx.lineTo(p.x + s, p.y + s);
+        ctx.moveTo(p.x + s, p.y - s); ctx.lineTo(p.x - s, p.y + s);
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(36,3,0,0.55)';
+        ctx.stroke();
+      }
+    }
+    if (p.label) {
+      ctx.font = '700 ' + Math.max(9, Math.round(r * 1.02)) + "px 'Segoe UI', system-ui, sans-serif";
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = p.shape === 'ring' ? '#E6EBE4' : p.ink;
+      ctx.fillText(String(p.label), p.x, p.y + (p.shape === 'triangle' ? r * 0.18 : 0.5));
+    }
+    ctx.restore();
+  }
+
+  function drawOverlay(ctx, prims, r) {
+    for (var i = 0; i < prims.length; i++) drawPrimitive(ctx, prims[i], r);
+  }
+
+  function drawLegendIcon(canvas, statusKey) {
+    var st = statusKey === 'safe' ? STATUS.robust : statusKey === 'risky' ? STATUS.fragile
+      : statusKey === 'closed' ? STATUS.closed : UNASSESSED;
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    drawPrimitive(ctx, { kind: 'teammate', x: w / 2, y: h / 2, shape: st.shape, color: st.color, ink: st.ink,
+      label: '' }, Math.min(w, h) * 0.36);
+  }
+
+  return {
+    STATUS: STATUS, UNASSESSED: UNASSESSED, ORDER: ORDER,
+    statusFor: statusFor, countOptions: countOptions, countsText: countsText,
+    pct: pct, riskText: riskText, riskLevel: riskLevel, riskExplanation: riskExplanation,
+    teamName: teamName, arrowFor: arrowFor, directionText: directionText, fmtClock: fmtClock,
+    buildOverlay: buildOverlay, afterText: afterText,
+    keyAction: keyAction, stepMoment: stepMoment, nearestMoment: nearestMoment, decodeI16: decodeI16,
+    shapePath: shapePath, drawPrimitive: drawPrimitive, drawOverlay: drawOverlay, drawLegendIcon: drawLegendIcon
+  };
+}));
