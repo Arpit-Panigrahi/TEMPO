@@ -1,0 +1,459 @@
+{
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.14.0",
+ "logical_cpus": 22,
+ "method": "Phase 059 harness, in-process ASGI client; warm = after one cold request per endpoint; contended = process pinned to 4 logical CPUs shared with 4 busy-loop workers",
+ "contended_cpus": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "worker_time_limit_s": 150,
+ "worker_masks": [
+  15,
+  15,
+  15,
+  15
+ ],
+ "requests_per_endpoint": 20,
+ "budget_ms": 150.0,
+ "cold": {
+  "catalog": {
+   "wall_ms": 92.61,
+   "process_cpu_ms": 78.125,
+   "bytes": 2169
+  },
+  "page": {
+   "wall_ms": 53.709,
+   "process_cpu_ms": 31.25,
+   "bytes": 5537
+  },
+  "moments:DFL-MAT-J03WMX": {
+   "wall_ms": 420.308,
+   "process_cpu_ms": 390.625,
+   "bytes": 568246
+  },
+  "after:DFL-MAT-J03WMX": {
+   "wall_ms": 19.484,
+   "process_cpu_ms": 0.0,
+   "bytes": 209
+  },
+  "frames:DFL-MAT-J03WMX": {
+   "wall_ms": 16.007,
+   "process_cpu_ms": 0.0,
+   "bytes": 56462
+  },
+  "moments:DFL-MAT-J03WOY": {
+   "wall_ms": 569.213,
+   "process_cpu_ms": 453.125,
+   "bytes": 511786
+  },
+  "after:DFL-MAT-J03WOY": {
+   "wall_ms": 6.448,
+   "process_cpu_ms": 0.0,
+   "bytes": 207
+  },
+  "frames:DFL-MAT-J03WOY": {
+   "wall_ms": 17.171,
+   "process_cpu_ms": 0.0,
+   "bytes": 56462
+  },
+  "moments:metrica_game_2": {
+   "wall_ms": 442.706,
+   "process_cpu_ms": 375.0,
+   "bytes": 658715
+  },
+  "after:metrica_game_2": {
+   "wall_ms": 32.849,
+   "process_cpu_ms": 0.0,
+   "bytes": 207
+  },
+  "frames:metrica_game_2": {
+   "wall_ms": 3.513,
+   "process_cpu_ms": 0.0,
+   "bytes": 37794
+  }
+ },
+ "standalone_warm": {
+  "catalog": {
+   "n": 20,
+   "p50": 2.968,
+   "p95": 5.034,
+   "max": 23.551,
+   "over_budget": 0
+  },
+  "page": {
+   "n": 20,
+   "p50": 3.465,
+   "p95": 5.181,
+   "max": 15.391,
+   "over_budget": 0
+  },
+  "moments:DFL-MAT-J03WMX": {
+   "n": 20,
+   "p50": 4.166,
+   "p95": 5.286,
+   "max": 17.008,
+   "over_budget": 0
+  },
+  "after:DFL-MAT-J03WMX": {
+   "n": 20,
+   "p50": 3.247,
+   "p95": 22.385,
+   "max": 24.919,
+   "over_budget": 0
+  },
+  "frames:DFL-MAT-J03WMX": {
+   "n": 20,
+   "p50": 2.907,
+   "p95": 5.453,
+   "max": 9.571,
+   "over_budget": 0
+  },
+  "moments:DFL-MAT-J03WOY": {
+   "n": 20,
+   "p50": 2.997,
+   "p95": 4.837,
+   "max": 5.01,
+   "over_budget": 0
+  },
+  "after:DFL-MAT-J03WOY": {
+   "n": 20,
+   "p50": 2.369,
+   "p95": 3.964,
+   "max": 4.617,
+   "over_budget": 0
+  },
+  "frames:DFL-MAT-J03WOY": {
+   "n": 20,
+   "p50": 3.107,
+   "p95": 6.789,
+   "max": 21.365,
+   "over_budget": 0
+  },
+  "moments:metrica_game_2": {
+   "n": 20,
+   "p50": 2.867,
+   "p95": 4.162,
+   "max": 7.232,
+   "over_budget": 0
+  },
+  "after:metrica_game_2": {
+   "n": 20,
+   "p50": 2.395,
+   "p95": 4.263,
+   "max": 5.866,
+   "over_budget": 0
+  },
+  "frames:metrica_game_2": {
+   "n": 20,
+   "p50": 2.634,
+   "p95": 3.446,
+   "max": 5.39,
+   "over_budget": 0
+  },
+  "frames_new_chunk:DFL-MAT-J03WMX": {
+   "n": 20,
+   "p50": 3.132,
+   "p95": 5.052,
+   "max": 6.177,
+   "over_budget": 0
+  },
+  "frames_new_chunk:DFL-MAT-J03WOY": {
+   "n": 20,
+   "p50": 3.343,
+   "p95": 4.533,
+   "max": 4.595,
+   "over_budget": 0
+  },
+  "frames_new_chunk:metrica_game_2": {
+   "n": 20,
+   "p50": 3.117,
+   "p95": 5.565,
+   "max": 6.395,
+   "over_budget": 0
+  }
+ },
+ "contended_runs": 3,
+ "contended_settle_catalog": [
+  {
+   "n": 20,
+   "p50": 53.948,
+   "p95": 372.611,
+   "max": 1230.223,
+   "over_budget": 4
+  },
+  {
+   "n": 20,
+   "p50": 68.732,
+   "p95": 303.443,
+   "max": 572.548,
+   "over_budget": 4
+  },
+  {
+   "n": 20,
+   "p50": 78.29,
+   "p95": 574.235,
+   "max": 650.864,
+   "over_budget": 4
+  }
+ ],
+ "contended_warm": {
+  "catalog": {
+   "p95_per_run": [
+    112.613,
+    76.224,
+    67.56
+   ],
+   "max_per_run": [
+    112.889,
+    98.787,
+    94.513
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    0
+   ],
+   "n_per_run": 20
+  },
+  "page": {
+   "p95_per_run": [
+    57.532,
+    128.921,
+    94.274
+   ],
+   "max_per_run": [
+    89.842,
+    139.68,
+    243.24
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    1
+   ],
+   "n_per_run": 20
+  },
+  "moments:DFL-MAT-J03WMX": {
+   "p95_per_run": [
+    77.091,
+    119.352,
+    89.39
+   ],
+   "max_per_run": [
+    95.361,
+    147.965,
+    130.62
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    0
+   ],
+   "n_per_run": 20
+  },
+  "after:DFL-MAT-J03WMX": {
+   "p95_per_run": [
+    68.739,
+    127.443,
+    54.521
+   ],
+   "max_per_run": [
+    89.497,
+    128.846,
+    56.0
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    0
+   ],
+   "n_per_run": 20
+  },
+  "frames:DFL-MAT-J03WMX": {
+   "p95_per_run": [
+    98.813,
+    84.035,
+    75.112
+   ],
+   "max_per_run": [
+    130.576,
+    90.386,
+    77.233
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    0
+   ],
+   "n_per_run": 20
+  },
+  "moments:DFL-MAT-J03WOY": {
+   "p95_per_run": [
+    90.65,
+    66.654,
+    95.16
+   ],
+   "max_per_run": [
+    137.385,
+    104.519,
+    187.203
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    1
+   ],
+   "n_per_run": 20
+  },
+  "after:DFL-MAT-J03WOY": {
+   "p95_per_run": [
+    57.626,
+    69.687,
+    88.62
+   ],
+   "max_per_run": [
+    59.341,
+    75.645,
+    114.809
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    0
+   ],
+   "n_per_run": 20
+  },
+  "frames:DFL-MAT-J03WOY": {
+   "p95_per_run": [
+    104.371,
+    73.876,
+    108.159
+   ],
+   "max_per_run": [
+    123.739,
+    113.786,
+    113.297
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    0
+   ],
+   "n_per_run": 20
+  },
+  "moments:metrica_game_2": {
+   "p95_per_run": [
+    94.565,
+    79.672,
+    104.156
+   ],
+   "max_per_run": [
+    101.547,
+    98.959,
+    114.286
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    0
+   ],
+   "n_per_run": 20
+  },
+  "after:metrica_game_2": {
+   "p95_per_run": [
+    97.956,
+    137.951,
+    155.348
+   ],
+   "max_per_run": [
+    149.784,
+    169.417,
+    192.417
+   ],
+   "over_budget_per_run": [
+    0,
+    1,
+    2
+   ],
+   "n_per_run": 20
+  },
+  "frames:metrica_game_2": {
+   "p95_per_run": [
+    88.182,
+    97.834,
+    115.024
+   ],
+   "max_per_run": [
+    168.723,
+    179.554,
+    181.342
+   ],
+   "over_budget_per_run": [
+    1,
+    1,
+    1
+   ],
+   "n_per_run": 20
+  },
+  "frames_new_chunk:DFL-MAT-J03WMX": {
+   "p95_per_run": [
+    90.666,
+    90.012,
+    145.138
+   ],
+   "max_per_run": [
+    93.782,
+    113.497,
+    145.41
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    0
+   ],
+   "n_per_run": 20
+  },
+  "frames_new_chunk:DFL-MAT-J03WOY": {
+   "p95_per_run": [
+    118.344,
+    90.81,
+    86.559
+   ],
+   "max_per_run": [
+    155.515,
+    374.878,
+    174.595
+   ],
+   "over_budget_per_run": [
+    1,
+    1,
+    1
+   ],
+   "n_per_run": 20
+  },
+  "frames_new_chunk:metrica_game_2": {
+   "p95_per_run": [
+    76.188,
+    76.67,
+    168.959
+   ],
+   "max_per_run": [
+    94.143,
+    84.032,
+    195.05
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    2
+   ],
+   "n_per_run": 20
+  }
+ },
+ "all_standalone_p95_under_budget": true,
+ "contended_requests_total": 840,
+ "contended_requests_over_budget": 13
+}

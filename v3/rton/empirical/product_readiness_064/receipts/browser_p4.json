@@ -1,0 +1,489 @@
+{
+ "screens": [
+  {
+   "file": "desktop_DFL-MAT-J03WMX_moment.png",
+   "bytes": 98308
+  },
+  {
+   "file": "desktop_DFL-MAT-J03WMX_after_open.png",
+   "bytes": 117932
+  },
+  {
+   "file": "desktop_DFL-MAT-J03WMX_after_closed.png",
+   "bytes": 98163
+  },
+  {
+   "file": "desktop_DFL-MAT-J03WOY_moment.png",
+   "bytes": 102406
+  },
+  {
+   "file": "desktop_metrica_game_2_moment.png",
+   "bytes": 100514
+  },
+  {
+   "file": "desktop_metrica_game_2_playing.png",
+   "bytes": 96014
+  },
+  {
+   "file": "desktop_metrica_game_1_moment.png",
+   "bytes": 102023
+  },
+  {
+   "file": "mobile_DFL-MAT-J03WMX_tap_seek.png",
+   "bytes": 44928
+  },
+  {
+   "file": "mobile_DFL-MAT-J03WMX_moment.png",
+   "bytes": 47187
+  },
+  {
+   "file": "mobile_DFL-MAT-J03WMX_after_open.png",
+   "bytes": 59252
+  },
+  {
+   "file": "mobile_DFL-MAT-J03WMX_after_closed.png",
+   "bytes": 36775
+  },
+  {
+   "file": "mobile_DFL-MAT-J03WOY_moment.png",
+   "bytes": 47203
+  },
+  {
+   "file": "mobile_metrica_game_2_moment.png",
+   "bytes": 44380
+  }
+ ],
+ "jumps_ms": [
+  8.3,
+  7.9,
+  12.3,
+  15.8,
+  3.9,
+  13,
+  16.1,
+  24.6,
+  16.3,
+  14.7,
+  6.2,
+  13.9,
+  5.2,
+  6.3,
+  12.4,
+  15.7,
+  8.5,
+  10.2,
+  6.1,
+  16.2,
+  9.1,
+  3.9,
+  16.1,
+  14.9,
+  9.5,
+  12.3,
+  11.9,
+  7.9
+ ],
+ "jumps_sync_ms": [
+  1.3,
+  0.9,
+  0.8,
+  0.9,
+  1.1,
+  0.9,
+  0.8,
+  1,
+  1.5,
+  1.7,
+  1.3,
+  1.3,
+  1,
+  0.9,
+  0.7,
+  1.3,
+  2.6,
+  1.2,
+  1.7,
+  1.6,
+  1.5,
+  1.5,
+  1.3,
+  0.9,
+  1.1,
+  0.9,
+  1.5,
+  1.8
+ ],
+ "checks": [
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 1440,
+   "moment": 322,
+   "counts": "0 safe \u00b7 0 risky \u00b7 10 closed",
+   "risk": "27%",
+   "dir": "1st half \u00b7 1. FC K\u00f6ln attack \u2190 \u00b7 FC Bayern M\u00fcnchen attack \u2192",
+   "timeline_click": {
+    "match": "DFL-MAT-J03WMX",
+    "width": 1440,
+    "touch": false,
+    "tap_s": 1590.55,
+    "seeked_to_s": 1590.55,
+    "between_moments_gap_s": 13.64,
+    "chip": "Nearest moment: 323 \u00b7 26:26 (4.1 s earlier)",
+    "chip_jumped_to": 322,
+    "isolated_tick_pick": null
+   }
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 1440,
+   "moment": 289,
+   "counts": "1 safe \u00b7 5 risky \u00b7 4 closed",
+   "risk": "10%",
+   "dir": "1st half \u00b7 Fortuna D\u00fcsseldorf attack \u2190 \u00b7 F.C. Hansa Rostock attack \u2192",
+   "timeline_click": {
+    "match": "DFL-MAT-J03WOY",
+    "width": 1440,
+    "touch": false,
+    "tap_s": 1691.21,
+    "seeked_to_s": 1691.21,
+    "between_moments_gap_s": 5.64,
+    "chip": "Nearest moment: 290 \u00b7 28:09 (1.3 s earlier)",
+    "chip_jumped_to": 289,
+    "isolated_tick_pick": null
+   }
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 1440,
+   "moment": 377,
+   "counts": "0 safe \u00b7 8 risky \u00b7 2 closed",
+   "risk": "18%",
+   "dir": "1st half \u00b7 Home attack \u2190 \u00b7 Away attack \u2192",
+   "timeline_click": {
+    "match": "metrica_game_2",
+    "width": 1440,
+    "touch": false,
+    "tap_s": 1760.23,
+    "seeked_to_s": 1760.23,
+    "between_moments_gap_s": 48.2,
+    "chip": "Nearest moment: 378 \u00b7 28:58 (21 s earlier)",
+    "chip_jumped_to": 377,
+    "isolated_tick_pick": null
+   }
+  },
+  {
+   "match": "metrica_game_1",
+   "width": 1440,
+   "moment": 0,
+   "counts": "3 safe \u00b7 5 risky \u00b7 2 closed",
+   "risk": "11%",
+   "dir": "1st half \u00b7 Home attack \u2192 \u00b7 Away attack \u2190",
+   "timeline_click": {
+    "match": "metrica_game_1",
+    "width": 1440,
+    "touch": false,
+    "tap_s": 1439.7,
+    "seeked_to_s": 1439.7,
+    "between_moments_gap_s": 185.2,
+    "chip": "Nearest moment: 23 \u00b7 25:30 (91 s later)",
+    "chip_jumped_to": 22,
+    "isolated_tick_pick": 0
+   }
+  },
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 390,
+   "moment": 323,
+   "counts": "4 safe \u00b7 3 risky \u00b7 3 closed",
+   "risk": "8%",
+   "dir": "1st half \u00b7 1. FC K\u00f6ln attack \u2193 \u00b7 FC Bayern M\u00fcnchen attack \u2191",
+   "timeline_click": {
+    "match": "DFL-MAT-J03WMX",
+    "width": 390,
+    "touch": true,
+    "tap_s": 1598.01,
+    "seeked_to_s": 1598.01,
+    "between_moments_gap_s": 13.64,
+    "chip": "Nearest moment: 324 \u00b7 26:40 (2.1 s later)",
+    "chip_jumped_to": 323
+   }
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 390,
+   "moment": 290,
+   "counts": "3 safe \u00b7 6 risky \u00b7 1 closed",
+   "risk": "7%",
+   "dir": "1st half \u00b7 Fortuna D\u00fcsseldorf attack \u2193 \u00b7 F.C. Hansa Rostock attack \u2191",
+   "timeline_click": {
+    "match": "DFL-MAT-J03WOY",
+    "width": 390,
+    "touch": true,
+    "tap_s": 1696.28,
+    "seeked_to_s": 1696.28,
+    "between_moments_gap_s": 5.64,
+    "chip": "Nearest moment: 291 \u00b7 28:15 (0.7 s earlier)",
+    "chip_jumped_to": 290
+   }
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 390,
+   "moment": 378,
+   "counts": "3 safe \u00b7 3 risky \u00b7 4 closed",
+   "risk": "7%",
+   "dir": "1st half \u00b7 Home attack \u2193 \u00b7 Away attack \u2191",
+   "timeline_click": {
+    "match": "metrica_game_2",
+    "width": 390,
+    "touch": true,
+    "tap_s": 1763.62,
+    "seeked_to_s": 1763.62,
+    "between_moments_gap_s": 48.2,
+    "chip": "Nearest moment: 379 \u00b7 29:47 (23 s later)",
+    "chip_jumped_to": 378
+   }
+  }
+ ],
+ "after_round_trip": [
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 1440,
+   "pre": "46.173.144.140.29.4.130.4.186.115.152.114",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 1440,
+   "pre": "79.32.7.193.17.115.147.91.42.0.235.109",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 1440,
+   "pre": "191.88.255.176.159.228.251.122.156.8.147.50",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "metrica_game_1",
+   "width": 1440,
+   "pre": "27.240.197.0.82.245.136.192.39.62.167.55",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 390,
+   "pre": "129.35.111.26.164.89.39.69.58.174.129.4",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 390,
+   "pre": "114.247.215.81.50.8.227.149.121.200.100.153",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 390,
+   "pre": "202.94.210.207.46.98.143.124.248.149.217.170",
+   "open_differs": true,
+   "closed_equals_pre": true
+  }
+ ],
+ "keyboard": [
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 1440,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1586,
+    1591,
+    5839,
+    0
+   ],
+   "live": "Moment 323 of 914: 0 safe, 0 risky, 10 closed; estimated risk 27%; options: #2 closed, #4 closed, #7 closed, #11 closed, #14 closed, #20 closed, #24 closed, #27"
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 1440,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1690,
+    1695,
+    5701,
+    0
+   ],
+   "live": "Moment 290 of 822: 1 safe, 5 risky, 4 closed; estimated risk 10%; options: #5 risky, #6 risky, #7 risky, #14 risky, #18 closed, #19 closed, #21 closed, #27 safe"
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 1440,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1739,
+    1744,
+    5646,
+    0
+   ],
+   "live": "Moment 378 of 1073: 0 safe, 8 risky, 2 closed; estimated risk 18%; options: #2 risky, #3 risky, #4 risky, #5 risky, #6 risky, #7 risky, #8 closed, #9 risky, #10"
+  },
+  {
+   "match": "metrica_game_1",
+   "width": 1440,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    18,
+    23,
+    5800,
+    0
+   ],
+   "live": "Moment 1 of 60: 3 safe, 5 risky, 2 closed; estimated risk 11%; options: #15 risky, #17 safe, #18 risky, #19 risky, #20 safe, #21 closed, #22 risky, #23 risky, #"
+  },
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 390,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1600,
+    1605,
+    5839,
+    0
+   ],
+   "live": "Moment 324 of 914: 4 safe, 3 risky, 3 closed; estimated risk 8%; options: #2 safe, #6 closed, #7 risky, #11 risky, #14 risky, #20 safe, #24 safe, #27 closed, #2"
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 390,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1696,
+    1701,
+    5701,
+    0
+   ],
+   "live": "Moment 291 of 822: 3 safe, 6 risky, 1 closed; estimated risk 7%; options: #1 safe, #5 risky, #6 safe, #7 closed, #14 risky, #18 risky, #19 risky, #21 safe, #27 "
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 390,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1787,
+    1792,
+    5646,
+    0
+   ],
+   "live": "Moment 379 of 1073: 3 safe, 3 risky, 4 closed; estimated risk 7%; options: #1 risky, #2 safe, #3 safe, #4 safe, #5 risky, #6 risky, #7 closed, #8 closed, #9 clo"
+  }
+ ],
+ "timeline_taps": [
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 1440,
+   "touch": false,
+   "tap_s": 1590.55,
+   "seeked_to_s": 1590.55,
+   "between_moments_gap_s": 13.64,
+   "chip": "Nearest moment: 323 \u00b7 26:26 (4.1 s earlier)",
+   "chip_jumped_to": 322,
+   "isolated_tick_pick": null
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 1440,
+   "touch": false,
+   "tap_s": 1691.21,
+   "seeked_to_s": 1691.21,
+   "between_moments_gap_s": 5.64,
+   "chip": "Nearest moment: 290 \u00b7 28:09 (1.3 s earlier)",
+   "chip_jumped_to": 289,
+   "isolated_tick_pick": null
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 1440,
+   "touch": false,
+   "tap_s": 1760.23,
+   "seeked_to_s": 1760.23,
+   "between_moments_gap_s": 48.2,
+   "chip": "Nearest moment: 378 \u00b7 28:58 (21 s earlier)",
+   "chip_jumped_to": 377,
+   "isolated_tick_pick": null
+  },
+  {
+   "match": "metrica_game_1",
+   "width": 1440,
+   "touch": false,
+   "tap_s": 1439.7,
+   "seeked_to_s": 1439.7,
+   "between_moments_gap_s": 185.2,
+   "chip": "Nearest moment: 23 \u00b7 25:30 (91 s later)",
+   "chip_jumped_to": 22,
+   "isolated_tick_pick": 0
+  },
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 390,
+   "touch": true,
+   "tap_s": 1598.01,
+   "seeked_to_s": 1598.01,
+   "between_moments_gap_s": 13.64,
+   "chip": "Nearest moment: 324 \u00b7 26:40 (2.1 s later)",
+   "chip_jumped_to": 323
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 390,
+   "touch": true,
+   "tap_s": 1696.28,
+   "seeked_to_s": 1696.28,
+   "between_moments_gap_s": 5.64,
+   "chip": "Nearest moment: 291 \u00b7 28:15 (0.7 s earlier)",
+   "chip_jumped_to": 290
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 390,
+   "touch": true,
+   "tap_s": 1763.62,
+   "seeked_to_s": 1763.62,
+   "between_moments_gap_s": 48.2,
+   "chip": "Nearest moment: 379 \u00b7 29:47 (23 s later)",
+   "chip_jumped_to": 378
+  }
+ ],
+ "stale_seek": [
+  {
+   "held": true,
+   "heldUrl": "/api/p4/matches/DFL-MAT-J03WMX/frames?period=2&chunk=150",
+   "match": "metrica_game_2",
+   "moment": 0,
+   "status": "",
+   "title": "Moment 1 of 1073 \u00b7 00:01"
+  }
+ ],
+ "browser": "Chrome/158.0.8127.108",
+ "console_errors": 0,
+ "error_samples": [],
+ "failed_requests": [],
+ "external_requests": [],
+ "jump_summary_ms": {
+  "n": 28,
+  "median": 12.1,
+  "p95": 16.2,
+  "max": 24.6
+ }
+}

@@ -4,15 +4,19 @@
 | --- | --- | --- |
 | V1 | Tactical Studio and the original football analytics and counterfactual simulation engine | [src/tempo](src/tempo), [app](app) |
 | V2 | Research pipeline for Metrica and IDSSE ingestion, validation, tactical features, and replay | [v2](v2) |
-| V3 / RTON | Research engine for evaluating tactical plans, with an empirical replay pipeline and the 063 workstation | [v3/rton](v3/rton), [063 workstation](v3/rton/empirical/product_readiness_063) |
+| V3 / RTON | Research engine for evaluating tactical plans, with an empirical replay pipeline, the 063 workstation and the 064 Match Center | [v3/rton](v3/rton), [063 workstation](v3/rton/empirical/product_readiness_063), [064 Match Center](v3/rton/empirical/product_readiness_064) |
 
-## Launch the 063 workstation
+## Launch the Match Center (064)
 
-Install dependencies from `requirements.txt` and run from the repository root.
+Install dependencies from `requirements.txt` and run from the repository root. Build the per-match moment files once from the P3/P3b caches (`python -B -X utf8 -m v3.rton.empirical.product_readiness_064.build_moments`), then:
 
 ```bash
-python -B -m uvicorn v3.rton.empirical.product_readiness_063.workstation:create_app --factory --host 127.0.0.1 --port 8000
+python -B -m uvicorn v3.rton.empirical.product_readiness_064.workstation:create_app --factory --host 127.0.0.1 --port 8000
 ```
+
+Open `http://127.0.0.1:8000/matches`. See [results/p4_product.md](results/p4_product.md) for what the screen shows and its limits.
+
+The 063 workstation still launches with `v3.rton.empirical.product_readiness_063.workstation:create_app`.
 
 ## Empirical limits
 
