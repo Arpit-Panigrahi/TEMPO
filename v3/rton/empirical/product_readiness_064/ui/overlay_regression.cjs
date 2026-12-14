@@ -45,20 +45,53 @@ test('counts and their plain-language line', () => {
   assert.deepEqual(O.countOptions({}), { safe: 0, risky: 0, closed: 0, unassessed: 0 });
 });
 
-test('turnover risk badge text, level and explanation', () => {
-  assert.equal(O.riskText(0.0923), 'Turnover risk next 3 s: 9%');
-  assert.equal(O.riskText(0.004), 'Turnover risk next 3 s: <1%');
-  assert.equal(O.riskText(0.996), 'Turnover risk next 3 s: >99%');
-  assert.equal(O.riskText(null), 'Turnover risk next 3 s: unavailable');
+test('ball-loss badge text, level and explanation', () => {
+  const pre = 'Chance of losing the ball around this pass (up to ~3 s after this moment \u00b7 approximate timing): ';
+  assert.equal(O.riskText(0.0923), pre + '9%');
+  assert.equal(O.riskText(0.004), pre + '<1%');
+  assert.equal(O.riskText(0.996), pre + '>99%');
+  assert.equal(O.riskText(null), pre + 'unavailable');
+  assert.doesNotMatch(O.RISK_LABEL + O.RISK_SUB, /next 3 s|within 3 s/);   // finding 3: not strictly future
   assert.equal(O.riskLevel(0.25, 0.14), 'high');
   assert.equal(O.riskLevel(0.05, 0.14), 'low');
   assert.equal(O.riskLevel(0.14, 0.14), 'typical');
   const held = O.riskExplanation({ kind: 'held_out', trained_on: new Array(8).fill('m'), base_rate: 0.1406 });
   assert.match(held, /other 8 matches and never saw this one/);
-  assert.match(held, /Typical rate: 14%/);
+  assert.match(held, /Typical rate in the matches the model was fitted on: 14%/);
+  assert.match(held, /position and speed/);                                // finding 4: speed is an input
+  assert.doesNotMatch(held, /only (from )?where/);
+  assert.match(held, /approximate clock/);
   assert.match(O.riskExplanation({ kind: 'development', trained_on: new Array(9).fill('m'), base_rate: 0.14 }),
     /Development match/);
   assert.match(O.riskExplanation(null), /No risk model/);
+});
+
+test('finding 2: badge level and typical rate come only from the model\'s training base rate', () => {
+  // Same risk, two folds with different training-only rates: the class follows the fold, and there
+  // is no hidden pooled default (a missing rate leaves the badge neutral).
+  assert.equal(O.riskLevel(0.21, 0.1352), 'high');
+  assert.equal(O.riskLevel(0.21, 0.1458), 'typical');
+  assert.equal(O.riskLevel(0.085, 0.1458), 'low');
+  assert.equal(O.riskLevel(0.085, 0.1352), 'typical');
+  assert.equal(O.riskLevel(0.5, null), 'typical');
+  assert.equal(O.riskLevel(0.01, undefined), 'typical');
+  assert.doesNotMatch(O.riskExplanation({ kind: 'held_out', trained_on: ['a'], base_rate: null }), /Typical rate/);
+  assert.match(O.riskExplanation({ kind: 'held_out', trained_on: ['a'], base_rate: 0.1458 }), /fitted on: 15%/);
+  const src = fs.readFileSync(path.join(__dirname, 'option_overlay.js'), 'utf8');
+  assert.doesNotMatch(src, /0\.14\b/, 'no hard-coded pooled rate');
+});
+
+test('finding 4: default pane says the pass time was found after the fact', () => {
+  assert.equal(O.momentMeta(MATCH, MOMENT),
+    'Reds on the ball, attacking \u2192. Pass detected ~0.2 s later (found from ball movement after the fact).');
+});
+
+test('finding 5: screen-reader summary of the current moment', () => {
+  const m = { ...MOMENT, n: 11, risk: 0.0923 };
+  assert.equal(O.momentSummary(m, 640, MATCH),
+    'Moment 12 of 640: 1 safe, 1 risky, 1 closed; estimated risk 9%; options: #4 risky, #7 safe, #11 closed.');
+  assert.match(O.momentSummary({ ...m, labels: { 1: null } }, 2, MATCH), /0 closed, 1 not assessed; .*#7 not assessed/);
+  assert.equal(O.momentSummary(null, 3, MATCH), '');
 });
 
 test('overlay: teammates by status, opponents neutral, carrier and ball on top, decimetres to metres', () => {
@@ -121,7 +154,34 @@ test('after-the-fact sentences', () => {
   assert.equal(O.afterText({ receiver: 1, receiver_shirt: '7', receiver_label_at_tstar: null, outcome: 'unknown',
     turnover_3s: null }).turnover, 'Turnover within 3 s could not be determined.');
   assert.equal(O.afterText({ receiver: 1, receiver_shirt: '7', receiver_label_at_tstar: null, outcome: 'complete',
-    turnover_3s: 1, loss_after_tstar_s: -0.4 }).turnover, 'Turnover: the ball was lost within 3 s.');
+    turnover_3s: 1, loss_after_tstar_s: null }).turnover, 'Turnover: the ball was lost within 3 s.');
+});
+
+test('finding 3: a loss stamped before t* is described as around the pass, not as a future turnover', () => {
+  // e.g. Koeln v Bayern moment 19: loss_after_tstar_s = -0.92
+  const t = O.afterText({ receiver: null, outcome: 'incomplete', turnover_3s: 1, loss_after_tstar_s: -0.92 }, MATCH);
+  assert.equal(t.turnover,
+    'Ball lost around the pass (clock shows 0.9 s before this moment; event timing is approximate).');
+  assert.doesNotMatch(t.turnover, /within 3 s/);
+  assert.equal(O.afterText({ receiver: null, outcome: 'incomplete', turnover_3s: 1, loss_after_tstar_s: 0 }).turnover,
+    'Turnover: the ball was lost within 3 s (after 0.0 s).');
+});
+
+test('finding 1: post-t* layers are drawn only while "After the pass" is open and loaded', () => {
+  const after = { receiver: 2, end_xy: [50, 30] };
+  assert.equal(O.showAfterLayers(true, after), true);
+  assert.equal(O.showAfterLayers(false, after), false);   // closed again: back to the pre-pass view
+  assert.equal(O.showAfterLayers(true, undefined), false);
+  assert.equal(O.showAfterLayers(false, undefined), false); // default view
+  // The default draw list is built from the moment alone and carries no outcome field.
+  const prims = O.buildOverlay({ ...MOMENT, after }, MATCH, identity);
+  for (const p of prims) for (const k of Object.keys(p)) assert.ok(!/receiver|outcome|turnover|end_xy/.test(k), k);
+  // The controller repaints on every toggle (open or close) and gates post-t* drawing on this check.
+  const ctl = fs.readFileSync(path.join(__dirname, 'match_center.js'), 'utf8');
+  const loadAfter = ctl.slice(ctl.indexOf('function loadAfter'), ctl.indexOf('// ----', ctl.indexOf('function loadAfter')));
+  assert.match(loadAfter, /renderAfter\(\); draw\(\);\s*\n\s*if \(!mo \|\| !ui\.after\.open/);
+  assert.equal((ctl.match(/\bdrawAfter\(ctx, m, state/g) || []).length, 1);
+  assert.match(ctl, /var showAfter = O\.showAfterLayers\(ui\.after\.open, state\.after\[m\.n\]\);\s*\n\s*if \(showAfter\) drawAfter/);
 });
 
 test('keyboard: arrows and N/P step moments, Space toggles, form fields and modifiers are ignored', () => {
@@ -135,6 +195,13 @@ test('keyboard: arrows and N/P step moments, Space toggles, form fields and modi
   assert.equal(O.keyAction(ev('ArrowRight', { target: { tagName: 'SELECT' } })), null);
   assert.equal(O.keyAction(ev('ArrowRight', { target: { tagName: 'input' } })), null);
   assert.equal(O.keyAction(ev(' ', { target: { tagName: 'BUTTON' } })), null);
+  // finding 5: Space on the "After the pass" disclosure toggles it, never playback
+  assert.equal(O.keyAction(ev(' ', { target: { tagName: 'SUMMARY' } })), null);
+  assert.equal(O.keyAction(ev('Enter', { target: { tagName: 'SUMMARY' } })), null);
+  // the timeline slider owns its arrow keys
+  const slider = { tagName: 'DIV', getAttribute: (a) => (a === 'role' ? 'slider' : null) };
+  assert.equal(O.keyAction(ev('ArrowRight', { target: slider })), null);
+  assert.equal(O.keyAction(ev(' ', { target: slider })), null);
   assert.equal(O.keyAction(ev('ArrowRight', { ctrlKey: true })), null);
   assert.equal(O.keyAction(ev('x')), null);
   assert.equal(O.keyAction(null), null);
@@ -157,6 +224,59 @@ test('timeline clicks snap to the nearest moment within tolerance only', () => {
   assert.equal(O.nearestMoment(ms, 1, 12, 5), 0);
   assert.equal(O.nearestMoment(ms, 1, 30, 5), -1);
   assert.equal(O.nearestMoment(ms, 2, 10, 5), 2);
+});
+
+test('finding 5: timeline slider keys seek across halves, Home/End go to the ends', () => {
+  const ps = [{ period: 2, duration_s: 100 }, { period: 1, duration_s: 50 }];
+  assert.equal(O.totalDuration(ps), 150);
+  assert.equal(O.globalPos(ps, 2, 10), 60);
+  assert.deepEqual(O.fromGlobal(ps, 60), { period: 2, clock: 10 });
+  assert.deepEqual(O.sliderKey('ArrowRight', ps, 1, 47), { period: 2, clock: 2 });
+  assert.deepEqual(O.sliderKey('ArrowLeft', ps, 2, 2), { period: 1, clock: 47 });
+  assert.deepEqual(O.sliderKey('ArrowLeft', ps, 1, 1), { period: 1, clock: 0 });
+  assert.deepEqual(O.sliderKey('PageUp', ps, 2, 90), { period: 2, clock: 100 });
+  assert.deepEqual(O.sliderKey('Home', ps, 2, 90), { period: 1, clock: 0 });
+  assert.deepEqual(O.sliderKey('End', ps, 1, 3), { period: 2, clock: 100 });
+  assert.equal(O.sliderKey('x', ps, 1, 3), null);
+  const html = fs.readFileSync(path.join(__dirname, 'match_center.html'), 'utf8');
+  assert.match(html, /id="timeline" role="slider" tabindex="0"/);
+  assert.match(html, /id="liveSummary" class="sr-only" aria-live="polite"/);
+});
+
+test('finding 7: a stale failed chunk request never evicts the new match\'s entry', async () => {
+  const pending = [];
+  const cache = O.createChunkCache((m, p, c) => new Promise((res, rej) => pending.push({ m, p, c, res, rej })));
+  cache.reset('A');
+  const a = cache.load(1, 0);
+  await Promise.resolve(); await Promise.resolve();
+  cache.reset('B');                                   // user switches match while A's request is in flight
+  const b = cache.load(1, 0);                         // same period/chunk, new match
+  await Promise.resolve(); await Promise.resolve();
+  assert.deepEqual(pending.map(x => x.m), ['A', 'B']);
+  pending[0].rej(new Error('A failed late'));
+  await assert.rejects(a);
+  assert.ok(cache.has(1, 0), 'B entry survives A\'s failure');
+  pending[1].res({ n: 1, who: 'B' });
+  assert.deepEqual(await b, { n: 1, who: 'B' });
+  assert.deepEqual(cache.get(1, 0), { n: 1, who: 'B' });
+  // A late SUCCESS from an old generation is not stored under the new match either.
+  const c2 = O.createChunkCache((m) => new Promise((res) => pending.push({ m, res })));
+  c2.reset('A'); const late = c2.load(1, 1); await Promise.resolve(); await Promise.resolve();
+  c2.reset('B');
+  pending[pending.length - 1].res({ n: 1, who: 'A' }); await late;
+  assert.equal(c2.get(1, 1), null);
+  assert.equal(c2.has(1, 1), false);
+  // A failure for the current match drops only its own entry so it can be retried.
+  const c3 = O.createChunkCache(() => Promise.reject(new Error('boom')));
+  c3.reset('C');
+  await assert.rejects(c3.load(2, 3));
+  assert.equal(c3.has(2, 3), false);
+});
+
+test('replay never steps before kick-off (no negative chunk requests)', () => {
+  const ctl = fs.readFileSync(path.join(__dirname, 'match_center.js'), 'utf8');
+  assert.match(ctl, /var dt = Math\.max\(0, Math\.min\(0\.1, \(now - last\) \/ 1000\)\);/);
+  assert.match(ctl, /if \(!\(chunk >= 0\)\) return Promise\.reject/);
 });
 
 test('frame payload decoding: base64 little-endian int16, negatives included', () => {

@@ -53,30 +53,71 @@
     return Math.round(v) + '%';
   }
 
+  // The registered label (P3b turnover_3s) counts a loss up to 3 s after this moment, timed from
+  // provider events whose clock is approximate (a few losses are stamped just before it).
+  var RISK_LABEL = 'Chance of losing the ball around this pass';
+  var RISK_SUB = 'up to ~3 s after this moment \u00b7 approximate timing';
+
   function riskText(risk) {
     var v = pct(risk);
-    return v == null ? 'Turnover risk next 3 s: unavailable' : 'Turnover risk next 3 s: ' + v;
+    return RISK_LABEL + ' (' + RISK_SUB + '): ' + (v == null ? 'unavailable' : v);
   }
 
+  /**
+   * Badge level relative to `baseRate`, the turnover rate of the scoring model's TRAINING
+   * matches only (never the scored match). Without a base rate the badge stays neutral.
+   */
   function riskLevel(risk, baseRate) {
     if (risk == null || !isFinite(risk)) return 'none';
-    var base = baseRate || 0.14;
-    if (risk >= base * 1.5) return 'high';
-    if (risk <= base * 0.6) return 'low';
+    if (baseRate == null || !isFinite(baseRate) || baseRate <= 0) return 'typical';
+    if (risk >= baseRate * 1.5) return 'high';
+    if (risk <= baseRate * 0.6) return 'low';
     return 'typical';
   }
 
   function riskExplanation(model) {
-    var base = model && model.base_rate != null ? pct(model.base_rate) : '14%';
-    var first = 'Chance that this team loses the ball within 3 seconds, estimated only from where ' +
-      'everyone stood 0.2 s before the pass. Typical rate: ' + base + '.';
     if (!model) return 'No risk model is available for this match.';
+    var first = 'Estimated chance that this team loses the ball by about 3 s after this moment. ' +
+      'It uses the ball carrier\u2019s position and speed, nearby opponents, pitch control and the ' +
+      'safe / risky / closed counts, all 0.2 s before the pass. Loss times come from event data with ' +
+      'an approximate clock, so a few losses are recorded slightly before this moment.';
+    var base = pct(model.base_rate);
+    var typical = base == null ? '' : ' Typical rate in the matches the model was fitted on: ' + base + '.';
     if (model.kind === 'development') {
-      return first + ' Development match: this match was used to tune the option settings; the risk ' +
-        'model itself was fitted on the other nine matches.';
+      return first + typical + ' Development match: this match was used to tune the option settings; the ' +
+        'risk model itself was fitted on the other nine matches.';
     }
-    return first + ' The model was fitted on the other ' + model.trained_on.length +
+    return first + typical + ' The model was fitted on the other ' + model.trained_on.length +
       ' matches and never saw this one.';
+  }
+
+  /** Default-pane sentence: the pass time is itself found after the fact. */
+  function momentMeta(match, moment, vertical) {
+    return directionText(match, moment.team, moment.direction, vertical) +
+      '. Pass detected ~0.2 s later (found from ball movement after the fact).';
+  }
+
+  /** Plain-text summary of a paused moment for screen readers (aria-live). */
+  function momentSummary(moment, total, match) {
+    if (!moment) return '';
+    var c = countOptions(moment.labels);
+    var players = (match && match.players) || [];
+    var opts = Object.keys(moment.labels || {}).map(Number).sort(function (a, b) {
+      var sa = Number((players[a] || {}).shirt), sb = Number((players[b] || {}).shirt);
+      return (isFinite(sa) ? sa : 1e9) - (isFinite(sb) ? sb : 1e9) || a - b;
+    }).map(function (col) {
+      var shirt = (players[col] || {}).shirt;
+      return (shirt ? '#' + shirt : 'player') + ' ' + statusFor(moment.labels[String(col)]).text.toLowerCase();
+    });
+    var v = pct(moment.risk);
+    return 'Moment ' + (moment.n + 1) + ' of ' + total + ': ' + c.safe + ' safe, ' + c.risky + ' risky, ' +
+      c.closed + ' closed' + (c.unassessed ? ', ' + c.unassessed + ' not assessed' : '') +
+      '; estimated risk ' + (v == null ? 'unavailable' : v) + '; options: ' + (opts.length ? opts.join(', ') : 'none') + '.';
+  }
+
+  /** Post-t* drawing (pass arrow, receiver ring) only while the after panel is open and loaded. */
+  function showAfterLayers(afterOpen, after) {
+    return !!(afterOpen && after);
   }
 
   function teamName(match, team) {
@@ -149,7 +190,13 @@
     var turnover;
     if (after.turnover_3s === 1) {
       var t = after.loss_after_tstar_s;
-      turnover = 'Turnover: the ball was lost within 3 s' + (t != null && t >= 0 ? ' (after ' + t.toFixed(1) + ' s).' : '.');
+      if (t != null && t < 0) {
+        // Registered label unchanged; the event clock puts this loss before the paused moment.
+        turnover = 'Ball lost around the pass (clock shows ' + Math.abs(t).toFixed(1) +
+          ' s before this moment; event timing is approximate).';
+      } else {
+        turnover = 'Turnover: the ball was lost within 3 s' + (t != null ? ' (after ' + t.toFixed(1) + ' s).' : '.');
+      }
     } else if (after.turnover_3s === 0) {
       turnover = 'No turnover within 3 s.';
     } else {
@@ -161,14 +208,61 @@
   // ------------------------------------------------------------ navigation ---
   function keyAction(ev) {
     if (!ev || ev.altKey || ev.ctrlKey || ev.metaKey) return null;
-    var tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : '';
+    var t = ev.target || {};
+    var tag = t.tagName ? t.tagName.toUpperCase() : '';
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return null;
+    var role = t.getAttribute ? t.getAttribute('role') : null;
+    if (role === 'slider') return null;               // the timeline slider handles its own keys
     switch (ev.key) {
       case 'ArrowRight': case 'n': case 'N': case ']': return 'next';
       case 'ArrowLeft': case 'p': case 'P': case '[': return 'prev';
-      case ' ': case 'k': case 'K': return tag === 'BUTTON' && ev.key === ' ' ? null : 'toggle';
+      case ' ': case 'k': case 'K':
+        // Space activates a focused button or disclosure (<summary>); it must not start playback.
+        return (tag === 'BUTTON' || tag === 'SUMMARY') && ev.key === ' ' ? null : 'toggle';
       default: return null;
     }
+  }
+
+  // ------------------------------------------------------- timeline slider ---
+  function periodList(periods) {
+    return (periods || []).slice().sort(function (a, b) { return a.period - b.period; });
+  }
+
+  /** Seconds from kick-off of the first listed period, summing earlier periods' durations. */
+  function globalPos(periods, period, clockS) {
+    var g = 0, ps = periodList(periods);
+    for (var i = 0; i < ps.length; i++) {
+      if (ps[i].period === period) return g + Math.max(0, Math.min(ps[i].duration_s, clockS));
+      g += ps[i].duration_s;
+    }
+    return g;
+  }
+
+  function totalDuration(periods) {
+    return periodList(periods).reduce(function (a, p) { return a + p.duration_s; }, 0);
+  }
+
+  function fromGlobal(periods, g) {
+    var ps = periodList(periods);
+    if (!ps.length) return { period: 1, clock: 0 };
+    var left = Math.max(0, g);
+    for (var i = 0; i < ps.length; i++) {
+      if (left < ps[i].duration_s || i === ps.length - 1) {
+        return { period: ps[i].period, clock: Math.min(left, ps[i].duration_s) };
+      }
+      left -= ps[i].duration_s;
+    }
+    return { period: ps[ps.length - 1].period, clock: ps[ps.length - 1].duration_s };
+  }
+
+  /** New replay position for a key on the timeline slider, or null for keys it ignores. */
+  function sliderKey(key, periods, period, clockS) {
+    var total = totalDuration(periods), g = globalPos(periods, period, clockS), step = { ArrowRight: 5,
+      ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 60, PageDown: -60 }[key];
+    if (key === 'Home') return fromGlobal(periods, 0);
+    if (key === 'End') return fromGlobal(periods, total);
+    if (step == null) return null;
+    return fromGlobal(periods, Math.max(0, Math.min(total, g + step)));
   }
 
   function position(period, clockS) { return period * 1e6 + clockS; }
@@ -202,6 +296,38 @@
       if (d < bestD) { bestD = d; best = i; }
     }
     return bestD <= tolS ? best : -1;
+  }
+
+  // ------------------------------------------------------------ chunk cache ---
+  /**
+   * Replay chunk cache keyed by match. `fetcher(matchId, period, chunk)` returns a promise.
+   * A request started for an older generation (a previous match) never writes into, or
+   * deletes from, the current entries: failures only drop their own entry.
+   */
+  function createChunkCache(fetcher) {
+    var entries = {}, generation = 0, matchId = null;
+    function key(m, p, c) { return m + '|' + p + '|' + c; }
+    return {
+      reset: function (m) { matchId = m; generation += 1; entries = {}; return generation; },
+      generation: function () { return generation; },
+      get: function (p, c) { var e = entries[key(matchId, p, c)]; return e ? e.data : null; },
+      has: function (p, c) { return Object.prototype.hasOwnProperty.call(entries, key(matchId, p, c)); },
+      load: function (p, c) {
+        var k = key(matchId, p, c), gen = generation, m = matchId;
+        if (entries[k]) return entries[k].promise;
+        var entry = { data: null, promise: null };
+        var table = entries;
+        entry.promise = Promise.resolve().then(function () { return fetcher(m, p, c); }).then(function (d) {
+          if (gen === generation && table[k] === entry) entry.data = d;
+          return d;
+        }, function (err) {
+          if (table[k] === entry) delete table[k];   // only this request's own entry
+          throw err;
+        });
+        entries[k] = entry;
+        return entry.promise;
+      }
+    };
   }
 
   /** Base64 little-endian int16 (frame chunk payload) to an Int16Array. */
@@ -315,6 +441,9 @@
     STATUS: STATUS, UNASSESSED: UNASSESSED, ORDER: ORDER,
     statusFor: statusFor, countOptions: countOptions, countsText: countsText,
     pct: pct, riskText: riskText, riskLevel: riskLevel, riskExplanation: riskExplanation,
+    RISK_LABEL: RISK_LABEL, RISK_SUB: RISK_SUB, momentMeta: momentMeta, momentSummary: momentSummary,
+    showAfterLayers: showAfterLayers, globalPos: globalPos, fromGlobal: fromGlobal, totalDuration: totalDuration,
+    sliderKey: sliderKey, createChunkCache: createChunkCache,
     teamName: teamName, arrowFor: arrowFor, directionText: directionText, fmtClock: fmtClock,
     buildOverlay: buildOverlay, afterText: afterText,
     keyAction: keyAction, stepMoment: stepMoment, nearestMoment: nearestMoment, decodeI16: decodeI16,

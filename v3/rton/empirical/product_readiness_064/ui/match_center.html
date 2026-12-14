@@ -35,7 +35,8 @@
     <section class="stage" id="stage" tabindex="-1" aria-label="Replay">
       <div class="stage-head">
         <h1 id="matchTitle">Match Center</h1>
-        <p id="dirLegend" class="dir" aria-live="polite"></p>
+        <p id="dirLegend" class="dir"></p>
+        <p id="miniLegend" class="mini-legend" aria-hidden="true"></p>
       </div>
       <div class="pitch-wrap" id="pitchWrap">
         <canvas id="pitch" role="img" aria-label="Pitch replay"></canvas>
@@ -43,15 +44,18 @@
       </div>
       <div class="transport" role="group" aria-label="Replay controls">
         <button id="prevBtn" class="btn" type="button" aria-label="Previous moment" title="Previous moment (←)">
-          <span aria-hidden="true">◀</span><span class="btn-text">Previous moment</span></button>
+          <span aria-hidden="true">◀</span><span class="btn-text">Previous moment</span><span class="btn-short" aria-hidden="true">Prev</span></button>
         <button id="playBtn" class="btn btn-play" type="button" aria-label="Play" title="Play / pause (Space)">
           <span aria-hidden="true" id="playIcon">▶</span></button>
         <button id="nextBtn" class="btn" type="button" aria-label="Next moment" title="Next moment (→)">
-          <span class="btn-text">Next moment</span><span aria-hidden="true">▶</span></button>
+          <span class="btn-text">Next moment</span><span class="btn-short" aria-hidden="true">Next</span><span aria-hidden="true">▶</span></button>
         <span class="clock mono" id="clock">00:00</span>
         <span class="hint">← → moments · Space play/pause</span>
       </div>
-      <div class="timeline" id="timeline" aria-label="Match timeline. Ticks mark analysed moments."></div>
+      <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="Match timeline (ticks mark analysed moments)"
+           aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="00:00"
+           title="Arrow keys: 5 s · Page Up/Down: 1 min · Home/End"></div>
+      <p id="liveSummary" class="sr-only" aria-live="polite" aria-atomic="true"></p>
     </section>
 
     <aside class="panel" aria-label="Moment details">
@@ -59,14 +63,15 @@
         <p class="eyebrow" id="beforeTitle">Before the pass · what TEMPO saw</p>
         <h2 id="momentTitle">Choose a moment</h2>
         <p id="momentMeta" class="meta">Press <kbd>→</kbd> or click a tick on the timeline. The replay stops 0.2 s before a pass.</p>
-        <div class="counts" id="counts" aria-live="polite"></div>
+        <div class="counts" id="counts"></div>
         <div class="risk" id="risk" hidden>
           <div class="risk-row">
-            <span class="risk-label">Turnover risk next 3 s</span>
+            <span class="risk-label">Chance of losing the ball around this pass</span>
             <strong class="risk-value mono" id="riskValue">–</strong>
             <button class="info" id="riskInfo" type="button" aria-expanded="false" aria-controls="riskTip"
-                    aria-label="What does turnover risk mean?">?</button>
+                    aria-label="What does this chance mean?">?</button>
           </div>
+          <p class="risk-sub">up to ~3 s after this moment · approximate timing</p>
           <span class="dev-tag" id="devTag" hidden>development match</span>
           <p class="tip" id="riskTip" role="tooltip" hidden></p>
         </div>
@@ -74,7 +79,7 @@
       </section>
 
       <details class="after" id="afterPanel">
-        <summary><span>After the pass · what actually happened</span></summary>
+        <summary id="afterSummary"><span>After the pass · what actually happened</span></summary>
         <div class="after-body" id="afterBody"><p class="meta">Open a moment first.</p></div>
       </details>
     </aside>
@@ -83,8 +88,9 @@
   <footer class="honesty">
     Research prototype. Safe-option counts add a small, independently reviewed improvement over standard
     pitch control (see <a href="/research/status">Research status</a> and the
-    <a href="/research/p3b-review">independent review</a>). Moments are located after the fact.
-    Not validated for live use.
+    <a href="/research/p3b-review">independent review</a>). That gain is not yet shown to hold across data
+    providers: on the IDSSE matches alone, against the stronger baseline, it is not distinguishable from zero.
+    Moments are located after the fact. Not validated for live use.
   </footer>
 
   <script src="/static/skillcorner_replay_core.js"></script>

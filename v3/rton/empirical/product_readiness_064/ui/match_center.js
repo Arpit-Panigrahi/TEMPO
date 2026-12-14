@@ -13,11 +13,12 @@
     play: el('playBtn'), playIcon: el('playIcon'), clock: el('clock'), timeline: el('timeline'),
     before: el('beforePanel'), mTitle: el('momentTitle'), mMeta: el('momentMeta'), counts: el('counts'),
     risk: el('risk'), riskValue: el('riskValue'), riskInfo: el('riskInfo'), riskTip: el('riskTip'),
-    devTag: el('devTag'), legend: el('legend'), after: el('afterPanel'), afterBody: el('afterBody')
+    devTag: el('devTag'), legend: el('legend'), after: el('afterPanel'), afterBody: el('afterBody'),
+    afterSummary: el('afterSummary'), live: el('liveSummary'), miniLegend: el('miniLegend')
   };
   var state = {
     matches: [], matchId: null, data: null, moment: null, last: null, period: 1, clock: 0,
-    playing: false, chunks: {}, after: {}, pitch: null, tr: null, dpr: 1, rafId: 0, loadToken: 0, vertical: false,
+    playing: false, chunks: null, after: {}, pitch: null, tr: null, dpr: 1, rafId: 0, loadToken: 0, vertical: false,
     metrics: { jumps: [] }
   };
 
@@ -78,23 +79,16 @@
   }
 
   // --------------------------------------------------------------- frames ---
-  function chunkKey(p, c) { return p + ':' + c; }
+  // Keyed by match with a generation token: a late failure from a previous match cannot evict
+  // the new match's chunks, and a late success cannot be stored under the new match.
+  state.chunks = O.createChunkCache(function (id, period, chunk) {
+    return api('/api/p4/matches/' + encodeURIComponent(id) + '/frames?period=' + period + '&chunk=' + chunk)
+      .then(function (d) { d.xy = O.decodeI16(d.xy_b64); delete d.xy_b64; return d; });
+  });
 
   function loadChunk(period, chunk) {
-    var key = chunkKey(period, chunk);
-    if (state.chunks[key]) return state.chunks[key].promise;
-    var id = state.matchId;
-    var entry = { data: null, promise: null };
-    entry.promise = api('/api/p4/matches/' + encodeURIComponent(id) + '/frames?period=' + period + '&chunk=' + chunk)
-      .then(function (d) {
-        d.xy = O.decodeI16(d.xy_b64);
-        delete d.xy_b64;
-        if (state.matchId === id) entry.data = d;
-        return d;
-      })
-      .catch(function (e) { delete state.chunks[key]; throw e; });
-    state.chunks[key] = entry;
-    return entry.promise;
+    if (!(chunk >= 0)) return Promise.reject(new Error('Replay position is before kick-off.'));
+    return state.chunks.load(period, chunk);
   }
 
   function prefetch(period, clock) {
@@ -105,8 +99,7 @@
   }
 
   function frameAt(period, clock) {
-    var entry = state.chunks[chunkKey(period, Math.floor(clock / CHUNK_S))];
-    var d = entry && entry.data;
+    var d = state.chunks.get(period, Math.floor(clock / CHUNK_S));
     if (!d || !d.n) return null;
     var lo = 0, hi = d.n - 1;
     if (clock <= d.clock[0]) hi = 0;
@@ -135,9 +128,12 @@
     var r = radius();
     if (state.moment != null) {
       var m = state.data.moments[state.moment];
-      if (ui.after.open && state.after[m.n]) drawAfter(ctx, m, state.after[m.n], r);
+      // Post-t* layers only while "After the pass" is open; closing it repaints the pre-pass view.
+      var showAfter = O.showAfterLayers(ui.after.open, state.after[m.n]);
+      if (showAfter) drawAfter(ctx, m, state.after[m.n], r);
       O.drawOverlay(ctx, O.buildOverlay(m, match(), toPx), r);
-      if (ui.after.open && state.after[m.n]) drawReceiverRing(ctx, m, state.after[m.n], r);
+      if (showAfter) drawReceiverRing(ctx, m, state.after[m.n], r);
+      state.metrics.afterDrawn = showAfter;
       return;
     }
     var snap = frameAt(state.period, state.clock);
@@ -251,7 +247,9 @@
     var rect = track.getBoundingClientRect();
     var frac = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
     var clock = frac * p.duration_s;
-    var tol = (7 / rect.width) * p.duration_s;
+    // Coarse pointers (touch) get a wider snap; the nearest tick still wins, never a neighbour.
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var tol = ((coarse ? 14 : 7) / rect.width) * p.duration_s;
     var i = O.nearestMoment(state.data.moments, p.period, clock, tol);
     if (i >= 0) jumpTo(i); else seek(p.period, clock);
   }
@@ -270,6 +268,21 @@
       } else head.setAttribute('visibility', 'hidden');
     }
     ui.clock.textContent = O.fmtClock(state.period, state.clock);
+    var ps = match() ? match().periods : [];
+    ui.timeline.setAttribute('aria-valuemax', String(Math.round(O.totalDuration(ps))));
+    ui.timeline.setAttribute('aria-valuenow', String(Math.round(O.globalPos(ps, state.period, state.clock))));
+    ui.timeline.setAttribute('aria-valuetext', (state.period === 1 ? '1st half ' : state.period === 2 ? '2nd half ' :
+      'Period ' + state.period + ' ') + O.fmtClock(state.period, state.clock) +
+      (m ? ', moment ' + (m.n + 1) : ''));
+  }
+
+  function onTimelineKey(ev) {
+    if (!state.data || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var to = O.sliderKey(ev.key, match().periods, state.period, state.clock);
+    if (!to) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    seek(to.period, to.clock);
   }
 
   function updateDirection() {
@@ -307,6 +320,14 @@
 
   function buildLegend() {
     ui.legend.textContent = '';
+    ui.miniLegend.textContent = '';
+    O.ORDER.forEach(function (k) {
+      var st = O.STATUS[k], s = document.createElement('span'), c = document.createElement('canvas');
+      c.width = 28; c.height = 28; c.setAttribute('aria-hidden', 'true');
+      O.drawLegendIcon(c, st.key);
+      s.appendChild(c); s.appendChild(document.createTextNode(st.text));
+      ui.miniLegend.appendChild(s);
+    });
     O.ORDER.forEach(function (k) {
       var st = O.STATUS[k];
       ui.legend.appendChild(legendItem(st.key, st.text, st.blurb));
@@ -347,8 +368,7 @@
     var total = state.data.moments.length;
     ui.mTitle.textContent = (mo ? 'Moment ' : 'Last moment ') + (shown.n + 1) + ' of ' + total +
       ' \u00b7 ' + O.fmtClock(shown.period, shown.clock_s);
-    ui.mMeta.textContent = mo ? O.directionText(match(), shown.team, shown.direction, state.vertical) +
-      '. Pass released 0.2 s later.'
+    ui.mMeta.textContent = mo ? O.momentMeta(match(), shown, state.vertical)
       : 'Replay is playing. Pause at a moment to see the options.';
     var c = O.countOptions(shown.labels);
     ui.counts.textContent = '';
@@ -365,6 +385,11 @@
     ui.risk.setAttribute('aria-label', O.riskText(shown.risk));
     ui.devTag.hidden = !(model && model.kind === 'development');
     ui.riskTip.textContent = O.riskExplanation(model);
+  }
+
+  function announce() {
+    var mo = state.moment != null ? state.data.moments[state.moment] : null;
+    ui.live.textContent = mo ? O.momentSummary(mo, state.data.moments.length, match()) : '';
   }
 
   function renderAfter() {
@@ -384,16 +409,17 @@
   }
 
   function loadAfter() {
-    var mo = state.moment != null ? state.data.moments[state.moment] : null;
-    if (!mo || !ui.after.open) { renderAfter(); return; }
-    if (state.after[mo.n]) { renderAfter(); draw(); return; }
-    renderAfter();
-    var id = state.matchId, n = mo.n;
+    var mo = state.data && state.moment != null ? state.data.moments[state.moment] : null;
+    // Always repaint: opening adds the post-pass layers, closing must remove them.
+    renderAfter(); draw();
+    if (!mo || !ui.after.open || state.after[mo.n]) return;
+    var id = state.matchId, n = mo.n, token = state.loadToken;
     api('/api/p4/matches/' + encodeURIComponent(id) + '/moments/' + n + '/after').then(function (a) {
-      if (state.matchId !== id) return;
+      if (token !== state.loadToken || state.matchId !== id) return;
       state.after[n] = a;
       if (state.moment != null && state.data.moments[state.moment].n === n) { renderAfter(); draw(); }
     }).catch(function (e) {
+      if (token !== state.loadToken) return;
       ui.afterBody.textContent = e.message;
     });
   }
@@ -407,6 +433,7 @@
     state.moment = i; state.last = mo; state.period = mo.period; state.clock = mo.clock_s;
     ui.after.open = false;
     renderPanel(); renderAfter(); updateTimeline(); updateDirection(); draw();
+    announce();
     setStatus('');
     var ms = performance.now() - t0;
     state.metrics.jumps.push(ms);
@@ -422,9 +449,10 @@
 
   function seek(period, clock) {
     stop();
+    clock = Math.max(0, Math.min(periodDuration(period) || clock, clock));
     state.moment = null; state.period = period; state.clock = clock;
     ui.after.open = false;
-    renderPanel(); renderAfter(); updateTimeline(); updateDirection();
+    renderPanel(); renderAfter(); updateTimeline(); updateDirection(); announce();
     setStatus('Loading replay\u2026');
     loadChunk(period, Math.floor(clock / CHUNK_S)).then(function () { setStatus(''); draw(); })
       .catch(function (e) { setStatus(e.message); });
@@ -446,14 +474,14 @@
     ui.after.open = false;
     ui.playIcon.textContent = '\u275a\u275a';
     ui.play.setAttribute('aria-label', 'Pause');
-    renderPanel(); renderAfter();
+    renderPanel(); renderAfter(); announce();
     var last = performance.now();
     var tick = function (now) {
       if (!state.playing) return;
-      var dt = Math.min(0.1, (now - last) / 1000);
+      // rAF timestamps can precede the performance.now() taken in play(): never step backwards.
+      var dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
       last = now;
-      var entry = state.chunks[chunkKey(state.period, Math.floor(state.clock / CHUNK_S))];
-      if (entry && entry.data) {
+      if (state.chunks.get(state.period, Math.floor(state.clock / CHUNK_S))) {
         setStatus('');
         state.clock += dt;
         var dur = periodDuration(state.period);
@@ -480,7 +508,7 @@
     var token = ++state.loadToken;
     stop();
     state.matchId = id; state.data = null; state.moment = null; state.last = null;
-    state.chunks = {}; state.after = {}; state.period = 1; state.clock = 0;
+    state.chunks.reset(id); state.after = {}; state.period = 1; state.clock = 0;
     ui.after.open = false;
     ui.timeline.textContent = '';
     setStatus('Loading match\u2026');
@@ -490,6 +518,7 @@
       state.data = d;
       var info = state.matches.find(function (m) { return m.id === id; }) || {};
       ui.title.textContent = d.match.label + (d.match.role === 'development' ? ' \u00b7 development match' : '');
+      ui.title.title = ui.title.textContent;   // full name when the narrow layout truncates it
       resize();
       buildTimeline();
       ui.play.disabled = false;
@@ -529,6 +558,11 @@
     ui.next.addEventListener('click', function () { step(1); });
     ui.play.addEventListener('click', toggle);
     ui.after.addEventListener('toggle', loadAfter);
+    // Space / Enter on the disclosure toggles it (native) and must not reach the play/pause shortcut.
+    ui.afterSummary.addEventListener('keydown', function (ev) {
+      if (ev.key === ' ' || ev.key === 'Enter') ev.stopPropagation();
+    });
+    ui.timeline.addEventListener('keydown', onTimelineKey);
     var showTip = function (on) { ui.riskTip.hidden = !on; ui.riskInfo.setAttribute('aria-expanded', String(on)); };
     ui.riskInfo.addEventListener('click', function () { showTip(ui.riskTip.hidden); });
     ui.riskInfo.addEventListener('mouseenter', function () { showTip(true); });
