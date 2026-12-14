@@ -20,158 +20,158 @@
  "budget_ms": 150.0,
  "cold": {
   "catalog": {
-   "wall_ms": 74.197,
-   "process_cpu_ms": 62.5,
+   "wall_ms": 92.61,
+   "process_cpu_ms": 78.125,
    "bytes": 2169
   },
   "page": {
-   "wall_ms": 46.487,
-   "process_cpu_ms": 46.875,
-   "bytes": 4847
+   "wall_ms": 53.709,
+   "process_cpu_ms": 31.25,
+   "bytes": 5537
   },
   "moments:DFL-MAT-J03WMX": {
-   "wall_ms": 414.019,
-   "process_cpu_ms": 406.25,
+   "wall_ms": 420.308,
+   "process_cpu_ms": 390.625,
    "bytes": 568246
   },
   "after:DFL-MAT-J03WMX": {
-   "wall_ms": 6.647,
-   "process_cpu_ms": 15.625,
+   "wall_ms": 19.484,
+   "process_cpu_ms": 0.0,
    "bytes": 209
   },
   "frames:DFL-MAT-J03WMX": {
-   "wall_ms": 6.267,
+   "wall_ms": 16.007,
    "process_cpu_ms": 0.0,
    "bytes": 56462
   },
   "moments:DFL-MAT-J03WOY": {
-   "wall_ms": 477.442,
-   "process_cpu_ms": 312.5,
+   "wall_ms": 569.213,
+   "process_cpu_ms": 453.125,
    "bytes": 511786
   },
   "after:DFL-MAT-J03WOY": {
-   "wall_ms": 101.84,
-   "process_cpu_ms": 15.625,
+   "wall_ms": 6.448,
+   "process_cpu_ms": 0.0,
    "bytes": 207
   },
   "frames:DFL-MAT-J03WOY": {
-   "wall_ms": 13.539,
+   "wall_ms": 17.171,
    "process_cpu_ms": 0.0,
    "bytes": 56462
   },
   "moments:metrica_game_2": {
-   "wall_ms": 566.027,
-   "process_cpu_ms": 328.125,
+   "wall_ms": 442.706,
+   "process_cpu_ms": 375.0,
    "bytes": 658715
   },
   "after:metrica_game_2": {
-   "wall_ms": 8.317,
+   "wall_ms": 32.849,
    "process_cpu_ms": 0.0,
    "bytes": 207
   },
   "frames:metrica_game_2": {
-   "wall_ms": 10.426,
-   "process_cpu_ms": 15.625,
+   "wall_ms": 3.513,
+   "process_cpu_ms": 0.0,
    "bytes": 37794
   }
  },
  "standalone_warm": {
   "catalog": {
    "n": 20,
-   "p50": 6.489,
-   "p95": 7.807,
-   "max": 8.207,
+   "p50": 2.968,
+   "p95": 5.034,
+   "max": 23.551,
    "over_budget": 0
   },
   "page": {
    "n": 20,
-   "p50": 3.427,
-   "p95": 14.303,
-   "max": 14.876,
+   "p50": 3.465,
+   "p95": 5.181,
+   "max": 15.391,
    "over_budget": 0
   },
   "moments:DFL-MAT-J03WMX": {
    "n": 20,
-   "p50": 3.85,
-   "p95": 17.502,
-   "max": 20.381,
+   "p50": 4.166,
+   "p95": 5.286,
+   "max": 17.008,
    "over_budget": 0
   },
   "after:DFL-MAT-J03WMX": {
    "n": 20,
-   "p50": 2.716,
-   "p95": 5.189,
-   "max": 5.781,
+   "p50": 3.247,
+   "p95": 22.385,
+   "max": 24.919,
    "over_budget": 0
   },
   "frames:DFL-MAT-J03WMX": {
    "n": 20,
-   "p50": 3.072,
-   "p95": 5.555,
-   "max": 15.95,
+   "p50": 2.907,
+   "p95": 5.453,
+   "max": 9.571,
    "over_budget": 0
   },
   "moments:DFL-MAT-J03WOY": {
    "n": 20,
-   "p50": 3.151,
-   "p95": 4.966,
-   "max": 6.706,
+   "p50": 2.997,
+   "p95": 4.837,
+   "max": 5.01,
    "over_budget": 0
   },
   "after:DFL-MAT-J03WOY": {
    "n": 20,
-   "p50": 2.813,
-   "p95": 4.895,
-   "max": 16.529,
+   "p50": 2.369,
+   "p95": 3.964,
+   "max": 4.617,
    "over_budget": 0
   },
   "frames:DFL-MAT-J03WOY": {
    "n": 20,
-   "p50": 3.002,
-   "p95": 9.57,
-   "max": 29.632,
+   "p50": 3.107,
+   "p95": 6.789,
+   "max": 21.365,
    "over_budget": 0
   },
   "moments:metrica_game_2": {
    "n": 20,
-   "p50": 4.578,
-   "p95": 31.293,
-   "max": 46.923,
+   "p50": 2.867,
+   "p95": 4.162,
+   "max": 7.232,
    "over_budget": 0
   },
   "after:metrica_game_2": {
    "n": 20,
-   "p50": 7.023,
-   "p95": 11.275,
-   "max": 14.935,
+   "p50": 2.395,
+   "p95": 4.263,
+   "max": 5.866,
    "over_budget": 0
   },
   "frames:metrica_game_2": {
    "n": 20,
-   "p50": 6.47,
-   "p95": 8.197,
-   "max": 11.795,
+   "p50": 2.634,
+   "p95": 3.446,
+   "max": 5.39,
    "over_budget": 0
   },
   "frames_new_chunk:DFL-MAT-J03WMX": {
    "n": 20,
-   "p50": 7.568,
-   "p95": 18.661,
-   "max": 32.679,
+   "p50": 3.132,
+   "p95": 5.052,
+   "max": 6.177,
    "over_budget": 0
   },
   "frames_new_chunk:DFL-MAT-J03WOY": {
    "n": 20,
-   "p50": 7.676,
-   "p95": 9.448,
-   "max": 9.844,
+   "p50": 3.343,
+   "p95": 4.533,
+   "max": 4.595,
    "over_budget": 0
   },
   "frames_new_chunk:metrica_game_2": {
    "n": 20,
-   "p50": 7.993,
-   "p95": 14.796,
-   "max": 17.422,
+   "p50": 3.117,
+   "p95": 5.565,
+   "max": 6.395,
    "over_budget": 0
   }
  },
@@ -179,73 +179,55 @@
  "contended_settle_catalog": [
   {
    "n": 20,
-   "p50": 57.76,
-   "p95": 211.775,
-   "max": 563.032,
-   "over_budget": 2
+   "p50": 53.948,
+   "p95": 372.611,
+   "max": 1230.223,
+   "over_budget": 4
   },
   {
    "n": 20,
-   "p50": 166.729,
-   "p95": 478.312,
-   "max": 621.549,
-   "over_budget": 10
+   "p50": 68.732,
+   "p95": 303.443,
+   "max": 572.548,
+   "over_budget": 4
   },
   {
    "n": 20,
-   "p50": 36.377,
-   "p95": 321.899,
-   "max": 557.347,
+   "p50": 78.29,
+   "p95": 574.235,
+   "max": 650.864,
    "over_budget": 4
   }
  ],
  "contended_warm": {
   "catalog": {
    "p95_per_run": [
-    95.751,
-    254.049,
-    56.723
+    112.613,
+    76.224,
+    67.56
    ],
    "max_per_run": [
-    108.454,
-    364.553,
-    61.597
+    112.889,
+    98.787,
+    94.513
    ],
    "over_budget_per_run": [
     0,
-    4,
+    0,
     0
    ],
    "n_per_run": 20
   },
   "page": {
    "p95_per_run": [
-    96.563,
-    68.067,
-    54.422
+    57.532,
+    128.921,
+    94.274
    ],
    "max_per_run": [
-    111.513,
-    74.064,
-    56.761
-   ],
-   "over_budget_per_run": [
-    0,
-    0,
-    0
-   ],
-   "n_per_run": 20
-  },
-  "moments:DFL-MAT-J03WMX": {
-   "p95_per_run": [
-    102.488,
-    67.132,
-    137.34
-   ],
-   "max_per_run": [
-    144.553,
-    88.321,
-    180.379
+    89.842,
+    139.68,
+    243.24
    ],
    "over_budget_per_run": [
     0,
@@ -254,16 +236,34 @@
    ],
    "n_per_run": 20
   },
-  "after:DFL-MAT-J03WMX": {
+  "moments:DFL-MAT-J03WMX": {
    "p95_per_run": [
-    104.139,
-    83.256,
-    59.25
+    77.091,
+    119.352,
+    89.39
    ],
    "max_per_run": [
-    108.895,
-    85.124,
-    64.602
+    95.361,
+    147.965,
+    130.62
+   ],
+   "over_budget_per_run": [
+    0,
+    0,
+    0
+   ],
+   "n_per_run": 20
+  },
+  "after:DFL-MAT-J03WMX": {
+   "p95_per_run": [
+    68.739,
+    127.443,
+    54.521
+   ],
+   "max_per_run": [
+    89.497,
+    128.846,
+    56.0
    ],
    "over_budget_per_run": [
     0,
@@ -274,53 +274,53 @@
   },
   "frames:DFL-MAT-J03WMX": {
    "p95_per_run": [
-    192.656,
-    107.223,
-    54.623
+    98.813,
+    84.035,
+    75.112
    ],
    "max_per_run": [
-    274.824,
-    202.321,
-    54.823
+    130.576,
+    90.386,
+    77.233
    ],
    "over_budget_per_run": [
-    3,
-    1,
+    0,
+    0,
     0
    ],
    "n_per_run": 20
   },
   "moments:DFL-MAT-J03WOY": {
    "p95_per_run": [
-    83.105,
-    72.718,
-    55.552
+    90.65,
+    66.654,
+    95.16
    ],
    "max_per_run": [
-    90.512,
-    128.073,
-    62.044
+    137.385,
+    104.519,
+    187.203
    ],
    "over_budget_per_run": [
     0,
     0,
-    0
+    1
    ],
    "n_per_run": 20
   },
   "after:DFL-MAT-J03WOY": {
    "p95_per_run": [
-    150.556,
-    57.602,
-    56.848
+    57.626,
+    69.687,
+    88.62
    ],
    "max_per_run": [
-    192.888,
-    58.467,
-    65.124
+    59.341,
+    75.645,
+    114.809
    ],
    "over_budget_per_run": [
-    2,
+    0,
     0,
     0
    ],
@@ -328,17 +328,17 @@
   },
   "frames:DFL-MAT-J03WOY": {
    "p95_per_run": [
-    125.691,
-    58.412,
-    57.75
+    104.371,
+    73.876,
+    108.159
    ],
    "max_per_run": [
-    174.955,
-    61.469,
-    59.106
+    123.739,
+    113.786,
+    113.297
    ],
    "over_budget_per_run": [
-    1,
+    0,
     0,
     0
    ],
@@ -346,14 +346,14 @@
   },
   "moments:metrica_game_2": {
    "p95_per_run": [
-    88.563,
-    54.518,
-    59.183
+    94.565,
+    79.672,
+    104.156
    ],
    "max_per_run": [
-    96.856,
-    58.11,
-    61.918
+    101.547,
+    98.959,
+    114.286
    ],
    "over_budget_per_run": [
     0,
@@ -364,50 +364,50 @@
   },
   "after:metrica_game_2": {
    "p95_per_run": [
-    152.244,
-    59.952,
-    147.019
+    97.956,
+    137.951,
+    155.348
    ],
    "max_per_run": [
-    332.332,
-    61.028,
-    156.147
+    149.784,
+    169.417,
+    192.417
    ],
    "over_budget_per_run": [
-    2,
     0,
-    1
+    1,
+    2
    ],
    "n_per_run": 20
   },
   "frames:metrica_game_2": {
    "p95_per_run": [
-    93.941,
-    57.64,
-    63.045
+    88.182,
+    97.834,
+    115.024
    ],
    "max_per_run": [
-    100.742,
-    59.535,
-    63.82
+    168.723,
+    179.554,
+    181.342
    ],
    "over_budget_per_run": [
-    0,
-    0,
-    0
+    1,
+    1,
+    1
    ],
    "n_per_run": 20
   },
   "frames_new_chunk:DFL-MAT-J03WMX": {
    "p95_per_run": [
-    90.514,
-    114.707,
-    83.524
+    90.666,
+    90.012,
+    145.138
    ],
    "max_per_run": [
-    93.702,
-    135.832,
-    125.71
+    93.782,
+    113.497,
+    145.41
    ],
    "over_budget_per_run": [
     0,
@@ -418,42 +418,42 @@
   },
   "frames_new_chunk:DFL-MAT-J03WOY": {
    "p95_per_run": [
-    83.019,
-    80.708,
-    115.162
+    118.344,
+    90.81,
+    86.559
    ],
    "max_per_run": [
-    91.484,
-    119.442,
-    245.565
+    155.515,
+    374.878,
+    174.595
    ],
    "over_budget_per_run": [
-    0,
-    0,
+    1,
+    1,
     1
    ],
    "n_per_run": 20
   },
   "frames_new_chunk:metrica_game_2": {
    "p95_per_run": [
-    52.093,
-    58.635,
-    94.864
+    76.188,
+    76.67,
+    168.959
    ],
    "max_per_run": [
-    76.118,
-    66.806,
-    211.807
+    94.143,
+    84.032,
+    195.05
    ],
    "over_budget_per_run": [
     0,
     0,
-    1
+    2
    ],
    "n_per_run": 20
   }
  },
  "all_standalone_p95_under_budget": true,
  "contended_requests_total": 840,
- "contended_requests_over_budget": 17
+ "contended_requests_over_budget": 13
 }

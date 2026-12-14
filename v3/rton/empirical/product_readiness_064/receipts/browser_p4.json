@@ -2,104 +2,112 @@
  "screens": [
   {
    "file": "desktop_DFL-MAT-J03WMX_moment.png",
-   "bytes": 91385
+   "bytes": 99733
   },
   {
    "file": "desktop_DFL-MAT-J03WMX_after_open.png",
-   "bytes": 111700
+   "bytes": 119864
+  },
+  {
+   "file": "desktop_DFL-MAT-J03WMX_after_closed.png",
+   "bytes": 99592
   },
   {
    "file": "desktop_DFL-MAT-J03WOY_moment.png",
-   "bytes": 96165
+   "bytes": 104592
   },
   {
    "file": "desktop_metrica_game_2_moment.png",
-   "bytes": 92722
+   "bytes": 101329
   },
   {
    "file": "desktop_metrica_game_2_playing.png",
-   "bytes": 88880
+   "bytes": 95152
   },
   {
    "file": "desktop_metrica_game_1_moment.png",
-   "bytes": 91069
+   "bytes": 99656
   },
   {
    "file": "mobile_DFL-MAT-J03WMX_moment.png",
-   "bytes": 33127
+   "bytes": 37150
   },
   {
    "file": "mobile_DFL-MAT-J03WMX_after_open.png",
-   "bytes": 51612
+   "bytes": 55783
+  },
+  {
+   "file": "mobile_DFL-MAT-J03WMX_after_closed.png",
+   "bytes": 37001
   },
   {
    "file": "mobile_DFL-MAT-J03WOY_moment.png",
-   "bytes": 33408
+   "bytes": 37183
   },
   {
    "file": "mobile_metrica_game_2_moment.png",
-   "bytes": 33917
+   "bytes": 36196
   }
  ],
  "jumps_ms": [
-  7.3,
-  13.1,
-  15.8,
   15.7,
-  10.4,
+  14.8,
   15.4,
-  15.7,
-  15.7,
-  15.1,
   15.8,
-  15.8,
-  16.1,
-  4.3,
-  9.7,
-  10.7,
-  12,
-  8.4,
-  14.3,
+  8.1,
+  5.5,
+  15.4,
+  7.5,
+  8.2,
+  7.7,
+  11.5,
+  21.7,
+  14.2,
+  11.2,
+  16.4,
+  6,
+  6.9,
+  11.4,
   14.5,
-  14.4,
-  16.6,
-  12,
-  16,
-  15.9,
-  15.1,
-  15.5,
-  15.8,
-  15.2
+  5.7,
+  7.5,
+  10.8,
+  9.8,
+  8.4,
+  14.9,
+  8.5,
+  6.3,
+  12
  ],
  "jumps_sync_ms": [
-  1.8,
-  0.7,
-  0.9,
-  0.7,
-  0.9,
-  0.7,
-  0.7,
-  0.9,
+  1,
   1.3,
-  0.7,
-  0.7,
   0.9,
-  1.6,
-  0.7,
-  0.6,
+  0.9,
+  0.9,
+  1.4,
+  0.8,
   0.8,
   1.1,
+  0.9,
   0.8,
-  0.8,
+  1.7,
+  1.5,
+  1.3,
+  1.8,
+  1.3,
+  0.9,
+  1.2,
+  4.9,
   0.7,
-  2.2,
+  1.6,
+  1.1,
+  0.9,
+  1.1,
+  5.8,
   1,
-  0.8,
-  0.8,
-  1,
-  0.8,
-  0.7,
-  1.1
+  2.1,
+  1.5
  ],
  "checks": [
   {
@@ -201,6 +209,150 @@
    }
   }
  ],
+ "after_round_trip": [
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 1440,
+   "pre": "72.71.25.44.56.39.110.137.162.145.176.160",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 1440,
+   "pre": "188.228.51.106.43.152.29.206.250.41.98.101",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 1440,
+   "pre": "75.127.24.73.55.209.58.67.65.29.205.136",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "metrica_game_1",
+   "width": 1440,
+   "pre": "63.246.235.47.143.194.213.170.43.219.153.178",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 390,
+   "pre": "105.70.52.169.95.246.217.165.240.0.199.175",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 390,
+   "pre": "124.22.210.135.152.205.167.220.209.133.90.178",
+   "open_differs": true,
+   "closed_equals_pre": true
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 390,
+   "pre": "75.133.165.104.49.241.45.138.116.76.190.91",
+   "open_differs": true,
+   "closed_equals_pre": true
+  }
+ ],
+ "keyboard": [
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 1440,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1580,
+    1585,
+    5839,
+    0
+   ],
+   "live": "Moment 320 of 914: 0 safe, 3 risky, 7 closed; estimated risk 25%; options: #2 closed, #4 closed, #6 closed, #7 closed, #11 risky, #14 risky, #20 closed, #24 ris"
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 1440,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1683,
+    1688,
+    5701,
+    0
+   ],
+   "live": "Moment 288 of 822: 5 safe, 3 risky, 2 closed; estimated risk 6%; options: #1 safe, #5 safe, #6 risky, #7 safe, #14 risky, #18 risky, #19 closed, #21 safe, #29 c"
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 1440,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1733,
+    1738,
+    5646,
+    0
+   ],
+   "live": "Moment 376 of 1073: 3 safe, 5 risky, 2 closed; estimated risk 6%; options: #15 risky, #16 safe, #18 risky, #19 closed, #20 risky, #21 risky, #22 safe, #23 risky"
+  },
+  {
+   "match": "metrica_game_1",
+   "width": 1440,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1346,
+    1351,
+    5800,
+    0
+   ],
+   "live": "Moment 22 of 60: 2 safe, 4 risky, 4 closed; estimated risk 7%; options: #1 risky, #2 risky, #3 safe, #4 safe, #5 closed, #6 risky, #7 risky, #8 closed, #9 close"
+  },
+  {
+   "match": "DFL-MAT-J03WMX",
+   "width": 390,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1566,
+    1571,
+    5839,
+    0
+   ],
+   "live": "Moment 317 of 914: 2 safe, 7 risky, 1 closed; estimated risk 13%; options: #2 risky, #5 risky, #6 risky, #7 risky, #10 closed, #11 risky, #25 risky, #27 safe, #"
+  },
+  {
+   "match": "DFL-MAT-J03WOY",
+   "width": 390,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1683,
+    1688,
+    5701,
+    0
+   ],
+   "live": "Moment 288 of 822: 5 safe, 3 risky, 2 closed; estimated risk 6%; options: #1 safe, #5 safe, #6 risky, #7 safe, #14 risky, #18 risky, #19 closed, #21 safe, #29 c"
+  },
+  {
+   "match": "metrica_game_2",
+   "width": 390,
+   "summary_space_toggles": true,
+   "summary_enter_toggles": true,
+   "slider": [
+    1729,
+    1734,
+    5646,
+    0
+   ],
+   "live": "Moment 375 of 1073: 6 safe, 3 risky, 1 closed; estimated risk 3%; options: #15 safe, #16 safe, #17 safe, #18 safe, #19 closed, #20 safe, #22 risky, #23 risky, #"
+  }
+ ],
  "browser": "Chrome/158.0.8127.108",
  "console_errors": 0,
  "error_samples": [],
@@ -208,8 +360,8 @@
  "external_requests": [],
  "jump_summary_ms": {
   "n": 28,
-  "median": 15.15,
-  "p95": 16,
-  "max": 16.6
+  "median": 11.0,
+  "p95": 15.8,
+  "max": 21.7
  }
 }
