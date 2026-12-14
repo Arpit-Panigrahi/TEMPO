@@ -6,6 +6,33 @@
 | V2 | Research pipeline for Metrica and IDSSE ingestion, validation, tactical features, and replay | [v2](v2) |
 | V3 / RTON | Research engine for evaluating tactical plans, with an empirical replay pipeline, the 063 workstation and the 064 Match Center | [v3/rton](v3/rton), [063 workstation](v3/rton/empirical/product_readiness_063), [064 Match Center](v3/rton/empirical/product_readiness_064) |
 
+## What TEMPO covers vs. the original vision
+
+The validated scope is narrow by design: aspects are added one at a time, each under a pre-registration and an independent review.
+
+Statuses:
+- **validated**: pre-registered, run on held-out matches, and independently reviewed;
+- **tested-not-supported**: tested that way, but the claim did not hold;
+- **code-exists-untested**: code exists, but no pre-registered outcome test has been run;
+- **not-built**.
+
+| aspect of the original vision | status | evidence and scope |
+| --- | --- | --- |
+| Passing options (safe / risky / closed option set at a possession moment) | **validated, supported-weaker** | P3b: a small turnover signal at retrospectively detected moments. Not shown on IDSSE alone against B1+, and not usable live ([review](results/p3b_review.md)). The P3 release-time claim is tested-not-supported ([P3](results/p3_experiment.md)). |
+| Pressing (does pressing shrink safe options, and does shrinkage predict a regain?) | **code-exists-untested; P5 in progress** | V1 `compute_pressing_snapshot` (`src/tempo/tactical/primitives.py`) is untested. P5 tests the question under pre-registration: [results/p5_plan.md](results/p5_plan.md). |
+| Defensive breakdowns / domino | **code-exists-untested; V1 claims withdrawn** | `src/tempo/causal/scm_domino.py`, `prospective_domino.py`. The detector is retrospective and shot-conditioned, and its depth-hold evaluation is fixed-context and illustrative. No V1 domino claim stands. |
+| Rest defence | **code-exists-untested** | `compute_rest_defence` in `src/tempo/tactical/primitives.py`. No outcome test. |
+| Overloads, phases and shape | **code-exists-untested** | `compute_overload_and_transition`, team phase in `src/tempo/tactical/possession.py`, block height in `state_contract.py`, and V2 structure features (`v2/features/structure.py`). No outcome test. |
+| Multi-step sequences (joint vs relaxed two-pass feasibility) | **code-exists-untested** | The P3b secondary found 418 joint ≠ relaxed plans out of 10,800 in 117 of 300 frames. That is a descriptive count. Whether the difference matters for any outcome is untested. |
+| What-if simulations | **code-exists-untested (sandbox)** | `src/tempo/sim/`, `src/tempo/causal/scenario_service.py`, RTON plan checks. Opponents are held fixed or shifted; nothing reacts. It is a sandbox, and no causal claim is made. |
+| Attacking transitions | **code-exists-untested** | `compute_overload_and_transition` and transition logic in `src/tempo/tactical/engine.py`. No outcome test. |
+| Expected threat (xT) | **not-built** | No xT model exists in the repository. |
+| Set pieces | **not-built** | Events are only classified as set pieces (V2 pass table, V1 possession); there is no set-piece analysis. |
+| Video sync | **not-built** | Replay is tracking-only; no video is aligned. |
+| 3D (ball height, body orientation) | **not-built** | All tracking is 2-D. |
+| Scouting | **not-built** | Nothing exists. |
+| Coach AI | **code-exists-untested** | `src/tempo/causal/tactical_llm.py` builds template narration from model outputs. It has not been evaluated, and it claims nothing beyond the numbers it is given. |
+
 ## Launch the Match Center (064)
 
 Install dependencies from `requirements.txt` and run from the repository root. Build the per-match moment files once from the P3/P3b caches (`python -B -X utf8 -m v3.rton.empirical.product_readiness_064.build_moments`), then:
