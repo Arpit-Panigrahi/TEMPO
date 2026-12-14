@@ -51,8 +51,8 @@ def _metric_tables(res: Mapping[str, object], y: str) -> List[str]:
     for metric, label, fmt in (('log_loss', 'Log-loss', '.4f'), ('brier', 'Brier', '.4f'), ('auc', 'ROC-AUC', '.3f'),
                                ('ece', 'ECE', '.3f')):
         out += [f'{label} per held-out match:', '',
-                '| held-out match | n | rate | ' + ' | '.join(MODEL_NAMES) + (' | Δ SPD − SP |' if metric == 'log_loss' else ''),
-                '| --- | ---: | ---: | ' + ' | '.join('---:' for _ in MODEL_NAMES) + (' | ---: |' if metric == 'log_loss' else '')]
+                '| held-out match | n | rate | ' + ' | '.join(MODEL_NAMES) + (' | Δ SPD − SP |' if metric == 'log_loss' else ' |'),
+                '| --- | ---: | ---: | ' + ' | '.join('---:' for _ in MODEL_NAMES) + (' | ---: |' if metric == 'log_loss' else ' |')]
         deltas = {r['match_id']: r['delta'] for r in res['primary']['per_match']}
         for m in matches:
             pm = {k: res['per_match'][k][m] for k in MODEL_NAMES}
