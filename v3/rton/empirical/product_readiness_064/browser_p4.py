@@ -3,8 +3,9 @@
     python -B -X utf8 v3/rton/empirical/product_readiness_064/browser_p4.py "C:/Program Files/Google/Chrome/Application/chrome.exe"
 
 Opens two IDSSE matches and one Metrica match (plus the development match), jumps between
-moments with the keyboard and the timeline, opens the after-the-fact panel, and saves
-screenshots at 1440 px and 390 px to results/p4_screens/. Fails on any page exception,
+moments with the keyboard and the timeline, opens and closes the after-the-fact panel (the
+pitch pixels must return to the pre-pass view), drives the disclosure and the timeline slider
+with real key presses, checks the screen-reader summary, and saves screenshots at 1440 px and 390 px to results/p4_screens/. Fails on any page exception,
 console error, failed request or request leaving the loopback origin. Prints a JSON receipt.
 """
 from __future__ import annotations
@@ -98,6 +99,97 @@ STATE = """(() => {
 })()"""
 
 
+# SHA-256 of the pitch canvas pixels: the after panel must leave no trace once closed.
+CANVAS_HASH = """(async () => {
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const c = document.getElementById('pitch');
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', d));
+  return {hash: Array.from(h.slice(0, 12)).join('.'), after_drawn: !!window.TempoMatchCenter.state.metrics.afterDrawn,
+          open: document.getElementById('afterPanel').open};
+})()"""
+
+A11Y = """(() => {
+  const s = window.TempoMatchCenter.state, t = document.getElementById('timeline'), h1 = document.getElementById('matchTitle');
+  return {live: document.getElementById('liveSummary').textContent, role: t.getAttribute('role'),
+          valuenow: Number(t.getAttribute('aria-valuenow')), valuemax: Number(t.getAttribute('aria-valuemax')),
+          valuetext: t.getAttribute('aria-valuetext'), period: s.period, clock: s.clock, moment: s.moment,
+          playing: s.playing, open: document.getElementById('afterPanel').open,
+          title_attr: h1.title, title_clipped: h1.scrollWidth > h1.clientWidth,
+          title_ellipsis: getComputedStyle(h1).textOverflow,
+          mini_legend: getComputedStyle(document.getElementById('miniLegend')).display,
+          risk_label: document.querySelector('.risk-label').innerText,
+          risk_sub: document.querySelector('.risk-sub').innerText,
+          meta: document.getElementById('momentMeta').textContent,
+          tip: document.getElementById('riskTip').textContent,
+          base_rate: s.data.risk_model && s.data.risk_model.base_rate};
+})()"""
+
+
+def press(browser, key: str, code: str, vk: int, text: str = '') -> None:
+    """A real (trusted) key press through CDP, so native behaviour such as <summary> toggling runs."""
+    for kind in ('keyDown', 'keyUp'):
+        params = {'type': kind, 'key': key, 'code': code, 'windowsVirtualKeyCode': vk, 'nativeVirtualKeyCode': vk}
+        if kind == 'keyDown' and text:
+            params['text'] = text
+        browser.call('Input.dispatchKeyEvent', **params)
+    time.sleep(0.12)
+
+
+def after_panel_round_trip(b, receipt, tag, match_id, width) -> None:
+    """Finding 1: open shows the pass; closing repaints the exact pre-pass pixels."""
+    pre = b.js(CANVAS_HASH)
+    assert not pre['after_drawn'] and not pre['open'], pre
+    b.js("document.getElementById('afterSummary').click()")
+    b.until("window.TempoMatchCenter.state.metrics.afterDrawn === true", 10)
+    opened = b.js(CANVAS_HASH)
+    assert opened['open'] and opened['after_drawn'] and opened['hash'] != pre['hash'], (pre, opened)
+    b.js("document.getElementById('afterSummary').click()")
+    closed = b.js(CANVAS_HASH)
+    assert not closed['open'] and not closed['after_drawn'] and closed['hash'] == pre['hash'], (pre, closed)
+    receipt['after_round_trip'].append({'match': match_id, 'width': width, 'pre': pre['hash'],
+                                        'open_differs': True, 'closed_equals_pre': True})
+
+
+def keyboard_and_a11y(b, receipt, match_id, width) -> None:
+    """Finding 5: Space/Enter on the disclosure toggle it without playback; the timeline is a slider."""
+    a = b.js(A11Y)
+    assert a['live'].startswith('Moment ') and ' safe, ' in a['live'] and 'estimated risk' in a['live'], a
+    assert 'options: #' in a['live'], a
+    assert a['role'] == 'slider' and a['valuemax'] > 0, a
+    assert 'Pass detected ~0.2 s later (found from ball movement after the fact)' in a['meta'], a
+    assert 'position and speed' in a['tip'] and 'only from where' not in a['tip'], a
+    assert a['risk_label'].startswith('Chance of losing the ball around this pass'), a
+    assert 'approximate timing' in a['risk_sub'], a
+    assert a['base_rate'] is not None, a
+    if width < 600:
+        assert a['mini_legend'] != 'none' and a['title_ellipsis'] == 'ellipsis' and a['title_attr'], a
+    b.js("document.getElementById('afterSummary').focus()")
+    press(b, ' ', 'Space', 32, ' ')
+    k1 = b.js(A11Y)
+    assert k1['open'] and not k1['playing'], k1
+    press(b, 'Enter', 'Enter', 13, '\r')
+    k2 = b.js(A11Y)
+    assert not k2['open'] and not k2['playing'], k2
+    hashes = b.js(CANVAS_HASH)
+    assert not hashes['after_drawn'], hashes
+    b.js("document.getElementById('timeline').focus()")
+    start = b.js(A11Y)
+    press(b, 'ArrowRight', 'ArrowRight', 39)
+    r = b.js(A11Y)
+    assert r['moment'] is None and abs(r['valuenow'] - start['valuenow'] - 5) <= 1 and not r['playing'], (start, r)
+    press(b, 'End', 'End', 35)
+    e = b.js(A11Y)
+    assert e['valuenow'] == e['valuemax'], e
+    press(b, 'Home', 'Home', 36)
+    h = b.js(A11Y)
+    assert h['valuenow'] == 0 and h['period'] == 1 and h['clock'] == 0, h
+    receipt['keyboard'].append({'match': match_id, 'width': width, 'summary_space_toggles': True,
+                                'summary_enter_toggles': True, 'slider': [start['valuenow'], r['valuenow'],
+                                                                         e['valuenow'], h['valuenow']],
+                                'live': a['live'][:160]})
+
+
 def screenshot(browser, name: str) -> int:
     path = OUT / name
     browser.shot(OUT, name)
@@ -106,7 +198,8 @@ def screenshot(browser, name: str) -> int:
 
 def run(executable: Path) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
-    receipt = {'screens': [], 'jumps_ms': [], 'jumps_sync_ms': [], 'checks': []}
+    receipt = {'screens': [], 'jumps_ms': [], 'jumps_sync_ms': [], 'checks': [], 'after_round_trip': [],
+               'keyboard': []}
     with TemporaryDirectory(prefix='tempo-064-') as temp, live_workstation(Path(temp)) as origin:
         with installed_chrome(executable, Path(temp)) as b:
             for domain in ('Runtime', 'Network', 'Page', 'Log'):
@@ -142,19 +235,30 @@ def run(executable: Path) -> dict:
                     receipt['checks'].append({'match': match_id, 'width': width, 'moment': s['moment'],
                                               'counts': s['counts'], 'risk': s['risk'], 'dir': s['dir'],
                                               'timeline_click': click})
-                    time.sleep(0.25)
                     tag = 'desktop' if width > 600 else 'mobile'
+                    after_panel_round_trip(b, receipt, tag, match_id, width)
+                    time.sleep(0.25)
                     name = f'{tag}_{match_id}_moment.png'
                     receipt['screens'].append({'file': name, 'bytes': screenshot(b, name)})
                     if kind == 'idsse' and match_id == 'DFL-MAT-J03WMX':
                         b.js("document.getElementById('riskInfo').click()")
-                        b.js("document.getElementById('afterPanel').open = true")
-                        b.until("document.getElementById('afterBody').innerText.includes('urnover')", 10)
+                        b.js("document.getElementById('afterSummary').click()")
+                        b.until("document.getElementById('afterBody').innerText.includes('urnover') || "
+                                "document.getElementById('afterBody').innerText.includes('Ball lost')", 10)
                         if width < 600:
                             b.js("document.getElementById('afterPanel').scrollIntoView()")
                         time.sleep(0.25)
                         name = f'{tag}_{match_id}_after_open.png'
                         receipt['screens'].append({'file': name, 'bytes': screenshot(b, name)})
+                        b.js("document.getElementById('afterSummary').click()")
+                        b.js("document.getElementById('riskInfo').click()")
+                        b.until("window.TempoMatchCenter.state.metrics.afterDrawn === false", 5)
+                        if width < 600:
+                            b.js("window.scrollTo(0, 0)")
+                        time.sleep(0.25)
+                        name = f'{tag}_{match_id}_after_closed.png'
+                        receipt['screens'].append({'file': name, 'bytes': screenshot(b, name)})
+                    keyboard_and_a11y(b, receipt, match_id, width)
                     if kind == 'metrica' and width > 600:
                         b.js('window.TempoMatchCenter.play()')
                         time.sleep(1.5)
