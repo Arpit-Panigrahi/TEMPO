@@ -8,8 +8,8 @@ Additive successor. The 063 factory (and through it 060) is built unchanged, the
 - ``/`` redirects to ``/matches``; the landing page stays at ``/landing``;
 - ``/rton-case`` keeps its content, with the main nav reduced to Match Center, Replay and
   Research case (in memory; the 063 file is not modified);
-- read-only research documents at ``/research/status``, ``/research/p3b-review`` and
-  ``/research/p3b-experiment``;
+- read-only research documents at ``/research/status``, ``/research/p3b-review``,
+  ``/research/p3b-experiment`` and ``/research/p4-product``;
 - JSON under ``/api/p4/`` (see ``store.MatchStore``).
 War Room, Coach, Analytics, Admin and Structure stay reachable by URL; they are only
 removed from the main navigation.
@@ -36,9 +36,10 @@ UI = HERE / 'ui'
 UI_FILES = {'match_center.js': 'text/javascript', 'option_overlay.js': 'text/javascript',
             'match_center.css': 'text/css'}
 DOCS = {'status': ROOT / 'STATUS.md', 'p3b-review': ROOT / 'results' / 'p3b_review.md',
-        'p3b-experiment': ROOT / 'results' / 'p3b_experiment.md'}
+        'p3b-experiment': ROOT / 'results' / 'p3b_experiment.md',
+        'p4-product': ROOT / 'results' / 'p4_product.md'}
 DOC_LINKS = {'STATUS.md': '/research/status', 'p3b_review.md': '/research/p3b-review',
-             'p3b_experiment.md': '/research/p3b-experiment'}
+             'p3b_experiment.md': '/research/p3b-experiment', 'p4_product.md': '/research/p4-product'}
 MATCH_ID = re.compile(r'^[A-Za-z0-9_-]{3,40}$')
 NAV = ('<nav class="top-nav" aria-label="Workstation navigation">\n'
        '      <a class="nav-link" href="/matches">Match Center</a>\n'

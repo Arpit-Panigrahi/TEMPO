@@ -128,13 +128,14 @@ def test_hidden_pages_stay_reachable_by_url(client):
 
 def test_research_documents_are_served_read_only(client):
     for name, needle in (('status', 'Research status'), ('p3b-review', 'SUPPORTED-WEAKER'),
-                         ('p3b-experiment', 'P3b experiment')):
+                         ('p3b-experiment', 'P3b experiment'), ('p4-product', 'Match Center')):
         r = client.get(f'/research/{name}')
         assert r.status_code == 200 and needle in r.text
         assert 'Read-only repository document' in r.text
         assert client.post(f'/research/{name}').status_code == 405
     status = client.get('/research/status').text
     assert 'href="/research/p3b-review"' in status            # repository links rewritten in place
+    assert 'href="/research/p4-product"' in status
     assert '<script' not in re.sub(r'<head>.*?</head>', '', status, flags=re.S)
 
 
