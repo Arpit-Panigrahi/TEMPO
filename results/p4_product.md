@@ -138,7 +138,7 @@ The baselines are unchanged. The counts below are after this work.
 | `experiments/p3b_moments/tests` | 32 passed |
 | `v3/rton/empirical/product_readiness_064/tests` (new) | 36 passed |
 | `node --test .../064/ui/overlay_regression.cjs` (new) | 15 passed |
-| `v3/rton/empirical/product_readiness_063/test_workstation.py` | 5 passed |
+| `v3/rton/empirical/product_readiness_063/test_workstation.py` | 6 passed |
 | 063/062 node regressions (`case_regression.cjs`, `integrated_replay_regression.cjs`) | pass |
 | Chrome check `browser_p4.py` (new) | 4 matches × 2 widths, 0 console errors, 0 failed requests, 0 external requests |
 
