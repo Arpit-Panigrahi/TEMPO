@@ -1,0 +1,7 @@
+{
+  "module": "_template",
+  "possession": {"dwell_s": 0.32, "tie_margin_m": 0.5, "source": "P6 Game 1 calibration, results/p6_frozen_config.json"},
+  "sample_per_match": 400,
+  "rton": "results/p3b_frozen_config.json (shared cache key 73dece0878)",
+  "note": "TODO: every registered value of your module goes here (or in a frozen file listed in plan.md), never in code."
+}
