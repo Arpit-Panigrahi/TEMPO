@@ -1,0 +1,56 @@
+"""Event access for outcomes (guarded), the outcome-blind event-clock offsets, shot times.
+
+* ``load_events`` / ``load_passes`` go through ``require(access, match_id)``.
+* ``period_offsets`` is P3b's outcome-blind per-period event-clock offset (locator fields only), as
+  used by P3b, P5 and P6.
+* ``shot_times``: (period, clock time, team) of shot events (IDSSE ``ShotAtGoal``, Metrica ``SHOT/...``)
+  with a synced row; the clock is the frame clock plus the period offset. Events without a row are
+  dropped and counted. **Caveat:** IDSSE event times carry about +-1 s of clock noise; Metrica events
+  are frame-stamped.
+"""
+from __future__ import annotations
+
+from typing import Dict, List, Mapping, Sequence, Tuple
+
+from ..guards.devmode import OutcomeAccess, require
+
+SHOT_KINDS_IDSSE = ('ShotAtGoal',)
+SHOT_CLOCK_CAVEAT = ('IDSSE event times carry about +-1 s of clock noise; Metrica events are frame-stamped. '
+                     'Shots are matched on the event clock (frame clock + outcome-blind period offset).')
+
+
+def load_events(match_id: str, access: OutcomeAccess) -> List[Dict[str, object]]:
+    require(access, match_id)
+    from experiments.p3b_moments import outcomes as Out3
+    Out3.extract_all([match_id], workers=1)
+    return Out3.load_events(match_id)
+
+
+def load_passes(match_id: str, access: OutcomeAccess) -> List[Dict[str, object]]:
+    require(access, match_id)
+    from experiments.p3_pass_robustness.extract import load_passes as _lp
+    return _lp(match_id)
+
+
+def period_offsets(trk, pass_rows: Sequence[Mapping[str, object]]) -> Dict[int, float]:
+    """P3b's outcome-blind per-period event-clock offset (locator fields only)."""
+    from experiments.p3b_moments import moments as M3
+    _, _, diag = M3.detect_moments(trk, [M3.locator(r) for r in pass_rows])
+    return {int(k): float(v) for k, v in diag['offsets_s'].items()}
+
+
+def is_shot(kind: str) -> bool:
+    return kind in SHOT_KINDS_IDSSE or kind.upper().startswith('SHOT/')
+
+
+def shot_times(trk, events: Sequence[Mapping[str, object]], offsets: Mapping[int, float]) -> Tuple[List[Tuple[int, float, str]], int]:
+    out, dropped = [], 0
+    for e in events:
+        if not is_shot(str(e.get('kind', ''))) or e.get('team') not in ('home', 'away'):
+            continue
+        if e.get('row') is None:
+            dropped += 1
+            continue
+        out.append((int(e['period']), float(trk.t[int(e['row'])]) + float(offsets.get(int(e['period']), 0.0)),
+                    str(e['team'])))
+    return out, dropped
