@@ -67,10 +67,13 @@ def _metric_tables(res: Mapping[str, object], y: str) -> List[str]:
     return out
 
 
-def _contrasts(res: Mapping[str, object]) -> List[str]:
+def _contrasts(res: Mapping[str, object], registered: bool) -> List[str]:
     bn = res['ball_near']
+    head = (f"- **SPD − SP (registered primary, all 9 matches): {_ci(res['primary'])} → {res['primary']['decision']}**"
+            if registered else
+            f"- SPD − SP (secondary outcome, descriptive; cannot change the decision): {_ci(res['primary'])}")
     return [
-        f"- **SPD − SP (primary, all 9 matches): {_ci(res['primary'])} → {res['primary']['decision']}**",
+        head,
         f"- SP − S (do pressure kinematics add to static options?): {_ci(res['SP_vs_S'])}",
         f"- PD − P (ablation: Δ on top of pressure only): {_ci(res['PD_vs_P'])}",
         f"- SPD_all − SP (descriptive): {_ci(res['SPDall_vs_SP'])}",
@@ -139,10 +142,10 @@ def write(p: Mapping[str, object]) -> None:
         '## Results: `regain_5s` (primary)', '',
         'Leave-one-match-out over the 9 evaluation matches; every number is out-of-fold. Bootstrap: 2,000 '
         'match-level resamples, seed 20261213, moment-weighted.', '',
-        *_metric_tables(r5, 'regain_5s'), *_contrasts(r5),
+        *_metric_tables(r5, 'regain_5s'), *_contrasts(r5, True),
         f"- **Pre-registered sensitivity**, keeping the moments with a loss candidate at or before t* (strict-bound "
         f"label, n = {_n(sens['n'])}, {_n(sens['positives'])} regains): SPD − SP {_ci(sens)}", '',
-        '## Results: `regain_3s` (secondary, descriptive)', '', *_metric_tables(r3, 'regain_3s'), *_contrasts(r3), '',
+        '## Results: `regain_3s` (secondary, descriptive)', '', *_metric_tables(r3, 'regain_3s'), *_contrasts(r3, False), '',
         '## Mechanism: does pressure precede a drop in safe options? (descriptive, association only)', '',
         'OLS of `d_safe_1s` = safe(t*) − safe(t* − 1 s) on pressure at t* − 1 s; no outcome used.', '',
         *_mechanism(p['results']['mechanism']), '',
@@ -170,8 +173,10 @@ def write(p: Mapping[str, object]) -> None:
          if p['regain_after_tstar_s'] else ''), '',
         '## Runtime', '',
         f"Python {p['environment']['python']}, {p['environment']['workers']} worker processes. Earlier-time option "
-        f"sets: {_n(p['option_seconds']['evaluations'])} evaluations, mean {p['option_seconds']['mean']:.1f} s CPU "
-        f"(median {p['option_seconds']['median']:.1f}), {p['option_seconds']['cpu_hours']:.1f} CPU-hours. Wall time "
+        f"sets: {_n(p['option_seconds']['evaluations'])} evaluations, mean {p['option_seconds']['mean']:.1f} s of worker wall time "
+        f"(median {p['option_seconds']['median']:.1f}), {p['option_seconds']['cpu_hours']:.1f} worker-hours in total. These are "
+        'elapsed seconds inside each worker (`perf_counter`), so they include time the machine was suspended; they are '
+        'not CPU time. Wall time '
         'of the invocation that wrote this file (cached stages show ~0): '
         + ', '.join(f"{k.replace('_s', '')} {v / 60:.1f} min" for k, v in p['timing'].items()) + '.', '',
         '## Interpretation, limitations and deviations', '',

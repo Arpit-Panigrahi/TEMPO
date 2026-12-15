@@ -1,14 +1,48 @@
 # P5 experiment: does pressing work by shrinking the carrier's safe options?
 
-> ## Status: NOT SUPPORTED (pre-registered primary); not yet independently reviewed
+> ## ⚠ Independent review: INCONCLUSIVE
 >
-> **Primary result:** SPD − SP on `regain_5s` = −0.0005 log-loss [−0.0018, +0.0008], on 5,362 held-out moments from 9 matches. The interval includes 0, so the decision is **no evidence that the recent shrinkage of safe options adds value** beyond static option counts and pressure kinematics.
+> An independent scientific review of P5 (Codex, 2026-12-15) returned **INCONCLUSIVE**. The pre-registered decision below ("no evidence that shrinkage adds value") stands as computed, and its numbers reproduce. However, the design cannot tell "no effect" apart from "an effect the design obscures". The owner chose to record the review and move on, with no rerun.
 >
-> **Pressure kinematics do add value beyond static options** (SP − S = −0.0034 [−0.0051, −0.0020]). That contrast is descriptive and was not the registered decision.
+> **Reproduced by the reviewer:**
 >
-> **Mechanism (descriptive, association only).** Defenders closing faster on the carrier at t* − 1 s go with a larger drop in safe options over the next second: −0.27 safe options per m/s [−0.32, −0.22]. The estimate is similar with and without the baseline control, and on both providers. The slope on the number of defenders within 5 m changes sign with the control: −0.48 [−0.54, −0.41] adjusted, +0.16 [+0.11, +0.22] unadjusted. So the count slope should not be read on its own.
+> | contrast | Δ log-loss [95% CI] |
+> | --- | --- |
+> | SPD − SP, `regain_5s` (registered primary) | −0.000510 [−0.001790, +0.000785] |
+> | SP − S, `regain_5s` (descriptive) | −0.003361 [−0.005126, −0.001956] |
+> | SPD − SP, stricter outcome that requires a defending-team possession event (reviewer's check) | −0.000388 [−0.001665, +0.000861] |
+> | SP − S, the same stricter outcome (reviewer's check) | −0.002886 [−0.004638, −0.001435] |
 >
-> An independent review has not yet been done. Until it is, treat these numbers as the author's own.
+> The closing-speed mechanism slope is −0.2661 [−0.3203, −0.2192] adjusted and −0.2558 unadjusted.
+>
+> **HIGH findings**
+>
+> - **(1) The lagged option sets are anchored on the eventual passer, not on the ball holder.**
+>   - Another teammate was nearer the ball in 1,545 of 5,292 snapshots at t* − 1 s and in 2,881 of 5,273 at t* − 2 s.
+>   - The reviewer recomputed a sample from the ball-nearest teammate. The count changed in 13 of 18 cases at 1 s and in 14 of 18 at 2 s, with a mean absolute change of 1.78 and 1.89 safe options.
+>   - That is large enough to plausibly obscure a signal, and the direction of the bias is unknown.
+>   - In the post-hoc subset where the passer was nearest the ball at both lags, SPD − SP = +0.00244 [+0.00088, +0.00430] on 2,266 moments, so there is no sign of a hidden gain there.
+> - **(2) Only moments just before a pass are included.** Presses that win the ball from a dribbler before any pass attempt are excluded. The direction of this bias is not identified.
+>
+> **MEDIUM findings**
+>
+> - **Selection is retrospective.** Feature timing is correct at fixed moments, but the moments are chosen after the fact (t* is located from later ball motion), and eligibility is inherited from P2/P3b.
+> - **The outcome is an event-based turnover proxy.** The strict lower bound on time is implemented correctly. `regain_5s` also counts incomplete passes, and 52 positives have no defending-team possession event. The stricter check above shows they do not drive the result.
+> - **The reports overstated the scope.** These overstatements have now been corrected:
+>   - `STATUS.md` said the shrinkage "adds nothing measurable"; it now says an increment was not established for the registered proxy;
+>   - "pressure kinematics matter more" compared point estimates with no superiority test;
+>   - the mechanism slopes are associations, and the Metrica slope comes from only 2 matches;
+>   - the generated report called the 3 s contrast "primary" in one place; it is secondary;
+>   - elapsed worker time was labelled as CPU time.
+>
+> **LOW findings**
+>
+> - The pre-registration chronology checks out: the plan was committed before the code, and the code before any outcome join.
+>
+> **Conclusion in plain language.**
+> - The registered test **did not establish** that the recent shrinkage of safe options predicts a regain within 5 s, beyond static options and pressure kinematics.
+> - The design **cannot rule out a real effect**: the lagged option sets are anchored on the passer rather than the ball holder, and only moments just before a pass are studied.
+> - Pressure kinematics showed a **reproducible descriptive gain** (also under the stricter outcome), but only on retrospectively selected moments, with no prospective validation.
 
 Interpretation, limitations and deviations (hand-written, never generated): [results/p5_review.md](p5_review.md).
 
@@ -91,7 +125,7 @@ ECE per held-out match:
 | DFL-MAT-J03WQQ | 598 | 0.239 | 0.045 | 0.022 | 0.018 | 0.031 | 0.025 | 0.030 |
 | DFL-MAT-J03WR9 | 599 | 0.184 | 0.074 | 0.070 | 0.069 | 0.083 | 0.072 | 0.068 |
 
-- **SPD − SP (primary, all 9 matches): -0.0005 (95% CI -0.0018 to +0.0008) → no evidence that shrinkage adds value**
+- **SPD − SP (registered primary, all 9 matches): -0.0005 (95% CI -0.0018 to +0.0008) → no evidence that shrinkage adds value**
 - SP − S (do pressure kinematics add to static options?): -0.0034 (95% CI -0.0051 to -0.0020)
 - PD − P (ablation: Δ on top of pressure only): -0.0163 (95% CI -0.0226 to -0.0113)
 - SPD_all − SP (descriptive): -0.0006 (95% CI -0.0016 to +0.0003)
@@ -170,7 +204,7 @@ ECE per held-out match:
 | DFL-MAT-J03WQQ | 598 | 0.119 | 0.032 | 0.018 | 0.027 | 0.021 | 0.016 | 0.028 |
 | DFL-MAT-J03WR9 | 599 | 0.087 | 0.045 | 0.053 | 0.045 | 0.052 | 0.046 | 0.045 |
 
-- **SPD − SP (primary, all 9 matches): -0.0006 (95% CI -0.0029 to +0.0020) → no evidence that shrinkage adds value**
+- SPD − SP (secondary outcome, descriptive; cannot change the decision): -0.0006 (95% CI -0.0029 to +0.0020)
 - SP − S (do pressure kinematics add to static options?): -0.0010 (95% CI -0.0030 to +0.0012)
 - PD − P (ablation: Δ on top of pressure only): -0.0106 (95% CI -0.0135 to -0.0075)
 - SPD_all − SP (descriptive): -0.0007 (95% CI -0.0028 to +0.0017)
@@ -256,7 +290,7 @@ Time from t* to the regain, among `regain_5s` positives: median 2.92 s (p10 1.08
 
 ## Runtime
 
-Python 3.14.0, 16 worker processes. Earlier-time option sets: 10,800 evaluations, mean 62.2 s CPU (median 26.5), 186.5 CPU-hours. Wall time of the invocation that wrote this file (cached stages show ~0): features 1.5 min, trajectory 0.0 min, join 0.2 min, evaluation 0.3 min, total_wall 2.1 min.
+Python 3.14.0, 16 worker processes. Earlier-time option sets: 10,800 evaluations, mean 62.2 s of worker wall time (median 26.5), 186.5 worker-hours in total. These are elapsed seconds inside each worker (`perf_counter`), so they include time the machine was suspended; they are not CPU time. Wall time of the invocation that wrote this file (cached stages show ~0): features 1.5 min, trajectory 0.0 min, join 0.2 min, evaluation 0.3 min, total_wall 2.1 min.
 
 ## Interpretation, limitations and deviations
 
