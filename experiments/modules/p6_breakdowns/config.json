@@ -1,0 +1,10 @@
+{
+  "module": "p6_breakdowns",
+  "registered_plan": "results/p6_plan.md",
+  "frozen_configs": ["results/p6_frozen_config.json", "results/p3b_frozen_config.json"],
+  "note": "All registered values (dwell, tie margin, control radius, displacement X, sample size, seed, lags, horizons, RTON settings) are read from the frozen files above; this file adds none.",
+  "outcomes": {"primary": "box_entry_10s", "secondary": ["shot_10s", "regain_5s"]},
+  "models": ["B", "BD", "BDR", "BDs", "BRs", "BR"],
+  "primary_contrast": ["BD", "B"],
+  "supported_wording": "the defensive-structure features add value under this design"
+}

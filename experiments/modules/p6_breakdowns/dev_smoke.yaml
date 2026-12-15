@@ -1,0 +1,8 @@
+# Outcome-free dev-mode smoke of P6 on the core, Game 1 only:
+#   python -B -X utf8 -m experiments.core.batch --queue experiments/modules/p6_breakdowns/dev_smoke.yaml --stop-after features --status <somewhere>/status.md
+name: p6-dev-smoke
+mode: dev
+workers: auto
+modules:
+  - module: experiments.modules.p6_breakdowns
+    params: {sample: 8}
