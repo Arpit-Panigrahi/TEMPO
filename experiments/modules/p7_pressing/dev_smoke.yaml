@@ -1,0 +1,8 @@
+# End-to-end dev smoke of P7, Game 1 only (dev mode: outcomes allowed on metrica_game_1 only, no model fitted):
+#   python -B -X utf8 -m experiments.core.batch --queue experiments/modules/p7_pressing/dev_smoke.yaml --status <scratch>/status.md
+name: p7-dev-smoke
+mode: dev
+workers: auto
+modules:
+  - module: experiments.modules.p7_pressing
+    params: {sample: 100}

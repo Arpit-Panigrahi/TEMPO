@@ -1,0 +1,6 @@
+{
+  "module": "p7_pressing",
+  "registered_plan": "results/p7_plan.md",
+  "frozen_configs": ["results/p7_frozen_config.json", "results/p6_frozen_config.json", "results/p3b_frozen_config.json"],
+  "note": "Every registered value is read from results/p7_frozen_config.json (and the inherited P6 / P3b files); this file adds none."
+}

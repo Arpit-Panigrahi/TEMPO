@@ -1,0 +1,17 @@
+# P7 queue entry for the Phase D overnight batch. Add it to experiments/core/queues/overnight.yaml only
+# after the Phase C review approved the plan and the code, AFTER p6_breakdowns (P7's sample contains
+# P6's, so P6's option sets are computed first and P7 reuses them):
+#
+#   modules:
+#     - module: experiments.modules.p6_breakdowns
+#     - module: experiments.modules.p7_pressing      # registered sample (600 per match); no params
+#
+# This file is also a runnable queue for the demand check (outcome-free; computes no option set):
+#   python -B -X utf8 -m experiments.core.batch --queue experiments/modules/p7_pressing/queue.yaml --plan-only --status <scratch>/status.md --state-dir <scratch>/state
+name: p7-overnight
+mode: registered
+workers: auto
+matches: evaluation
+modules:
+  - module: experiments.modules.p6_breakdowns
+  - module: experiments.modules.p7_pressing
