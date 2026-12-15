@@ -1,0 +1,253 @@
+"""The queued batch runner: registered modules one after another on the evaluation matches.
+
+Order: keep-awake -> runner lock -> freeze every module (registered access) -> prepare every module
+on every match (outcome-blind) -> demand plan over all modules -> for each module in queue order:
+its option sets (only keys not already in the shared cache; one RTON-heavy stage at a time, under
+the machine-wide ``rton.lock``) -> features -> outcomes -> evaluate -> report.
+
+Resumable: each completed unit (module x stage x match) is recorded in ``state.json`` and its output
+pickled; option sets are appended to the shared cache per chunk. Rerunning the same command after a
+kill or a sleep continues from the last completed unit. A module whose frozen files changed since
+the run started is refused (``--restart-module NAME`` clears that module's progress).
+"""
+from __future__ import annotations
+
+from collections import deque
+import os
+from pathlib import Path
+import time
+import traceback
+from typing import Dict, List, Optional
+
+from ..config import RESULTS_DIR, core_dir, eval_index
+from ..guards import devmode
+from ..lock import exclusive
+from ..options.cache import OptionCache
+from ..options.demand import plan as make_plan
+from . import power, status
+from .contract import ResearchModule, load_module
+from .queue import Queue
+from .state import State
+
+STATUS_EVERY_S = 10.0
+STOP_STAGES = ('prepare', 'options', 'features')
+
+
+class FreezeChanged(RuntimeError):
+    pass
+
+
+class _AnyCache:
+    def __init__(self, caches: Dict[str, OptionCache]):
+        self.caches = caches
+
+    def has(self, k) -> bool:
+        c = self.caches.get(k.config_hash)
+        return c is not None and c.has(k)
+
+
+class Runner:
+    def __init__(self, queue: Queue, state_dir: Optional[Path] = None, status_path: Optional[Path] = None,
+                 workers: Optional[int] = None, lock_wait_s: float = 12 * 3600):
+        self.q = queue
+        self.workers = workers or queue.workers
+        self.state_dir = Path(state_dir or core_dir('batch') / queue.name)
+        self.status_path = Path(status_path or RESULTS_DIR / 'batch_status.md')
+        self.state = State(self.state_dir)
+        self.lock_wait_s = lock_wait_s
+        self.tail: deque = deque(maxlen=40)
+        self.current: Dict[str, object] = {'pid': os.getpid()}
+        self.plan: Optional[dict] = None
+        self.opt = {'done': 0, 's_per_set': None, 'remaining': 0}
+        self.started = time.strftime('%Y-%m-%d %H:%M:%S')
+        self._last_status = 0.0
+        self.modules: List[ResearchModule] = []
+        self.caches: Dict[str, OptionCache] = {}
+        self.access: Dict[str, devmode.OutcomeAccess] = {}
+
+    # ------------------------------------------------------------------ logging / status ---
+    def log(self, msg: str, module: Optional[str] = None) -> None:
+        line = f'{time.strftime("%Y-%m-%d %H:%M:%S")} {"[" + module + "] " if module else ""}{msg}'
+        print(line, flush=True)
+        self.tail.append(line)
+        logs = self.state_dir / 'logs'
+        logs.mkdir(parents=True, exist_ok=True)
+        for name in ('batch', module):
+            if name:
+                with open(logs / f'{name}.log', 'a', encoding='utf-8') as fh:
+                    fh.write(line + '\n')
+
+    def _remaining_units(self) -> int:
+        n = 0
+        for m in self.modules:
+            for st in status.PER_MATCH:
+                n += len(self.q.matches) - self.state.count(m.name, st)
+            n += sum(not self.state.done(m.name, st) for st in ('evaluate', 'report'))
+        return n
+
+    def write_status(self, run_state: str = 'running', force: bool = False) -> None:
+        if not force and time.time() - self._last_status < STATUS_EVERY_S:
+            return
+        self._last_status = time.time()
+        eta = status.eta_seconds(self.opt['remaining'], self.opt['s_per_set'], self._remaining_units())
+        text = status.render(queue=self.q, state=self.state, module_names=[m.name for m in self.modules],
+                             current=self.current, plan=self.plan, options_progress=self.opt, eta_s=eta,
+                             log_tail=list(self.tail), run_state=run_state, started=self.started)
+        status.write(self.status_path, text)
+
+    def stage(self, module: str, stage: str, match: Optional[str] = None) -> None:
+        self.current.update({'module': module, 'stage': stage, 'match': match or '-'})
+        self.write_status(force=True)
+
+    # ------------------------------------------------------------------ stages ---
+    def _freeze(self, m: ResearchModule) -> None:
+        self.stage(m.name, 'freeze')
+        if self.q.mode == 'registered':
+            acc = devmode.registered_access(m.name, m.freeze_paths, m.code_dir, m.repo)
+        else:
+            acc = devmode.dev_access(m.name)
+        rec = self.state.module(m.name)
+        if 'frozen' in rec and rec['frozen'] != acc.frozen:
+            raise FreezeChanged(f'{m.name}: frozen files changed since this run started; '
+                                f'rerun with --restart-module {m.name} to start it again')
+        rec['frozen'] = acc.frozen
+        self.state.mark(m.name, 'freeze')
+        self.access[m.name] = acc
+        m.workers = self.workers
+        self.log(f'freeze ok: {acc.frozen}', m.name)
+
+    def _prepare(self, m: ResearchModule) -> None:
+        for mid in self.q.matches:
+            if self.state.done(m.name, 'prepare', mid):
+                continue
+            self.stage(m.name, 'prepare', mid)
+            t0 = time.time()
+            prep = m.prepare(mid, eval_index(mid))
+            self.state.put(m.name, 'prepare', prep, mid)
+            self.state.put(m.name, 'demand', list(m.option_demand(mid, prep)), mid)
+            self.state.mark(m.name, 'prepare', mid)
+            self.log(f'prepare {mid}: {time.time() - t0:.1f} s', m.name)
+
+    def _demand(self, m: ResearchModule) -> list:
+        return [k for mid in self.q.matches for k in self.state.get(m.name, 'demand', mid)]
+
+    def _plan(self) -> None:
+        for m in self.modules:
+            if m.option_config is not None and m.option_config.hash not in self.caches:
+                self.caches[m.option_config.hash] = OptionCache(m.option_config)
+        demands = {m.name: self._demand(m) for m in self.modules}
+        p = make_plan(demands, _AnyCache(self.caches), [m.name for m in self.modules])
+        self.plan = {k: v for k, v in p.items() if k != 'schedule'}
+        self.opt['remaining'] = p['to_compute']
+        rates = [r['seconds'] for c in self.caches.values() for mid in self.q.matches
+                 for r in c.records(mid).values() if r.get('seconds')]
+        if rates:
+            self.opt['s_per_set'] = sum(rates) / len(rates) / self.workers
+        self.state.data['plan'] = self.plan
+        self.state.save()
+        self.log(f"demand plan: requested {p['requested']}, unique {p['unique']}, cached {p['cached']}, "
+                 f"to compute {p['to_compute']}")
+
+    def _options(self, m: ResearchModule) -> None:
+        if self.state.done(m.name, 'options') or m.option_config is None:
+            self.state.mark(m.name, 'options')
+            return
+        self.stage(m.name, 'options')
+        cache = self.caches[m.option_config.hash]
+        keys = self._demand(m)
+
+        def progress(p):
+            self.opt['done'] = self._done_before + p['done']
+            self.opt['remaining'] = max(0, self._remaining_before - p['done'])
+            if p['done'] >= 2:
+                self.opt['s_per_set'] = p['wall_s_per_set']
+            self.current['match'] = p['match_id']
+            self.write_status()
+
+        self._done_before, self._remaining_before = self.opt['done'], self.opt['remaining']
+        res = cache.ensure(keys, workers=self.workers, progress=progress, origin=f'batch:{self.q.name}:{m.name}',
+                           lock_wait_s=self.lock_wait_s)
+        self.state.mark(m.name, 'options')
+        self.log(f'options: {res}', m.name)
+
+    def _per_match(self, m: ResearchModule, stage: str) -> None:
+        for mid in self.q.matches:
+            if self.state.done(m.name, stage, mid):
+                continue
+            self.stage(m.name, stage, mid)
+            t0 = time.time()
+            prep = self.state.get(m.name, 'prepare', mid)
+            if stage == 'features':
+                cache = self.caches.get(m.option_config.hash) if m.option_config else None
+                rows = m.features(mid, prep, cache)
+                self.state.put(m.name, 'features', rows, mid)
+                note = f'{len(rows)} rows'
+            else:
+                rows = self.state.get(m.name, 'features', mid)
+                labels, info = m.outcomes(mid, prep, rows, self.access[m.name])
+                self.state.put(m.name, 'outcomes', {'labels': labels, 'info': info}, mid)
+                note = f'{len(labels)} labelled'
+            self.state.mark(m.name, stage, mid)
+            self.log(f'{stage} {mid}: {note}, {time.time() - t0:.1f} s', m.name)
+
+    def _evaluate_and_report(self, m: ResearchModule) -> None:
+        if not self.state.done(m.name, 'evaluate'):
+            self.stage(m.name, 'evaluate')
+            data = {}
+            for mid in self.q.matches:
+                o = self.state.get(m.name, 'outcomes', mid)
+                data[mid] = {'prep': self.state.get(m.name, 'prepare', mid), 'rows': self.state.get(m.name, 'features', mid),
+                             'labels': o['labels'], 'info': o['info']}
+            payload = m.evaluate(data, self.access[m.name])
+            self.state.put(m.name, 'evaluate', payload)
+            self.state.mark(m.name, 'evaluate')
+            self.log('evaluate done', m.name)
+        if not self.state.done(m.name, 'report'):
+            self.stage(m.name, 'report')
+            path = m.report(self.state.get(m.name, 'evaluate'))
+            self.state.module(m.name)['report_path'] = str(path) if path else None
+            self.state.mark(m.name, 'report')
+            self.log(f'report: {path}', m.name)
+
+    # ------------------------------------------------------------------ main ---
+    def run(self, plan_only: bool = False, stop_after: Optional[str] = None) -> int:
+        """``stop_after`` in STOP_STAGES ends the run after that stage (outcome-free smoke: 'features')."""
+        if stop_after not in (None,) + STOP_STAGES:
+            raise ValueError(f'stop_after must be one of {STOP_STAGES}')
+        awake = power.keep_awake()
+        with exclusive(self.state_dir / 'runner.lock', f'batch {self.q.name}'):
+            try:
+                self.log(f'start: queue {self.q.name} ({self.q.mode}), {len(self.q.modules)} modules, '
+                         f'{len(self.q.matches)} matches, {self.workers} workers, keep-awake {"on" if awake else "unavailable"}')
+                self.modules = [load_module(e.module, e.params) for e in self.q.modules]
+                for m in self.modules:
+                    self._freeze(m)
+                for m in self.modules:
+                    self._prepare(m)
+                self._plan()
+                if plan_only or stop_after == 'prepare':
+                    self.current.update({'module': '-', 'stage': 'planned', 'match': '-'})
+                    self.write_status('planned (no option set, feature or outcome computed)', force=True)
+                    return 0
+                for m in self.modules:
+                    self._options(m)
+                    if stop_after == 'options':
+                        continue
+                    self._per_match(m, 'features')
+                    if stop_after == 'features':
+                        continue
+                    self._per_match(m, 'outcomes')
+                    self._evaluate_and_report(m)
+                done = f'stopped after {stop_after} (no outcome joined)' if stop_after else 'finished'
+                self.current.update({'module': '-', 'stage': done, 'match': '-'})
+                self.log(done)
+                self.write_status(done, force=True)
+                return 0
+            except BaseException as exc:
+                self.log(f'FAILED: {type(exc).__name__}: {exc}', self.current.get('module'))
+                with open(self.state_dir / 'logs' / 'batch.log', 'a', encoding='utf-8') as fh:
+                    fh.write(traceback.format_exc())
+                self.write_status(f'failed ({type(exc).__name__}: {exc}); rerun the same command to resume', force=True)
+                raise
+            finally:
+                power.release_awake()

@@ -1,0 +1,12 @@
+# Phase D overnight queue. Add a module only after its Phase C review approved the plan and the code.
+#   python -B -X utf8 -m experiments.core.batch --queue experiments/core/queues/overnight.yaml --plan-only   # check demand first
+#   python -B -X utf8 -m experiments.core.batch --queue experiments/core/queues/overnight.yaml --detach      # start
+# Progress: results/batch_status.md. Rerun the same command to resume after a sleep, crash or kill.
+name: overnight
+mode: registered
+workers: auto            # physical cores - 2
+matches: evaluation      # the nine evaluation matches
+modules:
+  - module: experiments.modules.p6_breakdowns
+  # - module: experiments.modules.pressing_v2      # after Phase C approval
+  # - module: experiments.modules.rest_defence     # after Phase C approval
