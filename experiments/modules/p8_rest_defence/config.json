@@ -1,0 +1,6 @@
+{
+  "module": "p8_rest_defence",
+  "registered_plan": "results/p8_plan.md",
+  "frozen_configs": ["results/p8_frozen_config.json", "results/p3b_frozen_config.json"],
+  "note": "All registered values (possession, moment spec, rear-block K, RD features, horizons, censoring span, models, contrasts, wording, minimum-events rule, exploratory columns) are read from results/p8_frozen_config.json; this file adds none."
+}
