@@ -1,0 +1,103 @@
+{
+  "dev_match": "metrica_game_1",
+  "outcomes_used": false,
+  "events_used": false,
+  "possession": {
+    "control_radius_m": 1.5,
+    "tie_margin_m": 0.5,
+    "dwell_s": 0.32,
+    "dwell_grid": [
+      0.12,
+      0.2,
+      0.32,
+      0.48,
+      0.64
+    ],
+    "max_revert_rate": 0.05,
+    "revert_window_s": 1.0,
+    "calibration": [
+      {
+        "dwell_s": 0.12,
+        "team_changes": 470,
+        "reverted_within_1s": 90,
+        "revert_rate": 0.19148936170212766,
+        "held": 0.5885243449140937,
+        "contested": 0.018170938007065835,
+        "loose": 0.3864920538108335
+      },
+      {
+        "dwell_s": 0.2,
+        "team_changes": 324,
+        "reverted_within_1s": 32,
+        "revert_rate": 0.09876543209876543,
+        "held": 0.5799970079519431,
+        "contested": 0.017192768450004028,
+        "loose": 0.3889202158877752
+      },
+      {
+        "dwell_s": 0.32,
+        "team_changes": 225,
+        "reverted_within_1s": 11,
+        "revert_rate": 0.04888888888888889,
+        "held": 0.5705260250641564,
+        "contested": 0.01516738207302899,
+        "loose": 0.39205035847037295
+      },
+      {
+        "dwell_s": 0.48,
+        "team_changes": 171,
+        "reverted_within_1s": 4,
+        "revert_rate": 0.023391812865497075,
+        "held": 0.5709518165184069,
+        "contested": 0.012946361784641588,
+        "loose": 0.38356905301679
+      },
+      {
+        "dwell_s": 0.64,
+        "team_changes": 161,
+        "reverted_within_1s": 2,
+        "revert_rate": 0.012422360248447204,
+        "held": 0.5869822893770786,
+        "contested": 0.01073684937339609,
+        "loose": 0.35837830995316294
+      }
+    ]
+  },
+  "displacement": {
+    "rolling_s": 10.0,
+    "quantile": 0.8,
+    "quantile_value_m": 12.931304066988682,
+    "displaced_m": 13.0,
+    "n_player_rows": 19360,
+    "dev_eligible_moments": 1936
+  },
+  "dev_grid": {
+    "grid_moments": 3483,
+    "exclusions": {
+      "unknown": 76,
+      "lag_row_missing": 1,
+      "loose": 1376,
+      "ball_in_box": 44,
+      "contested": 50
+    }
+  },
+  "structure": {
+    "backline_k": 4,
+    "min_outfield": 6
+  },
+  "sampling": {
+    "seed": 20261215,
+    "per_match": 400,
+    "strata": [
+      "defensive",
+      "middle",
+      "attacking"
+    ],
+    "allocation": "proportional, largest remainder"
+  },
+  "grid_s": 1.0,
+  "lags_s": [
+    1.0,
+    2.0
+  ]
+}
