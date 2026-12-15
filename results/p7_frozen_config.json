@@ -1,0 +1,74 @@
+{
+  "module": "p7_pressing",
+  "registered_plan": "results/p7_plan.md",
+  "dev_match": "metrica_game_1",
+  "outcomes_used": false,
+  "events_used": false,
+  "note": "No threshold is newly calibrated. Possession, the P6 population rule and RTON are inherited unchanged (results/p6_frozen_config.json, results/p3b_frozen_config.json) so P7 shares P6's moments and option sets. The dev_profile block is an outcome-free description of Game 1, not a calibration.",
+  "inherited": {
+    "possession": {"control_radius_m": 1.5, "tie_margin_m": 0.5, "dwell_s": 0.32, "source": "results/p6_frozen_config.json"},
+    "p6_population": {"displaced_m": 13.0, "structure_min_outfield": 6, "exclude_ball_in_box": true, "source": "results/p6_frozen_config.json (P6 moment spec, used only to rebuild P6's eligible set and registered sample)"},
+    "p6_sample": {"seed": 20261215, "per_match": 400, "strata": ["defensive", "middle", "attacking"]},
+    "rton": {"config_hash": "73dece0878", "source": "results/p3b_frozen_config.json (OptionConfig.frozen_p3b)"}
+  },
+  "moments": {
+    "grid_s": 1.0,
+    "grid_tol_s": 0.1,
+    "lags_s": [1.0, 2.0],
+    "exclude_ball_in_box": false,
+    "require_teammates": true,
+    "pressure_min_defenders": 4,
+    "eligibility_order": ["contested", "loose", "unknown", "direction_unknown", "lag_row_missing", "no_teammates", "pressure_unavailable"]
+  },
+  "sampling": {
+    "per_match": 600,
+    "strata_keys": ["third", "population"],
+    "strata_order": [["defensive", "p6"], ["defensive", "extra"], ["middle", "p6"], ["middle", "extra"], ["attacking", "p6"], ["attacking", "extra"]],
+    "allocation": "proportional over the six strata, largest remainder, ties in strata_order (experiments.core.moments.allocation)",
+    "p6_part": "P6's registered sample in the stratum (seed 20261215, N 400) plus a simple random top-up from the stratum's other moments",
+    "seed": 20261219,
+    "rng": "numpy.random.default_rng((20261219, match_index, stratum_index)).choice(n, k, replace=False)"
+  },
+  "features": {
+    "B": "experiments.core.features.baseline.B_FEATURES (12)",
+    "P": ["p_opp_within_5m", "p_opp_within_10m", "p_closing_5m_mean_mps", "p_closing_10m_mean_mps", "p_def_hull_m2", "p_def_hull_d1s_m2"],
+    "P_dropped_as_duplicates_of_B": {"p_nearest_def_m": "nearest_def_m", "p_nearest_def_closing_mps": "nearest_def_closing_mps", "p_carrier_speed_mps": "holder_speed_mps"},
+    "R": "experiments.core.features.rton.r_features((1.0, 2.0)) (14: 4 counts at t, 8 deltas, 2 availability flags)"
+  },
+  "outcomes": {
+    "primary": "loss_5s",
+    "secondary": ["loss_3s"],
+    "definition": "core regain (experiments.core.outcomes.labels.regain): a defending-team holder row in (t, t + h]",
+    "horizons_s": {"loss_5s": 5.0, "loss_3s": 3.0},
+    "censoring": "period_end: t + h after the period's last tracking row, excluded whatever happened (per outcome)"
+  },
+  "models": {
+    "B": "B",
+    "BP": "B + P",
+    "BPR": "B + P + R",
+    "BPRs": "B + P + the 4 R counts at t (descriptive)"
+  },
+  "primary_contrast": ["BPR", "BP"],
+  "primary_outcome": "loss_5s",
+  "bootstrap": {"resamples": 2000, "seed": 20261213, "unit": "evaluation match", "statistic": "moment-weighted mean of per-match mean log-loss differences"},
+  "supported_wording": "the ball-holder's option features add value under this design",
+  "not_established_wording": "an increment was not established",
+  "dev_profile": {
+    "match": "metrica_game_1",
+    "match_index": 99,
+    "grid_moments": 3483,
+    "exclusions": {"loose": 1376, "unknown": 76, "contested": 50, "lag_row_missing": 1},
+    "eligible": 1980,
+    "eligible_p6_population": 1936,
+    "eligible_extra": 44,
+    "extra_reasons": {"ball_in_box": 44, "structure_unavailable": 0},
+    "allocation_600": {"defensive|p6": 167, "defensive|extra": 0, "middle|p6": 293, "middle|extra": 0, "attacking|p6": 127, "attacking|extra": 13},
+    "sample_contains_p6_sample": true,
+    "lag_holder_available": {"m1": 396, "m2": 349, "of": 600},
+    "lag_holder_differs_from_holder_at_t": {"m1": 36, "m2": 128},
+    "option_tasks": 1345,
+    "option_sets_unique": 1081,
+    "option_sets_shared_with_p6_sample": 777,
+    "option_sets_new_beyond_p6": 304
+  }
+}
