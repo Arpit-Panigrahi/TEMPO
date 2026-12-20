@@ -32,6 +32,17 @@ def load_passes(match_id: str, access: OutcomeAccess) -> List[Dict[str, object]]
     return _lp(match_id)
 
 
+def _input_hashes(match_id: str, access: OutcomeAccess) -> Dict[str, str]:
+    """SHA-256 of the event / pass caches this join read (outcome provenance, inside the guard)."""
+    require(access, match_id)
+    import hashlib
+    from ..config import legacy_cache_dir
+    out = {}
+    for p in (legacy_cache_dir('p3') / f'{match_id}_passes.json', legacy_cache_dir('p3') / f'p3b_events_{match_id}.json'):
+        out[p.name] = hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
+    return out
+
+
 def _period_offsets(trk, pass_rows: Sequence[Mapping[str, object]]) -> Dict[int, float]:
     """P3b's outcome-blind per-period event-clock offset (locator fields only)."""
     from experiments.p3b_moments import moments as M3

@@ -30,10 +30,15 @@ def core(tmp_path, monkeypatch):
 
 def test_tracking_and_event_windows_share_the_strict_upper_bound():
     edge = TAU + H
-    after = np.nextafter(edge, np.inf)                       # the next float after tau + H
+    after = edge + 1e-6                                      # one microsecond tick after tau + H
     trk = track([TAU, edge, after, TAU + 12.0], [OUT_BOX, IN_BOX, IN_BOX, OUT_BOX])
     rows = _window_rows(trk, 0, H)
-    assert rows.tolist() == [1]                              # exactly tau + H is in, one ulp later is out
+    assert rows.tolist() == [1]                              # exactly tau + H is in, one tick later is out
+    # Game 2 row 1400: 56.04 + 10 = 66.03999999999999 in floats; the deadline frame is stored as 66.04
+    g2 = track([56.04, 66.0, 66.04, 66.08, 70.0], [OUT_BOX] * 5)
+    assert 56.04 + 10.0 < 66.04 and _window_rows(g2, 0, 10.0).tolist() == [1, 2]
+    m2 = moment(g2)
+    assert Lb._shot(m2, [(1, 66.04, 'home')], 10.0, _period_ends(g2))['shot_10s'] == 1
     m, ends = moment(trk), _period_ends(trk)
     assert Lb._shot(m, [(1, edge, 'home')], H, ends)['shot_10s'] == 1
     assert Lb._shot(m, [(1, after, 'home')], H, ends)['shot_10s'] == 0

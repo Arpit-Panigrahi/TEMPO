@@ -19,7 +19,8 @@ def test_each_public_outcome_function_denies_before_computation():
     mid = EVAL_MATCHES[0]
     calls = {'load_events': lambda: events.load_events(mid, access),
              'load_passes': lambda: events.load_passes(mid, access),
-             'join': lambda: labels.join(SimpleNamespace(match_id=mid), [], None, None, access)}
+             'join': lambda: labels.join(SimpleNamespace(match_id=mid), [], None, None, access),
+             'join_at': lambda: labels.join_at(SimpleNamespace(match_id=mid), [], None, None, access)}
     assert public == set(calls)
     for call in calls.values():
         with pytest.raises(guard.OutcomeAccessError):

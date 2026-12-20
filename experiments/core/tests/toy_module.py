@@ -5,7 +5,8 @@ environment variables, all read in this process (the tests run the runner with `
 
 * ``TOY_CALL_LOG``: append ``match frame holder`` per option-set computation;
 * ``TOY_KILL_OPTIONS_AFTER=N``: ``os._exit(9)`` when computing the (N+1)-th option set in this process;
-* ``TOY_KILL_FEATURES_MATCH=<match>``: ``os._exit(9)`` in the features stage of that match.
+* ``TOY_KILL_FEATURES_MATCH=<match>``: ``os._exit(9)`` in the features stage of that match;
+* ``TOY_POST_OUTCOME=N``: request up to N exploratory option sets per match after the outcome join.
 """
 from __future__ import annotations
 
@@ -66,9 +67,11 @@ class ToyModule(ResearchModule):
     def __init__(self, repo: str, freeze: List[str], report_path: str, sample: int = 4):
         self.repo = Path(repo)
         self.freeze_paths = tuple(self.repo / f for f in freeze)
-        self.code_dir = self.repo / 'mod'
+        self.code_dir = self.repo / 'toypkg'
         self.report_path = Path(report_path)
         self.sample = sample
+        self.post_n = int(os.environ.get('TOY_POST_OUTCOME', '0'))
+        self.post_outcome_estimate = 3 * self.post_n
         self.option_config = OptionConfig(settings={'toy': 1},
                                           backend='experiments.core.tests.toy_module:fake_options', input_checksum=synthetic_checksum)
 
@@ -83,6 +86,11 @@ class ToyModule(ResearchModule):
 
     def option_demand(self, match_id: str, prep):
         return [self.option_config.key(match_id, row, h) for _, _, row, h in prep['tasks']]
+
+    def post_outcome_option_demand(self, match_id: str, prep, labels):
+        # exploratory sets one row after each labelled moment's row (rows only known post-join here)
+        keyed = [t for t in prep['tasks'] if t[0] in labels][:self.post_n]
+        return [self.option_config.key(match_id, row + 1, h) for _, _, row, h in keyed]
 
     def features(self, match_id: str, prep, options) -> List[Dict[str, object]]:
         if os.environ.get('TOY_KILL_FEATURES_MATCH') == match_id:
@@ -101,6 +109,8 @@ class ToyModule(ResearchModule):
         for mid, d in data.items():
             ys = [d['labels'][r['key']]['regain_5s'] for r in d['rows']]
             out[mid] = {'rows': len(d['rows']), 'n_safe': [r['n_safe'] for r in d['rows']], 'regain_5s': ys}
+            if d.get('post_options'):
+                out[mid]['post_options'] = len(d['post_options'])
         return out
 
     def report(self, payload) -> Optional[str]:
