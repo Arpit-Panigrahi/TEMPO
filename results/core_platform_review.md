@@ -113,3 +113,77 @@ Ran the suites separately with `python -B -X utf8 -m pytest`, without fail-fast.
 | `v2/tests` | 157 passed, 2 known failures, 6 skipped |
 
 The v2 failures were the same output-path validation failures, `test_idsse_oracle_detects_corruptions_and_cli_exits` and `test_cli_integrity_failure_nonzero`.
+
+## Re-review round 3 (2026-12-20)
+
+**Verdict: FAIL.** Hold the overnight registered batch. The normal token check and tracking-only planning improved. The new test issuer still authorizes real evaluation loaders outside registration, and the post-outcome stage exposes outcome-selected cache membership to registered features.
+
+Reviewed the branch through `c0164c3`, merged as `6679cfb`. I ran thirteen copied round-3 regressions in a detached `50dab86` worktree. They all failed. The table distinguishes failures that reproduced the old behavior from failures due to missing APIs. New gaps were checked by source inspection and scratch probes. No real evaluation outcomes were read by the access or post-option probes.
+
+### Round-2 findings
+
+| Finding | Status and regression evidence |
+| --- | --- |
+| Outcome access and lifecycle | **Partial.** Normal authorization now checks exact issued identity, and the runner issues access at the outcome boundary and revokes it on exit. The old regression accepted a copied authorization. The new test covers copies, subclasses and revocation. The test-mode issuer and caller-supplied registration still leave paths outside the intended boundary. |
+| Planning leakage and outcome resume identity | **Partial.** The full audited Game 1 planning probe reproduces the forbidden pass-file open on old code and passes on the new path. Tracking identity no longer changes when the batch creates an event cache. Outcome digests are recorded but never used to validate completed outcome artifacts when resuming. |
+| Pre-import freeze and approved parameters | **Partial.** The P6 parameter rejection and static dependency closure are implemented. The copied test could not import preflight on the baseline, and its new cases do not exercise parent-package execution or configuration reads. The exact planned match cohort is still unchecked. |
+| Option input identity and write pinning | **Partial.** The old behavior published despite a changed input, and the new interrupted-compute test rejects that scenario. The new pin test detects a same-stat rewrite when called. The all-hit path never calls pin, and migration does not pin the bytes it verifies and publishes. |
+| Host-wide lock and orphan workers | **Mostly fixed for the normal Windows runner.** Cross-root lock identity fails on the baseline, and the new live-holder and synthetic predecessor tests exercise the intended behavior. The public unlocked switch is gone. The test runs against the real production lock and can fail while another legitimate RTON job owns it. The synthetic ledger test does not itself reproduce a killed Windows worker pool. |
+| Cold ingest and BallStatus provenance | **Partial.** Bound status rejects a wrong timeline. The copied test fails on old code because the writer API is absent. Legacy files are still accepted by length and then stamped with the current timeline, which cannot prove they came from that timeline. Fresh provider ingest still parses events. |
+| Package initializer isolation | **Partial.** The baseline missed the initializer and the new transitive test catches it. Runtime coverage still depends on a fixed module list and stage-specific probes. The normal runner does not exercise each approved module under that audit. |
+| Stale cache readers | **Fixed for ordinary atomic writes.** The old reader missed the subsequently committed key. The current reader refreshes on file replacement and the regression tests that behavior. |
+| Undeclared psutil dependency | **Fixed.** The dependency is declared, and the new liveness regression checks live and exited PIDs with psutil unavailable. The baseline lacks the fallback API and imports psutil unconditionally. |
+| Nominal clock boundary | **Fixed.** Tracking and event windows now use integer microseconds, retaining the nominal deadline frame while excluding timestamps at least one tick later. The updated test failed on old code because that frame dropped out of the tracking window. |
+| Status namespace and option ETA | **Partial.** Explicit custom state roots get distinct paths, and the runner filters timings over the suspension cutoff and reconciles option-stage progress. The baseline lacks the new filename helper. The new test checks the helper and cutoff constant without verifying end-to-end ETA reconciliation. Distinct cache roots using their default state directories can still share the same status filename. |
+| P6 report provenance wording | **Fixed for the normal registered path.** The renderer labels content hashes as blobs and separately shows the commit. Its focused test passes. The baseline lacks the new renderer helper. |
+| Migration test requires local tracking | **Fixed.** The unit test injects a checksum. The round-2 empty-data run failed on missing real Game 2 tracking. |
+
+### New and remaining findings
+
+| Grade | Location | Finding and fix |
+| --- | --- | --- |
+| CRITICAL | `experiments/core/guards/devmode.py:164`, `experiments/core/outcomes/events.py:29`, `experiments/core/tests/test_p8_additions.py:137` | The pytest check is based on import presence and caller-controlled environment. In plain Python I exercised the guarded evaluation pass loader with a mocked read. The existing negative subprocess never imports pytest, and the positive test explicitly accepts a real evaluation ID. Remove the issuer from the production module or make the test access synthetic-only and deny that mode at every real data entry point. Test the case where pytest is imported outside a running test and the case where a real loader is called inside a running test. |
+| HIGH | `experiments/core/batch/runner.py:213`, `experiments/core/batch/runner.py:225`, `experiments/core/batch/runner.py:254` | Post-outcome demand writes to the same cache object passed to feature code, and the same evaluation callback receives feature rows and post-option data. A scratch runner let a second module's feature callback detect an outcome-selected key from the first module without declaring a demand for that key. It can also happen across runs because the cache persists. Use a separate post-outcome namespace, pass features a read-only view of their predeclared demand, and pass post options only to a separate exploratory evaluator. Test cross-module and restart isolation. |
+| HIGH | `experiments/core/guards/devmode.py:142`, `experiments/core/batch/registration.py:52`, `experiments/core/batch/registration.py:119`, `experiments/modules/_template/registration.json:3` | Registered access accepts a caller-supplied object's `recheck()`. The normal preflight also uses `find_spec`, which can execute parent initializers before validation, and does not check an approved match cohort. The template still omits the frozen P3b option settings it reads. Require the exact runner-owned registration, resolve source paths without executing parents, and freeze explicit configuration inputs and allowed matches. |
+| HIGH | `experiments/core/batch/runner.py:205`, `experiments/core/batch/runner.py:250`, `experiments/core/outcomes/labels.py:149` | On resume the runner skips already-marked outcomes without validating the event/pass identities stored with them. A source change between matches can mix old and new labels. Pin or hash the exact consumed input bytes during the guarded phase, and validate completed outcome artifacts before using them alongside new ones. |
+| HIGH | `experiments/core/options/cache.py:105`, `experiments/core/options/cache.py:178`, `experiments/core/options/keys.py:103`, `experiments/core/options/migrate.py:87` | A cached option survived an in-place Windows rewrite with restored mtime. All-hit `ensure` returned zero work and `get` served the old option. A separate synthetic migration verified the old input and then published under a new checksum after source replacement. Verify the current bytes once at run binding, use that immutable generation for feature and outcome reads, and carry the pinned digest from legacy verification through every import write. |
+| HIGH | `experiments/core/options/compute.py:28`, `experiments/core/options/compute.py:70` | Pinned worker tracking remains in the global override map after computation, bypassing normal refresh and the bounded LRU, including in the parent if using one worker. The nine cached evaluation datasets sum to about 0.85 GiB of uncompressed arrays. If all 14 workers touch all matches, retained arrays alone could approach 11.9 GiB. This is an upper estimate, but it exceeds the available headroom in the earlier probes. Pass the pinned object directly, bound retention, and rerun the memory probe. |
+| MEDIUM | `experiments/core/tracking.py:139`, `experiments/core/tests/test_rereview.py:183` | The wrong-timeline test only covers metadata written by the new writer. Legacy same-length status is accepted and stamped without verifying its provider row order. Verify the legacy timeline once against source before binding or require a provider-derived status artifact for registered runs. |
+| MEDIUM | `experiments/core/outcomes/labels.py:192`, `experiments/core/outcomes/labels.py:216` | `join_at` coerces row inputs before validating, so fractional rows can silently become a different start. A synthetic row of `-1` returned `direction_unknown` without the promised `regain_row` field. Tracking provenance can also be skipped when every start is unknown. Validate all input rows and provenance up front, and return explicit null event rows and structured exclusions consistently. |
+| MEDIUM | `experiments/core/evaluation.py:102` | `min_events([1, 0, NaN, 2, None], 2)` reported four observations but counted only two in the classes. A pooled count also cannot guarantee that every held-out training fold contains both classes. Normalize missing values, validate binary labels and integer thresholds, and document or test fold support separately. |
+| MEDIUM | `experiments/core/options/cache.py:106`, `experiments/core/options/cache.py:119` | Refreshing on each distinct miss repeatedly parses the same match file. A scratch check with 750 missing keys against a roughly 1 MB cache performed 750 scans and took 68 seconds under laptop load. Refresh once per match and digest, or use the committed file generation to decide when another read is needed. |
+| LOW | `experiments/core/batch/runner.py:56`, `experiments/core/tests/test_rereview.py:114` | Default status names still collide across cache roots with the same queue name. The new lock regression competes with live runs for the real lock. Use the state identity in status naming and an isolated lock namespace in the test while preserving the cross-root assertion. |
+
+### Five additions and the open design choices
+
+- **Post-outcome stage.** The normal runner orders this after guarded outcomes. Its dev path retains Game 1 access, and plan-only and feature stops skip it. The outcome-selected cache and evaluation channels above violate feature isolation.
+- **`join_at`.** The normal guard precedes label computation and the same-window synthetic comparison passes on valid starts. The test issuer bypass and invalid-start handling remain open.
+- **Census.** `sample_size=None` emits the eligible moments in stream order. The explicit sample path is preserved. The synthetic test checks order and count, and the P6 spot check exercises the existing sampled path.
+- **`min_events`.** The underpowered wording is appropriately conservative for clean binary outcomes. The input and fold cases above need coverage.
+- **Test-only access.** Unacceptable for the overnight release while it can authorize real evaluation I/O.
+- **Separate cold ingest.** Acceptable as controlled provisioning for the overnight run if the required tracking and verified status artifacts are prepared beforehand and the runner fails closed on a miss. The provisioning command itself remains event-aware.
+- **In-process guard convention.** Acceptable for vetted code under operator control as an accidental-misuse guard. It cannot substitute for blocking real I/O from test mode, preflight and feature phases.
+- **P3 extract import.** Acceptable for the shared tracking dataclass with reviewed transitive imports, loader-name checks and stage-level file-open tests. The import exception does not grant permission to read pass files during feature work.
+
+### Reproduction
+
+- **P6 bitwise.** Game 2 and Game 3 each reproduced 400 B/D and 400 R moments and 10 direct legacy B/D recomputations, with zero differences. Ran `python -B -X utf8 -m experiments.modules.p6_breakdowns.regression --matches metrica_game_2 metrica_game_3 --workers 2`.
+- **Re-keyed data.** Compared all 1,901 legacy option payloads against the active schema-2 cache. All matched. The migration manifest records 25 of 25 checks. I did not rerun those solver checks.
+- **Preflight and clean-data checks.** P6 and template both passed preflight and recheck on the merged tree. The migration unit test also passed with an empty data root. This does not cover the unlisted template settings read.
+
+### Test reruns
+
+Ran the suites with `python -B -X utf8 -m pytest`, without fail-fast.
+
+| Suite | Result |
+| --- | --- |
+| Core | 101 passed on the full rerun with an isolated `LOCALAPPDATA` inherited by both lock-test processes. The initial run had 100 passes and one cross-root lock test blocked by a live P7 smoke. The single case also passed separately in isolation. |
+| Migrated P6 module | 12 passed |
+| Template | 6 passed |
+| Legacy P6 | 59 passed |
+| `tests` | 105 passed in the full fixture-backed run. Two timing assertions failed. The scenario API timing test passed on a focused rerun. The workstation endpoint latency check still exceeded its 150 ms budget on that rerun. |
+| `v2/tests` | 157 passed, 2 known failures, 6 skipped |
+
+For the legacy suite I temporarily linked the local Metrica fixtures and supplied the committed LF viewer and license bytes. The checkout was restored after verification. The timing failures were `test_scenario_api_reactive_policy_comparison_and_runtime` and `test_cpu_endpoint_latency_budget`.
+
+The v2 failures were the same output-path validation failures, `test_idsse_oracle_detects_corruptions_and_cli_exits` and `test_cli_integrity_failure_nonzero`.
