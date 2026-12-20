@@ -26,19 +26,25 @@ def setup(tmp_path: Path):
     _git(repo, 'init', '-q')
     _git(repo, 'config', 'user.email', 't@t')
     _git(repo, 'config', 'user.name', 't')
-    (repo / 'mod').mkdir()
-    (repo / 'mod' / 'toy_module.py').write_bytes(Path(__file__).with_name('toy_module.py').read_bytes())
-    (repo / 'mod' / 'plan.md').write_text('plan', encoding='utf-8')
-    (repo / 'mod' / 'config.json').write_text('{}', encoding='utf-8')
+    pkg = repo / 'toypkg'
+    pkg.mkdir()
+    (pkg / '__init__.py').write_text('from experiments.core.tests.toy_module import ToyModule, build  # noqa: F401\n',
+                                     encoding='utf-8')
+    (pkg / 'plan.md').write_text('plan', encoding='utf-8')
+    (pkg / 'config.json').write_text('{}', encoding='utf-8')
+    params = {'repo': str(repo), 'freeze': ['toypkg/plan.md', 'toypkg/config.json'],
+              'report_path': str(tmp_path / 'report.json')}
+    (pkg / 'registration.json').write_text(json.dumps({'name': 'toy', 'freeze': params['freeze'],
+                                                       'approved_params': params}), encoding='utf-8')
     _git(repo, 'add', '.')
     _git(repo, 'commit', '-q', '-m', 'freeze')
-    params = {'repo': str(repo), 'freeze': ['mod/plan.md', 'mod/config.json'], 'report_path': str(tmp_path / 'report.json')}
     q = {'name': 'toyq', 'mode': 'registered', 'workers': 1, 'matches': MATCHES,
-         'modules': [{'module': 'experiments.core.tests.toy_module', 'params': params}]}
+         'modules': [{'module': 'toypkg', 'params': params}]}
     qpath = tmp_path / 'queue.yaml'
     qpath.write_text(json.dumps(q), encoding='utf-8')
     env = dict(os.environ, TEMPO_CORE_CACHE_DIR=str(tmp_path / 'core'), TOY_CALL_LOG=str(tmp_path / 'calls.log'),
-               TEMPO_RTON_LOCK=str(tmp_path / 'host.lock'))
+               TEMPO_RTON_LOCK=str(tmp_path / 'host.lock'),
+               PYTHONPATH=os.pathsep.join([str(repo), str(REPO_ROOT), os.environ.get('PYTHONPATH', '')]))
     return tmp_path, qpath, env, repo
 
 
@@ -88,13 +94,11 @@ def test_resume_after_kill_in_options_stage(setup, tmp_path_factory):
     assert sum(1 for v in total.values() if v > 1) <= 1
     # identical to an uninterrupted run
     other = tmp_path_factory.mktemp('fresh')
-    q = json.loads(qpath.read_text(encoding='utf-8'))
-    q['modules'][0]['params']['report_path'] = str(other / 'report.json')
-    q2 = other / 'queue.yaml'
-    q2.write_text(json.dumps(q), encoding='utf-8')
+    resumed = (tmp_path / 'report.json').read_text(encoding='utf-8')
+    (tmp_path / 'report.json').unlink()               # same approved params (report path); fresh state and cache
     env2 = dict(env, TEMPO_CORE_CACHE_DIR=str(other / 'core'), TOY_CALL_LOG=str(other / 'calls.log'))
-    assert run(other, q2, env2).returncode == 0
-    assert (other / 'report.json').read_text(encoding='utf-8') == (tmp_path / 'report.json').read_text(encoding='utf-8')
+    assert run(other, qpath, env2).returncode == 0
+    assert (tmp_path / 'report.json').read_text(encoding='utf-8') == resumed
     assert set(calls(other)) == set(total)
 
 
@@ -126,7 +130,7 @@ def test_plan_only_computes_nothing(setup):
 
 def test_registered_run_refuses_unfrozen_module(setup):
     tmp_path, qpath, env, repo = setup
-    (repo / 'mod' / 'plan.md').write_text('edited after freeze', encoding='utf-8')
+    (repo / 'toypkg' / 'plan.md').write_text('edited after freeze', encoding='utf-8')
     r = run(tmp_path, qpath, env)
     assert r.returncode != 0 and 'NotFrozen' in (r.stdout + r.stderr)
     assert not calls(tmp_path)
@@ -135,7 +139,7 @@ def test_registered_run_refuses_unfrozen_module(setup):
 def test_freeze_change_between_runs_is_refused(setup):
     tmp_path, qpath, env, repo = setup
     assert run(tmp_path, qpath, env, '--plan-only').returncode == 0
-    (repo / 'mod' / 'plan.md').write_text('amended', encoding='utf-8')
+    (repo / 'toypkg' / 'plan.md').write_text('amended', encoding='utf-8')
     _git(repo, 'commit', '-qam', 'amend')
     r = run(tmp_path, qpath, env)
     assert r.returncode != 0 and 'FreezeChanged' in (r.stdout + r.stderr)

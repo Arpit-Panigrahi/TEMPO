@@ -16,9 +16,15 @@
   dev access on an evaluation match, a match outside the registered set, an access object built or
   edited by hand) raises ``OutcomeAccessError``.
 
-An issued access carries a random token. What the token allows is recorded in this process when it
-is issued, and ``require`` checks that record, not the fields of the object it is handed, so a
-hand-built or modified object cannot widen its own access.
+Unforgeable within the process: ``_issue`` stores **the issued object itself** in a module-private
+registry keyed by a secret nonce, together with what it allows. ``require`` (not a method of the
+object, so a subclass cannot override it) accepts only that exact object (``type(...) is
+OutcomeAccess`` and identity ``is`` the registered one) and reads the allowed matches from the
+registry, never from the object. A hand-built object, a subclass, or a copy (``copy.copy``,
+``dataclasses.replace``, pickling) fails. The runner issues registered access only when it enters
+the outcome stage, after re-running the freeze check. Module code runs in the same process, so this
+guards against mistakes and casual misuse, not against code that deliberately reaches into the
+registry.
 """
 from __future__ import annotations
 
@@ -29,7 +35,7 @@ from typing import Dict, Optional, Sequence, Tuple
 
 from ..config import DEV_MATCH, EVAL_MATCHES, REPO_ROOT
 
-_ISSUED: Dict[str, Tuple[str, str, Tuple[str, ...]]] = {}     # token -> (mode, module, allowed matches)
+_ISSUED: Dict[str, Tuple['OutcomeAccess', str, Tuple[str, ...]]] = {}   # nonce -> (object, mode, allowed matches)
 PLAN_SUFFIXES = ('.md',)
 CONFIG_SUFFIXES = ('.json', '.yaml', '.yml')
 
@@ -47,17 +53,43 @@ class OutcomeAccess:
     matches: Tuple[str, ...] = ()
 
     def allows(self, match_id: str) -> bool:
-        rec = _ISSUED.get(self.token) if self.token else None
-        if rec is None or rec != (self.mode, self.module, tuple(self.matches)):
-            return False
-        return match_id in rec[2]
+        return _allowed(self, match_id)
+
+    def __reduce__(self):                        # an access never survives pickling (artifacts, workers)
+        raise TypeError('OutcomeAccess cannot be pickled or copied')
+
+    def __copy__(self):
+        raise TypeError('OutcomeAccess cannot be copied')
+
+    def __deepcopy__(self, memo):
+        raise TypeError('OutcomeAccess cannot be copied')
+
+
+def _record(access) -> Optional[Tuple['OutcomeAccess', str, Tuple[str, ...]]]:
+    if type(access) is not OutcomeAccess:
+        return None
+    rec = _ISSUED.get(object.__getattribute__(access, 'token') or '')
+    return rec if rec is not None and rec[0] is access else None
+
+
+def _allowed(access, match_id: str) -> bool:
+    rec = _record(access)
+    return rec is not None and match_id in rec[2]
 
 
 def _issue(mode: str, module: str, frozen: Dict[str, str], matches: Sequence[str]) -> OutcomeAccess:
-    tok = secrets.token_hex(16)
+    tok = secrets.token_hex(32)
     allowed = tuple(matches)
-    _ISSUED[tok] = (mode, module, allowed)
-    return OutcomeAccess(mode=mode, module=module, frozen=dict(frozen), token=tok, matches=allowed)
+    acc = OutcomeAccess(mode=mode, module=module, frozen=dict(frozen), token=tok, matches=allowed)
+    _ISSUED[tok] = (acc, mode, allowed)
+    return acc
+
+
+def revoke(access) -> None:
+    """Forget an issued access (the runner revokes registered access when its outcome stage ends)."""
+    rec = _record(access)
+    if rec is not None:
+        _ISSUED.pop(access.token, None)
 
 
 def dev_access(module: str = 'dev') -> OutcomeAccess:
@@ -107,31 +139,35 @@ def validate_matches(matches) -> Tuple[str, ...]:
     return ms
 
 
-def _registered_access(module, matches: Sequence[str]) -> OutcomeAccess:
-    """Runner-only issuance, bound to the selected module's complete declared manifest and matches."""
-    from .freeze import NotFrozen, check_module
-    paths = validate_manifest(module.freeze_paths, module.repo)
-    if module.code_dir is None or not Path(module.code_dir).is_dir():
-        raise NotFrozen('registered run refused: the module code directory is required')
-    directory = Path(module.code_dir).resolve()
-    local_plan = directory / 'plan.md'
-    if local_plan not in paths or not any(p.parent == directory and p.suffix.lower() in CONFIG_SUFFIXES for p in paths):
-        raise NotFrozen('registered run refused: manifest must include the selected module plan and config')
+def _registered_access(module, matches: Sequence[str], registration=None) -> OutcomeAccess:
+    """Runner-only issuance at the start of the outcome stage.
+
+    ``registration`` is the ``batch.registration.Registration`` the runner checked **before importing
+    the module**; the freeze check is run again here so the bytes are still the approved ones.
+    """
+    from .freeze import NotFrozen
+    if registration is None:
+        raise NotFrozen('registered run refused: no registration (preflight) for this module')
+    if registration.name != module.name:
+        raise NotFrozen(f'registered run refused: registration is for {registration.name!r}, not {module.name!r}')
+    paths = validate_manifest(registration.freeze_paths, registration.repo)
     ms = validate_matches(matches)
-    frozen = check_module(paths, directory, module.repo)
+    frozen = registration.recheck()
+    if not paths or not frozen:
+        raise NotFrozen('registered run refused: empty freeze record')
     return _issue('registered', module.name, frozen, ms)
 
 
 def require(access: Optional[OutcomeAccess], match_id: str) -> None:
-    if access is None or not isinstance(access, OutcomeAccess):
+    if access is None:
         raise OutcomeAccessError(f'outcomes for {match_id}: no outcome access (dev mode allows {DEV_MATCH} only)')
-    if access.allows(match_id):
+    rec = _record(access)
+    if rec is None:
+        raise OutcomeAccessError(f'outcomes for {match_id} refused: this access object was not issued by this '
+                                 'process (hand-built, subclassed, copied or revoked)')
+    if match_id in rec[2]:
         return
-    rec = _ISSUED.get(access.token) if access.token else None
-    if rec is None or rec != (access.mode, access.module, tuple(access.matches)):
-        raise OutcomeAccessError(f'outcomes for {match_id} refused: access {access.mode!r} for {access.module!r} '
-                                 'was not issued by this process (or was modified)')
-    if rec[0] == 'dev':
+    if rec[1] == 'dev':
         raise OutcomeAccessError(f'outcomes for {match_id} refused: dev mode allows only the development '
                                  f'match {DEV_MATCH}; evaluation matches need a registered run')
     raise OutcomeAccessError(f'outcomes for {match_id} refused: not in the registered match set of this run')

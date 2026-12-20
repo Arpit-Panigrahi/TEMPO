@@ -1,6 +1,7 @@
 """The queued batch runner: registered modules one after another on the evaluation matches.
 
-Order: keep-awake -> runner lock -> freeze every module (registered access) -> prepare every module
+Order: runner lock -> keep-awake -> registered preflight (freeze, approved params, import closure;
+before any module code is imported) -> import modules -> prepare every module
 on every match (outcome-blind) -> demand plan over all modules -> for each module in queue order:
 its option sets (only keys not already in the shared cache; one RTON-heavy stage at a time, under
 the machine-wide ``rton.lock``) -> features -> outcomes -> evaluate -> report.
@@ -26,6 +27,7 @@ from ..options.cache import OptionCache
 from ..options.demand import plan as make_plan
 from . import power, status
 from .contract import ResearchModule, load_module
+from .registration import RegistrationError, preflight
 from .heartbeat import Heartbeat
 from .identity import run_identity
 from .queue import Queue
@@ -48,14 +50,27 @@ class _AnyCache:
         return c is not None and c.has(k)
 
 
+SUSPENDED_S = 600.0     # a single option set never takes this long: longer timings include a sleep
+
+
+def status_filename(name: str, state_dir: Path, default_state: Path) -> str:
+    """``batch_status.md`` for the default overnight run; otherwise the queue name, plus a digest of
+    the state root when it is not the default one (two state roots never share a status file)."""
+    import hashlib
+    if Path(state_dir).resolve() != Path(default_state).resolve():
+        tag = hashlib.sha256(str(Path(state_dir).resolve()).encode()).hexdigest()[:8]
+        return f'batch_status.{name}.{tag}.md'
+    return 'batch_status.md' if name == 'overnight' else f'batch_status.{name}.md'
+
+
 class Runner:
     def __init__(self, queue: Queue, state_dir: Optional[Path] = None, status_path: Optional[Path] = None,
                  workers: Optional[int] = None, lock_wait_s: float = 12 * 3600):
         self.q = queue
         self.workers = workers or queue.workers
-        self.state_dir = Path(state_dir or core_dir('batch') / queue.name)
-        filename = 'batch_status.md' if queue.name == 'overnight' else f'batch_status.{queue.name}.md'
-        self.status_path = Path(status_path or RESULTS_DIR / filename)
+        default_state = core_dir('batch') / queue.name
+        self.state_dir = Path(state_dir or default_state)
+        self.status_path = Path(status_path or RESULTS_DIR / status_filename(queue.name, self.state_dir, default_state))
         self.heartbeat = Heartbeat(self.status_path)
         self.state: State
         self.lock_wait_s = lock_wait_s
@@ -68,6 +83,7 @@ class Runner:
         self.modules: List[ResearchModule] = []
         self.caches: Dict[str, OptionCache] = {}
         self.access: Dict[str, devmode.OutcomeAccess] = {}
+        self.registrations: Dict[str, object] = {}
 
     # ------------------------------------------------------------------ logging / status ---
     def log(self, msg: str, module: Optional[str] = None) -> None:
@@ -106,21 +122,23 @@ class Runner:
     # ------------------------------------------------------------------ stages ---
     def _freeze(self, m: ResearchModule) -> None:
         self.stage(m.name, 'freeze')
-        if self.q.mode == 'registered':
-            acc = devmode._registered_access(m, self.q.matches)
-        else:
-            acc = devmode.dev_access(m.name)
+        frozen = dict(self.registrations[m.name].frozen) if self.q.mode == 'registered' else {}
         rec = self.state.module(m.name)
-        manifest = run_identity(self.q, m, acc.frozen)
+        manifest = run_identity(self.q, m, frozen)
         if rec['stages'] and rec.get('manifest_hash') != manifest:
             raise FreezeChanged(f'{m.name}: frozen files changed since this run started; '
                                 f'rerun with --restart-module {m.name} to start it again')
         rec['manifest_hash'] = manifest
-        rec['frozen'] = acc.frozen
+        rec['frozen'] = frozen
         self.state.mark(m.name, 'freeze')
-        self.access[m.name] = acc
         m.workers = self.workers
-        self.log(f'freeze ok: {acc.frozen}', m.name)
+        self.log(f'freeze ok: {len(frozen)} entries' if frozen else 'dev run: no freeze record', m.name)
+
+    def _issue_access(self, m: ResearchModule) -> devmode.OutcomeAccess:
+        """Outcome access is issued only here, when the outcome stage starts (freeze re-checked)."""
+        if self.q.mode == 'registered':
+            return devmode._registered_access(m, self.q.matches, self.registrations[m.name])
+        return devmode.dev_access(m.name)
 
     def _prepare(self, m: ResearchModule) -> None:
         for mid in self.q.matches:
@@ -146,7 +164,7 @@ class Runner:
         self.plan = {k: v for k, v in p.items() if k != 'schedule'}
         self.opt['remaining'] = p['to_compute']
         rates = [r['seconds'] for c in self.caches.values() for mid in self.q.matches
-                 for r in c.records(mid).values() if r.get('seconds')]
+                 for r in c.records(mid).values() if r.get('seconds') and r['seconds'] < SUSPENDED_S]
         if rates:
             self.opt['s_per_set'] = sum(rates) / len(rates) / self.workers
         self.state.data['plan'] = self.plan
@@ -163,16 +181,21 @@ class Runner:
         keys = self._demand(m)
 
         def progress(p):
+            # reconcile with what is actually outstanding under the lock (another process may have
+            # filled keys while this run waited for it)
             self.opt['done'] = self._done_before + p['done']
-            self.opt['remaining'] = max(0, self._remaining_before - p['done'])
+            self.opt['remaining'] = max(0, self._remaining_other + p['total'] - p['done'])
             if p['done'] >= 2:
                 self.opt['s_per_set'] = p['wall_s_per_set']
             self.current['match'] = p['match_id']
             self.write_status()
 
-        self._done_before, self._remaining_before = self.opt['done'], self.opt['remaining']
+        mine = ((self.plan or {}).get('per_module', {}).get(m.name, {}) or {}).get('new_to_compute', 0)
+        self._done_before = self.opt['done']
+        self._remaining_other = max(0, self.opt['remaining'] - mine)
         res = cache.ensure(keys, workers=self.workers, progress=progress, origin=f'batch:{self.q.name}:{m.name}',
                            lock_wait_s=self.lock_wait_s)
+        self.opt['remaining'] = self._remaining_other
         self.state.mark(m.name, 'options')
         self.log(f'options: {res}', m.name)
 
@@ -228,7 +251,16 @@ class Runner:
                 awake = power.keep_awake()
                 self.log(f'start: queue {self.q.name} ({self.q.mode}), {len(self.q.modules)} modules, '
                          f'{len(self.q.matches)} matches, {self.workers} workers, keep-awake {"on" if awake else "unavailable"}')
+                if self.q.mode == 'registered':
+                    for e in self.q.modules:                     # before any module code is imported
+                        reg = preflight(e.module, e.params)
+                        self.registrations[reg.name] = reg
                 self.modules = [load_module(e.module, e.params) for e in self.q.modules]
+                if self.q.mode == 'registered':
+                    for m in self.modules:
+                        if m.name not in self.registrations:
+                            raise RegistrationError(f'{m.name}: not the registered package name')
+                        self.registrations[m.name].verify_loaded(m)
                 for m in self.modules:
                     self._freeze(m)
                 for m in self.modules:
@@ -245,9 +277,13 @@ class Runner:
                     self._per_match(m, 'features')
                     if stop_after == 'features':
                         continue
-                    self._per_match(m, 'outcomes')
-                    if self.q.mode == 'registered':
-                        self._evaluate_and_report(m)
+                    self.access[m.name] = self._issue_access(m)
+                    try:
+                        self._per_match(m, 'outcomes')
+                        if self.q.mode == 'registered':
+                            self._evaluate_and_report(m)
+                    finally:
+                        devmode.revoke(self.access.pop(m.name))
                 done = f'stopped after {stop_after} (no outcome joined)' if stop_after else ('finished (dev outcomes)' if self.q.mode == 'dev' else 'finished')
                 self.current.update({'module': '-', 'stage': done, 'match': '-'})
                 self.log(done)
@@ -257,7 +293,7 @@ class Runner:
                 self.log(f'FAILED: {type(exc).__name__}: {exc}', self.current.get('module'))
                 with open(self.state_dir / 'logs' / 'batch.log', 'a', encoding='utf-8') as fh:
                     fh.write(traceback.format_exc())
-                reason = 'blocked' if isinstance(exc, (FreezeChanged, PermissionError)) or type(exc).__name__ in ('LockBusy', 'NotFrozen') else 'failed'
+                reason = 'blocked' if isinstance(exc, (FreezeChanged, PermissionError)) or type(exc).__name__ in ('LockBusy', 'NotFrozen', 'RegistrationError') else 'failed'
                 self.write_status(f'{reason} ({type(exc).__name__}: {exc})', force=True)
                 raise
             finally:

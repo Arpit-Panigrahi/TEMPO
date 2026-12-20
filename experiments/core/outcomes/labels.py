@@ -137,16 +137,19 @@ def join(trk, moments: Sequence, in_play: np.ndarray, states: np.ndarray, access
     """{moment key: labels} and accounting. Loads events / offsets itself unless given (tests)."""
     require(access, trk.match_id)
     _check_provenance(trk, moments)
-    shots, dropped = [], 0
+    shots, dropped, provenance = [], 0, {}
     if spec.shot_h is not None:
+        from_disk = events is None or offsets is None
         if events is None:
             events = Ev.load_events(trk.match_id, access)
         if offsets is None:
             offsets = Ev._period_offsets(trk, Ev.load_passes(trk.match_id, access))
         shots, dropped = Ev._shot_times(trk, events, offsets)
+        if from_disk:
+            provenance = Ev._input_hashes(trk.match_id, access)
     ends = _period_ends(trk)
     lab = {m.key(): _labels_for(trk, m, in_play, states, shots, ends, spec) for m in moments}
-    info = {'shot_events': len(shots), 'shot_events_unsynced': dropped,
+    info = {'shot_events': len(shots), 'shot_events_unsynced': dropped, 'outcome_inputs': provenance,
             'event_offsets_s': dict(offsets or {}), 'accounting': _accounting(lab, spec)}
     if spec.shot_h is not None:
         info['shot_caveat'] = Ev.SHOT_CLOCK_CAVEAT

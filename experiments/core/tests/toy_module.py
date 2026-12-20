@@ -66,7 +66,7 @@ class ToyModule(ResearchModule):
     def __init__(self, repo: str, freeze: List[str], report_path: str, sample: int = 4):
         self.repo = Path(repo)
         self.freeze_paths = tuple(self.repo / f for f in freeze)
-        self.code_dir = self.repo / 'mod'
+        self.code_dir = self.repo / 'toypkg'
         self.report_path = Path(report_path)
         self.sample = sample
         self.option_config = OptionConfig(settings={'toy': 1},
