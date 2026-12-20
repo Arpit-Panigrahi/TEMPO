@@ -95,12 +95,74 @@ def exclusive(path: Path, purpose: str, wait_s: float = 0.0, poll_s: float = 0.5
 
 
 def rton_lock_path() -> Path:
+    """One fixed per-user path for the whole machine, independent of TEMPO_DATA_DIR and
+    TEMPO_CORE_CACHE_DIR (``%LOCALAPPDATA%\\tempo\\rton.lock`` on Windows, ``~/.local/state/tempo``
+    elsewhere). ``TEMPO_RTON_LOCK`` overrides it for isolated tests only."""
     env = os.environ.get(RTON_LOCK_ENV, '').strip()
     if env:
         return Path(env)
-    from v2.data.sources import data_dir
-    return data_dir() / 'cache' / 'core' / 'rton.lock'
+    base = os.environ.get('LOCALAPPDATA') if os.name == 'nt' else None
+    root = Path(base) if base else Path.home() / '.local' / 'state'
+    return root / 'tempo' / 'rton.lock'
 
 
-def rton_lock(purpose: str, wait_s: float = 0.0):
-    return exclusive(rton_lock_path(), purpose, wait_s)
+def _workers_file() -> Path:
+    return Path(str(rton_lock_path()) + '.workers')
+
+
+def _started(pid: int) -> Optional[float]:
+    try:
+        import psutil
+        return psutil.Process(pid).create_time()
+    except Exception:
+        return None
+
+
+def record_worker(pid: int) -> None:
+    """Called by each option worker at start (``options.workers``)."""
+    with open(_workers_file(), 'a', encoding='utf-8') as fh:
+        fh.write(json.dumps({'pid': pid, 'started': _started(pid)}) + '\n')
+
+
+def _live_workers() -> list:
+    try:
+        lines = _workers_file().read_text(encoding='utf-8').splitlines()
+    except OSError:
+        return []
+    out = []
+    for ln in lines:
+        try:
+            w = json.loads(ln)
+        except ValueError:
+            continue
+        started = _started(int(w['pid']))
+        if started is not None and (w.get('started') is None or abs(started - w['started']) < 1e-3):
+            out.append(w['pid'])
+    return out
+
+
+def wait_quiescent(timeout_s: float = 60.0) -> None:
+    """Block until no option worker of an earlier lock holder is still running (LockBusy otherwise)."""
+    deadline = time.time() + timeout_s
+    while True:
+        alive = _live_workers()
+        if not alive:
+            try:
+                _workers_file().unlink()
+            except OSError:
+                pass
+            return
+        if time.time() >= deadline:
+            raise LockBusy(f'option workers of a previous holder are still running: {alive}')
+        time.sleep(0.5)
+
+
+@contextmanager
+def rton_lock(purpose: str, wait_s: float = 0.0, quiesce_s: float = 60.0) -> Iterator[Path]:
+    """The machine-wide RTON lock; after acquiring it, waits for a killed predecessor's workers."""
+    with exclusive(rton_lock_path(), purpose, wait_s) as path:
+        wait_quiescent(quiesce_s)
+        try:
+            yield path
+        finally:
+            wait_quiescent(quiesce_s)

@@ -44,7 +44,7 @@ def series(events, end=TAU + 12.0):
     return times, [OUT_BOX] + [b for _, b, _ in events] + [OUT_BOX], [0] + [s for _, _, s in events] + [Po.LOOSE]
 
 
-@pytest.mark.parametrize('t_entry, expected', [(TAU, 0), (TAU + EPS, 1), (TAU + 10.0, 1), (TAU + 10.0 + EPS, 0), (TAU + 10 + 5e-10, 0)])
+@pytest.mark.parametrize('t_entry, expected', [(TAU, 0), (TAU + EPS, 1), (TAU + 10.0, 1), (TAU + 10.0 + EPS, 0), (TAU + 10 + 5e-10, 1), (TAU + 10 + 1e-6, 0)])  # ticks: <0.5 us is representation, 1 us is outside
 def test_box_entry_strict_bounds(t_entry, expected):
     if t_entry == TAU:
         lab = label([TAU, TAU + 12.0], [IN_BOX, OUT_BOX], [0, Po.LOOSE])

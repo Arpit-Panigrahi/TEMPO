@@ -41,7 +41,17 @@ def _checked(result):
     return result
 
 
+def _register_worker():
+    """Record this worker (pid, start time) next to the RTON lock so a successor can wait for it."""
+    try:
+        from ..lock import record_worker
+        record_worker(os.getpid())
+    except Exception:  # pragma: no cover - best effort; the successor then relies on the job object
+        pass
+
+
 def _attach(job_name):
+    _register_worker()
     api = _kernel()
     job = _checked(api.OpenJobObjectW(1, False, job_name))  # JOB_OBJECT_ASSIGN_PROCESS
     try:
@@ -52,8 +62,12 @@ def _attach(job_name):
 
 @contextmanager
 def worker_pool(workers):
-    if os.name != 'nt' or workers == 1:
+    if workers == 1:
         with ThreadPoolExecutor(max_workers=workers) as pool:
+            yield pool
+        return
+    if os.name != 'nt':
+        with ProcessPoolExecutor(max_workers=workers, initializer=_register_worker) as pool:
             yield pool
         return
     api = _kernel()

@@ -137,16 +137,19 @@ def join(trk, moments: Sequence, in_play: np.ndarray, states: np.ndarray, access
     """{moment key: labels} and accounting. Loads events / offsets itself unless given (tests)."""
     require(access, trk.match_id)
     _check_provenance(trk, moments)
-    shots, dropped = [], 0
+    shots, dropped, provenance = [], 0, {}
     if spec.shot_h is not None:
+        from_disk = events is None or offsets is None
         if events is None:
             events = Ev.load_events(trk.match_id, access)
         if offsets is None:
             offsets = Ev._period_offsets(trk, Ev.load_passes(trk.match_id, access))
         shots, dropped = Ev._shot_times(trk, events, offsets)
+        if from_disk:
+            provenance = Ev._input_hashes(trk.match_id, access)
     ends = _period_ends(trk)
     lab = {m.key(): _labels_for(trk, m, in_play, states, shots, ends, spec) for m in moments}
-    info = {'shot_events': len(shots), 'shot_events_unsynced': dropped,
+    info = {'shot_events': len(shots), 'shot_events_unsynced': dropped, 'outcome_inputs': provenance,
             'event_offsets_s': dict(offsets or {}), 'accounting': _accounting(lab, spec)}
     if spec.shot_h is not None:
         info['shot_caveat'] = Ev.SHOT_CLOCK_CAVEAT
@@ -165,3 +168,48 @@ def _accounting(labels: Mapping[str, Mapping[str, object]], spec: OutcomeSpec) -
             c['positive' if v == 1 else 'negative' if v == 0 else f'excluded:{lab.get(rk, "unknown")}'] += 1
         out[name] = dict(c)
     return out
+
+
+def join_at(trk, starts: Sequence[Tuple[int, str]], in_play: np.ndarray, states: np.ndarray,
+            access: OutcomeAccess, spec: OutcomeSpec = OutcomeSpec(),
+            events: Optional[Sequence[Mapping[str, object]]] = None,
+            offsets: Optional[Mapping[int, float]] = None) -> Tuple[Dict[str, Dict[str, object]], Dict[str, object]]:
+    """Guarded labels for windows that start at given ``(row, attacking team)`` pairs, with event rows.
+
+    Same rules and guard as ``join`` (``require`` first, provenance, strict tick windows). Each start
+    gets the labels plus ``regain_row`` (first defending-team holder row in the regain window, or
+    None) and ``entry_row``. A start before its period's direction evidence gets no labels
+    (reason ``direction_unknown``). Keys are ``"<match>|<row>|<team>"``.
+    """
+    from ..moments import Moment, direction_evidence, other, team_directions
+    require(access, trk.match_id)
+    ev = direction_evidence(trk)
+    dirs, since = team_directions(trk, ev), {p: r for p, (r, _) in ev.items()}
+    moments, unknown = [], []
+    for row, team in starts:
+        row, per = int(row), int(trk.period[int(row)])
+        if team not in ('home', 'away'):
+            raise ValueError(f'team must be home or away, not {team!r}')
+        if per not in since or row < since[per]:
+            unknown.append((row, team))
+            continue
+        moments.append(Moment(match_id=trk.match_id, idx=row, period=per, t=float(trk.t[row]), holder_col=-1,
+                              holder_id='', team=team, defending=other(team), direction=dirs[(per, team)],
+                              lags=(), strata=()))
+    by_team: Dict[str, list] = {}
+    for m in moments:
+        by_team.setdefault(m.team, []).append(m)
+    out: Dict[str, Dict[str, object]] = {}
+    per_team: Dict[str, object] = {}
+    for team, ms in by_team.items():
+        lab, per_team[team] = join(trk, ms, in_play, states, access, spec, events, offsets)
+        for m in ms:
+            rec = dict(lab[m.key()])
+            if spec.regain_h is not None:
+                rows = _window_rows(trk, m.idx, spec.regain_h)
+                r = _first(_defending_holder(trk, rows, states, m.defending), rows)
+                rec['regain_row'] = None if rec.get(f'regain_{spec.regain_h:g}s') is None else r
+            out[f'{trk.match_id}|{m.idx}|{team}'] = rec
+    for row, team in unknown:
+        out[f'{trk.match_id}|{row}|{team}'] = {n: None for n in spec.names()} | {'reason': 'direction_unknown'}
+    return out, {'per_team': per_team, 'direction_unknown': len(unknown)}

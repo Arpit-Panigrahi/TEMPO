@@ -2,7 +2,7 @@
 
 One JSON line per option set: ``{match_id, frame, holder_id, config_hash, options, seconds, origin}``.
 Lines are appended per finished chunk and flushed to disk, so a run killed at any point loses at
-most the chunk in flight; a torn last line is ignored on reading. Any module asking for the same
+most the chunk in flight; a torn last line is repaired under the writer lock. Any module asking for the same
 ``OptionKey`` gets the stored record; a second record for a key with different options is a
 ``CacheConflict`` (it would mean the backend is not deterministic).
 """
@@ -19,7 +19,7 @@ from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, 
 from ..config import core_dir, default_workers
 from ..lock import exclusive, rton_lock
 from . import compute as C
-from .keys import OptionConfig, OptionKey
+from .keys import InputChanged, OptionConfig, OptionKey, pin, tracking_checksum, verified_checksum
 
 Progress = Callable[[Dict[str, object]], None]
 
@@ -61,22 +61,24 @@ class OptionCache:
                 tmp.close()
                 Path(tmp.name).unlink(missing_ok=True)
 
-    def path(self, match_id):
+    def path(self, match_id, data_sha=None):
         if Path(match_id).name != match_id or not match_id:
             raise ValueError('invalid match identifier')
-        data_sha = self.config.key(match_id, 0, '').data_sha
+        data_sha = self.config.key(match_id, 0, '').data_sha if data_sha is None else data_sha
         return self.root / f'{match_id}.{data_sha}.jsonl'
 
-    def _read_locked(self, path, match_id):
+    def _read_locked(self, path, match_id, data_sha):
         data = path.read_bytes() if path.exists() else b''
         if data and not data.endswith(b'\n'):
             data = data[:data.rfind(b'\n') + 1]
             self._replace(path, data)
         out = {}
-        sha = self.config.input_checksum(match_id)
         for line in data.splitlines():
-            r = json.loads(line)
-            if (r.get('match_id') != match_id or r.get('data_sha') != sha
+            try:
+                r = json.loads(line)
+            except ValueError:
+                raise CacheConflict(f'malformed record in {path}') from None
+            if (r.get('match_id') != match_id or r.get('data_sha') != data_sha
                     or r.get('config_hash') != self.hash or type(r.get('frame')) is not int
                     or not isinstance(r.get('holder_id'), str) or not isinstance(r.get('options'), dict)):
                 raise CacheConflict(f'invalid record in {path}')
@@ -86,20 +88,29 @@ class OptionCache:
             out[k] = r
         return data, out
 
-    def records(self, match_id):
-        path = self.path(match_id)
-        if path not in self._mem:
+    def _view(self, match_id, data_sha, refresh=False):
+        path = self.path(match_id, data_sha)
+        if refresh or path not in self._mem:
             with exclusive(path.with_suffix('.lock'), 'cache read', wait_s=120):
-                _, self._mem[path] = self._read_locked(path, match_id)
+                _, self._mem[path] = self._read_locked(path, match_id, data_sha)
         return self._mem[path]
+
+    def records(self, match_id, data_sha=None):
+        sha = self.config.key(match_id, 0, '').data_sha if data_sha is None else data_sha
+        return self._view(match_id, sha)
 
     def _check(self, key):
         if key != self.config.key(key.match_id, key.frame, key.holder_id):
-            raise ValueError(f'option identity mismatch: {key}')
+            raise ValueError(f'option identity mismatch: {key} (config or input checksum differs)')
 
     def get(self, key: OptionKey) -> Optional[Dict[str, Dict[str, object]]]:
+        """Stored options, or None. A miss re-reads the committed file, so a key another process
+        (or another cache instance) has published since this view was loaded is found."""
         self._check(key)
-        rec = self.records(key.match_id).get((int(key.frame), key.holder_id))
+        k = (int(key.frame), key.holder_id)
+        rec = self._view(key.match_id, key.data_sha).get(k)
+        if rec is None:
+            rec = self._view(key.match_id, key.data_sha, refresh=True).get(k)
         return None if rec is None else rec['options']
 
     def has(self, key: OptionKey) -> bool:
@@ -111,23 +122,43 @@ class OptionCache:
     def reload(self) -> None:
         self._mem.clear()
 
+    def _live_checksum(self, match_id: str) -> str:
+        """The input checksum re-derived from the bytes now (no stat memo for the default input)."""
+        if self.config.input_checksum is tracking_checksum:
+            from ..tracking import tracking_path
+            return verified_checksum(tracking_path(match_id))
+        return self.config.input_checksum(match_id)
+
     # ---------------------------------------------------------------- writing ---
-    def put(self, match_id: str, recs: Sequence[Mapping[str, object]], origin: str) -> int:
-        """Append records ({frame, holder_id, options, seconds?}); returns how many were new."""
-        path = self.path(match_id)
+    def put(self, match_id: str, recs: Sequence[Mapping[str, object]], origin: str,
+            data_sha: Optional[str] = None) -> int:
+        """Publish records ({frame, holder_id, options, data_sha?, seconds?}); returns how many were new.
+
+        Under the writer lock the live input checksum is re-derived from the bytes; every record must
+        carry (or be published for) exactly that checksum, else ``InputChanged`` and nothing is written.
+        """
+        expected = data_sha or self.config.key(match_id, 0, '').data_sha
+        path = self.path(match_id, expected)
         with exclusive(path.with_suffix('.lock'), 'cache write', wait_s=120):
-            data, have = self._read_locked(path, match_id)
+            live = self._live_checksum(match_id)
+            if live != expected:
+                raise InputChanged(f'{match_id}: input changed during computation (computed for {expected[:12]}, '
+                                   f'now {live[:12]}); nothing published')
+            data, have = self._read_locked(path, match_id, expected)
             new = []
             for r in recs:
                 k = (r['frame'], r['holder_id'])
                 if type(k[0]) is not int or not isinstance(k[1], str) or not isinstance(r['options'], dict):
                     raise ValueError('invalid option record')
+                if r.get('data_sha', expected) != expected:
+                    raise InputChanged(f'{match_id} frame {k[0]}: record computed from {str(r.get("data_sha"))[:12]}, '
+                                       f'not {expected[:12]}; nothing published')
                 if k in have:
                     if canonical(have[k]['options']) != canonical(r['options']):
                         raise CacheConflict(f'{match_id} frame {k[0]} holder {k[1]}: different option set')
                     continue
-                rec = {**r, 'match_id': match_id, 'config_hash': self.hash,
-                       'data_sha': self.config.input_checksum(match_id), 'origin': r.get('origin', origin)}
+                rec = {**r, 'match_id': match_id, 'config_hash': self.hash, 'data_sha': expected,
+                       'origin': r.get('origin', origin)}
                 have[k] = rec
                 new.append(canonical(rec) + b'\n')
             if new:
@@ -136,49 +167,60 @@ class OptionCache:
         return len(new)
 
     def ensure(self, keys: Iterable[OptionKey], workers: Optional[int] = None, chunk: int = 2,
-               progress: Optional[Progress] = None, origin: str = 'computed', lock: bool = True,
+               progress: Optional[Progress] = None, origin: str = 'computed',
                lock_wait_s: float = 0.0) -> Dict[str, int]:
-        """Compute every missing key (resumable). ``workers`` <= 1 computes in this process."""
+        """Compute every missing key under the machine-wide RTON lock (there is no unlocked path).
+
+        Misses are re-read under the lock, so a stale snapshot never recomputes published keys.
+        ``workers`` <= 1 computes in this process.
+        """
         keys = set(keys)
-        if lock:
-            with rton_lock(f"option sets {origin}", lock_wait_s):
-                return self.ensure(keys, workers, chunk, progress, origin, lock=False)
-        self.reload()
-        todo = self.missing(keys)
-        stats = {'requested': len(keys), 'to_compute': len(todo)}
-        if not todo:
-            return {**stats, 'computed': 0}
-        workers = default_workers() if workers is None else workers
-        done = self._compute(todo, workers, chunk, progress, origin)
-        return {**stats, 'computed': done}
+        with rton_lock(f'option sets {origin}', lock_wait_s):
+            self.reload()
+            todo = self.missing(keys)
+            stats = {'requested': len(keys), 'to_compute': len(todo)}
+            if not todo:
+                return {**stats, 'computed': 0}
+            workers = default_workers() if workers is None else workers
+            return {**stats, 'computed': self._compute(todo, workers, chunk, progress, origin)}
 
     def _compute(self, todo: Sequence[OptionKey], workers: int, chunk: int, progress, origin: str) -> int:
+        """Call only while holding the RTON lock (``ensure``)."""
         settings, backend = dict(self.config.settings), self.config.backend
+        pinned: Dict[Tuple[str, str], Optional[str]] = {}
+        for k in todo:                                      # bind each input at compute start
+            if (k.match_id, k.data_sha) not in pinned:
+                if self.config.input_checksum is tracking_checksum:
+                    pinned[(k.match_id, k.data_sha)] = str(pin(k.match_id, k.data_sha))
+                else:
+                    if self._live_checksum(k.match_id) != k.data_sha:
+                        raise InputChanged(f'{k.match_id}: keys carry {k.data_sha[:12]}, input is different')
+                    pinned[(k.match_id, k.data_sha)] = None
         tasks = []
         for i in range(0, len(todo), chunk):
-            part = [k for k in todo[i:i + chunk]]
-            by_match: Dict[str, List[Tuple[int, str]]] = {}
-            for k in part:
-                by_match.setdefault(k.match_id, []).append((k.frame, k.holder_id))
-            tasks.extend((backend, mid, items, settings) for mid, items in by_match.items())
+            by_match: Dict[Tuple[str, str], List[Tuple[int, str]]] = {}
+            for k in todo[i:i + chunk]:
+                by_match.setdefault((k.match_id, k.data_sha), []).append((k.frame, k.holder_id))
+            tasks.extend((backend, mid, items, settings, sha, pinned[(mid, sha)])
+                         for (mid, sha), items in by_match.items())
         t0, done = time.time(), 0
 
-        def handle(mid: str, recs: List[Dict[str, object]]):
+        def handle(task, recs: List[Dict[str, object]]):
             nonlocal done
-            self.put(mid, recs, origin)
+            self.put(task[1], recs, origin, data_sha=task[4])
             done += len(recs)
             if progress:
                 el = time.time() - t0
-                progress({'done': done, 'total': len(todo), 'elapsed_s': el, 'match_id': mid,
+                progress({'done': done, 'total': len(todo), 'elapsed_s': el, 'match_id': task[1],
                           'wall_s_per_set': el / done if done else None})
 
         if workers <= 1:
             for task in tasks:
-                handle(task[1], C.work(task))
+                handle(task, C.work(task))
         else:
             with worker_pool(workers) as pool:
                 for task, recs in zip(tasks, pool.map(C.work, tasks)):
-                    handle(task[1], recs)
+                    handle(task, recs)
         return done
 
 

@@ -51,6 +51,7 @@ The core reproduces P6 exactly: on all 9 evaluation matches the core gives the s
 ### The guards in one paragraph each
 
 - **Dev mode.** Outcomes need an `OutcomeAccess`. `dev_access()` allows only `metrica_game_1`. `registered_access()` is issued only after the freeze check passes, and only the batch runner calls it. Any other attempt (no access, dev access on an evaluation match, or a hand-built access object) raises `OutcomeAccessError`. Event and pass loading go through the same check.
+- **Registration.** A registered module package declares `registration.json` (`freeze` manifest, `approved_params`). The runner checks it **before importing the module**: the queue params must equal the approved params, and the manifest, module code and the module's resolved import closure must pass the freeze check. Outcome access is issued only when the outcome stage starts, after the freeze is checked again. It is an unforgeable in-process object: a copied, subclassed or hand-built access is refused.
 - **Freeze.** A registered run needs a non-empty manifest with the module's `plan.md` and config; no manifest, an empty one or an invalid one is refused. Every manifest file, the module directory and the shared execution dependencies (`guards.freeze.DEFAULT_DEPENDENCIES`) are hashed and compared with the blobs in `HEAD`: modified, added (ignored files included) and removed files all fail, and `skip-worktree` cannot hide an edit. The access allows only the queue's matches.
 - **Outcome access.** `outcomes.labels.join` is the only public outcome entry point. Every other label helper is private, and a test checks that each public outcome function refuses to run without access. `join` also checks that every moment comes from the tracking it labels.
 - **Ingest.** Module stages read only `cache/core/tracking` and `cache/core/ballstatus`. `python -m experiments.core.ingest` builds them; it is a separate step because the provider loaders also parse events.
@@ -86,6 +87,13 @@ Only Phase D touches outcomes on evaluation matches, and only through the regist
 7. Check the option demand against the other queued modules: add the module to a copy of the overnight queue and run it with `--plan-only`.
 8. Hand over for Phase C. Do not run on evaluation matches.
 
+**Optional helpers (added for P8).**
+- `moments.prepare(..., sample_size=None)` is a census of every eligible moment, in stream order.
+- `outcomes.labels.join_at(trk, [(row, team), ...], in_play, states, access, spec)` gives guarded labels for windows starting at given rows. Each start also gets `regain_row`, the event row; it is None if the regain label is censored. A start before its period's direction evidence gets `reason='direction_unknown'` and no labels.
+- `evaluation.min_events(y, minimum, outcome)` returns the standard `underpowered` verdict, with `decision` = `NOT_ESTABLISHED`, when the rarer class has fewer than `minimum` events.
+- A post-outcome option stage is opt-in. Set `post_outcome_estimate` (the planned set count) and override `post_outcome_option_demand(match_id, prep, labels)`. The runner computes those sets after the outcome join and under the RTON lock. Their count appears in the plan, the ETA and `batch_status.md`. Evaluation then sees them as `data[mid]['post_options']`. They are exploratory only and never feed registered features.
+- `guards.devmode.registered_access_for_tests(module, matches)` is for module outcome tests on synthetic tracking. It works only inside a pytest test that sets `TEMPO_TEST_REGISTERED_ACCESS=1`, for example with `monkeypatch.setenv`. Its mode is `registered_test`, and like any access it is unforgeable and revocable. The batch runner never issues it.
+
 **Share option sets.** Modules that use the registered RTON settings (`OptionConfig.frozen_p3b()`, hash `73dece0878`), the same grid and holder-anchored lags get each other's option sets for free. If their samples are compatible, drawing with P6's seed (20261215) and strata maximises reuse (see the estimate below).
 
 ## Queueing an overnight run (Phase D)
@@ -99,7 +107,7 @@ python -B -X utf8 -m experiments.core.batch --queue experiments/core/queues/over
 ```
 
 - **Order.** Every module is frozen and prepared first, then the demand plan is computed. Modules then run one after another in queue order: options, features, outcomes, evaluate, report. Module 1 never waits for option sets only module 2 needs.
-- **One RTON stage at a time.** Option sets are computed under a machine-wide kernel lock (`TEMPO_DATA_DIR/cache/core/rton.lock`, released by the OS if the holder dies). Option workers are tied to the runner (a Windows job object), so they die with it. A dev smoke started during the night waits for it; it never runs alongside.
+- **One RTON stage at a time.** Option sets are computed under one machine-wide kernel lock at a fixed per-user path (`%LOCALAPPDATA%\tempo\rton.lock`), whatever `TEMPO_DATA_DIR` or `TEMPO_CORE_CACHE_DIR` say. The OS releases it if the holder dies, and a successor waits until the previous holder's workers have exited. Each computation pins a verified, content-addressed tracking snapshot, and results are published only if the live tracking bytes still have that checksum. Option workers are tied to the runner (a Windows job object), so they die with it. A dev smoke started during the night waits for it; it never runs alongside.
 - **Workers.** `workers: auto` = physical cores − 2 (14 on the 16-core workstation). `--workers N` overrides.
 - **Resumability.** `state.json` and stage outputs are written atomically. Option sets are appended to the cache per chunk and flushed to disk. A kill loses at most the chunk in flight. The tests kill the runner (`os._exit`) inside the options stage and inside the features stage; on resume, completed work is not redone and the final report is identical to an uninterrupted run.
 - **Logs.** `TEMPO_DATA_DIR/cache/core/batch/<queue>/logs/batch.log` and one `<module>.log` per module; detached stdout goes to `runner.out`.
@@ -160,3 +168,7 @@ If the machine does sleep anyway, nothing is lost beyond the chunk in flight: re
 | migrate P6 option caches (+ verify 12) | `python -B -X utf8 -m experiments.core.options.migrate --verify 12` |
 | demand estimate | `python -B -X utf8 -m experiments.core.estimate` |
 | P6 dev smoke (Game 1, no outcomes) | `python -B -X utf8 -m experiments.core.batch --queue experiments/modules/p6_breakdowns/dev_smoke.yaml --stop-after features --status <scratch>/status.md` |
+
+## Outcome windows
+
+Times are compared as integer microsecond ticks: `tick(tau) < tick(x) <= tick(tau) + tick(H)`, for tracking rows and the shot clock alike. A nominal 25 Hz deadline frame (for example `56.04 + 10 s`, stored as `66.04`) is inside the window, and anything 1 µs or more after the deadline is outside.

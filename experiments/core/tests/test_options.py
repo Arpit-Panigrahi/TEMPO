@@ -92,7 +92,9 @@ def test_demand_planner_dedups_within_and_across_modules(core):
 def test_migrate_p6_files_after_verification(core, monkeypatch):
     src = core / 'p6'
     src.mkdir()
-    cfg = OptionConfig.frozen_p3b()
+    frozen = OptionConfig.frozen_p3b()                             # same identity, deterministic test checksum:
+    cfg = OptionConfig(frozen.settings, input_checksum=lambda mid: 'b' * 64)   # no real tracking needed
+    assert cfg.hash == frozen.hash
     opts = {'home:1': {'label': 'robust', 'reason': None, 'n_plans': 3}}
     lines = [{'key': 'metrica_game_2|100', 'lag': 't', 'row': 100, 'holder': 'home:0', 'options': opts, 'seconds': 40.0},
              {'key': 'metrica_game_2|125', 'lag': 'm1', 'row': 100, 'holder': 'home:0', 'options': opts, 'seconds': 41.0},

@@ -165,6 +165,9 @@ def static_violations(files: Iterable[Path], root: Path = REPO_ROOT) -> Dict[str
             if name in seen:
                 continue
             seen.add(name)
+            parts = name.split('.')
+            for i in range(1, len(parts)):                    # importing a.b.c runs a/__init__ and a/b/__init__
+                queue.append(('.'.join(parts[:i]), via, True))
             if forbidden_module(name) or name.rsplit('.', 1)[-1] in FORBIDDEN_NAMES:
                 bad.append(name if via == (own or str(f)) else f'{name} <- {via}')
                 continue

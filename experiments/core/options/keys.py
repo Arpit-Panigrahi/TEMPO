@@ -36,6 +36,8 @@ DEFAULT_BACKEND = 'experiments.core.options.compute:rton_option_set'
 # covers every v3.rton module the backend imports).
 RTON_SOURCES = (
     'experiments/core/options/compute.py',
+    'experiments/core/tracking.py',                      # tracking decoder (core cache reader)
+    'experiments/p3_pass_robustness/extract.py',         # Tracking dataclass
     'experiments/p3_pass_robustness/labels.py',
     'experiments/p3b_moments/optionrun.py',
     'experiments/p3b_moments/features.py',
@@ -101,6 +103,40 @@ def settings_id(settings: Mapping[str, object]) -> str:
 def _tracking_sha(path, size, modified, changed, inode):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+class InputChanged(RuntimeError):
+    """The tracking bytes are not the ones the option keys were built for."""
+
+
+def verified_checksum(path: Path) -> str:
+    """SHA-256 of the file's bytes, always re-read (never memoised by stat)."""
+    with Path(path).open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def pin(match_id: str, expected: str) -> Path:
+    """An immutable, content-addressed snapshot of the match's tracking with digest ``expected``.
+
+    The live file is hashed byte for byte (no stat memo); if it is not ``expected`` the keys are stale
+    and ``InputChanged`` is raised. The snapshot is copied, re-hashed, and only then used by workers.
+    """
+    from ..config import core_dir
+    from ..tracking import tracking_path
+    import os
+    import shutil
+    src = tracking_path(match_id)
+    snap = core_dir('snapshots') / f'{match_id}.{expected}.npz'
+    if not snap.exists():
+        tmp = snap.with_name(snap.name + f'.tmp{os.getpid()}')
+        shutil.copyfile(src, tmp)
+        if verified_checksum(tmp) != expected:
+            tmp.unlink(missing_ok=True)
+            raise InputChanged(f'{match_id}: tracking bytes differ from the checksum the keys carry ({expected[:12]})')
+        os.replace(tmp, snap)
+    elif verified_checksum(snap) != expected:
+        raise InputChanged(f'{match_id}: snapshot {snap.name} is corrupt')
+    return snap
 
 
 def tracking_checksum(match_id: str) -> str:

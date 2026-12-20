@@ -65,9 +65,12 @@ def payload(module, data: Mapping[str, Mapping[str, object]], access) -> Dict[st
     mechanism = _mechanism(module, data, rows, matches)
     opt = _option_stats(module, data)
     entry_t = [r['entry_after_s'] for r in rows if r.get('box_entry_10s') == 1]
-    frozen = {k.split('/')[-1]: v for k, v in access.frozen.items() if not k.startswith('<code>')}
+    frozen = {k.split('/')[-1]: v for k, v in access.frozen.items() if not k.startswith('<')}
+    import subprocess
+    head = subprocess.run(['git', '-C', str(module.repo), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     return {
-        'matches': list(matches), 'plan_and_frozen_commits': frozen, 'frozen_all': dict(access.frozen),
+        'matches': list(matches), 'plan_and_frozen_blobs': frozen, 'approved_commit': head,
+        'frozen_all': dict(access.frozen),
         'registered_sample': module.n == module.n_registered, 'sample_per_match': module.n,
         'possession': {'dwell_s': module.cfg.dwell_s, 'tie_margin_m': module.cfg.tie_margin_m,
                        'radius_m': module.cfg.control_radius_m},

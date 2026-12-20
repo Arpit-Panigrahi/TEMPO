@@ -88,6 +88,11 @@ def load(match_id: str) -> Tracking:
     path = tracking_path(match_id)
     if not path.exists():
         import_tracking(match_id)
+    return load_file(match_id, path)
+
+
+def load_file(match_id: str, path: Path) -> Tracking:
+    """Decode one core tracking file (the live cache or a pinned snapshot)."""
     with np.load(path, allow_pickle=False) as z:
         if str(z['match_id']) != match_id:
             raise ValueError(f'{path} holds {z["match_id"]}, not {match_id}')
@@ -114,17 +119,48 @@ def status_path(match_id: str) -> Path:
     return core_dir('ballstatus') / f'{match_id}.npz'
 
 
+def timeline_sha(t: np.ndarray, period: np.ndarray) -> str:
+    """Digest of a row timeline (clock and period of every row)."""
+    h = hashlib.sha256()
+    h.update(np.ascontiguousarray(np.asarray(t, dtype=np.float64)).tobytes())
+    h.update(np.ascontiguousarray(np.asarray(period, dtype=np.int16)).tobytes())
+    return h.hexdigest()
+
+
+def write_status(match_id: str, bip: np.ndarray, timeline: str, source: str) -> None:
+    path = status_path(match_id)
+    tmp = path.with_name(path.name + f'.tmp{os.getpid()}.npz')
+    np.savez_compressed(tmp, ball_in_play=np.asarray(bip, dtype=np.int8), n=np.int64(len(bip)),
+                        match_id=np.asarray(match_id), timeline=np.asarray(timeline), source=np.asarray(source))
+    os.replace(tmp, path)
+
+
 def import_status(match_id: str) -> str:
-    """Core BallStatus file from P6's identical tracking-derived cache file, if it exists."""
+    """Core BallStatus file bound to this match and its tracking row timeline.
+
+    A file written by ingest carries the provider's own timeline digest. P6's legacy file (and a
+    core copy of it from before this binding) has only the flag and a row count: it is accepted only
+    if the count equals the tracking rows, and is then bound to the tracking timeline with
+    ``source = p6_legacy_length_checked`` so the binding is explicit.
+    """
     path = status_path(match_id)
     if path.exists():
-        return 'cached'
-    legacy = legacy_cache_dir('p6') / f'{match_id}_ballstatus.npz'
-    if not legacy.exists():
-        raise TrackingMissing(f'{match_id}: no BallStatus cache; run `python -B -X utf8 -m experiments.core.ingest '
-                              f'--matches {match_id}` first')
-    _atomic_copy(legacy, path)
-    return 'copied_from_p6'
+        with np.load(path, allow_pickle=False) as z:
+            if 'timeline' in z.files:
+                return 'cached'
+            bip = z['ball_in_play']
+    else:
+        legacy = legacy_cache_dir('p6') / f'{match_id}_ballstatus.npz'
+        if not legacy.exists():
+            raise TrackingMissing(f'{match_id}: no BallStatus cache; run `python -B -X utf8 -m experiments.core.ingest '
+                                  f'--matches {match_id}` first')
+        with np.load(legacy, allow_pickle=False) as z:
+            bip = z['ball_in_play']
+    trk = load(match_id)
+    if len(bip) != len(trk.t):
+        raise RuntimeError(f'{match_id}: legacy BallStatus rows {len(bip)} != tracking rows {len(trk.t)}')
+    write_status(match_id, bip, timeline_sha(trk.t, trk.period), 'p6_legacy_length_checked')
+    return 'bound_from_p6'
 
 
 def feed_status(trk) -> np.ndarray:
@@ -133,9 +169,9 @@ def feed_status(trk) -> np.ndarray:
         return np.full(len(trk.t), -1, dtype=np.int8)
     import_status(trk.match_id)
     with np.load(status_path(trk.match_id), allow_pickle=False) as z:
-        bip = z['ball_in_play']
-    if len(bip) != len(trk.t):
-        raise RuntimeError(f'{trk.match_id}: BallStatus rows {len(bip)} != tracking rows {len(trk.t)}')
+        bip, mid, tl = z['ball_in_play'], str(z['match_id']), str(z['timeline'])
+    if mid != trk.match_id or tl != timeline_sha(trk.t, trk.period) or len(bip) != len(trk.t):
+        raise RuntimeError(f'{trk.match_id}: BallStatus file belongs to {mid} / another row timeline')
     return bip
 
 
