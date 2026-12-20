@@ -162,7 +162,10 @@ class Runner:
         demands = {m.name: self._demand(m) for m in self.modules}
         p = make_plan(demands, _AnyCache(self.caches), [m.name for m in self.modules])
         self.plan = {k: v for k, v in p.items() if k != 'schedule'}
-        self.opt['remaining'] = p['to_compute']
+        post = {m.name: int(m.post_outcome_estimate) for m in self.modules if m.post_outcome_estimate}
+        self.plan['post_outcome'] = {'per_module': post, 'estimate': sum(post.values()),
+                                     'computed': sum(int(self.state.module(n).get('post_computed', 0)) for n in post)}
+        self.opt['remaining'] = p['to_compute'] + sum(post[n] for n in post if not self.state.done(n, 'post_options'))
         rates = [r['seconds'] for c in self.caches.values() for mid in self.q.matches
                  for r in c.records(mid).values() if r.get('seconds') and r['seconds'] < SUSPENDED_S]
         if rates:
@@ -219,6 +222,27 @@ class Runner:
             self.state.mark(m.name, stage, mid)
             self.log(f'{stage} {mid}: {note}, {time.time() - t0:.1f} s', m.name)
 
+    def _post_options(self, m: ResearchModule) -> None:
+        """Optional option sets requested after the outcome join (exploratory; under the RTON lock)."""
+        if self.state.done(m.name, 'post_options'):
+            return
+        keys = {}
+        if m.option_config is not None and m.post_outcome_estimate:
+            self.stage(m.name, 'post_options')
+            for mid in self.q.matches:
+                o = self.state.get(m.name, 'outcomes', mid)
+                keys[mid] = list(m.post_outcome_option_demand(mid, self.state.get(m.name, 'prepare', mid), o['labels']))
+            cache = self.caches[m.option_config.hash]
+            res = cache.ensure([k for ks in keys.values() for k in ks], workers=self.workers,
+                               origin=f'batch:{self.q.name}:{m.name}:post', lock_wait_s=self.lock_wait_s)
+            self.state.module(m.name)['post_computed'] = res['computed']
+            self.opt['remaining'] = max(0, self.opt['remaining'] - int(m.post_outcome_estimate))
+            if self.plan and self.plan.get('post_outcome'):
+                self.plan['post_outcome']['computed'] = self.plan['post_outcome'].get('computed', 0) + res['computed']
+            self.log(f'post-outcome options: {res}', m.name)
+        self.state.put(m.name, 'post_options', keys)
+        self.state.mark(m.name, 'post_options')
+
     def _evaluate_and_report(self, m: ResearchModule) -> None:
         if not self.state.done(m.name, 'evaluate'):
             self.stage(m.name, 'evaluate')
@@ -227,6 +251,10 @@ class Runner:
                 o = self.state.get(m.name, 'outcomes', mid)
                 data[mid] = {'prep': self.state.get(m.name, 'prepare', mid), 'rows': self.state.get(m.name, 'features', mid),
                              'labels': o['labels'], 'info': o['info']}
+                post = (self.state.get(m.name, 'post_options') or {}).get(mid, [])
+                if post:
+                    cache = self.caches[m.option_config.hash]
+                    data[mid]['post_options'] = {(k.frame, k.holder_id): cache.get(k) for k in post}
             payload = m.evaluate(data, self.access[m.name])
             self.state.put(m.name, 'evaluate', payload)
             self.state.mark(m.name, 'evaluate')
@@ -280,6 +308,7 @@ class Runner:
                     self.access[m.name] = self._issue_access(m)
                     try:
                         self._per_match(m, 'outcomes')
+                        self._post_options(m)
                         if self.q.mode == 'registered':
                             self._evaluate_and_report(m)
                     finally:

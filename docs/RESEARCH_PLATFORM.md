@@ -87,6 +87,13 @@ Only Phase D touches outcomes on evaluation matches, and only through the regist
 7. Check the option demand against the other queued modules: add the module to a copy of the overnight queue and run it with `--plan-only`.
 8. Hand over for Phase C. Do not run on evaluation matches.
 
+**Optional helpers (added for P8).**
+- `moments.prepare(..., sample_size=None)` is a census of every eligible moment, in stream order.
+- `outcomes.labels.join_at(trk, [(row, team), ...], in_play, states, access, spec)` gives guarded labels for windows starting at given rows. Each start also gets `regain_row`, the event row; it is None if the regain label is censored. A start before its period's direction evidence gets `reason='direction_unknown'` and no labels.
+- `evaluation.min_events(y, minimum, outcome)` returns the standard `underpowered` verdict, with `decision` = `NOT_ESTABLISHED`, when the rarer class has fewer than `minimum` events.
+- A post-outcome option stage is opt-in. Set `post_outcome_estimate` (the planned set count) and override `post_outcome_option_demand(match_id, prep, labels)`. The runner computes those sets after the outcome join and under the RTON lock. Their count appears in the plan, the ETA and `batch_status.md`. Evaluation then sees them as `data[mid]['post_options']`. They are exploratory only and never feed registered features.
+- `guards.devmode.registered_access_for_tests(module, matches)` is for module outcome tests on synthetic tracking. It works only inside a pytest test that sets `TEMPO_TEST_REGISTERED_ACCESS=1`, for example with `monkeypatch.setenv`. Its mode is `registered_test`, and like any access it is unforgeable and revocable. The batch runner never issues it.
+
 **Share option sets.** Modules that use the registered RTON settings (`OptionConfig.frozen_p3b()`, hash `73dece0878`), the same grid and holder-anchored lags get each other's option sets for free. If their samples are compatible, drawing with P6's seed (20261215) and strata maximises reuse (see the estimate below).
 
 ## Queueing an overnight run (Phase D)

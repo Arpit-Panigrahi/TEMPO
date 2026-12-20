@@ -168,3 +168,48 @@ def _accounting(labels: Mapping[str, Mapping[str, object]], spec: OutcomeSpec) -
             c['positive' if v == 1 else 'negative' if v == 0 else f'excluded:{lab.get(rk, "unknown")}'] += 1
         out[name] = dict(c)
     return out
+
+
+def join_at(trk, starts: Sequence[Tuple[int, str]], in_play: np.ndarray, states: np.ndarray,
+            access: OutcomeAccess, spec: OutcomeSpec = OutcomeSpec(),
+            events: Optional[Sequence[Mapping[str, object]]] = None,
+            offsets: Optional[Mapping[int, float]] = None) -> Tuple[Dict[str, Dict[str, object]], Dict[str, object]]:
+    """Guarded labels for windows that start at given ``(row, attacking team)`` pairs, with event rows.
+
+    Same rules and guard as ``join`` (``require`` first, provenance, strict tick windows). Each start
+    gets the labels plus ``regain_row`` (first defending-team holder row in the regain window, or
+    None) and ``entry_row``. A start before its period's direction evidence gets no labels
+    (reason ``direction_unknown``). Keys are ``"<match>|<row>|<team>"``.
+    """
+    from ..moments import Moment, direction_evidence, other, team_directions
+    require(access, trk.match_id)
+    ev = direction_evidence(trk)
+    dirs, since = team_directions(trk, ev), {p: r for p, (r, _) in ev.items()}
+    moments, unknown = [], []
+    for row, team in starts:
+        row, per = int(row), int(trk.period[int(row)])
+        if team not in ('home', 'away'):
+            raise ValueError(f'team must be home or away, not {team!r}')
+        if per not in since or row < since[per]:
+            unknown.append((row, team))
+            continue
+        moments.append(Moment(match_id=trk.match_id, idx=row, period=per, t=float(trk.t[row]), holder_col=-1,
+                              holder_id='', team=team, defending=other(team), direction=dirs[(per, team)],
+                              lags=(), strata=()))
+    by_team: Dict[str, list] = {}
+    for m in moments:
+        by_team.setdefault(m.team, []).append(m)
+    out: Dict[str, Dict[str, object]] = {}
+    per_team: Dict[str, object] = {}
+    for team, ms in by_team.items():
+        lab, per_team[team] = join(trk, ms, in_play, states, access, spec, events, offsets)
+        for m in ms:
+            rec = dict(lab[m.key()])
+            if spec.regain_h is not None:
+                rows = _window_rows(trk, m.idx, spec.regain_h)
+                r = _first(_defending_holder(trk, rows, states, m.defending), rows)
+                rec['regain_row'] = None if rec.get(f'regain_{spec.regain_h:g}s') is None else r
+            out[f'{trk.match_id}|{m.idx}|{team}'] = rec
+    for row, team in unknown:
+        out[f'{trk.match_id}|{row}|{team}'] = {n: None for n in spec.names()} | {'reason': 'direction_unknown'}
+    return out, {'per_team': per_team, 'direction_unknown': len(unknown)}

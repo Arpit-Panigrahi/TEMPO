@@ -33,6 +33,15 @@ class ResearchModule:
     repo: Path = REPO_ROOT
     option_config: Optional[OptionConfig] = None
     workers: Optional[int] = None          # set by the runner (for the report)
+    # Optional post-outcome option stage (exploratory analyses that need option sets at rows only
+    # known after the outcome join, e.g. the turnover row). ``post_outcome_estimate`` is the planned
+    # number of such sets, counted in the demand plan, the ETA and batch_status.md before they exist.
+    post_outcome_estimate: int = 0
+
+    def post_outcome_option_demand(self, match_id: str, prep: Mapping[str, object],
+                                   labels: Mapping[str, Mapping[str, object]]) -> List[OptionKey]:
+        """Option keys needed after the outcome join (exploratory only; never feeds features)."""
+        return []
 
     def input_checksums(self, match_id: str):
         """Fingerprint the outcome-free inputs (tracking-only caches). Never opens a pass or event file:

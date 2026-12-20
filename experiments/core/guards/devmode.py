@@ -158,6 +158,26 @@ def _registered_access(module, matches: Sequence[str], registration=None) -> Out
     return _issue('registered', module.name, frozen, ms)
 
 
+TEST_ACCESS_ENV = 'TEMPO_TEST_REGISTERED_ACCESS'
+
+
+def registered_access_for_tests(module: str, matches: Sequence[str]) -> OutcomeAccess:
+    """A registered-mode access **for tests only** (module outcome tests on synthetic tracking).
+
+    Refused unless this process is running a pytest test (``PYTEST_CURRENT_TEST`` is set, pytest
+    is imported) **and** the test opted in with ``TEMPO_TEST_REGISTERED_ACCESS=1``. The access has mode
+    ``registered_test``: ``require`` honours it like a registered access, but the batch runner never
+    issues or accepts it, and it is unforgeable like every other access.
+    """
+    import os
+    import sys
+    if not (os.environ.get('PYTEST_CURRENT_TEST') and 'pytest' in sys.modules
+            and os.environ.get(TEST_ACCESS_ENV) == '1'):
+        raise OutcomeAccessError('registered_access_for_tests is available only inside a pytest test that sets '
+                                 f'{TEST_ACCESS_ENV}=1')
+    return _issue('registered_test', str(module), {'<test>': 'not frozen'}, validate_matches(matches) + (DEV_MATCH,))
+
+
 def require(access: Optional[OutcomeAccess], match_id: str) -> None:
     if access is None:
         raise OutcomeAccessError(f'outcomes for {match_id}: no outcome access (dev mode allows {DEV_MATCH} only)')

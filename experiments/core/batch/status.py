@@ -47,6 +47,11 @@ def render(*, queue, state, module_names: Sequence[str], current: Mapping[str, o
         '## Option sets (shared cache, demand planner)', '']
     if plan:
         lines += summary_lines(plan)
+        post = plan.get('post_outcome') or {}
+        if post.get('estimate'):
+            lines += ['', f"Post-outcome option sets (exploratory, after the outcome join): estimated "
+                          f"{post['estimate']:,}, computed {post.get('computed', 0):,} "
+                          + '(' + ', '.join(f'`{k}` {v:,}' for k, v in post.get('per_module', {}).items()) + ').']
         done = options_progress.get('done', 0)
         lines += ['', f"Computed this run: {done:,}; wall time per set: "
                       f"{options_progress.get('s_per_set') and round(options_progress['s_per_set'], 2)} s."]
