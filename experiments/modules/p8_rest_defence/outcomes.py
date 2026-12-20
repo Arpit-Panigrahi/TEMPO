@@ -2,16 +2,16 @@
 
 For a moment m (in-possession team A, opponent B, tau = t):
 
-Only the public, guarded core ``join`` is used (every core window, censoring and event helper is
+Only the public, guarded core ``join`` / ``join_at`` are used (every core window, censoring and event helper is
 private to it):
 
 * **Censoring:** m is excluded from every outcome (``period_end``) iff tau + 15 s is after its
   period's last tracking row: exactly when the core censors a ``regain_15s`` label; depends on tau only.
-* ``turnover_5s``: the core ``regain_5s``. D is the first row in ``(tau, tau + 5 s]`` whose committed
-  holder is a B player, recovered as the row at ``regain_after_s``.
+* ``turnover_5s``: the core ``regain_5s`` (``join_at`` from (t, A)). D is its ``regain_row``: the
+  first row in ``(tau, tau + 5 s]`` whose committed holder is a B player.
 * ``danger_after_turnover`` (PRIMARY, defined only if ``turnover_5s = 1``): the core ``box_entry``
-  (possession maintained) and ``shot`` labels with horizon 10 s, evaluated on a **reference moment
-  at row D with B attacking**. B entering A's box before any A holder row, or a B shot in
+  (possession maintained) and ``shot`` labels with horizon 10 s, from ``join_at`` started at
+  **(D, B)**. B entering A's box before any A holder row, or a B shot in
   ``(tau_D, tau_D + 10 s]``.
 * ``turnover_then_danger``: turnover and danger (0 when there is no turnover).
 * ``episode``: ``match|D``. Moments sharing a turnover row share their danger label.
@@ -27,10 +27,9 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from experiments.core import moments as Mo
 from experiments.core.features import rton as Rb
 from experiments.core.guards.devmode import OutcomeAccess, require
-from experiments.core.outcomes.labels import OutcomeSpec, join
+from experiments.core.outcomes.labels import OutcomeSpec, join, join_at
 
 TURNOVER_H, DANGER_H, CENSOR_SPAN = 5.0, 10.0, 15.0
 PRIMARY = 'danger_after_turnover'
@@ -47,26 +46,6 @@ def flip(direction: str) -> str:
     return 'right_to_left' if direction == 'left_to_right' else 'left_to_right'
 
 
-def turnover_row(trk, m, states: np.ndarray, after_s: float) -> int:
-    """The row of the core regain label: same period, after t, at t + ``after_s``, a B holder."""
-    hi = min(len(trk.t), m.idx + 1 + int((TURNOVER_H + 1.0) * 100))
-    rows = np.arange(m.idx + 1, hi)
-    rows = rows[trk.period[rows] == m.period]
-    d = int(rows[np.argmin(np.abs((trk.t[rows] - m.t) - after_s))])
-    s = int(states[d])
-    if abs((float(trk.t[d]) - m.t) - after_s) > 1e-9 or s < 0 or trk.player_team[s] != m.defending:
-        raise AssertionError(f'{m.key()}: cannot locate the turnover row of the core regain label')
-    return d
-
-
-def reference(trk, m, d: int, states: np.ndarray) -> Mo.Moment:
-    """The moment at row d with the opponent B attacking (input to the core label functions)."""
-    s = int(states[d])
-    return Mo.Moment(match_id=m.match_id, idx=int(d), period=int(trk.period[d]), t=float(trk.t[d]), holder_col=s,
-                     holder_id=trk.player_ids[s], team=m.defending, defending=m.team, direction=flip(m.direction),
-                     lags=(), strata=())
-
-
 def _censored_label() -> Dict[str, object]:
     return {PRIMARY: None, JOINT: None, TURNOVER: None, 'turnover_row': None, 'turnover_after_s': None,
             'turnover_via_dead': None, 'episode': None, 'danger_box_entry': None, 'danger_shot': None,
@@ -80,17 +59,18 @@ def label(trk, moments: Sequence, in_play: np.ndarray, states: np.ndarray, acces
     require(access, trk.match_id)
     span, _ = join(trk, moments, in_play, states, access, OutcomeSpec(box_entry_h=None, regain_h=CENSOR_SPAN, shot_h=None))
     keep = [m for m in moments if span[m.key()][f'regain_{CENSOR_SPAN:g}s'] is not None]
-    core_regain, _ = join(trk, keep, in_play, states, access, OutcomeSpec(box_entry_h=None, regain_h=TURNOVER_H, shot_h=None))
+    reg, _ = join_at(trk, [(m.idx, m.team) for m in keep], in_play, states, access,
+                     OutcomeSpec(box_entry_h=None, regain_h=TURNOVER_H, shot_h=None))
     rows: Dict[str, Optional[int]] = {}
-    refs: Dict[int, Mo.Moment] = {}
+    starts: Dict[int, Tuple[int, str]] = {}
     for m in keep:
-        r = core_regain[m.key()]
-        d = turnover_row(trk, m, states, r['regain_after_s']) if r[f'regain_{TURNOVER_H:g}s'] == 1 else None
+        r = reg[f'{m.match_id}|{m.idx}|{m.team}']
+        d = r['regain_row'] if r[f'regain_{TURNOVER_H:g}s'] == 1 else None
         rows[m.key()] = d
-        if d is not None and d not in refs:
-            refs[d] = reference(trk, m, d, states)
-    after, info = join(trk, list(refs.values()), in_play, states, access,
-                       OutcomeSpec(box_entry_h=DANGER_H, regain_h=None, shot_h=DANGER_H), events, offsets)
+        if d is not None:
+            starts.setdefault(int(d), (int(d), m.defending))
+    after, info = join_at(trk, list(starts.values()), in_play, states, access,
+                          OutcomeSpec(box_entry_h=DANGER_H, regain_h=None, shot_h=DANGER_H), events, offsets)
     out: Dict[str, Dict[str, object]] = {}
     for m in moments:
         if m.key() not in rows:
@@ -102,7 +82,7 @@ def label(trk, moments: Sequence, in_play: np.ndarray, states: np.ndarray, acces
                             'turnover_via_dead': None, 'episode': None, 'danger_box_entry': None,
                             'danger_shot': None, 'censor_reason': None}
             continue
-        a = after[refs[d].key()]
+        a = after[f'{m.match_id}|{d}|{m.defending}']
         box, shot = a[f'box_entry_{DANGER_H:g}s'], a[f'shot_{DANGER_H:g}s']
         danger = int(box == 1 or shot == 1)
         out[m.key()] = {PRIMARY: danger, JOINT: danger, TURNOVER: 1, 'turnover_row': int(d),
@@ -110,7 +90,7 @@ def label(trk, moments: Sequence, in_play: np.ndarray, states: np.ndarray, acces
                         'turnover_via_dead': bool((~in_play[m.idx + 1:d]).any()),
                         'episode': f'{m.match_id}|{d}', 'danger_box_entry': int(box == 1), 'danger_shot': int(shot == 1),
                         'censor_reason': None}
-    info = {**info, 'accounting': accounting(out), 'distinct_turnovers': len(refs)}
+    info = {**info, 'accounting': accounting(out), 'distinct_turnovers': len(starts)}
     return out, info
 
 

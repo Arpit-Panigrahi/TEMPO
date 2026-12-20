@@ -1,7 +1,10 @@
-# Outcome-free dev-mode smoke of P8, Game 1 only:
-#   python -B -X utf8 -m experiments.core.batch --queue experiments/modules/p8_rest_defence/dev_smoke.yaml --stop-after features --status <somewhere>/status.md
+# Dev-mode smoke of P8, Game 1 only (dev outcome access; Game 1 never enters a fit).
+#   outcome-free: ... --stop-after features
+#   end to end (outcomes, post-outcome exploratory option sets, dev summary):
+#   python -B -X utf8 -m experiments.core.batch --queue experiments/modules/p8_rest_defence/dev_smoke.yaml --status <somewhere>/status.md
 name: p8-dev-smoke
 mode: dev
 workers: auto
 modules:
   - module: experiments.modules.p8_rest_defence
+    params: {post_matches: 1}

@@ -6,6 +6,12 @@
   (frozen) can force "an increment was not established" with the verdict "underpowered".
 * ``predictive`` refuses any ``post_`` (post-turnover, exploratory) or outcome column, so the
   exploratory count can never enter a model.
+
+Deviation note (core helper not adopted): ``core.evaluation.min_events`` tests the rarer class
+against one minimum. The registered rule (results/p8_plan.md) counts **distinct danger episodes**
+(>= 100) and **matches with >= 5 positives** (>= 6 of 9), so switching would change a
+pre-registered definition. ``power`` keeps the registered rule and reports the core's standard
+``UNDERPOWERED`` verdict and ``NOT_ESTABLISHED`` decision.
 """
 from __future__ import annotations
 
@@ -67,12 +73,12 @@ def power(t, y: str, matches: Sequence[str], rule: Mapping[str, int]) -> Dict[st
     adequate = eps >= rule['distinct_danger_episodes'] and ok_matches >= rule['matches_with_min_positives']
     return {'danger_episodes': eps, 'positive_moments': int(pos.sum()), 'positives_per_match': per,
             'matches_with_min_positives': ok_matches, 'rule': dict(rule),
-            'verdict': 'adequately powered' if adequate else 'underpowered'}
+            'verdict': 'adequately powered' if adequate else Ev.UNDERPOWERED}
 
 
 def primary_decision(contrast: Mapping[str, object], pw: Mapping[str, object]) -> Dict[str, object]:
     out = dict(contrast)
-    if pw['verdict'] == 'underpowered':
+    if pw['verdict'] == Ev.UNDERPOWERED:
         out['decision'] = NOT_ESTABLISHED
         out['note'] = ('underpowered under the pre-registered minimum-events rule; the contrast is reported '
                        'descriptively and cannot support the decision')
@@ -181,3 +187,27 @@ def exploratory(rows: Sequence[Mapping[str, object]], matches: Sequence[str], bi
                                 if len(boots) else None),
                 'spearman_fwd': _spearman(np.array([u['n_safe_fwd'] for u in units]), y)})
     return out
+
+
+def dev_summary(rows: Sequence[Mapping[str, object]], bins: Sequence[int]) -> Dict[str, object]:
+    """Game 1 dev smoke: counts, rates, episodes and exploratory bins. Descriptive; no fit, no contrast."""
+    unc = [r for r in rows if r.get(TURNOVER) is not None]
+    to = [r for r in unc if r[TURNOVER] == 1]
+    pos = [r for r in to if r[PRIMARY] == 1]
+    eps = {r['episode'] for r in to}
+    deps = {r['episode'] for r in pos}
+    units = {}
+    for r in to:
+        if r.get('post_opp_n_safe') is not None:
+            units.setdefault(r['episode'], (min(int(r['post_opp_n_safe']), bins[-1]), int(r[PRIMARY])))
+    by = {}
+    for b, d in units.values():
+        by.setdefault(b, [0, 0])
+        by[b][0] += 1
+        by[b][1] += d
+    return {'rows': len(rows), 'uncensored': len(unc), 'turnovers': len(to),
+            'turnover_rate': len(to) / max(1, len(unc)), 'danger_moments': len(pos),
+            'danger_rate_given_turnover': len(pos) / max(1, len(to)), 'joint_rate': len(pos) / max(1, len(unc)),
+            'turnover_episodes': len(eps), 'danger_episodes': len(deps),
+            'exploratory': {'label': EXPLORATORY_LABEL, 'episodes_with_post': len(units),
+                            'by_bin_episodes_danger': {str(k): v for k, v in sorted(by.items())}}}

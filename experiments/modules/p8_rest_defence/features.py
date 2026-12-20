@@ -26,7 +26,6 @@ from experiments.core.features import structure as Db
 from . import rd as RD
 
 LAGS_S = (1.0, 2.0)
-CENSUS = 10 ** 9                                  # sample size larger than any match: every eligible moment
 B_FEATURES = Bb.B_FEATURES
 RD_FEATURES = RD.rd_features(LAGS_S)
 D_FEATURES = Db.d_features(LAGS_S)
@@ -52,7 +51,7 @@ def possession_config(fz: Mapping[str, object]) -> Po.PossessionConfig:
 def prepare(trk, status: np.ndarray, fz: Mapping[str, object], match_index: int) -> Dict[str, object]:
     """In play, possession, grid, eligibility and the census (outcome-blind)."""
     n = fz['moments']['sample_per_match']
-    size = CENSUS if n == 'all' else int(n)
+    size = None if n == 'all' else int(n)               # None: core census mode (every eligible moment)
     return Mo.prepare(trk, status, possession_config(fz), moment_spec(fz), match_index, size,
                       int(fz['moments']['seed']))
 

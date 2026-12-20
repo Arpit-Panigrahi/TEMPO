@@ -30,9 +30,8 @@ def _git(repo, *args):
     subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
 
 
-def test_registered_access_is_refused_unless_frozen(tmp_path: Path):
-    """The core runner-only issuance (as the core's own tests call it) on a copy of P8's manifest."""
-    from types import SimpleNamespace
+def test_freeze_check_refuses_uncommitted_or_changed_manifest_and_code(tmp_path: Path):
+    """The core content-hash freeze check (public) on a copy of P8's manifest and code directory."""
     repo = tmp_path
     _git(repo, 'init', '-q')
     _git(repo, 'config', 'user.email', 't@t')
@@ -44,28 +43,39 @@ def test_registered_access_is_refused_unless_frozen(tmp_path: Path):
     code = repo / 'experiments/modules/p8_rest_defence'
     (code / 'features.py').write_text('x', encoding='utf-8')
     paths = [repo / r for r in rels]
-    mod = SimpleNamespace(name='p8_rest_defence', freeze_paths=paths, repo=repo, code_dir=code)
     with pytest.raises(Fz.NotFrozen):
-        Dm._registered_access(mod, EVAL_MATCHES)
+        Fz.check_module(paths, code, repo)
     _git(repo, 'add', '.')
     _git(repo, 'commit', '-q', '-m', 'freeze')
     got = Fz.check_module(paths, code, repo)
     assert {'results/p8_plan.md', 'results/p8_frozen_config.json'} <= set(got)
-    acc = Dm._registered_access(mod, EVAL_MATCHES)
-    for mid in EVAL_MATCHES:
-        Dm.require(acc, mid)
-    with pytest.raises(Dm.OutcomeAccessError):
-        Dm.require(acc, DEV_MATCH + '_x')
     (repo / 'results/p8_frozen_config.json').write_text('{}', encoding='utf-8')
     with pytest.raises(Fz.NotFrozen):
-        Dm._registered_access(mod, EVAL_MATCHES)
+        Fz.check_module(paths, code, repo)
     _git(repo, 'checkout', '--', 'results/p8_frozen_config.json')
     (code / 'outcomes.py').write_text('x', encoding='utf-8')
     with pytest.raises(Fz.NotFrozen):
-        Dm._registered_access(mod, EVAL_MATCHES)
-    no_plan = SimpleNamespace(name='p8_rest_defence', freeze_paths=paths[:3], repo=repo, code_dir=code)
-    with pytest.raises(Fz.NotFrozen):
-        Dm._registered_access(no_plan, EVAL_MATCHES)                     # module plan and config are required
+        Fz.check_module(paths, code, repo)
+    assert Dm.validate_manifest(P8Module.freeze_paths)                     # P8's real manifest is valid
+
+
+def test_registered_test_access_labels_evaluation_matches_and_dev_access_does_not(monkeypatch):
+    from . import synth8 as S
+    from .. import outcomes as Out
+    with pytest.raises(Dm.OutcomeAccessError):
+        Dm.registered_access_for_tests('p8_rest_defence', [EVAL_MATCHES[0]])          # no opt-in
+    monkeypatch.setenv(Dm.TEST_ACCESS_ENV, '1')
+    acc = Dm.registered_access_for_tests('p8_rest_defence', [EVAL_MATCHES[0]])
+    trk = S.tracking([(S.A0, S.B0, (50.0, 34.0))] * 500, match_id=EVAL_MATCHES[0])
+    st = np.full(500, S.CARRIER)
+    st[60:] = len(S.A0) + 3
+    lab, _ = Out.label(trk, [S.moment(trk, 0)], np.ones(500, bool), st, acc, events=[], offsets={1: 0.0})
+    assert lab[f'{EVAL_MATCHES[0]}|0'][Out.TURNOVER] == 1
+    with pytest.raises(Dm.OutcomeAccessError):
+        Out.label(trk, [S.moment(trk, 0)], np.ones(500, bool), st, Dm.dev_access('p8'), events=[], offsets={1: 0.0})
+    other = S.tracking([(S.A0, S.B0, (50.0, 34.0))] * 500, match_id=EVAL_MATCHES[1])
+    with pytest.raises(Dm.OutcomeAccessError):                                         # outside its match set
+        Out.label(other, [S.moment(other, 0)], np.ones(500, bool), st, acc, events=[], offsets={1: 0.0})
 
 
 def test_dev_access_never_reaches_an_evaluation_match():
@@ -164,3 +174,22 @@ def test_report_only_for_a_registered_nine_match_run():
     assert mod.report({'matches': [DEV_MATCH]}) is None
     assert mod.report({'matches': list(EVAL_MATCHES[:8])}) is None
     assert mod.option_demand(DEV_MATCH, {}) == []
+
+
+def test_post_outcome_stage_plans_one_set_per_distinct_turnover_row(monkeypatch):
+    from experiments.core import tracking as Tr
+    from . import synth8 as S
+    trk = S.tracking([(S.A0, S.B0, (50.0, 34.0))] * 10)
+    monkeypatch.setattr(Tr, 'load', lambda mid: trk)
+    mod = P8Module()
+    assert mod.post_outcome_estimate == 9 * P.frozen()['dev_estimate']['distinct_turnovers']
+    assert P8Module(post_matches=1).post_outcome_estimate == P.frozen()['dev_estimate']['distinct_turnovers']
+    assert P8Module(exploratory=False).post_outcome_estimate == 0
+    states = np.full(10, len(S.A0) + 3)
+    labels = {'a': {'turnover_5s': 1, 'turnover_row': 4}, 'b': {'turnover_5s': 1, 'turnover_row': 4},
+              'c': {'turnover_5s': 0, 'turnover_row': None}, 'd': {'turnover_5s': None, 'turnover_row': None},
+              'e': {'turnover_5s': 1, 'turnover_row': 7}}
+    keys = mod.post_outcome_option_demand(trk.match_id, {'states': states}, labels)
+    assert [(k.frame, k.holder_id) for k in keys] == [(4, 'away:3'), (7, 'away:3')]
+    assert all(k.config_hash == mod.option_config.hash for k in keys)
+    assert P8Module(exploratory=False).post_outcome_option_demand(trk.match_id, {'states': states}, labels) == []
