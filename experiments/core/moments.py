@@ -291,9 +291,15 @@ def stratum_of(m: Moment, strata: StrataSpec) -> Tuple[str, ...]:
     return tuple(m.stratum(k) for k in strata.keys)
 
 
-def sample(moments: Sequence[Moment], match_index: int, total: int, seed: int = SEED,
+def sample(moments: Sequence[Moment], match_index: int, total: Optional[int], seed: int = SEED,
            strata: StrataSpec = THIRD_STRATA) -> List[Moment]:
-    """Stratified simple random sample, back in stream order. Outcome-blind and deterministic."""
+    """Stratified simple random sample, back in stream order. Outcome-blind and deterministic.
+
+    ``total=None`` is **census mode**: every eligible moment, in stream order (no draw)."""
+    if total is None:
+        return sorted(moments, key=lambda m: m.idx)
+    if int(total) < 0:
+        raise ValueError('sample size must be >= 0 or None (census)')
     order = strata.order()
     by = {s: [m for m in moments if stratum_of(m, strata) == s] for s in order}
     alloc = allocation({s: len(v) for s, v in by.items()}, total, order)
@@ -309,8 +315,9 @@ def sample(moments: Sequence[Moment], match_index: int, total: int, seed: int = 
 
 
 def prepare(trk, status: np.ndarray, cfg: Po.PossessionConfig, spec: MomentSpec, match_index: int,
-            sample_size: int, seed: int = SEED) -> Dict[str, object]:
-    """In play, committed possession, grid, eligibility and the stratified sample of one match."""
+            sample_size: Optional[int], seed: int = SEED) -> Dict[str, object]:
+    """In play, committed possession, grid, eligibility and the stratified sample of one match
+    (``sample_size=None``: census of every eligible moment)."""
     from .tracking import in_play as _in_play
     ip = _in_play(trk, status)
     states = Po.possession(trk, ip, cfg)

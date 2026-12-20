@@ -9,7 +9,7 @@ def test_changed_queue_refused(setup):
     q['modules'][0]['params']['sample'] = 1
     path.write_text(json.dumps(q))
     result = run(root, path, env)
-    assert result.returncode and 'FreezeChanged' in result.stderr
+    assert result.returncode and ('FreezeChanged' in result.stderr or 'not the approved params' in result.stderr)
 
 def test_dev_finishes_at_outcomes_with_effective_workers(setup):
     root, path, env, _ = setup
@@ -58,7 +58,7 @@ def test_heartbeat_refresh_and_stale_pid(tmp_path, monkeypatch):
         while path.stat().st_mtime_ns == first and time.monotonic() < deadline:
             time.sleep(0.01)
         assert path.stat().st_mtime_ns > first
-    monkeypatch.setattr(heartbeat.psutil, 'pid_exists', lambda pid: False)
+    monkeypatch.setattr(heartbeat, 'pid_alive', lambda pid: False)
     assert '**State:** stale' in heartbeat.inspect(path)
 
 
@@ -66,7 +66,8 @@ def test_data_change_alters_identity(setup, monkeypatch):
     from experiments.core.batch.contract import load_module
     from experiments.core.batch.identity import run_identity
     from experiments.core.batch.queue import load
-    _, path, _, _ = setup
+    _, path, _, repo = setup
+    monkeypatch.syspath_prepend(str(repo))
     queue = load(path)
     entry = queue.modules[0]
     module = load_module(entry.module, entry.params)

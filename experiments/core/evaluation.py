@@ -94,3 +94,25 @@ def labelled(t_all: Mapping[str, np.ndarray], y: str, eval_matches: Sequence[str
     t = {k: v[keep] for k, v in t_all.items()}
     t[y] = t[y].astype(int)
     return t, [m for m in eval_matches if (t['match_id'] == m).any()]
+
+
+UNDERPOWERED = 'underpowered'
+
+
+def min_events(y, minimum: int, outcome: str = 'outcome') -> Optional[Dict[str, object]]:
+    """Standard verdict when an outcome has too few events (positives or negatives) to evaluate.
+
+    Returns None if both classes have at least ``minimum`` events; otherwise a verdict whose
+    ``decision`` is the registered ``NOT_ESTABLISHED`` wording (never a claim of value), so every
+    module reports an underpowered outcome the same way.
+    """
+    if int(minimum) < 1:
+        raise ValueError('minimum must be >= 1')
+    arr = np.asarray([v for v in y if v is not None], dtype=float)
+    pos, neg = int((arr == 1).sum()), int((arr == 0).sum())
+    if min(pos, neg) >= minimum:
+        return None
+    return {'verdict': UNDERPOWERED, 'decision': NOT_ESTABLISHED, 'outcome': outcome, 'n': int(len(arr)),
+            'n_positive': pos, 'n_negative': neg, 'minimum': int(minimum),
+            'reason': f'{outcome}: {min(pos, neg)} events in the rarer class < minimum {int(minimum)}; '
+                      f'not evaluated ({NOT_ESTABLISHED})'}

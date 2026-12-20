@@ -116,15 +116,19 @@ def repo(tmp_path: Path):
 def test_freeze_check_and_registered_access(repo):
     paths = [repo / 'plan.md', repo / 'config.json', repo / 'mod/plan.md', repo / 'mod/config.json']
     module = SimpleNamespace(name='m', freeze_paths=paths, repo=repo, code_dir=repo / 'mod')
+    reg = SimpleNamespace(name='m', freeze_paths=paths, repo=repo,
+                          recheck=lambda: Fz.check_module(paths, repo / 'mod', repo))
     with pytest.raises(Fz.NotFrozen):
         Fz.check(paths, repo)
     with pytest.raises(Fz.NotFrozen):
-        Dm._registered_access(module, EVAL_MATCHES)
+        Dm._registered_access(module, EVAL_MATCHES)                  # no preflight registration
+    with pytest.raises(Fz.NotFrozen):
+        Dm._registered_access(module, EVAL_MATCHES, reg)             # not committed
     _git(repo, 'add', '.')
     _git(repo, 'commit', '-q', '-m', 'freeze')
     got = Fz.check_module(paths, repo / 'mod', repo)
     assert set(got) == {'plan.md', 'config.json', 'mod/plan.md', 'mod/config.json', '<code> mod'}
-    acc = Dm._registered_access(module, EVAL_MATCHES[:1])
+    acc = Dm._registered_access(module, EVAL_MATCHES[:1], reg)
     with pytest.raises(Dm.OutcomeAccessError):
         Dm.require(acc, EVAL_MATCHES[1])
     for mid in EVAL_MATCHES[:1]:
