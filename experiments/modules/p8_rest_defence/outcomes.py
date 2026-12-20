@@ -2,10 +2,13 @@
 
 For a moment m (in-possession team A, opponent B, tau = t):
 
+Only the public, guarded core ``join`` is used (every core window, censoring and event helper is
+private to it):
+
 * **Censoring:** m is excluded from every outcome (``period_end``) iff tau + 15 s is after its
-  period's last tracking row (core ``windows.censored``); it depends on tau only.
-* ``turnover_5s``: D is the first row in ``(tau, tau + 5 s]`` (core ``window_rows``) whose committed
-  holder is a B player; 1 iff D exists. It is checked against the core ``regain_5s`` label.
+  period's last tracking row: exactly when the core censors a ``regain_15s`` label; depends on tau only.
+* ``turnover_5s``: the core ``regain_5s``. D is the first row in ``(tau, tau + 5 s]`` whose committed
+  holder is a B player, recovered as the row at ``regain_after_s``.
 * ``danger_after_turnover`` (PRIMARY, defined only if ``turnover_5s = 1``): the core ``box_entry``
   (possession maintained) and ``shot`` labels with horizon 10 s, evaluated on a **reference moment
   at row D with B attacking**. B entering A's box before any A holder row, or a B shot in
@@ -27,9 +30,7 @@ import numpy as np
 from experiments.core import moments as Mo
 from experiments.core.features import rton as Rb
 from experiments.core.guards.devmode import OutcomeAccess, require
-from experiments.core.outcomes import events as Ev
 from experiments.core.outcomes.labels import OutcomeSpec, join
-from experiments.core.outcomes.windows import censored, first, period_ends, window_rows
 
 TURNOVER_H, DANGER_H, CENSOR_SPAN = 5.0, 10.0, 15.0
 PRIMARY = 'danger_after_turnover'
@@ -46,12 +47,16 @@ def flip(direction: str) -> str:
     return 'right_to_left' if direction == 'left_to_right' else 'left_to_right'
 
 
-def turnover_row(trk, m, states: np.ndarray, h: float = TURNOVER_H) -> Optional[int]:
-    """First row in (tau, tau + h] whose committed holder plays for the opponent (m.defending)."""
-    rows = window_rows(trk, m.idx, h)
-    teams = np.asarray(trk.player_team)
-    s = states[rows]
-    return first((s >= 0) & (teams[np.clip(s, 0, None)] == m.defending), rows)
+def turnover_row(trk, m, states: np.ndarray, after_s: float) -> int:
+    """The row of the core regain label: same period, after t, at t + ``after_s``, a B holder."""
+    hi = min(len(trk.t), m.idx + 1 + int((TURNOVER_H + 1.0) * 100))
+    rows = np.arange(m.idx + 1, hi)
+    rows = rows[trk.period[rows] == m.period]
+    d = int(rows[np.argmin(np.abs((trk.t[rows] - m.t) - after_s))])
+    s = int(states[d])
+    if abs((float(trk.t[d]) - m.t) - after_s) > 1e-9 or s < 0 or trk.player_team[s] != m.defending:
+        raise AssertionError(f'{m.key()}: cannot locate the turnover row of the core regain label')
+    return d
 
 
 def reference(trk, m, d: int, states: np.ndarray) -> Mo.Moment:
@@ -73,20 +78,14 @@ def label(trk, moments: Sequence, in_play: np.ndarray, states: np.ndarray, acces
           offsets: Optional[Mapping[int, float]] = None) -> Tuple[Dict[str, Dict[str, object]], Dict[str, object]]:
     """{moment key: labels} and accounting. Loads events / offsets itself unless given (tests)."""
     require(access, trk.match_id)
-    if events is None:
-        events = Ev.load_events(trk.match_id, access)
-    if offsets is None:
-        offsets = Ev.period_offsets(trk, Ev.load_passes(trk.match_id, access))
-    ends = period_ends(trk)
-    keep = [m for m in moments if not censored(m.t, CENSOR_SPAN, m.period, ends)]
-    core_regain, _ = join(trk, keep, in_play, states, access, OutcomeSpec(box_entry_h=None, regain_h=TURNOVER_H, shot_h=None),
-                          events, offsets)
+    span, _ = join(trk, moments, in_play, states, access, OutcomeSpec(box_entry_h=None, regain_h=CENSOR_SPAN, shot_h=None))
+    keep = [m for m in moments if span[m.key()][f'regain_{CENSOR_SPAN:g}s'] is not None]
+    core_regain, _ = join(trk, keep, in_play, states, access, OutcomeSpec(box_entry_h=None, regain_h=TURNOVER_H, shot_h=None))
     rows: Dict[str, Optional[int]] = {}
     refs: Dict[int, Mo.Moment] = {}
     for m in keep:
-        d = turnover_row(trk, m, states)
-        if (d is not None) != (core_regain[m.key()]['regain_5s'] == 1):
-            raise AssertionError(f'{m.key()}: turnover row disagrees with the core regain label')
+        r = core_regain[m.key()]
+        d = turnover_row(trk, m, states, r['regain_after_s']) if r[f'regain_{TURNOVER_H:g}s'] == 1 else None
         rows[m.key()] = d
         if d is not None and d not in refs:
             refs[d] = reference(trk, m, d, states)
