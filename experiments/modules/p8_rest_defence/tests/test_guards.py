@@ -31,6 +31,8 @@ def _git(repo, *args):
 
 
 def test_registered_access_is_refused_unless_frozen(tmp_path: Path):
+    """The core runner-only issuance (as the core's own tests call it) on a copy of P8's manifest."""
+    from types import SimpleNamespace
     repo = tmp_path
     _git(repo, 'init', '-q')
     _git(repo, 'config', 'user.email', 't@t')
@@ -42,20 +44,28 @@ def test_registered_access_is_refused_unless_frozen(tmp_path: Path):
     code = repo / 'experiments/modules/p8_rest_defence'
     (code / 'features.py').write_text('x', encoding='utf-8')
     paths = [repo / r for r in rels]
+    mod = SimpleNamespace(name='p8_rest_defence', freeze_paths=paths, repo=repo, code_dir=code)
     with pytest.raises(Fz.NotFrozen):
-        Dm.registered_access('p8_rest_defence', paths, code, repo)
+        Dm._registered_access(mod, EVAL_MATCHES)
     _git(repo, 'add', '.')
     _git(repo, 'commit', '-q', '-m', 'freeze')
-    acc = Dm.registered_access('p8_rest_defence', paths, code, repo)
+    got = Fz.check_module(paths, code, repo)
+    assert {'results/p8_plan.md', 'results/p8_frozen_config.json'} <= set(got)
+    acc = Dm._registered_access(mod, EVAL_MATCHES)
     for mid in EVAL_MATCHES:
         Dm.require(acc, mid)
+    with pytest.raises(Dm.OutcomeAccessError):
+        Dm.require(acc, DEV_MATCH + '_x')
     (repo / 'results/p8_frozen_config.json').write_text('{}', encoding='utf-8')
     with pytest.raises(Fz.NotFrozen):
-        Dm.registered_access('p8_rest_defence', paths, code, repo)
+        Dm._registered_access(mod, EVAL_MATCHES)
     _git(repo, 'checkout', '--', 'results/p8_frozen_config.json')
     (code / 'outcomes.py').write_text('x', encoding='utf-8')
-    with pytest.raises(Fz.NotFrozen, match='untracked'):
-        Dm.registered_access('p8_rest_defence', paths, code, repo)
+    with pytest.raises(Fz.NotFrozen):
+        Dm._registered_access(mod, EVAL_MATCHES)
+    no_plan = SimpleNamespace(name='p8_rest_defence', freeze_paths=paths[:3], repo=repo, code_dir=code)
+    with pytest.raises(Fz.NotFrozen):
+        Dm._registered_access(no_plan, EVAL_MATCHES)                     # module plan and config are required
 
 
 def test_dev_access_never_reaches_an_evaluation_match():

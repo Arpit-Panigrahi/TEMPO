@@ -74,3 +74,12 @@ def test_exploratory_values_land_in_labels_never_in_feature_rows():
     merged = [{**F.moment_row(m), **rows[m.key()], **lab[m.key()], **post[m.key()]} for m in ms]
     t = V.table(merged)
     assert not any(k.startswith(Out.POST_PREFIX) for k in t)          # the predictive table drops them
+
+
+def test_game_one_prepare_and_features_with_event_and_pass_reads_denied():
+    from experiments.core.config import legacy_cache_dir
+    if not (legacy_cache_dir('p3') / 'metrica_game_1_tracking.npz').exists():
+        pytest.skip('Game 1 tracking cache unavailable')
+    report = Iso.runtime_report([], 'experiments.modules.p8_rest_defence.tests.g1_stages:run')
+    assert report['error'] is None, report
+    assert not report['hits'], report
