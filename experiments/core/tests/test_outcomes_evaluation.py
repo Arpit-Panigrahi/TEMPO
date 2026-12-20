@@ -8,7 +8,7 @@ from experiments.core import moments as Mo
 from experiments.core import possession as Po
 from experiments.core.config import DEV_MATCH, EVAL_MATCHES
 from experiments.core.outcomes import labels as Lb
-from experiments.core.outcomes.windows import period_ends
+from experiments.core.outcomes.windows import _period_ends as period_ends
 from experiments.core.tracking import Tracking
 from experiments.p6_breakdowns import moments as Mo6
 from experiments.p6_breakdowns import outcomes as Out6
@@ -36,7 +36,7 @@ def moment(trk):
 def label(times, ball, states, shots=(), period=None, in_play=None):
     trk = track(times, ball, period)
     ip = np.ones(len(times), dtype=bool) if in_play is None else np.asarray(in_play)
-    return Lb.labels_for(trk, moment(trk), ip, np.asarray(states, dtype=np.int32), list(shots), period_ends(trk), SPEC)
+    return Lb._labels_for(trk, moment(trk), ip, np.asarray(states, dtype=np.int32), list(shots), period_ends(trk), SPEC)
 
 
 def series(events, end=TAU + 12.0):
@@ -44,7 +44,7 @@ def series(events, end=TAU + 12.0):
     return times, [OUT_BOX] + [b for _, b, _ in events] + [OUT_BOX], [0] + [s for _, _, s in events] + [Po.LOOSE]
 
 
-@pytest.mark.parametrize('t_entry, expected', [(TAU, 0), (TAU + EPS, 1), (TAU + 10.0, 1), (TAU + 10.0 + EPS, 0)])
+@pytest.mark.parametrize('t_entry, expected', [(TAU, 0), (TAU + EPS, 1), (TAU + 10.0, 1), (TAU + 10.0 + EPS, 0), (TAU + 10 + 5e-10, 0)])
 def test_box_entry_strict_bounds(t_entry, expected):
     if t_entry == TAU:
         lab = label([TAU, TAU + 12.0], [IN_BOX, OUT_BOX], [0, Po.LOOSE])
@@ -88,14 +88,14 @@ def test_labels_identical_to_p6_definitions():
         trk = track(times, ball)
         m6 = Mo6.Moment('o', 0, 0, 0, 1, TAU, 0, 'home:0', 'home', 'away', 'left_to_right', 'middle')
         ref = Out6.labels_for(trk, m6, ip, states.astype(np.int32), shots, Out6.period_ends(trk))
-        got = Lb.labels_for(trk, moment(trk), ip, states.astype(np.int32), shots, period_ends(trk), SPEC)
+        got = Lb._labels_for(trk, moment(trk), ip, states.astype(np.int32), shots, period_ends(trk), SPEC)
         assert got == ref
 
 
 def test_accounting_counts_positives_negatives_and_exclusions():
     labs = {'a': {'regain_5s': 1, 'regain_reason': 'defending_holder'}, 'b': {'regain_5s': 0, 'regain_reason': 'x'},
             'c': {'regain_5s': None, 'regain_reason': 'period_end'}}
-    assert Lb.accounting(labs, Lb.OutcomeSpec(box_entry_h=None, shot_h=None)) == {
+    assert Lb._accounting(labs, Lb.OutcomeSpec(box_entry_h=None, shot_h=None)) == {
         'regain_5s': {'positive': 1, 'negative': 1, 'excluded:period_end': 1}}
 
 

@@ -1,6 +1,7 @@
 """Leakage harness (catches injected leaks), dev-mode outcome guard, freeze check."""
 from pathlib import Path
 import subprocess
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -107,32 +108,35 @@ def repo(tmp_path: Path):
     _git(tmp_path, 'config', 'user.email', 't@t')
     _git(tmp_path, 'config', 'user.name', 't')
     (tmp_path / 'mod').mkdir()
-    for f in ('plan.md', 'config.json', 'mod/features.py'):
+    for f in ('plan.md', 'config.json', 'mod/plan.md', 'mod/config.json', 'mod/features.py'):
         (tmp_path / f).write_text('x', encoding='utf-8')
     return tmp_path
 
 
 def test_freeze_check_and_registered_access(repo):
-    paths = [repo / 'plan.md', repo / 'config.json']
+    paths = [repo / 'plan.md', repo / 'config.json', repo / 'mod/plan.md', repo / 'mod/config.json']
+    module = SimpleNamespace(name='m', freeze_paths=paths, repo=repo, code_dir=repo / 'mod')
     with pytest.raises(Fz.NotFrozen):
         Fz.check(paths, repo)
     with pytest.raises(Fz.NotFrozen):
-        Dm.registered_access('m', paths, None, repo)
+        Dm._registered_access(module, EVAL_MATCHES)
     _git(repo, 'add', '.')
     _git(repo, 'commit', '-q', '-m', 'freeze')
     got = Fz.check_module(paths, repo / 'mod', repo)
-    assert set(got) == {'plan.md', 'config.json', '<code> mod'}
-    acc = Dm.registered_access('m', paths, repo / 'mod', repo)
-    for mid in EVAL_MATCHES + (DEV_MATCH,):
+    assert set(got) == {'plan.md', 'config.json', 'mod/plan.md', 'mod/config.json', '<code> mod'}
+    acc = Dm._registered_access(module, EVAL_MATCHES[:1])
+    with pytest.raises(Dm.OutcomeAccessError):
+        Dm.require(acc, EVAL_MATCHES[1])
+    for mid in EVAL_MATCHES[:1]:
         Dm.require(acc, mid)
     (repo / 'config.json').write_text('changed', encoding='utf-8')
     with pytest.raises(Fz.NotFrozen):
         Fz.check(paths, repo)
     _git(repo, 'checkout', '--', 'config.json')
     (repo / 'mod' / 'extra.py').write_text('x', encoding='utf-8')
-    with pytest.raises(Fz.NotFrozen, match='untracked'):
+    with pytest.raises(Fz.NotFrozen, match='added'):
         Fz.code_clean(repo / 'mod', repo)
     (repo / 'mod' / 'extra.py').unlink()
     (repo / 'mod' / 'features.py').write_text('edited', encoding='utf-8')
-    with pytest.raises(Fz.NotFrozen, match='uncommitted'):
+    with pytest.raises(Fz.NotFrozen, match='modified'):
         Fz.code_clean(repo / 'mod', repo)
