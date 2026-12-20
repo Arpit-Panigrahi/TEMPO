@@ -77,8 +77,8 @@ def _contrasts(res: Mapping[str, object], y: str) -> List[str]:
         lines.append(f"- BD − B (descriptive): {_ci(res['BD_vs_B'])}")
         lines.append(f"- BDR − BD (descriptive): {_ci(res['BDR_vs_BD'])}")
     if y == 'regain_5s':
-        lines.append(f"- **BR − B (registered secondary, pressing): {_ci(res['BR_vs_B'])} → {res['BR_vs_B']['decision']}**")
-        lines.append(f"- **BR − BRs (registered secondary, pressing: does the Δ of the holder's options add to static options?): "
+        lines.append(f"- **BR − B (registered secondary, descriptive pressing contrast): {_ci(res['BR_vs_B'])} → {res['BR_vs_B']['decision']}**")
+        lines.append(f"- **BR − BRs (registered secondary, descriptive pressing contrast: does the Δ of the holder's options add to static options?): "
                      f"{_ci(res['BR_vs_BRs'])} → {res['BR_vs_BRs']['decision']}**")
     else:
         lines.append(f"- BR − B (descriptive): {_ci(res['BR_vs_B'])}")

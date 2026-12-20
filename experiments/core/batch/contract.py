@@ -34,6 +34,20 @@ class ResearchModule:
     option_config: Optional[OptionConfig] = None
     workers: Optional[int] = None          # set by the runner (for the report)
 
+    def input_checksums(self, match_id: str):
+        """Fingerprint all match inputs. Modules with custom data sources override this method."""
+        from .. import tracking
+        from ..config import legacy_cache_dir
+        from .identity import file_hash
+        tracking.import_tracking(match_id)
+        inputs = [tracking.tracking_path(match_id)]
+        if tracking.provider_of(match_id) == 'idsse':
+            tracking.import_status(match_id)
+            inputs.append(tracking.status_path(match_id))
+        cache = legacy_cache_dir('p3')
+        inputs.extend([cache / f'{match_id}_passes.json', cache / f'p3b_events_{match_id}.json'])
+        return {p.name: file_hash(p) if p.exists() else None for p in inputs}
+
     def prepare(self, match_id: str, match_index: int) -> Dict[str, object]:
         raise NotImplementedError
 

@@ -14,7 +14,7 @@ as ``MIGRATION_p6.json``.
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ProcessPoolExecutor
+from .workers import worker_pool
 import json
 from pathlib import Path
 import re
@@ -25,8 +25,9 @@ import numpy as np
 
 from ..config import default_workers, legacy_cache_dir
 from . import compute as C
-from .cache import OptionCache, canonical
-from .keys import OptionConfig, OptionKey
+from .cache import CacheConflict, OptionCache, canonical
+from .keys import OptionConfig, legacy_settings_id
+from ..lock import rton_lock
 
 P6_FILE = re.compile(r'^p6_options_(?P<tag>[^_]+)_(?P<sid>[0-9a-f]{10})_(?P<match>.+)\.jsonl$')
 VERIFY_SEED = 20261216
@@ -43,28 +44,59 @@ def p6_files(src: Path, config_hash: str) -> List[Path]:
 
 def read_p6(path: Path) -> List[Dict[str, object]]:
     recs = []
-    for line in path.read_text(encoding='utf-8').splitlines():
+    lines = path.read_bytes().splitlines(keepends=True)
+    for idx, line in enumerate(lines):
         try:
             r = json.loads(line)
-        except json.JSONDecodeError:
-            continue
+        except (UnicodeError, ValueError):
+            if idx == len(lines)-1 and not line.endswith(b'\n'):
+                break
+            raise
         recs.append({'frame': int(r['row']), 'holder_id': r['holder'], 'options': r['options'],
                      'seconds': r.get('seconds'), 'origin': f'p6:{path.name}'})
     return recs
 
 
-def migrate(cache: OptionCache, src: Optional[Path] = None) -> Dict[str, object]:
-    src = src or legacy_cache_dir('p6')
-    files = p6_files(src, cache.hash)
+def migrate(cache: OptionCache, src: Optional[Path] = None, n=12, workers=1) -> Dict[str, object]:
+    if n < 1:
+        raise ValueError('verification requires a positive sample')
+    if cache.config.hash != OptionConfig.frozen_p3b().hash:
+        raise ValueError('P6 migration requires the frozen RTON backend and settings')
+    with rton_lock('verify and import P6 cache'):
+        return _verified_import(cache, src or legacy_cache_dir('p6'), n, workers)
+
+
+def _verified_import(cache, src, n, workers):
+    files = p6_files(src, legacy_settings_id(cache.config))
+    batches = [(p, P6_FILE.match(p.name)['match'], read_p6(p)) for p in files]
+    rng = np.random.default_rng(VERIFY_SEED)
+    expected = {}
+    sample = set()
+    for path, mid, records in batches:
+        keys = []
+        for r in records:
+            key = (mid, r['frame'], r['holder_id'])
+            if key in expected and canonical(expected[key]) != canonical(r['options']):
+                raise CacheConflict(f'inconsistent legacy options for {key}')
+            expected[key] = r['options']
+            keys.append(key)
+        if keys:
+            sample.add(keys[int(rng.integers(len(keys)))])
+    keys = sorted(expected)
+    sample.update(keys[i] for i in rng.choice(len(keys), min(n,len(keys)), replace=False))
+    tasks = [(cache.config.backend, k, dict(cache.config.settings)) for k in sorted(sample)]
+    with worker_pool(max(1, workers)) as pool:
+        for key, opts, _ in pool.map(_recompute, tasks):
+            if canonical(opts) != canonical(expected[key]):
+                raise CacheConflict(f'legacy verification failed for {key}')
     per_file, per_match = {}, {}
-    for p in files:
-        match_id = P6_FILE.match(p.name)['match']
-        recs = read_p6(p)
-        new = cache.put(match_id, recs, f'p6:{p.name}')
-        per_file[p.name] = {'lines': len(recs), 'new_keys': new}
-        per_match[match_id] = len(cache.records(match_id))
-    return {'source': str(src), 'config_hash': cache.hash, 'files': per_file, 'keys_per_match': per_match,
-            'unique_keys': sum(per_match.values()), 'lines': sum(v['lines'] for v in per_file.values())}
+    for path, mid, records in batches:
+        new = cache.put(mid, records, f'p6:{path.name}')
+        per_file[path.name] = {'lines':len(records), 'new_keys':new}
+        per_match[mid] = len(cache.records(mid))
+    return {'source':str(src), 'config_hash':cache.hash, 'files':per_file, 'keys_per_match':per_match,
+            'unique_keys':sum(per_match.values()), 'lines':sum(v['lines'] for v in per_file.values()),
+            'verification':{'seed':VERIFY_SEED,'sampled':len(sample),'identical':len(sample)}}
 
 
 def _recompute(task):
@@ -74,35 +106,14 @@ def _recompute(task):
     return key, opts, time.perf_counter() - t0
 
 
-def verify(cache: OptionCache, matches: Sequence[str], n: int, workers: int, seed: int = VERIFY_SEED) -> Dict[str, object]:
-    """Recompute ``n`` seeded random migrated keys and compare canonical bytes."""
-    keys = sorted((m, f, h) for m in matches for (f, h) in cache.records(m))
-    rng = np.random.default_rng(seed)
-    pick = [keys[i] for i in sorted(rng.choice(len(keys), min(n, len(keys)), replace=False).tolist())]
-    tasks = [(cache.config.backend, k, dict(cache.config.settings)) for k in pick]
-    rows = []
-    with ProcessPoolExecutor(max_workers=max(1, min(workers, len(tasks)))) as pool:
-        for key, opts, secs in pool.map(_recompute, tasks):
-            stored = cache.get(OptionKey(key[0], key[1], key[2], cache.hash))
-            rows.append({'match_id': key[0], 'frame': key[1], 'holder_id': key[2], 'seconds': secs,
-                         'identical': canonical(stored) == canonical(opts), 'n_options': len(opts)})
-    return {'seed': seed, 'sampled': len(rows), 'identical': sum(r['identical'] for r in rows), 'rows': rows}
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog='python -m experiments.core.options.migrate')
     ap.add_argument('--verify', type=int, default=12)
     ap.add_argument('--workers', type=int, default=default_workers())
     args = ap.parse_args(argv)
     cache = OptionCache(OptionConfig.frozen_p3b())
-    res = migrate(cache)
-    print(json.dumps({k: v for k, v in res.items() if k != 'files'}, indent=1), flush=True)
-    if args.verify:
-        from ..lock import rton_lock
-        with rton_lock('migration verification'):
-            res['verification'] = verify(cache, sorted(res['keys_per_match']), args.verify, args.workers)
-        v = res['verification']
-        print(f"verified {v['identical']}/{v['sampled']} bitwise identical", flush=True)
+    res = migrate(cache, n=args.verify, workers=args.workers)
+    print(json.dumps(res, indent=1), flush=True)
     (cache.root / 'MIGRATION_p6.json').write_text(json.dumps(res, indent=1), encoding='utf-8')
     ok = not args.verify or res['verification']['identical'] == res['verification']['sampled']
     return 0 if ok else 1
