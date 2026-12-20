@@ -8,7 +8,7 @@ The registered plan is **[results/p7_plan.md](../../../results/p7_plan.md)**, wi
 | P6's population and registered sample (for nesting) | `features.p6_spec()` (core blocks, P6's values) and `experiments.core.moments.sample` |
 | nested stratified sample (third × population) | `features.sample()` |
 | B, P, R features (holder-anchored lags) | `experiments.core.features.{baseline,pressure,rton}` composed in `features.py` |
-| option sets | the shared core cache `cache/core/options/73dece0878/` |
+| option sets | the shared core cache (`OptionConfig.frozen_p3b()`) |
 | `loss_5s`, `loss_3s` | `experiments.core.outcomes.labels.join` (regain rule, guarded) in `outcomes.py` |
 | LOMO, bootstrap, decision | `experiments.core.evaluation` in `evaluate.py` |
 | batch stages and report | `module.py` |

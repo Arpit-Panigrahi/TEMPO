@@ -94,7 +94,7 @@ The core block also returns `p_nearest_def_m`, `p_nearest_def_closing_mps` and `
 
 ### R: holder-anchored RTON options (14, core block R)
 
-- **Option sets:** P3b's `option_set` under the frozen P3b configuration (`OptionConfig.frozen_p3b()`, hash `73dece0878`; contact 7/4 m, capture 12 m/s, shifts ±1 m and ±1 m/s), no recalibration, from the shared cache `cache/core/options/73dece0878/`.
+- **Option sets:** P3b's `option_set` under the frozen P3b configuration (`OptionConfig.frozen_p3b()`, originally keyed `73dece0878`, now `8ad13183…`, see Amendments; contact 7/4 m, capture 12 m/s, shifts ±1 m and ±1 m/s), no recalibration, from the shared core cache.
 - **Anchoring:** at t, t − 1 s and t − 2 s, the origin is **the holder committed at that row**, if that holder plays for the attacking team (`experiments.core.features.rton.demand` → `moments.lag_holder(trk, states, row, team)`). The holder at t − k may be a different teammate from the holder at t; it is never replaced by the holder at t.
 - Counts at t: `n_safe` (robust), `n_risky` (fragile), `n_closed`, `n_safe_fwd` (robust and ahead of the holder). Unknown labels and teammates closer than 1 m are not counted (P3b rule).
 - Changes: `<count>_d1s`, `<count>_d2s` = count(t) − count(t − k), for the four counts.
@@ -164,6 +164,12 @@ In `experiments/modules/p7_pressing/tests/`, on synthetic matches with fast RTON
 - Option sets per moment on Game 1: 1,345 tasks for 600 moments (2.24 per moment), 1,081 unique sets, of which 777 are P6's (`dev_profile`).
 - The evaluation-match demand beyond P6 (and rest defence, if queued) is computed outcome-free with `python -m experiments.core.batch --queue <queue> --plan-only` after the code is committed, and reported in the Phase B hand-over. It is not a registered quantity: the run computes whatever the demand is, with no fallback.
 - Runtime is reported as elapsed worker wall time.
+
+## Amendments before the Phase C review (no P7 result existed on any match)
+
+1. **2026-12-20, option-cache key (core fix after the Codex core review).** The core's `OptionKey` now carries the full SHA-256 of backend, settings and RTON source revision plus the tracking checksum, so the frozen P3b settings (`OptionConfig.frozen_p3b()`, **unchanged**: contact 7/4 m, capture 12 m/s, shifts ±1 m and ±1 m/s) are now keyed `8ad13183…` instead of the 10-character `73dece0878`. Nothing registered changes: same settings, same anchoring, same sample. Sets computed under the old key are not reused, so the Game 1 dev smoke recomputed its sets.
+2. **2026-12-20, outcome access.** `loss_5s` / `loss_3s` use only the public guarded `join` (the core's private window and accounting helpers are no longer importable); the labels are unchanged.
+3. **2026-12-20, causal attack direction (core fix).** Re-checked on Game 1: the dev profile in `results/p7_frozen_config.json` (grid, exclusions, eligibility, allocation, lag holders, option demand) is reproduced exactly (`tests/test_dev_profile.py`).
 
 ## Reproduce
 

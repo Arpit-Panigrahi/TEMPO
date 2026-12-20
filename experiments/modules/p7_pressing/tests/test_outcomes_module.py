@@ -3,6 +3,7 @@ from dataclasses import replace
 from pathlib import Path
 import shutil
 import subprocess
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -143,20 +144,24 @@ def test_freeze_check_refuses_changed_plan_config_or_code(tmp_path):
     _git(tmp_path, 'add', '-A')
     _git(tmp_path, 'commit', '-q', '-m', 'freeze')
     paths = [tmp_path / r for r in files]
+    mod = SimpleNamespace(name='p7_pressing', freeze_paths=paths, repo=tmp_path, code_dir=tmp_path / code)
     ok = Fz.check_module(paths, tmp_path / code, tmp_path)
     assert set(ok) == {r.as_posix() for r in files} | {f'<code> {code.as_posix()}'}
-    acc = Dm.registered_access('p7_pressing', paths, tmp_path / code, tmp_path)
-    assert acc.allows(EVAL_MATCHES[0])
-    for victim in (files[0], files[1], code / 'features.py'):
+    acc = Dm._registered_access(mod, EVAL_MATCHES)          # runner-only issuance, as the core tests call it
+    assert acc.allows(EVAL_MATCHES[0]) and not acc.allows(DEV_MATCH + '_x')
+    for victim in (files[0], files[1], files[2], code / 'features.py'):
         target = tmp_path / victim
         orig = target.read_bytes()
         target.write_bytes(orig + b'\nchanged\n')
         with pytest.raises(Fz.NotFrozen):
-            Dm.registered_access('p7_pressing', paths, tmp_path / code, tmp_path)
+            Dm._registered_access(mod, EVAL_MATCHES)
         target.write_bytes(orig)
+    no_plan = SimpleNamespace(name='p7_pressing', freeze_paths=paths[:4], repo=tmp_path, code_dir=tmp_path / code)
+    with pytest.raises(Fz.NotFrozen):
+        Dm._registered_access(no_plan, EVAL_MATCHES)        # the module plan and config are required
     (tmp_path / code / 'sneaky.py').write_text('x = 1\n', encoding='utf-8')
     with pytest.raises(Fz.NotFrozen):
-        Fz.check_module(paths, tmp_path / code, tmp_path)
+        Dm._registered_access(mod, EVAL_MATCHES)
 
 
 def test_decision_wording_and_model_nesting():

@@ -204,3 +204,13 @@ def test_features_never_import_outcomes():
 def test_pressure_check_refuses_an_unregistered_threshold():
     with pytest.raises(ValueError):
         F.pressure_check(3)
+
+
+def test_game_one_prepare_with_event_and_pass_reads_denied():
+    from experiments.core.config import DEV_MATCH
+    from experiments.core import tracking as Tr
+    if not Tr.tracking_path(DEV_MATCH).exists():
+        pytest.skip('Game 1 tracking unavailable')
+    report = Iso.runtime_report([], 'experiments.modules.p7_pressing.tests.g1_stages:run')
+    assert report['error'] is None, report
+    assert not report['hits'], report

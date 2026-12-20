@@ -2,8 +2,8 @@
 
 ``loss_5s`` (primary) and ``loss_3s`` are the core regain rule (a defending-team holder row in the
 strict window ``(tau, tau + h]``), named from the attacking team's side, with per-outcome period-end
-censoring. Every call goes through ``experiments.core.outcomes.labels.join``, which calls the dev-mode
-guard first: outside a registered run only ``metrica_game_1`` is allowed.
+censoring. ``experiments.core.outcomes.labels.join`` is the only core outcome function used; it calls
+the guard first and fails closed: outside a registered run only ``metrica_game_1`` is allowed.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from typing import Dict, Sequence, Tuple
 
 import numpy as np
 
-from experiments.core.outcomes.labels import OutcomeSpec, accounting, join
+from experiments.core.outcomes.labels import OutcomeSpec, join
 
 HORIZONS_S = {'loss_5s': 5.0, 'loss_3s': 3.0}
 PRIMARY = 'loss_5s'
@@ -36,5 +36,5 @@ def label(trk, moments: Sequence, in_play: np.ndarray, states: np.ndarray,
         lab, inf = join(trk, moments, in_play, states, access, spec(h))
         for k, v in lab.items():
             out[k].update(_rename(v, name, h))
-        info['accounting'][name] = accounting(lab, spec(h))[f'regain_{h:g}s']
+        info['accounting'][name] = inf['accounting'][f'regain_{h:g}s']
     return out, info
