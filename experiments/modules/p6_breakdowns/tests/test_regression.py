@@ -55,7 +55,11 @@ def test_outcome_labels_identical_to_p6(both):
     dev = synth6.with_arrays(trk, match_id=DEV_MATCH)
     evs, offsets = synth6.events(0), {1: 0.0}
     ref, info6 = Out6.join(trk, p6['sampled'], p6['in_play'], p6['states'], evs, offsets)
-    got, info = Out.label(dev, pc['sampled'], pc['in_play'], pc['states'], Dm.dev_access('p6'), evs, offsets)
+    from dataclasses import replace
+    dev_moments = [replace(m, match_id=DEV_MATCH) for m in pc['sampled']]
+    with pytest.raises(Dm.OutcomeAccessError, match='other matches'):    # provenance: moments must match tracking
+        Out.label(dev, pc['sampled'], pc['in_play'], pc['states'], Dm.dev_access('p6'), evs, offsets)
+    got, info = Out.label(dev, dev_moments, pc['in_play'], pc['states'], Dm.dev_access('p6'), evs, offsets)
     assert {k.split('|', 1)[1]: v for k, v in ref.items()} == {k.split('|', 1)[1]: v for k, v in got.items()}
     assert info6['shot_events'] == info['shot_events']
     with pytest.raises(Dm.OutcomeAccessError):
