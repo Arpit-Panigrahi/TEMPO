@@ -71,8 +71,11 @@ class State:
         return self.root / 'artifacts' / module / (f'{stage}_{match}.pkl' if match else f'{stage}.pkl')
 
     def put(self, module: str, stage: str, obj: Any, match: Optional[str] = None) -> None:
-        atomic_write_bytes(self.artifact_path(module, stage, match), pickle.dumps(obj, protocol=pickle.HIGHEST_PROTOCOL))
+        atomic_write_bytes(self.artifact_path(module, stage, match), pickle.dumps((self.module(module)['manifest_hash'], obj), protocol=pickle.HIGHEST_PROTOCOL))
 
     def get(self, module: str, stage: str, match: Optional[str] = None) -> Any:
         with open(self.artifact_path(module, stage, match), 'rb') as fh:
-            return pickle.load(fh)
+            manifest, obj = pickle.load(fh)
+        if manifest != self.module(module)['manifest_hash']:
+            raise ValueError(f'stale artifact: {module} {stage} {match}')
+        return obj
