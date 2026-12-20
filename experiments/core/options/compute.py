@@ -50,14 +50,31 @@ def resolve(backend: str) -> Backend:
     return getattr(importlib.import_module(mod), name)
 
 
-def work(task: Tuple[str, str, Sequence[Tuple[int, str]], Mapping[str, object]]) -> List[Dict[str, object]]:
-    """Worker entry point: (backend, match_id, [(frame, holder)], settings) -> records."""
-    backend, match_id, items, settings = task
+@lru_cache(maxsize=2)
+def _pinned(match_id: str, snapshot: str, expected: str):
+    """Tracking from an immutable snapshot whose bytes are re-verified against ``expected``."""
+    from pathlib import Path
+    from ..tracking import load_file
+    from .keys import InputChanged, verified_checksum
+    if verified_checksum(Path(snapshot)) != expected:
+        raise InputChanged(f'{match_id}: snapshot bytes are not {expected[:12]}')
+    return load_file(match_id, Path(snapshot))
+
+
+def work(task) -> List[Dict[str, object]]:
+    """Worker entry point: (backend, match_id, [(frame, holder)], settings, data_sha, snapshot) -> records.
+
+    With a snapshot (default backend), tracking is read from that pinned, verified file only, and every
+    record carries the ``data_sha`` it was computed from.
+    """
+    backend, match_id, items, settings, expected, snapshot = task
     fn = resolve(backend)
+    if snapshot is not None:
+        _TRACKING_OVERRIDE[match_id] = _pinned(match_id, snapshot, expected)
     out = []
     for frame, holder in items:
         t0 = time.perf_counter()
         opts = fn(match_id, int(frame), holder, settings)
-        out.append({'frame': int(frame), 'holder_id': holder, 'options': opts,
+        out.append({'frame': int(frame), 'holder_id': holder, 'options': opts, 'data_sha': expected,
                     'seconds': time.perf_counter() - t0})
     return out
