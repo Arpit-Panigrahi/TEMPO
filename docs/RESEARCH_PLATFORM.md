@@ -14,9 +14,9 @@ One shared core (`experiments/core/`), one package per study (`experiments/modul
  │           snapshots   loose / dead   lag holders,        R  holder-anchored     │
  │                                      stratified sample      options + Δ + flags │
  │                                                          B1+ openness counts   │
- │ options: keys ─ cache (cache/core/options/<hash>/<match>.jsonl) ─ demand ─ migrate│
+ │ options: keys ─ cache (cache/core/options/<sha256>/<match>.<data>.jsonl) ─ demand ─ migrate│
  └────────────────────────────────────────────────────────────────────────────────┘
-        ▲ never imports ▼ (tests/test_isolation.py: AST scan + clean-interpreter check)
+        ▲ never imports ▼ (transitive AST scan + import hook + file audit)
  ┌───────────────────────────── outcome side (guarded) ───────────────────────────┐
  │ outcomes: windows (t, t+H] · labels (box entry, regain, shot, censoring) · events│
  │ every entry point calls guards.devmode.require(access, match)                   │
@@ -39,7 +39,7 @@ One shared core (`experiments/core/`), one package per study (`experiments/modul
 | `tracking` | P3 tracking cache, ball in play from the tracking feed (IDSSE `BallStatus`, Metrica tracked ball), one-row snapshots | P6 `inplay`, P3b `snapshot` |
 | `possession` | causal holder rule (1.5 m, tie margin, dwell hysteresis), contested / loose / dead / unknown; row i reads rows ≤ i | P6 `possession` |
 | `moments` | fixed-step grid, ordered eligibility checks (built-in + module checks), lag rows and lag holders, outcome-blind seeded stratified sample with **stratification keys as a parameter** | P6 `moments` |
-| `options` | `OptionKey(match, frame, holder, config_hash)`, the shared append-only cache, the demand planner, P6 migration | P6 `optionrun`, P3b `optionrun` |
+| `options` | `OptionKey(match, frame, holder, config_hash, data_sha)` (full SHA-256 of backend, settings and RTON source revision; tracking checksum), the shared locked cache, the demand planner, P6 migration | P6 `optionrun`, P3b `optionrun` |
 | `features` | blocks B, D, P, R, B1+ (tables of outputs in each module's docstring); `compose` refuses name collisions | P6 / P5 / P3b |
 | `outcomes` | box entry with possession maintained, regain from tracking possession, shot on the event clock (with the ±1 s IDSSE caveat), period-end censoring and per-reason accounting | P6 `outcomes` |
 | `evaluation` | LOMO logistic, paired match-level bootstrap (2,000, seed 20261213), log-loss / Brier / AUC / ECE per match and pooled, exact decision wording | P3 `cv`, P3b `evaluate` |
@@ -51,7 +51,9 @@ The core reproduces P6 exactly: on all 9 evaluation matches the core gives the s
 ### The guards in one paragraph each
 
 - **Dev mode.** Outcomes need an `OutcomeAccess`. `dev_access()` allows only `metrica_game_1`. `registered_access()` is issued only after the freeze check passes, and only the batch runner calls it. Any other attempt (no access, dev access on an evaluation match, or a hand-built access object) raises `OutcomeAccessError`. Event and pass loading go through the same check.
-- **Freeze.** A registered run requires the module's `plan.md`, its configs (and any frozen files in `results/`) to be tracked and identical to `HEAD`. It also requires the module's code directory to have no modified tracked files and no untracked source files. If the frozen files change between a run's start and its resume, the run is refused.
+- **Freeze.** A registered run needs a non-empty manifest with the module's `plan.md` and config; no manifest, an empty one or an invalid one is refused. Every manifest file, the module directory and the shared execution dependencies (`guards.freeze.DEFAULT_DEPENDENCIES`) are hashed and compared with the blobs in `HEAD`: modified, added (ignored files included) and removed files all fail, and `skip-worktree` cannot hide an edit. The access allows only the queue's matches.
+- **Outcome access.** `outcomes.labels.join` is the only public outcome entry point. Every other label helper is private, and a test checks that each public outcome function refuses to run without access. `join` also checks that every moment comes from the tracking it labels.
+- **Ingest.** Module stages read only `cache/core/tracking` and `cache/core/ballstatus`. `python -m experiments.core.ingest` builds them; it is a separate step because the provider loaders also parse events.
 - **Leakage harness.** `check_future_mutation(trk, status, moments, fn)` replaces every tracking array and the ball status after t with random values, recomputes `fn` (possession, eligibility, options, features), and requires bitwise-identical output. `check_event_mutation` does the same for events, cycling three mutation styles. The core tests confirm the harness catches injected leaks: a feature reading row t + 5, possession with a one-row look-ahead, and a feature counting shots.
 - **Isolation.** Feature, moment and option code never imports outcome code. The test checks this statically (AST) and at runtime (a clean interpreter imports the feature modules and lists any `*outcome*` module loaded).
 
@@ -97,11 +99,12 @@ python -B -X utf8 -m experiments.core.batch --queue experiments/core/queues/over
 ```
 
 - **Order.** Every module is frozen and prepared first, then the demand plan is computed. Modules then run one after another in queue order: options, features, outcomes, evaluate, report. Module 1 never waits for option sets only module 2 needs.
-- **One RTON stage at a time.** Option sets are computed under a machine-wide lock (`cache/core/rton.lock`). A dev smoke started during the night waits for it; it never runs alongside.
+- **One RTON stage at a time.** Option sets are computed under a machine-wide kernel lock (`TEMPO_DATA_DIR/cache/core/rton.lock`, released by the OS if the holder dies). Option workers are tied to the runner (a Windows job object), so they die with it. A dev smoke started during the night waits for it; it never runs alongside.
 - **Workers.** `workers: auto` = physical cores − 2 (14 on the 16-core workstation). `--workers N` overrides.
 - **Resumability.** `state.json` and stage outputs are written atomically. Option sets are appended to the cache per chunk and flushed to disk. A kill loses at most the chunk in flight. The tests kill the runner (`os._exit`) inside the options stage and inside the features stage; on resume, completed work is not redone and the final report is identical to an uninterrupted run.
 - **Logs.** `TEMPO_DATA_DIR/cache/core/batch/<queue>/logs/batch.log` and one `<module>.log` per module; detached stdout goes to `runner.out`.
-- **Changing a module after the run started** is refused. `--restart-module NAME` clears that module's progress; shared option sets stay cached.
+- **Run identity.** State and every stage artifact carry a manifest hash of the ordered matches, module ids and params, the freeze record (code revision) and the tracking checksums. If any of them changes under the same run (queue params, matches, code, frozen files or data), the run is refused with `FreezeChanged`, and an artifact whose manifest differs is never loaded. `--restart-module NAME` starts that module again; shared option sets stay cached.
+- **Dev runs** (Game 1) finish after the outcome join (`finished (dev outcomes)`); they never reach the registered evaluator.
 
 ### Demand-planner savings: P6 + pressing redesign + rest defence
 

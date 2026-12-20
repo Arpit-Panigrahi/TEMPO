@@ -8,15 +8,16 @@ most the chunk in flight; a torn last line is ignored on reading. Any module ask
 """
 from __future__ import annotations
 
-from concurrent.futures import ProcessPoolExecutor
+from .workers import worker_pool
 import json
 import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 import time
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from ..config import core_dir, default_workers
-from ..lock import rton_lock
+from ..lock import exclusive, rton_lock
 from . import compute as C
 from .keys import OptionConfig, OptionKey
 
@@ -38,30 +39,63 @@ class OptionCache:
         self.hash = config.hash
         self.root = (root or core_dir('options')) / self.hash
         self.root.mkdir(parents=True, exist_ok=True)
-        self._mem: Dict[str, Dict[Tuple[int, str], Dict[str, object]]] = {}
+        self._mem = {}
+        manifest = self.root / 'manifest.json'
+        with exclusive(self.root / 'manifest.lock', 'cache configuration', wait_s=60):
+            if manifest.exists():
+                if json.loads(manifest.read_bytes()) != config.manifest():
+                    raise CacheConflict(f'configuration mismatch in {manifest}')
+            else:
+                self._replace(manifest, canonical(config.manifest()))
 
-    # ---------------------------------------------------------------- reading ---
-    def path(self, match_id: str) -> Path:
-        return self.root / f'{match_id}.jsonl'
+    @staticmethod
+    def _replace(path, payload):
+        with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+            try:
+                tmp.write(payload)
+                tmp.flush()
+                os.fsync(tmp.fileno())
+                tmp.close()
+                os.replace(tmp.name, path)
+            finally:
+                tmp.close()
+                Path(tmp.name).unlink(missing_ok=True)
 
-    def records(self, match_id: str) -> Dict[Tuple[int, str], Dict[str, object]]:
-        if match_id not in self._mem:
-            out: Dict[Tuple[int, str], Dict[str, object]] = {}
-            p = self.path(match_id)
-            if p.exists():
-                for line in p.read_text(encoding='utf-8').splitlines():
-                    try:
-                        rec = json.loads(line)
-                    except json.JSONDecodeError:
-                        continue
-                    if rec.get('config_hash') == self.hash:
-                        out[(int(rec['frame']), rec['holder_id'])] = rec
-            self._mem[match_id] = out
-        return self._mem[match_id]
+    def path(self, match_id):
+        if Path(match_id).name != match_id or not match_id:
+            raise ValueError('invalid match identifier')
+        data_sha = self.config.key(match_id, 0, '').data_sha
+        return self.root / f'{match_id}.{data_sha}.jsonl'
 
-    def _check(self, key: OptionKey) -> None:
-        if key.config_hash != self.hash:
-            raise ValueError(f'key {key} has config {key.config_hash}, cache is {self.hash}')
+    def _read_locked(self, path, match_id):
+        data = path.read_bytes() if path.exists() else b''
+        if data and not data.endswith(b'\n'):
+            data = data[:data.rfind(b'\n') + 1]
+            self._replace(path, data)
+        out = {}
+        sha = self.config.input_checksum(match_id)
+        for line in data.splitlines():
+            r = json.loads(line)
+            if (r.get('match_id') != match_id or r.get('data_sha') != sha
+                    or r.get('config_hash') != self.hash or type(r.get('frame')) is not int
+                    or not isinstance(r.get('holder_id'), str) or not isinstance(r.get('options'), dict)):
+                raise CacheConflict(f'invalid record in {path}')
+            k = (r['frame'], r['holder_id'])
+            if k in out and canonical(out[k]['options']) != canonical(r['options']):
+                raise CacheConflict(f'conflicting records in {path} for {k}')
+            out[k] = r
+        return data, out
+
+    def records(self, match_id):
+        path = self.path(match_id)
+        if path not in self._mem:
+            with exclusive(path.with_suffix('.lock'), 'cache read', wait_s=120):
+                _, self._mem[path] = self._read_locked(path, match_id)
+        return self._mem[path]
+
+    def _check(self, key):
+        if key != self.config.key(key.match_id, key.frame, key.holder_id):
+            raise ValueError(f'option identity mismatch: {key}')
 
     def get(self, key: OptionKey) -> Optional[Dict[str, Dict[str, object]]]:
         self._check(key)
@@ -80,25 +114,25 @@ class OptionCache:
     # ---------------------------------------------------------------- writing ---
     def put(self, match_id: str, recs: Sequence[Mapping[str, object]], origin: str) -> int:
         """Append records ({frame, holder_id, options, seconds?}); returns how many were new."""
-        have = self.records(match_id)
-        new = []
-        for r in recs:
-            k = (int(r['frame']), r['holder_id'])
-            old = have.get(k)
-            if old is not None:
-                if canonical(old['options']) != canonical(r['options']):
-                    raise CacheConflict(f'{match_id} frame {k[0]} holder {k[1]}: different option set')
-                continue
-            rec = {'match_id': match_id, 'frame': k[0], 'holder_id': k[1], 'config_hash': self.hash,
-                   'options': r['options'], 'seconds': r.get('seconds'), 'origin': r.get('origin', origin)}
-            have[k] = rec
-            new.append(rec)
-        if new:
-            with self.path(match_id).open('a', encoding='utf-8') as fh:
-                for rec in new:
-                    fh.write(json.dumps(rec) + '\n')
-                fh.flush()
-                os.fsync(fh.fileno())
+        path = self.path(match_id)
+        with exclusive(path.with_suffix('.lock'), 'cache write', wait_s=120):
+            data, have = self._read_locked(path, match_id)
+            new = []
+            for r in recs:
+                k = (r['frame'], r['holder_id'])
+                if type(k[0]) is not int or not isinstance(k[1], str) or not isinstance(r['options'], dict):
+                    raise ValueError('invalid option record')
+                if k in have:
+                    if canonical(have[k]['options']) != canonical(r['options']):
+                        raise CacheConflict(f'{match_id} frame {k[0]} holder {k[1]}: different option set')
+                    continue
+                rec = {**r, 'match_id': match_id, 'config_hash': self.hash,
+                       'data_sha': self.config.input_checksum(match_id), 'origin': r.get('origin', origin)}
+                have[k] = rec
+                new.append(canonical(rec) + b'\n')
+            if new:
+                self._replace(path, data + b''.join(new))
+            self._mem[path] = have
         return len(new)
 
     def ensure(self, keys: Iterable[OptionKey], workers: Optional[int] = None, chunk: int = 2,
@@ -106,16 +140,16 @@ class OptionCache:
                lock_wait_s: float = 0.0) -> Dict[str, int]:
         """Compute every missing key (resumable). ``workers`` <= 1 computes in this process."""
         keys = set(keys)
+        if lock:
+            with rton_lock(f"option sets {origin}", lock_wait_s):
+                return self.ensure(keys, workers, chunk, progress, origin, lock=False)
+        self.reload()
         todo = self.missing(keys)
         stats = {'requested': len(keys), 'to_compute': len(todo)}
         if not todo:
             return {**stats, 'computed': 0}
         workers = default_workers() if workers is None else workers
-        if lock:
-            with rton_lock(f'option sets ({len(todo)}) {origin}', lock_wait_s):
-                done = self._compute(todo, workers, chunk, progress, origin)
-        else:
-            done = self._compute(todo, workers, chunk, progress, origin)
+        done = self._compute(todo, workers, chunk, progress, origin)
         return {**stats, 'computed': done}
 
     def _compute(self, todo: Sequence[OptionKey], workers: int, chunk: int, progress, origin: str) -> int:
@@ -142,7 +176,7 @@ class OptionCache:
             for task in tasks:
                 handle(task[1], C.work(task))
         else:
-            with ProcessPoolExecutor(max_workers=workers) as pool:
+            with worker_pool(workers) as pool:
                 for task, recs in zip(tasks, pool.map(C.work, tasks)):
                     handle(task[1], recs)
         return done

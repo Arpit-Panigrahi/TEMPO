@@ -13,8 +13,14 @@ import os
 from pathlib import Path
 from typing import Optional
 
-from experiments.p3_pass_robustness.extract import ALL_MATCHES, DEV_MATCH
 from experiments.p3_pass_robustness.paths import REPO_ROOT, RESULTS_DIR  # noqa: F401  (sys.path set-up)
+
+# Same ids and order as ``experiments.p3_pass_robustness.extract`` (a test checks it); listed here so
+# outcome-free code never has to import the legacy module that also holds the pass-table loader.
+DEV_MATCH = 'metrica_game_1'
+ALL_MATCHES = ('metrica_game_1', 'metrica_game_2', 'metrica_game_3',
+               'DFL-MAT-J03WMX', 'DFL-MAT-J03WN1', 'DFL-MAT-J03WOH', 'DFL-MAT-J03WOY',
+               'DFL-MAT-J03WPY', 'DFL-MAT-J03WQQ', 'DFL-MAT-J03WR9')
 
 EVAL_MATCHES = tuple(m for m in ALL_MATCHES if m != DEV_MATCH)
 IDSSE_MATCHES = tuple(m for m in EVAL_MATCHES if m.startswith('DFL-'))

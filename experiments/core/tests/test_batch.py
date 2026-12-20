@@ -26,16 +26,19 @@ def setup(tmp_path: Path):
     _git(repo, 'init', '-q')
     _git(repo, 'config', 'user.email', 't@t')
     _git(repo, 'config', 'user.name', 't')
-    (repo / 'plan.md').write_text('plan', encoding='utf-8')
-    (repo / 'config.json').write_text('{}', encoding='utf-8')
+    (repo / 'mod').mkdir()
+    (repo / 'mod' / 'toy_module.py').write_bytes(Path(__file__).with_name('toy_module.py').read_bytes())
+    (repo / 'mod' / 'plan.md').write_text('plan', encoding='utf-8')
+    (repo / 'mod' / 'config.json').write_text('{}', encoding='utf-8')
     _git(repo, 'add', '.')
     _git(repo, 'commit', '-q', '-m', 'freeze')
-    params = {'repo': str(repo), 'freeze': ['plan.md', 'config.json'], 'report_path': str(tmp_path / 'report.json')}
+    params = {'repo': str(repo), 'freeze': ['mod/plan.md', 'mod/config.json'], 'report_path': str(tmp_path / 'report.json')}
     q = {'name': 'toyq', 'mode': 'registered', 'workers': 1, 'matches': MATCHES,
          'modules': [{'module': 'experiments.core.tests.toy_module', 'params': params}]}
     qpath = tmp_path / 'queue.yaml'
     qpath.write_text(json.dumps(q), encoding='utf-8')
-    env = dict(os.environ, TEMPO_CORE_CACHE_DIR=str(tmp_path / 'core'), TOY_CALL_LOG=str(tmp_path / 'calls.log'))
+    env = dict(os.environ, TEMPO_CORE_CACHE_DIR=str(tmp_path / 'core'), TOY_CALL_LOG=str(tmp_path / 'calls.log'),
+               TEMPO_RTON_LOCK=str(tmp_path / 'host.lock'))
     return tmp_path, qpath, env, repo
 
 
@@ -123,7 +126,7 @@ def test_plan_only_computes_nothing(setup):
 
 def test_registered_run_refuses_unfrozen_module(setup):
     tmp_path, qpath, env, repo = setup
-    (repo / 'plan.md').write_text('edited after freeze', encoding='utf-8')
+    (repo / 'mod' / 'plan.md').write_text('edited after freeze', encoding='utf-8')
     r = run(tmp_path, qpath, env)
     assert r.returncode != 0 and 'NotFrozen' in (r.stdout + r.stderr)
     assert not calls(tmp_path)
@@ -132,7 +135,7 @@ def test_registered_run_refuses_unfrozen_module(setup):
 def test_freeze_change_between_runs_is_refused(setup):
     tmp_path, qpath, env, repo = setup
     assert run(tmp_path, qpath, env, '--plan-only').returncode == 0
-    (repo / 'plan.md').write_text('amended', encoding='utf-8')
+    (repo / 'mod' / 'plan.md').write_text('amended', encoding='utf-8')
     _git(repo, 'commit', '-qam', 'amend')
     r = run(tmp_path, qpath, env)
     assert r.returncode != 0 and 'FreezeChanged' in (r.stdout + r.stderr)

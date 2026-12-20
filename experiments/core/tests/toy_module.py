@@ -9,6 +9,7 @@ environment variables, all read in this process (the tests run the runner with `
 """
 from __future__ import annotations
 
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -35,6 +36,12 @@ def synthetic(match_id: str):
     return synth6.with_arrays(trk, match_id=match_id)
 
 
+@lru_cache(maxsize=32)
+def synthetic_checksum(match_id):
+    from experiments.core.tracking import fingerprint
+    return fingerprint(synthetic(match_id))
+
+
 def fake_options(match_id: str, frame: int, holder_id: str, settings) -> Dict[str, Dict[str, object]]:
     _calls['n'] += 1
     kill = os.environ.get('TOY_KILL_OPTIONS_AFTER')
@@ -59,11 +66,14 @@ class ToyModule(ResearchModule):
     def __init__(self, repo: str, freeze: List[str], report_path: str, sample: int = 4):
         self.repo = Path(repo)
         self.freeze_paths = tuple(self.repo / f for f in freeze)
-        self.code_dir = None
+        self.code_dir = self.repo / 'mod'
         self.report_path = Path(report_path)
         self.sample = sample
         self.option_config = OptionConfig(settings={'toy': 1},
-                                          backend='experiments.core.tests.toy_module:fake_options')
+                                          backend='experiments.core.tests.toy_module:fake_options', input_checksum=synthetic_checksum)
+
+    def input_checksums(self, match_id):
+        return synthetic_checksum(match_id)
 
     def prepare(self, match_id: str, match_index: int):
         trk = synthetic(match_id)

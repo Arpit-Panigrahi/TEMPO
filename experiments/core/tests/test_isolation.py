@@ -7,7 +7,7 @@ from experiments.core.guards import isolation as Iso
 CORE = REPO_ROOT / 'experiments' / 'core'
 OUTCOME_FREE = [CORE / f for f in ('config.py', 'tracking.py', 'possession.py', 'moments.py', 'lock.py')] + \
     sorted((CORE / 'features').glob('*.py')) + sorted((CORE / 'options').glob('*.py'))
-MODULE_FEATURES = [REPO_ROOT / 'experiments' / 'modules' / d / 'features.py' for d in ('p6_breakdowns', '_template')]
+MODULE_FEATURES = list((REPO_ROOT / 'experiments' / 'modules').glob('*/features.py'))
 RUNTIME = ['experiments.core.moments', 'experiments.core.possession', 'experiments.core.tracking',
            'experiments.core.features', 'experiments.core.features.baseline', 'experiments.core.features.structure',
            'experiments.core.features.pressure', 'experiments.core.features.rton', 'experiments.core.features.openness',
@@ -31,4 +31,13 @@ def test_the_checks_catch_a_violation(tmp_path):
     bad.write_text('from experiments.core.outcomes import labels\nx = E.load_events\n', encoding='utf-8')
     v = Iso.static_violations([bad])
     assert set(v[str(bad)]) >= {'experiments.core.outcomes', 'load_events'}
-    assert 'experiments.core.outcomes.labels' in Iso.runtime_violations(['experiments.core.outcomes.labels'])
+    assert 'import experiments.core.outcomes' in Iso.runtime_violations(['experiments.core.outcomes.labels'])
+
+def test_lazy_transitive_and_legacy_loader(tmp_path):
+    feature = tmp_path / 'features.py'
+    feature.write_text('from helper import fetch\n')
+    helper = tmp_path / 'helper.py'
+    for source in ("def fetch():\n import importlib\n return importlib.import_module('experiments.p5_pressing.outcomes')",
+                   "from experiments.p3_pass_robustness.extract import load_passes as fetch"):
+        helper.write_text(source)
+        assert Iso.static_violations([feature], tmp_path)

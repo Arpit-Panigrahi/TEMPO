@@ -144,11 +144,15 @@ class MomentSpec:
         return BUILTIN_ORDER + tuple(n for n, _ in self.extra_checks)
 
 
-def team_directions(trk) -> Dict[Tuple[int, str], str]:
-    """(period, team) -> attacking direction from team centroids on the first period rows (P2 rule)."""
+def direction_evidence(trk) -> Dict[int, Tuple[int, str]]:
+    """period -> (first row with usable team centroids, home team's direction), P2 rule.
+
+    The direction of a period is known only **from that row on**: a moment before it is
+    ``direction_unknown`` (``classify``), so no moment ever uses a centroid observed after its t.
+    """
     teams = np.asarray(trk.player_team)
     home, away = teams == 'home', teams == 'away'
-    out = {}
+    out: Dict[int, Tuple[int, str]] = {}
     for p in sorted(set(int(x) for x in trk.period)):
         for i in np.flatnonzero(trk.period == p)[:DIRECTION_ROWS]:
             v = trk.valid[i, :-1]
@@ -156,11 +160,29 @@ def team_directions(trk) -> Dict[Tuple[int, str], str]:
                 hx = float(trk.xy[i, :-1][v & home, 0].mean())
                 ax = float(trk.xy[i, :-1][v & away, 0].mean())
                 if hx != ax:
-                    d = 'left_to_right' if hx < ax else 'right_to_left'
-                    out[(p, 'home')] = d
-                    out[(p, 'away')] = 'right_to_left' if d == 'left_to_right' else 'left_to_right'
-                break
+                    out[p] = (int(i), 'left_to_right' if hx < ax else 'right_to_left')
+                    break
     return out
+
+
+def team_directions(trk, evidence: Optional[Mapping[int, Tuple[int, str]]] = None) -> Dict[Tuple[int, str], str]:
+    """(period, team) -> attacking direction (P2 rule); see ``direction_evidence`` for when it is known."""
+    ev = direction_evidence(trk) if evidence is None else evidence
+    out = {}
+    for p, (_, d) in ev.items():
+        out[(p, 'home')] = d
+        out[(p, 'away')] = 'right_to_left' if d == 'left_to_right' else 'left_to_right'
+    return out
+
+
+def direction_at(trk, idx: int, dirs: Mapping, since: Optional[Mapping[int, int]], team: str) -> Optional[str]:
+    """Direction of ``team`` at row ``idx``; None before the period's first inference row."""
+    per = int(trk.period[idx])
+    if since is None:
+        since = {p: row for p, (row, _) in direction_evidence(trk).items()}
+    if per not in since or idx < since[per]:
+        return None
+    return dirs.get((per, team))
 
 
 def grid_rows(trk, in_play: np.ndarray, grid_s: float = GRID_S, tol_s: float = GRID_TOL_S) -> List[int]:
@@ -200,14 +222,19 @@ def in_opp_box(x_att: float, y_att: float, pitch) -> bool:
     return x_att >= L - BOX_DEPTH_M and abs(y_att - W / 2) <= BOX_HALF_WIDTH_M
 
 
-def classify(trk, idx: int, states: np.ndarray, dirs: Mapping, spec: MomentSpec) -> Tuple[Optional[Moment], str]:
-    """(Moment, 'ok') or (None, first failing check in ``spec.order()``). Reads rows <= idx."""
+def classify(trk, idx: int, states: np.ndarray, dirs: Mapping, spec: MomentSpec,
+             since: Optional[Mapping[int, int]] = None) -> Tuple[Optional[Moment], str]:
+    """(Moment, 'ok') or (None, first failing check in ``spec.order()``). Reads rows <= idx.
+
+    ``since`` (period -> first direction-inference row, from ``direction_evidence``) withholds the
+    direction before that row; ``eligible`` always passes it.
+    """
     s = int(states[idx])
     if s < 0:
         return None, {Po.CONTESTED: 'contested', Po.LOOSE: 'loose'}.get(s, 'unknown')
     team = trk.player_team[s]
     per = int(trk.period[idx])
-    direction = dirs.get((per, team))
+    direction = direction_at(trk, idx, dirs, since, team)
     bx, by = (np.nan, np.nan) if direction is None else to_attacking(trk.xy[idx, -1], direction, trk.pitch)
     if spec.exclude_ball_in_box and direction is not None and in_opp_box(bx, by, trk.pitch):
         return None, 'ball_in_box'
@@ -231,17 +258,19 @@ def classify(trk, idx: int, states: np.ndarray, dirs: Mapping, spec: MomentSpec)
 
 def eligible(trk, in_play: np.ndarray, states: np.ndarray, spec: MomentSpec) -> Dict[str, object]:
     """Grid moments, exclusion counts and the eligible moments of one match (outcome-blind)."""
-    dirs = team_directions(trk)
+    ev = direction_evidence(trk)
+    dirs, since = team_directions(trk, ev), {p: row for p, (row, _) in ev.items()}
     grid = grid_rows(trk, in_play, spec.grid_s, spec.grid_tol_s)
     keep, excl = [], {}
     for i in grid:
-        m, reason = classify(trk, i, states, dirs, spec)
+        m, reason = classify(trk, i, states, dirs, spec, since)
         if m is None:
             excl[reason] = excl.get(reason, 0) + 1
         else:
             keep.append(m)
     return {'grid': len(grid), 'eligible': keep, 'exclusions': excl,
-            'directions': {f'{p}|{t}': d for (p, t), d in dirs.items()}}
+            'directions': {f'{p}|{t}': d for (p, t), d in dirs.items()},
+            'direction_rows': {str(p): r for p, r in since.items()}}
 
 
 def allocation(sizes: Mapping, total: int, order: Sequence) -> Dict:
@@ -288,4 +317,5 @@ def prepare(trk, status: np.ndarray, cfg: Po.PossessionConfig, spec: MomentSpec,
     el = eligible(trk, ip, states, spec)
     sampled = sample(el['eligible'], match_index, sample_size, seed, spec.strata)
     return {'in_play': ip, 'states': states, 'grid': el['grid'], 'exclusions': el['exclusions'],
-            'eligible': el['eligible'], 'sampled': sampled, 'directions': el['directions']}
+            'eligible': el['eligible'], 'sampled': sampled, 'directions': el['directions'],
+            'direction_rows': el['direction_rows']}
