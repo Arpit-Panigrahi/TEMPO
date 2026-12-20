@@ -26,6 +26,8 @@ from ..options.cache import OptionCache
 from ..options.demand import plan as make_plan
 from . import power, status
 from .contract import ResearchModule, load_module
+from .heartbeat import Heartbeat
+from .identity import run_identity
 from .queue import Queue
 from .state import State
 
@@ -52,11 +54,13 @@ class Runner:
         self.q = queue
         self.workers = workers or queue.workers
         self.state_dir = Path(state_dir or core_dir('batch') / queue.name)
-        self.status_path = Path(status_path or RESULTS_DIR / 'batch_status.md')
-        self.state = State(self.state_dir)
+        filename = 'batch_status.md' if queue.name == 'overnight' else f'batch_status.{queue.name}.md'
+        self.status_path = Path(status_path or RESULTS_DIR / filename)
+        self.heartbeat = Heartbeat(self.status_path)
+        self.state: State
         self.lock_wait_s = lock_wait_s
         self.tail: deque = deque(maxlen=40)
-        self.current: Dict[str, object] = {'pid': os.getpid()}
+        self.current: Dict[str, object] = {'pid': os.getpid(), 'workers': self.workers}
         self.plan: Optional[dict] = None
         self.opt = {'done': 0, 's_per_set': None, 'remaining': 0}
         self.started = time.strftime('%Y-%m-%d %H:%M:%S')
@@ -93,7 +97,7 @@ class Runner:
         text = status.render(queue=self.q, state=self.state, module_names=[m.name for m in self.modules],
                              current=self.current, plan=self.plan, options_progress=self.opt, eta_s=eta,
                              log_tail=list(self.tail), run_state=run_state, started=self.started)
-        status.write(self.status_path, text)
+        self.heartbeat.write(text)
 
     def stage(self, module: str, stage: str, match: Optional[str] = None) -> None:
         self.current.update({'module': module, 'stage': stage, 'match': match or '-'})
@@ -103,13 +107,15 @@ class Runner:
     def _freeze(self, m: ResearchModule) -> None:
         self.stage(m.name, 'freeze')
         if self.q.mode == 'registered':
-            acc = devmode.registered_access(m.name, m.freeze_paths, m.code_dir, m.repo)
+            acc = devmode._registered_access(m, self.q.matches)
         else:
             acc = devmode.dev_access(m.name)
         rec = self.state.module(m.name)
-        if 'frozen' in rec and rec['frozen'] != acc.frozen:
+        manifest = run_identity(self.q, m, acc.frozen)
+        if rec['stages'] and rec.get('manifest_hash') != manifest:
             raise FreezeChanged(f'{m.name}: frozen files changed since this run started; '
                                 f'rerun with --restart-module {m.name} to start it again')
+        rec['manifest_hash'] = manifest
         rec['frozen'] = acc.frozen
         self.state.mark(m.name, 'freeze')
         self.access[m.name] = acc
@@ -210,13 +216,16 @@ class Runner:
             self.log(f'report: {path}', m.name)
 
     # ------------------------------------------------------------------ main ---
-    def run(self, plan_only: bool = False, stop_after: Optional[str] = None) -> int:
+    def run(self, plan_only: bool = False, stop_after: Optional[str] = None, restart_modules=()) -> int:
         """``stop_after`` in STOP_STAGES ends the run after that stage (outcome-free smoke: 'features')."""
         if stop_after not in (None,) + STOP_STAGES:
             raise ValueError(f'stop_after must be one of {STOP_STAGES}')
-        awake = power.keep_awake()
-        with exclusive(self.state_dir / 'runner.lock', f'batch {self.q.name}'):
+        with exclusive(self.state_dir / 'runner.lock', f'batch {self.q.name}'), self.heartbeat.active():
+            self.state = State(self.state_dir)
+            for name in restart_modules:
+                self.state.reset_module(name)
             try:
+                awake = power.keep_awake()
                 self.log(f'start: queue {self.q.name} ({self.q.mode}), {len(self.q.modules)} modules, '
                          f'{len(self.q.matches)} matches, {self.workers} workers, keep-awake {"on" if awake else "unavailable"}')
                 self.modules = [load_module(e.module, e.params) for e in self.q.modules]
@@ -237,8 +246,9 @@ class Runner:
                     if stop_after == 'features':
                         continue
                     self._per_match(m, 'outcomes')
-                    self._evaluate_and_report(m)
-                done = f'stopped after {stop_after} (no outcome joined)' if stop_after else 'finished'
+                    if self.q.mode == 'registered':
+                        self._evaluate_and_report(m)
+                done = f'stopped after {stop_after} (no outcome joined)' if stop_after else ('finished (dev outcomes)' if self.q.mode == 'dev' else 'finished')
                 self.current.update({'module': '-', 'stage': done, 'match': '-'})
                 self.log(done)
                 self.write_status(done, force=True)
@@ -247,7 +257,8 @@ class Runner:
                 self.log(f'FAILED: {type(exc).__name__}: {exc}', self.current.get('module'))
                 with open(self.state_dir / 'logs' / 'batch.log', 'a', encoding='utf-8') as fh:
                     fh.write(traceback.format_exc())
-                self.write_status(f'failed ({type(exc).__name__}: {exc}); rerun the same command to resume', force=True)
+                reason = 'blocked' if isinstance(exc, (FreezeChanged, PermissionError)) or type(exc).__name__ in ('LockBusy', 'NotFrozen') else 'failed'
+                self.write_status(f'{reason} ({type(exc).__name__}: {exc})', force=True)
                 raise
             finally:
                 power.release_awake()

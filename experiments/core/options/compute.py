@@ -21,13 +21,14 @@ _TRACKING_OVERRIDE: Dict[str, object] = {}
 
 
 @lru_cache(maxsize=2)
-def _tracking(match_id: str):
+def _tracking(match_id: str, checksum: str):
     return load(match_id)
 
 
 def tracking_for(match_id: str):
     """Tracking used by the backend (a test may register a synthetic match with ``use_tracking``)."""
-    return _TRACKING_OVERRIDE.get(match_id) or _tracking(match_id)
+    from .keys import tracking_checksum
+    return _TRACKING_OVERRIDE.get(match_id) or _tracking(match_id, tracking_checksum(match_id))
 
 
 def use_tracking(trk) -> None:

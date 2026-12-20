@@ -1,8 +1,16 @@
-"""Cross-process exclusive locks (a lock file holding the owner's pid).
+"""Cross-process exclusive locks held by the operating system.
 
-``rton_lock()`` guards every RTON-heavy stage: the batch runner and any dev-mode ``ensure`` take it,
-so two option-set computations never run at once on the machine. A lock whose pid is no longer
-alive (a killed run) is stale and is taken over.
+``exclusive(path)`` opens ``path`` and takes a kernel lock on it (``msvcrt.locking`` on Windows,
+``fcntl.flock`` elsewhere). Taking the lock is one atomic system call, so there is no window between
+"check" and "create", and nothing to clean up: the kernel releases the lock when the holder closes
+the file **or dies**, so a killed run never leaves a stale lock and a stale lock can never be taken
+over while its owner is alive. The lock file is never deleted (deleting it would let two processes
+lock two different files). Who holds it is written to ``<path>.owner`` for messages only; it is
+never used to decide anything.
+
+``rton_lock()`` guards every RTON-heavy stage machine-wide: it lives at
+``TEMPO_DATA_DIR/cache/core/rton.lock`` whatever ``TEMPO_CORE_CACHE_DIR`` says, so two cache roots
+cannot run option sets at the same time. ``TEMPO_RTON_LOCK`` names another file (tests only).
 """
 from __future__ import annotations
 
@@ -13,62 +21,86 @@ from pathlib import Path
 import time
 from typing import Iterator, Optional
 
-from .config import core_dir
+RTON_LOCK_ENV = 'TEMPO_RTON_LOCK'
 
 
 class LockBusy(RuntimeError):
     pass
 
 
-def _alive(pid: int) -> bool:
-    try:
-        import psutil
-        return psutil.pid_exists(pid)
-    except Exception:  # pragma: no cover - psutil missing
+def _try_lock(fd: int) -> bool:
+    if os.name == 'nt':
+        import msvcrt
+        os.lseek(fd, 0, os.SEEK_SET)
         try:
-            os.kill(pid, 0)
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
             return True
         except OSError:
             return False
+    import fcntl
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except OSError:
+        return False
+
+
+def _unlock(fd: int) -> None:
+    if os.name == 'nt':
+        import msvcrt
+        os.lseek(fd, 0, os.SEEK_SET)
+        try:
+            msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
+    else:
+        import fcntl
+        fcntl.flock(fd, fcntl.LOCK_UN)
 
 
 def owner(path: Path) -> Optional[dict]:
+    """Last recorded holder (informational only)."""
     try:
-        return json.loads(path.read_text(encoding='utf-8'))
+        return json.loads(Path(str(path) + '.owner').read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return None
 
 
 @contextmanager
-def exclusive(path: Path, purpose: str, wait_s: float = 0.0) -> Iterator[Path]:
-    """Hold ``path`` exclusively; raise LockBusy if a live process holds it after ``wait_s``."""
-    deadline = time.time() + wait_s
-    while True:
-        try:
-            fd = os.open(str(path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            break
-        except FileExistsError:
-            who = owner(path)
-            if who is None or not _alive(int(who.get('pid', -1))):
-                try:
-                    path.unlink()
-                except FileNotFoundError:
-                    pass
-                continue
-            if time.time() >= deadline:
-                raise LockBusy(f'{path.name} is held by pid {who.get("pid")} ({who.get("purpose")})')
-            time.sleep(1.0)
-    with os.fdopen(fd, 'w', encoding='utf-8') as fh:
-        json.dump({'pid': os.getpid(), 'purpose': purpose, 'since': time.strftime('%Y-%m-%d %H:%M:%S')}, fh)
+def exclusive(path: Path, purpose: str, wait_s: float = 0.0, poll_s: float = 0.5) -> Iterator[Path]:
+    """Hold ``path`` exclusively; LockBusy if another process still holds it after ``wait_s``."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(str(path), os.O_RDWR | os.O_CREAT, 0o644)
     try:
-        yield path
-    finally:
+        deadline = time.time() + wait_s
+        while not _try_lock(fd):
+            if time.time() >= deadline:
+                who = owner(path) or {}
+                raise LockBusy(f'{path.name} is held by another process (last recorded: pid {who.get("pid")}, '
+                               f'{who.get("purpose")}, since {who.get("since")})')
+            time.sleep(poll_s)
         try:
-            if (owner(path) or {}).get('pid') == os.getpid():
-                path.unlink()
-        except FileNotFoundError:
+            Path(str(path) + '.owner').write_text(json.dumps(
+                {'pid': os.getpid(), 'purpose': purpose, 'since': time.strftime('%Y-%m-%d %H:%M:%S')}),
+                encoding='utf-8')
+        except OSError:
             pass
+        try:
+            yield path
+        finally:
+            _unlock(fd)
+    finally:
+        os.close(fd)
+
+
+def rton_lock_path() -> Path:
+    env = os.environ.get(RTON_LOCK_ENV, '').strip()
+    if env:
+        return Path(env)
+    from v2.data.sources import data_dir
+    return data_dir() / 'cache' / 'core' / 'rton.lock'
 
 
 def rton_lock(purpose: str, wait_s: float = 0.0):
-    return exclusive(core_dir() / 'rton.lock', purpose, wait_s)
+    return exclusive(rton_lock_path(), purpose, wait_s)

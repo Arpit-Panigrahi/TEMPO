@@ -100,3 +100,12 @@ See the final section of [docs/RESEARCH_PLATFORM.md](../docs/RESEARCH_PLATFORM.m
 | `experiments/modules/_template/tests` | 6 passed |
 
 `tests/test_skillcorner_replay.py::test_pinned_viewer_integrity` failed in the fresh worktree only because git checked the vendored viewer files out with CRLF; re-checking them out with LF (no content change, nothing committed) restores 107.
+
+## Codex core review fixes (2026-12-20)
+
+All 13 findings in `results/core_platform_review.md` (`origin/review/core-research-platform`, `c46ad4f`) are fixed, each with a regression test.
+
+- **Option cache re-key:** P6's legacy entries were verified before they were re-keyed under the new identity (full SHA-256 of backend + settings + RTON source revision, plus a tracking checksum). A seeded sample of 25 keys, at least one per source file, was recomputed and came out bitwise identical; 1,901 keys were imported.
+- **P6 regression, all 9 matches:** 3,600 B/D moments and 969 R moments, 0 differences.
+- **Test counts:** core 78, P6 module 12, template 6. The other suites are unchanged: `tests` 107, `v2/tests` 157 passed with 2 known failures and 6 skipped, P3 29, P3b 32, P5 40, P6 59, 064 backend 37, node 39.
+- **Timing flake:** in the full run, `tests/test_workstation_integration.py::test_cpu_endpoint_latency_budget` missed its latency budget once while the machine was loaded. Rerun on its own, it passed.

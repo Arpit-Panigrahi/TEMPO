@@ -36,7 +36,7 @@ def render(*, queue, state, module_names: Sequence[str], current: Mapping[str, o
     n = len(queue.matches)
     lines: List[str] = [
         f'# Batch status: `{queue.name}`', '',
-        f'- **State:** {run_state} (mode {queue.mode}, {queue.workers} workers, runner pid {current.get("pid", "?")})',
+        f'- **State:** {run_state} (mode {queue.mode}, {current.get("workers", queue.workers)} workers, runner pid {current.get("pid", "?")})',
         f'- **Started:** {started}; **updated:** {time.strftime("%Y-%m-%d %H:%M:%S")}',
         f'- **Current:** module `{current.get("module", "-")}`, stage `{current.get("stage", "-")}`, '
         f'match `{current.get("match", "-")}`',

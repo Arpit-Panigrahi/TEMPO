@@ -29,6 +29,7 @@ def main(argv=None) -> int:
     ap.add_argument('--plan-only', action='store_true')
     ap.add_argument('--detach', action='store_true')
     ap.add_argument('--status', type=Path, default=None, help='progress file (default results/batch_status.md)')
+    ap.add_argument('--show-status', action='store_true', help='display progress and check runner PID and heartbeat')
     ap.add_argument('--state-dir', type=Path, default=None, help='default TEMPO_DATA_DIR/cache/core/batch/<name>')
     ap.add_argument('--restart-module', action='append', default=[])
     ap.add_argument('--stop-after', choices=('prepare', 'options', 'features'), default=None,
@@ -36,15 +37,17 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     q = load(args.queue)
     runner = Runner(q, state_dir=args.state_dir, status_path=args.status, workers=args.workers)
+    if args.show_status:
+        from .heartbeat import inspect
+        print(inspect(runner.status_path))
+        return 0
     if args.detach:
         rest = [a for a in argv if a != '--detach']
         pid = power.detach(rest, runner.state_dir / 'runner.out', REPO_ROOT)
         print(f'batch {q.name} started detached, pid {pid}; progress: {runner.status_path}; '
               f'log: {runner.state_dir / "runner.out"}')
         return 0
-    for name in args.restart_module:
-        runner.state.reset_module(name)
-    return runner.run(plan_only=args.plan_only, stop_after=args.stop_after)
+    return runner.run(plan_only=args.plan_only, stop_after=args.stop_after, restart_modules=args.restart_module)
 
 
 if __name__ == '__main__':
