@@ -32,10 +32,12 @@ def extract_status(match_id: str) -> str:
     match = M.load(get_source(match_id))
     bip = (np.full(len(match.keys), -1, dtype=np.int8) if match.ball_in_play is None
            else np.asarray(match.ball_in_play, dtype=np.int8))
-    path = Tr.status_path(match_id)
-    tmp = path.with_name(path.name + f'.tmp{os.getpid()}.npz')
-    np.savez_compressed(tmp, ball_in_play=bip, n=np.int64(len(match.keys)))
-    os.replace(tmp, path)
+    timeline = Tr.timeline_sha(np.asarray(match.timestamps, dtype=np.float64),
+                               np.asarray([k[0] for k in match.keys], dtype=np.int16))
+    trk = Tr.load(match_id)
+    if timeline != Tr.timeline_sha(trk.t, trk.period):
+        raise RuntimeError(f'{match_id}: provider BallStatus timeline differs from the tracking cache')
+    Tr.write_status(match_id, bip, timeline, 'provider')
     return 'extracted'
 
 
