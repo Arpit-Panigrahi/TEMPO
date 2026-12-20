@@ -15,6 +15,7 @@ duckdb>=0.9.0
 # Utilities & Testing
 tqdm>=4.65.0
 pyyaml>=6.0         # research batch queues (experiments/core/batch)
+psutil>=5.9         # research batch: physical cores, runner liveness, worker quiescence
 pytest>=7.0.0
 httpx>=0.24.0
 
