@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 from experiments.core import evaluation as Ev
+from experiments.core.batch import registration as Rg
 from experiments.core.config import DEV_MATCH, EVAL_MATCHES, IDSSE_MATCHES, METRICA_MATCHES, REPO_ROOT
 from experiments.core.guards import devmode as Dm
 from experiments.core.guards import freeze as Fz
@@ -143,25 +144,41 @@ def test_freeze_check_refuses_changed_plan_config_or_code(tmp_path):
         shutil.copyfile(REPO_ROOT / rel, tmp_path / rel)
     _git(tmp_path, 'add', '-A')
     _git(tmp_path, 'commit', '-q', '-m', 'freeze')
-    paths = [tmp_path / r for r in files]
-    mod = SimpleNamespace(name='p7_pressing', freeze_paths=paths, repo=tmp_path, code_dir=tmp_path / code)
-    ok = Fz.check_module(paths, tmp_path / code, tmp_path)
+    paths = tuple((tmp_path / r).resolve() for r in files)
+    code_dir = (tmp_path / code).resolve()
+    mod = SimpleNamespace(name='p7_pressing', freeze_paths=paths, repo=tmp_path, code_dir=code_dir)
+    ok = Fz.check_module(paths, code_dir, tmp_path)
     assert set(ok) == {r.as_posix() for r in files} | {f'<code> {code.as_posix()}'}
-    acc = Dm._registered_access(mod, EVAL_MATCHES)          # runner-only issuance, as the core tests call it
-    assert acc.allows(EVAL_MATCHES[0]) and not acc.allows(DEV_MATCH + '_x')
+    reg = Rg.Registration(name='p7_pressing', entry='experiments.modules.p7_pressing', repo=tmp_path.resolve(),
+                          code_dir=code_dir, freeze_paths=paths, params=(), closure=(),
+                          frozen=tuple(sorted(ok.items())))
+    with pytest.raises(Fz.NotFrozen):
+        Dm._registered_access(mod, EVAL_MATCHES)                     # no preflight registration: refused
+    acc = Dm._registered_access(mod, EVAL_MATCHES, reg)              # runner-only issuance after preflight
+    assert acc.allows(EVAL_MATCHES[0]) and not acc.allows(DEV_MATCH)
     for victim in (files[0], files[1], files[2], code / 'features.py'):
         target = tmp_path / victim
         orig = target.read_bytes()
         target.write_bytes(orig + b'\nchanged\n')
         with pytest.raises(Fz.NotFrozen):
-            Dm._registered_access(mod, EVAL_MATCHES)
+            Dm._registered_access(mod, EVAL_MATCHES, reg)
         target.write_bytes(orig)
-    no_plan = SimpleNamespace(name='p7_pressing', freeze_paths=paths[:4], repo=tmp_path, code_dir=tmp_path / code)
-    with pytest.raises(Fz.NotFrozen):
-        Dm._registered_access(no_plan, EVAL_MATCHES)        # the module plan and config are required
     (tmp_path / code / 'sneaky.py').write_text('x = 1\n', encoding='utf-8')
     with pytest.raises(Fz.NotFrozen):
-        Dm._registered_access(mod, EVAL_MATCHES)
+        Dm._registered_access(mod, EVAL_MATCHES, reg)
+
+
+def test_registration_manifest_and_unapproved_params_refused_before_import():
+    import json
+    import sys
+    reg = json.loads((Pa.MODULE_DIR / 'registration.json').read_text(encoding='utf-8'))
+    assert reg['freeze'] == [p.relative_to(REPO_ROOT).as_posix() for p in P7Module.freeze_paths]
+    assert reg['approved_params'] == {}
+    sys.modules.pop('experiments.modules.p7_pressing.evaluate', None)
+    with pytest.raises(Rg.RegistrationError, match='not the approved params'):
+        Rg.preflight('experiments.modules.p7_pressing', {'sample': 100})   # the smoke size is never a registered run
+    closure = {p.relative_to(REPO_ROOT).as_posix() for p in Rg.import_closure(Pa.MODULE_DIR, REPO_ROOT)}
+    assert 'experiments/core/outcomes/labels.py' in closure and 'experiments/core/features/rton.py' in closure
 
 
 def test_decision_wording_and_model_nesting():

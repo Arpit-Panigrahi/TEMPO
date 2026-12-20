@@ -1,0 +1,7 @@
+{
+  "name": "p7_pressing",
+  "freeze": ["results/p7_plan.md", "results/p7_frozen_config.json", "results/p6_frozen_config.json",
+             "results/p3b_frozen_config.json", "experiments/modules/p7_pressing/plan.md",
+             "experiments/modules/p7_pressing/config.json"],
+  "approved_params": {}
+}
