@@ -187,6 +187,9 @@ def registered_access_for_tests(module: str, matches: Sequence[str]) -> OutcomeA
     ``registered_test`` (``require_real_data``) and the outcome join refuses it on any tracking whose
     provider is not ``synthetic``. It is issued only inside a running pytest test that opted in with
     ``TEMPO_TEST_REGISTERED_ACCESS=1``; the batch runner never issues or accepts it.
+
+    The pytest / environment checks are a **convention** (plain Python can satisfy them); the safety
+    property is the real-data denial above, which holds however the access was obtained.
     """
     import os
     import sys
