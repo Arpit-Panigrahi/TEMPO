@@ -35,7 +35,8 @@ def setup(tmp_path: Path):
     params = {'repo': str(repo), 'freeze': ['toypkg/plan.md', 'toypkg/config.json'],
               'report_path': str(tmp_path / 'report.json')}
     (pkg / 'registration.json').write_text(json.dumps({'name': 'toy', 'freeze': params['freeze'],
-                                                       'approved_params': params}), encoding='utf-8')
+                                                       'approved_params': params,
+                                                       'matches': MATCHES}), encoding='utf-8')
     _git(repo, 'add', '.')
     _git(repo, 'commit', '-q', '-m', 'freeze')
     q = {'name': 'toyq', 'mode': 'registered', 'workers': 1, 'matches': MATCHES,

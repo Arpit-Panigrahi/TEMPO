@@ -116,8 +116,10 @@ def repo(tmp_path: Path):
 def test_freeze_check_and_registered_access(repo):
     paths = [repo / 'plan.md', repo / 'config.json', repo / 'mod/plan.md', repo / 'mod/config.json']
     module = SimpleNamespace(name='m', freeze_paths=paths, repo=repo, code_dir=repo / 'mod')
-    reg = SimpleNamespace(name='m', freeze_paths=paths, repo=repo,
-                          recheck=lambda: Fz.check_module(paths, repo / 'mod', repo))
+    from .regfix import injected
+    reg = injected('m', repo, paths, repo / 'mod', EVAL_MATCHES[:1])
+    fake = SimpleNamespace(name='m', freeze_paths=paths, repo=repo, matches=tuple(sorted(EVAL_MATCHES[:1])),
+                           recheck=lambda: Fz.check_module(paths, repo / 'mod', repo))
     with pytest.raises(Fz.NotFrozen):
         Fz.check(paths, repo)
     with pytest.raises(Fz.NotFrozen):
@@ -128,6 +130,13 @@ def test_freeze_check_and_registered_access(repo):
     _git(repo, 'commit', '-q', '-m', 'freeze')
     got = Fz.check_module(paths, repo / 'mod', repo)
     assert set(got) == {'plan.md', 'config.json', 'mod/plan.md', 'mod/config.json', '<code> mod'}
+    with pytest.raises(Fz.NotFrozen):
+        Dm._registered_access(module, EVAL_MATCHES[:1], fake)        # caller-built object: refused
+    with pytest.raises(Fz.NotFrozen):
+        Dm._registered_access(module, EVAL_MATCHES[:1], reg)         # preflight record predates the commit
+    reg = injected('m', repo, paths, repo / 'mod', EVAL_MATCHES[:1], got)
+    with pytest.raises(Fz.NotFrozen):
+        Dm._registered_access(module, EVAL_MATCHES[:2], reg)         # not the registered cohort
     acc = Dm._registered_access(module, EVAL_MATCHES[:1], reg)
     with pytest.raises(Dm.OutcomeAccessError):
         Dm.require(acc, EVAL_MATCHES[1])
