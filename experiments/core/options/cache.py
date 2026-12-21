@@ -248,20 +248,32 @@ class OptionCache:
 
 
 class ScopedOptions:
-    """Read-only view for a module's feature stage: ``get`` serves only the keys its demand planner
-    issued (and the runner computed and verified). Any other key is refused, so a feature callback can
-    neither probe nor enumerate what other modules (or post-outcome stages) put in the shared cache."""
-    __slots__ = ('_get', '_allowed', 'config')
+    """Read-only, detached view for a module's feature stage.
 
-    def __init__(self, cache: OptionCache, allowed: Iterable[OptionKey]):
-        allowed = frozenset(allowed)
-        self._get, self._allowed, self.config = cache.get, allowed, cache.config
+    Built by reading exactly the planned keys once (before the feature callback runs); it keeps only
+    their canonical bytes, never the cache object, a bound method or a path. ``get`` returns a fresh
+    deep copy each call, so no module can mutate what another observes, and any unplanned key is
+    refused before any lookup. A planned key that is not cached reads as None.
+    """
+    __slots__ = ('_values',)
+
+    def __init__(self, cache: 'OptionCache', allowed: Iterable[OptionKey]):
+        vals = {}
+        for k in set(allowed):
+            opts = cache.get(k)
+            vals[k] = None if opts is None else canonical(opts)
+        object.__setattr__(self, '_values', vals)
+
+    def __setattr__(self, name, value):
+        raise AttributeError('ScopedOptions is read-only')
 
     def get(self, key: OptionKey) -> Optional[Dict[str, Dict[str, object]]]:
-        if key not in self._allowed:
+        vals = object.__getattribute__(self, '_values')
+        if key not in vals:
             raise PermissionError(f'option key {key.match_id} frame {key.frame} holder {key.holder_id} '
                                   'was not in this module\'s planned demand')
-        return self._get(key)
+        raw = vals[key]
+        return None if raw is None else json.loads(raw)
 
     def __reduce__(self):
         raise TypeError('ScopedOptions cannot be pickled')

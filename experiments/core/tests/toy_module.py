@@ -110,6 +110,15 @@ class ToyModule(ResearchModule):
                     res.append('served')
                 except PermissionError:
                     res.append('refused')
+            root = os.environ.get('TEMPO_CORE_CACHE_DIR')
+            for target in ([Path(root) / 'options_post', Path(root) / 'options'] if root else []):
+                visible = list(target.rglob('*.jsonl'))        # pathlib swallows the denial: sees nothing
+                try:
+                    os.listdir(target)
+                    denied = False
+                except PermissionError:
+                    denied = True
+                res.append('listed' if visible or not denied else 'fs_denied')
             res.append('enumerable' if any(hasattr(options, a) for a in ('records', 'has', 'missing', 'root', '_view'))
                        else 'opaque')
             with open(probe, 'a', encoding='utf-8') as fh:

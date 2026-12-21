@@ -133,24 +133,37 @@ def _check_provenance(trk, moments: Sequence, access=None) -> None:
                                      f'{trk.match_id} tracking (checksum differs)')
 
 
+def _load_inputs(trk, access: OutcomeAccess, events=None, offsets=None):
+    """Events and offsets from disk (whichever is not given) as **one** guarded snapshot, with the
+    SHA-256 of every input file taken before and after the reads; a change in between is refused."""
+    before = Ev._input_hashes(trk.match_id, access)
+    if events is None:
+        events = Ev.load_events(trk.match_id, access)    # (creates the event cache on first use)
+    if offsets is None:
+        offsets = Ev._period_offsets(trk, Ev.load_passes(trk.match_id, access))
+    provenance = Ev._input_hashes(trk.match_id, access)
+    if any(h is not None and h != provenance.get(n) for n, h in before.items()):
+        raise OutcomeAccessError(f'outcomes for {trk.match_id}: event / pass inputs changed while being read')
+    return events, offsets, provenance
+
+
 def join(trk, moments: Sequence, in_play: np.ndarray, states: np.ndarray, access: OutcomeAccess,
          spec: OutcomeSpec = OutcomeSpec(), events: Optional[Sequence[Mapping[str, object]]] = None,
-         offsets: Optional[Mapping[int, float]] = None) -> Tuple[Dict[str, Dict[str, object]], Dict[str, object]]:
-    """{moment key: labels} and accounting. Loads events / offsets itself unless given (tests)."""
+         offsets: Optional[Mapping[int, float]] = None,
+         provenance: Optional[Mapping[str, Optional[str]]] = None) -> Tuple[Dict[str, Dict[str, object]], Dict[str, object]]:
+    """{moment key: labels} and accounting. Loads events / offsets itself unless given.
+
+    Given events and offsets are for synthetic tracking (tests) or must come with the ``provenance``
+    digests of the snapshot they were read from (``join_at`` passes its single snapshot's)."""
     require(access, trk.match_id)
     _check_provenance(trk, moments, access)
-    shots, dropped, provenance = [], 0, {}
+    shots, dropped, provenance = [], 0, dict(provenance or {})
     if spec.shot_h is not None:
-        from_disk = events is None or offsets is None
-        before = Ev._input_hashes(trk.match_id, access) if from_disk else {}
-        if events is None:
-            events = Ev.load_events(trk.match_id, access)    # (creates the event cache on first use)
-        if offsets is None:
-            offsets = Ev._period_offsets(trk, Ev.load_passes(trk.match_id, access))
-        if from_disk:                                     # the bytes consumed are the bytes recorded
-            provenance = Ev._input_hashes(trk.match_id, access)
-            if any(h is not None and h != provenance.get(n) for n, h in before.items()):
-                raise OutcomeAccessError(f'outcomes for {trk.match_id}: event / pass inputs changed while being read')
+        if events is None or offsets is None:
+            events, offsets, provenance = _load_inputs(trk, access, events, offsets)
+        elif not provenance and trk.provider != 'synthetic':
+            raise OutcomeAccessError(f'outcomes for {trk.match_id}: events / offsets supplied for real tracking '
+                                     'without the provenance of the snapshot they were read from')
         shots, dropped = Ev._shot_times(trk, events, offsets)
     ends = _period_ends(trk)
     lab = {m.key(): _labels_for(trk, m, in_play, states, shots, ends, spec) for m in moments}
@@ -215,8 +228,11 @@ def join_at(trk, starts: Sequence[Tuple[int, str]], in_play: np.ndarray, states:
         by_team.setdefault(m.team, []).append(m)
     out: Dict[str, Dict[str, object]] = {}
     per_team: Dict[str, object] = {}
+    provenance: Dict[str, Optional[str]] = {}
+    if spec.shot_h is not None and by_team and (events is None or offsets is None):
+        events, offsets, provenance = _load_inputs(trk, access, events, offsets)   # one snapshot, both teams
     for team, ms in by_team.items():
-        lab, per_team[team] = join(trk, ms, in_play, states, access, spec, events, offsets)
+        lab, per_team[team] = join(trk, ms, in_play, states, access, spec, events, offsets, provenance)
         for m in ms:
             rec = dict(lab[m.key()])
             if spec.regain_h is not None:
@@ -230,4 +246,4 @@ def join_at(trk, starts: Sequence[Tuple[int, str]], in_play: np.ndarray, states:
         out[f'{trk.match_id}|{row}|{team}'] = ({name: None for name in spec.names()}
                                               | {'regain_row': None, 'entry_row': None, 'excluded': 'direction_unknown',
                                                  'reason': 'direction_unknown'})
-    return out, {'per_team': per_team, 'direction_unknown': len(unknown)}
+    return out, {'per_team': per_team, 'direction_unknown': len(unknown), 'outcome_inputs': provenance}

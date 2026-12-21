@@ -167,7 +167,8 @@ def test_codex_probe_cross_module_features_cannot_see_post_outcome_keys(setup): 
     first = lines[:lines.index('a outcomes') + 1] if 'a outcomes' in lines else lines
     assert [x.split()[0] for x in first if 'features' in x] == ['a', 'b']   # every feature stage before outcomes
     feats = [x for x in lines if 'features' in x]
-    assert feats and all('served' not in x and x.endswith('opaque') for x in feats)
+    assert feats and all('served' not in x and 'listed' not in x and x.endswith('opaque') for x in feats)
+    assert all(x.count('fs_denied') == 2 for x in feats)        # no filesystem path to either namespace
     assert any('refused' in x for x in feats)
     assert list((tmp_path / 'core' / 'options_post').rglob('*.jsonl'))
 
@@ -232,7 +233,8 @@ def test_cache_refresh_parses_a_match_file_once_per_generation(core, monkeypatch
 def test_resume_refuses_outcomes_computed_from_other_event_bytes(setup, monkeypatch):  # noqa: F811
     from experiments.core.batch import runner as Rn
     from experiments.core.outcomes import events as Ev
-    st = SimpleNamespace(get=lambda *a: {'labels': {}, 'info': {'outcome_inputs': {'p3b_events_x.json': 'old'}}})
+    st = SimpleNamespace(done=lambda *a: True,
+                         get=lambda *a: {'labels': {}, 'info': {'outcome_inputs': {'p3b_events_x.json': 'old'}}})
     r = SimpleNamespace(q=SimpleNamespace(matches=[DEV_MATCH]), state=st, access={'m': guard.dev_access()})
     monkeypatch.setattr(Ev, '_input_hashes', lambda mid, access: {'p3b_events_x.json': 'new'})
     with pytest.raises(Rn.FreezeChanged):

@@ -23,7 +23,7 @@ import traceback
 from typing import Dict, List, Optional
 
 from ..config import RESULTS_DIR, core_dir, eval_index
-from ..guards import devmode
+from ..guards import devmode, fsdeny
 from ..lock import exclusive
 from ..options.cache import OptionCache, ScopedOptions
 from ..options.demand import plan as make_plan
@@ -164,6 +164,7 @@ class Runner:
         return [k for mid in self.q.matches for k in self.state.get(m.name, 'demand', mid)]
 
     def _plan(self) -> None:
+        self._check_namespaces()
         for m in self.modules:
             if m.option_config is not None and m.option_config.hash not in self.caches:
                 self.caches[m.option_config.hash] = OptionCache(m.option_config)
@@ -219,8 +220,13 @@ class Runner:
             prep = self.state.get(m.name, 'prepare', mid)
             if stage == 'features':
                 cache = self.caches.get(m.option_config.hash) if m.option_config else None
-                view = ScopedOptions(cache, self.state.get(m.name, 'demand', mid)) if cache is not None else None
-                rows = m.features(mid, prep, view)
+                planned = self.state.get(m.name, 'demand', mid)
+                view = None
+                if cache is not None:
+                    cache.verify_inputs(planned)        # bind the input bytes at feature entry
+                    view = ScopedOptions(cache, planned)  # detached copies of exactly the planned keys
+                with fsdeny.deny(self._feature_denied()):  # no path to caches, post sets or batch state
+                    rows = m.features(mid, prep, view)
                 self.state.put(m.name, 'features', rows, mid)
                 note = f'{len(rows)} rows'
             else:
@@ -231,21 +237,53 @@ class Runner:
             self.state.mark(m.name, stage, mid)
             self.log(f'{stage} {mid}: {note}, {time.time() - t0:.1f} s', m.name)
 
+    def _feature_denied(self):
+        return (core_dir('options'), core_dir('options_post'), self.state_dir)
+
+    def _check_namespaces(self) -> None:
+        """Option cache, post-outcome namespace and batch state must be physically distinct."""
+        roots = self._feature_denied()
+        for i, a in enumerate(roots):
+            for b in roots[i + 1:]:
+                fsdeny.check_distinct(a, b)
+
     def _post_cache(self, m: ResearchModule) -> OptionCache:
         """Post-outcome option sets live in their own namespace (``options_post/``): outcome-selected
         keys are never visible through the shared cache that feature stages read."""
         h = m.option_config.hash
+        self._check_namespaces()
         if h not in self.post_caches:
             self.post_caches[h] = OptionCache(m.option_config, root=core_dir('options_post'))
         return self.post_caches[h]
 
+    @staticmethod
+    def _digests(info) -> list:
+        """Every ``outcome_inputs`` map anywhere in an outcome info (match level, per team, nested)."""
+        found = []
+        if isinstance(info, dict):
+            for k, v in info.items():
+                if k == 'outcome_inputs' and isinstance(v, dict) and v:
+                    found.append(v)
+                else:
+                    found += Runner._digests(v)
+        elif isinstance(info, (list, tuple)):
+            for v in info:
+                found += Runner._digests(v)
+        return found
+
     def _validate_outcomes(self, m: ResearchModule) -> None:
         """Completed outcome artifacts (possibly from an earlier run) must have been computed from the
-        event / pass bytes that exist now; otherwise old and new labels would be mixed."""
+        event / pass bytes that exist now; otherwise old and new labels would be mixed. Runs in the
+        guarded phase before any missing outcome is filled, and again before evaluation."""
         from ..outcomes import events as Ev
         for mid in self.q.matches:
-            stored = (self.state.get(m.name, 'outcomes', mid)['info'] or {}).get('outcome_inputs') or {}
-            if stored and Ev._input_hashes(mid, self.access[m.name]) != stored:
+            if not self.state.done(m.name, 'outcomes', mid):
+                continue
+            stored = Runner._digests(self.state.get(m.name, 'outcomes', mid)['info'])
+            if not stored:
+                continue
+            now = Ev._input_hashes(mid, self.access[m.name])
+            if any(d != now for d in stored):
                 raise FreezeChanged(f'{m.name} {mid}: outcome inputs changed since its outcomes were computed; '
                                     f'rerun with --restart-module {m.name}')
 
@@ -354,8 +392,9 @@ class Runner:
                     for m in self.modules:
                         self.access[m.name] = self._issue_access(m)
                         try:
+                            self._validate_outcomes(m)      # completed artifacts, before filling gaps
                             self._per_match(m, 'outcomes')
-                            self._validate_outcomes(m)
+                            self._validate_outcomes(m)      # all of them, before anything uses them
                             self._post_options(m)
                             if self.q.mode == 'registered':
                                 self._evaluate_and_report(m)
