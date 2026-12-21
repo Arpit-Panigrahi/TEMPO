@@ -158,7 +158,7 @@ def test_evaluate_end_to_end_on_synthetic_rows(tmp_path, monkeypatch):
     assert ex['spearman_ci'] is not None
     from .. import report
     monkeypatch.setattr(P, 'REPORT_PATH', tmp_path / 'p8_experiment.md')
-    payload = {'matches': list(EVAL_MATCHES), 'result': {**res, 'exploratory': ex}, 'counts': {}}
+    payload = {'matches': list(EVAL_MATCHES), 'result': res, 'exploratory': ex, 'counts': {}}
     text = Path(report.write(payload)).read_text(encoding='utf-8')
     assert 'Decision:' in text and 'EXPLORATORY' in text
 
@@ -193,3 +193,29 @@ def test_post_outcome_stage_plans_one_set_per_distinct_turnover_row(monkeypatch)
     assert [(k.frame, k.holder_id) for k in keys] == [(4, 'away:3'), (7, 'away:3')]
     assert all(k.config_hash == mod.option_config.hash for k in keys)
     assert P8Module(exploratory=False).post_outcome_option_demand(trk.match_id, {'states': states}, labels) == []
+
+
+def test_explore_reads_post_outcome_sets_and_evaluate_never_needs_them(monkeypatch):
+    """Post-outcome sets reach only ``explore`` (core runner contract); evaluate works without them."""
+    from experiments.core import tracking as Tr
+    from . import synth8 as S
+    from .. import outcomes as Out
+    n = 500
+    trk = S.tracking([(S.A0, S.B0, (50.0, 34.0))] * n)
+    monkeypatch.setattr(Tr, 'load', lambda mid: trk)
+    st = np.full(n, S.CARRIER)
+    st[60:] = len(S.A0) + 3
+    ms = [S.moment(trk, 0), S.moment(trk, 25)]
+    acc = Dm.dev_access('p8')
+    lab, info = Out.label(trk, ms, np.ones(n, bool), st, acc, events=[], offsets={1: 0.0})
+    rows = [{'key': m.key(), 'match_id': DEV_MATCH} for m in ms]
+    prep = {'sampled': ms, 'states': st, 'counts': {'sampled': 2}}
+    data = {DEV_MATCH: {'prep': prep, 'rows': rows, 'labels': lab, 'info': info}}
+    mod = P8Module(post_matches=1)
+    ev = mod.evaluate(data, acc)
+    assert ev['dev_smoke']['turnovers'] == 2 and ev['dev_smoke']['turnover_episodes'] == 1
+    opts = {'away:1': {'label': 'robust'}, 'away:2': {'label': 'robust'}, 'away:4': {'label': 'closed'}}
+    ex = mod.explore({DEV_MATCH: {**data[DEV_MATCH], 'post_options': {(60, 'away:3'): opts}}}, acc)
+    assert ex['label'].startswith('EXPLORATORY') and ex['by_bin_episodes_danger'] == {'2': [1, 0]}
+    with pytest.raises(KeyError):                                             # a missing set is an error, not a 0
+        mod.explore({DEV_MATCH: {**data[DEV_MATCH], 'post_options': {}}}, acc)

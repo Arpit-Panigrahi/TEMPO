@@ -189,25 +189,27 @@ def exploratory(rows: Sequence[Mapping[str, object]], matches: Sequence[str], bi
     return out
 
 
-def dev_summary(rows: Sequence[Mapping[str, object]], bins: Sequence[int]) -> Dict[str, object]:
-    """Game 1 dev smoke: counts, rates, episodes and exploratory bins. Descriptive; no fit, no contrast."""
+def dev_summary(rows: Sequence[Mapping[str, object]]) -> Dict[str, object]:
+    """Game 1 dev smoke: counts, rates and episodes. Descriptive; no fit, no contrast."""
     unc = [r for r in rows if r.get(TURNOVER) is not None]
     to = [r for r in unc if r[TURNOVER] == 1]
     pos = [r for r in to if r[PRIMARY] == 1]
-    eps = {r['episode'] for r in to}
-    deps = {r['episode'] for r in pos}
+    return {'rows': len(rows), 'uncensored': len(unc), 'turnovers': len(to),
+            'turnover_rate': len(to) / max(1, len(unc)), 'danger_moments': len(pos),
+            'danger_rate_given_turnover': len(pos) / max(1, len(to)), 'joint_rate': len(pos) / max(1, len(unc)),
+            'turnover_episodes': len({r['episode'] for r in to}), 'danger_episodes': len({r['episode'] for r in pos})}
+
+
+def dev_exploratory(rows: Sequence[Mapping[str, object]], bins: Sequence[int]) -> Dict[str, object]:
+    """Game 1 dev smoke: episodes and danger by post_opp_n_safe bin (EXPLORATORY, descriptive)."""
     units = {}
-    for r in to:
-        if r.get('post_opp_n_safe') is not None:
+    for r in rows:
+        if r.get(TURNOVER) == 1 and r.get('post_opp_n_safe') is not None:
             units.setdefault(r['episode'], (min(int(r['post_opp_n_safe']), bins[-1]), int(r[PRIMARY])))
-    by = {}
+    by: Dict[int, List[int]] = {}
     for b, d in units.values():
         by.setdefault(b, [0, 0])
         by[b][0] += 1
         by[b][1] += d
-    return {'rows': len(rows), 'uncensored': len(unc), 'turnovers': len(to),
-            'turnover_rate': len(to) / max(1, len(unc)), 'danger_moments': len(pos),
-            'danger_rate_given_turnover': len(pos) / max(1, len(to)), 'joint_rate': len(pos) / max(1, len(unc)),
-            'turnover_episodes': len(eps), 'danger_episodes': len(deps),
-            'exploratory': {'label': EXPLORATORY_LABEL, 'episodes_with_post': len(units),
-                            'by_bin_episodes_danger': {str(k): v for k, v in sorted(by.items())}}}
+    return {'label': EXPLORATORY_LABEL, 'episodes_with_post': len(units),
+            'by_bin_episodes_danger': {str(k): v for k, v in sorted(by.items())}}

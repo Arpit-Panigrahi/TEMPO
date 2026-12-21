@@ -82,33 +82,43 @@ class P8Module(ResearchModule):
         return [self.option_config.key(match_id, d, ids[int(prep['states'][d])]) for d in rows]
 
     def evaluate(self, data: Mapping[str, Mapping[str, object]], access) -> Dict[str, object]:
+        """Registered analysis on feature rows and labels only (post-outcome sets never reach it)."""
         from . import evaluate as V
         rows = []
         for mid, d in data.items():
             require(access, mid)
-            rows += [{**r, **d['labels'][r['key']], **self._post(mid, d, access).get(r['key'], {})} for r in d['rows']]
+            rows += [{**r, **d['labels'][r['key']]} for r in d['rows']]
         counts = {mid: {**d['prep']['counts'], 'analysed': len(d['rows']),
                         'pitch_control_unavailable': d['prep']['counts']['sampled'] - len(d['rows']),
-                        'outcomes': d['info'].get('accounting'), 'distinct_turnovers': d['info'].get('distinct_turnovers'),
-                        'post_option_sets': len(d.get('post_options') or {})} for mid, d in data.items()}
+                        'outcomes': d['info'].get('accounting'), 'distinct_turnovers': d['info'].get('distinct_turnovers')}
+                  for mid, d in data.items()}
         if tuple(data) == (DEV_MATCH,):
-            return {'matches': [DEV_MATCH], 'dev_smoke': V.dev_summary(rows, self.fz['exploratory']['bins']),
-                    'counts': counts}
+            return {'matches': [DEV_MATCH], 'dev_smoke': V.dev_summary(rows), 'counts': counts}
         matches = [m for m in EVAL_MATCHES if m in data]
         res = V.evaluate(rows, matches, IDSSE_MATCHES, METRICA_MATCHES, self.fz['min_events'])
-        res['exploratory'] = V.exploratory(rows, matches, self.fz['exploratory']['bins'])
         return {'matches': list(data), 'result': res, 'counts': counts}
 
-    def _post(self, match_id: str, d: Mapping[str, object], access) -> Dict[str, Dict[str, float]]:
-        """EXPLORATORY post_* counts from the runner's post-outcome option sets (never a model input)."""
-        sets = d.get('post_options') or {}
-        if not sets:
-            return {}
+    def explore(self, data: Mapping[str, Mapping[str, object]], access) -> Optional[Dict[str, object]]:
+        """EXPLORATORY: post_opp_n_safe from the runner's post-outcome option sets (``options_post``).
+
+        Uses information after t; descriptive correlates only, never a feature or a model input."""
+        from . import evaluate as V
         from . import outcomes as Out
-        trk = Tr.load(match_id)
-        keep = {r['key'] for r in d['rows']}
-        ms = [m for m in d['prep']['sampled'] if m.key() in keep]
-        return Out.exploratory(trk, ms, d['labels'], d['prep']['states'], lambda r, h: sets.get((r, h)), access)
+        if not self.exploratory:
+            return None
+        rows = []
+        for mid, d in data.items():
+            require(access, mid)
+            sets = d.get('post_options') or {}
+            keep = {r['key'] for r in d['rows']}
+            ms = [m for m in d['prep']['sampled'] if m.key() in keep]
+            post = Out.exploratory(Tr.load(mid), ms, d['labels'], d['prep']['states'],
+                                   lambda r, h: sets.get((r, h)), access)
+            rows += [{'match_id': mid, **d['labels'][k], **v} for k, v in post.items()]
+        bins = self.fz['exploratory']['bins']
+        if tuple(data) == (DEV_MATCH,):
+            return V.dev_exploratory(rows, bins)
+        return V.exploratory(rows, [m for m in EVAL_MATCHES if m in data], bins)
 
     def report(self, payload: Mapping[str, object]) -> Optional[str]:
         if tuple(payload.get('matches', ())) != EVAL_MATCHES:

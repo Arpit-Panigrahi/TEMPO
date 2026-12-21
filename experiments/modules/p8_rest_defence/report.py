@@ -40,6 +40,9 @@ def write(payload: Mapping[str, object]) -> str:
                          f"{p.get('ece', float('nan')):.4f} |")
     lines += ['', '## Counts', '', f"- Outcomes: {r['counts']}", f"- By third (moments, turnovers, joint positives): {r['by_third']}",
               f"- Per match: {payload['counts']}", '', '## RD coefficients (B+RD on all 9 matches, descriptive)', '',
-              f"{r['rd_coefficients']}", '', f"## {r['exploratory']['label']}", '', f"{r['exploratory']}", '']
+              f"{r['rd_coefficients']}", '']
+    ex = payload.get('exploratory')
+    if ex:
+        lines += [f"## {ex['label']}", '', f"{ex}", '']
     P.REPORT_PATH.write_text('\n'.join(lines), encoding='utf-8')
     return str(P.REPORT_PATH)
