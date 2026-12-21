@@ -187,3 +187,70 @@ Ran the suites with `python -B -X utf8 -m pytest`, without fail-fast.
 For the legacy suite I temporarily linked the local Metrica fixtures and supplied the committed LF viewer and license bytes. The checkout was restored after verification. The timing failures were `test_scenario_api_reactive_policy_comparison_and_runtime` and `test_cpu_endpoint_latency_budget`.
 
 The v2 failures were the same output-path validation failures, `test_idsse_oracle_detects_corruptions_and_cli_exits` and `test_cli_integrity_failure_nonzero`.
+
+## Re-review round 4 (2026-12-21)
+
+**Verdict: FAIL. The core is not cleared for the registered overnight run.** The original guarded-loader and scoped-cache probes now fail closed through their intended APIs. On this laptop all seven IDSSE BallStatus artifacts fail the new registered preflight, and the documented ingest path reuses those same artifacts. The review also reproduced cross-module mutation through the scoped view and outcome-selected filesystem visibility from a feature callback.
+
+Reviewed `fb1aaa8`, `3614163` and `04f8cbd`, merged as `5fb9f44`.
+
+### Probe results
+
+- **Test authorization.** Repeated the plain-Python probe with pytest and its runner imported, both environment checks set and the legacy pass loader mocked. The public real loader raised before touching the mock. The suite also checks denial of real joins and loaders from a running test with a test token. No real evaluation outcomes were read by these probes.
+- **Post-option visibility.** An unplanned key produced the same permission error before and after a synthetic post-cache write. Direct pre-cache lookup still missed. The unplanned check branches before the backing getter, so it performs no cache lookup whose timing or exception could indicate hit or miss. This was a control-flow and exception check. I did not establish a statistical latency bound.
+- **Aliasing and filesystem.** A feature callback using its scoped view was denied the key but could still list the synthetic post-cache JSONL. A scratch Windows junction pointing `options_post` at `options` made both namespaces resolve to the same directory, and the ordinary cache served the synthetic post key. The scoped view also returns the same mutable nested option object to multiple consumers and retains a bound backing-cache method.
+- **Ordering.** Exercised the registered runner loop with three synthetic modules named P6, P7 and P8. Each options/features pair ran in order before any outcome or post stage. The existing two-module test also checks a resumed run with persisted post files. The merged tree's overnight queue includes only P6. P7 and P8 are on separate refs, and the fetched P8 tip `ff00dab` lacks `registration.json`, so this does not establish a real registered three-module run.
+
+### Status of prior findings
+
+| Finding | Round 4 status |
+| --- | --- |
+| Outcome authorization, token forgery and lifetime | **Fixed on the guarded API.** Exact issued identity and revocation still hold. The test-only path cannot authorize the real loaders or real tracking join. |
+| Pre-import freeze, approved config and cohort | **Fixed for normal registration.** Preflight uses path resolution without importing parents, the issued registration binds matches and params, and the template now lists the inherited P3b config. Direct Git blob checks still cover hidden worktree edits and ignored source. |
+| Direction look-ahead, lags and sampling | **Fixed on the registered path.** Direction remains unavailable until its evidence row, and census preserves the eligible stream order. The two-match P6 spot check covers the sampled path. |
+| Transitive isolation, loader-name checks and planning | **Partial.** Static initializer traversal and the audited tracking-only planning path remain in place. Normal runner phases still share a process and filesystem with legacy loaders and cached outcomes. The P3 dataclass import exception is reasonable only with that limitation understood. |
+| Cold ingest and BallStatus timeline | **Partial and operationally blocked.** Bound files validate their timeline and registered preflight formally rejects the legacy artifacts. Fresh ingest still invokes the legacy extractor, and the documented recovery cannot replace an existing legacy status file. |
+| Strict outcome window and Game 1 evaluator | **Fixed.** Integer microseconds preserve the inclusive deadline, and dev mode ends without registered evaluation. |
+| `join_at` validation and event rows | **Fixed for start validation.** Fractional, negative and boolean rows are rejected, provenance is checked even when every direction is unknown, and unknown starts return explicit null rows. Event-input provenance remains incomplete. |
+| `min_events` | **Fixed for the stated pooled check.** Missing values and invalid labels are handled, the integer threshold is validated, and the evaluator remains responsible for fold support. |
+| Shared cache keys, write pinning, migration and worker retention | **Mostly fixed for default RTON.** All-hit ensure verifies bytes, work pins the expected input, migration publishes under the verified digest, and worker overrides are restored. The feature read path still has a stale-hit gap. Custom backend identity still hashes only the defining module unless the caller supplies an implementation revision that includes its dependencies (`experiments/core/options/keys.py:76`). |
+| Cache reader freshness, torn writes, and per-miss performance | **Fixed for supported atomic writes.** Generation-based refresh avoids repeated whole-file scans for repeated misses. Torn-tail and malformed or conflicting record handling remains covered. Returned values still alias mutable cache entries. |
+| Post-outcome cache and registered feature isolation | **Partial.** Logical roots, planned-key checks, all-features-first scheduling, and separate exploratory evaluation close the original API path. Shared filesystem visibility, root aliasing, and mutable scoped values remain. |
+| Host lock, worker shutdown and keep-awake | **Fixed for the single-user Windows run.** Cross-root kernel serialization and predecessor checks remain covered. The suite uses a scratch Windows lock directory. Normal power cleanup and contention handling remain covered. |
+| Queue identity, reset, resume and outcome-input drift | **Partial.** State and reset remain locked. Plain `join` stores input digests and the runner now validates them before metrics. The validator misses the standard event-bearing `join_at` shape, and it runs after filling missing outcomes. |
+| Status namespace, ETA and liveness | **Mostly fixed.** Automatic status names distinguish separate cache and state roots, suspended timings are filtered, and the psutil dependency and fallback remain covered. The raw status file is still a snapshot after a hard kill. |
+| Report provenance and wording | **Fixed for ordinary runs.** Blobs and commit IDs are labeled separately, and secondary pressing wording remains explicitly descriptive. |
+| Migration test requires local tracking | **Fixed.** The migration fixture uses an injected checksum. |
+
+### New or remaining findings
+
+| Grade | Location | Finding and fix |
+| --- | --- | --- |
+| HIGH | `experiments/core/ingest.py:24`, `experiments/core/tracking.py:178`, `experiments/core/batch/runner.py:337` | All seven local IDSSE status NPZs have `p6_legacy_length_checked` provenance. The registered preflight refused them. The prescribed ingest command returns the existing status before the provider path, so retrying it cannot provision the required replacement. Add an explicit tracking-only upgrade from provider positions, verify the timeline, and atomically write status with provider provenance. |
+| HIGH | `experiments/core/options/cache.py:125`, `experiments/core/options/cache.py:251`, `experiments/core/batch/runner.py:222` | Scoped lookups return mutable nested backing data. A mutation through one module's planned lookup changed the value seen by another, while disk still held the original. The bound getter also exposes the unscoped cache. Pass detached, deeply immutable planned values and avoid retaining the backing cache on the handoff object. |
+| HIGH | `experiments/core/batch/runner.py:222`, `experiments/core/batch/runner.py:234`, `experiments/core/guards/isolation.py:225` | Outcome-selected files remain visible from a feature callback, including on a later run. A Windows junction can also make the two logical roots share the same physical files. Reject aliased roots and enforce feature-phase filesystem permissions so post files, artifacts, and logs are inaccessible to the feature process. The in-process convention alone cannot support the requested hard boundary. |
+| HIGH | `experiments/core/outcomes/labels.py:218`, `experiments/core/outcomes/labels.py:233`, `experiments/core/batch/runner.py:247` | Shot-enabled `join_at` stores event hashes per team. The runner validates only a top-level map, so resume skips that provenance. The two teams can also read different snapshots. Compute both teams from one guarded input snapshot and store a single match-level digest. Real `join` calls supplying both events and offsets should also carry provenance or be restricted to fixtures. |
+| MEDIUM | `experiments/core/batch/runner.py:359` | Resume fills missing outcome artifacts before checking previously completed artifacts. It blocks before evaluation on recognized drift but can already have written labels from the new generation. Validate completed inputs in the guarded phase before filling gaps and check again before evaluation. |
+| MEDIUM | `experiments/core/options/cache.py:113`, `experiments/core/options/cache.py:144`, `experiments/core/batch/runner.py:219` | Direct reads still serve a stale result after a same-size tracking rewrite with restored mtime. Verified input checks on ensure do not cover this read, particularly when resume has already marked options done. Bind and verify an immutable tracking generation at feature stage entry and use it for both tracking and scoped options. |
+| LOW | `experiments/core/guards/devmode.py:183`, `experiments/core/tests/test_round3.py:71` | Plain Python can still satisfy the synthetic issuer's pytest import and environment checks. Real I/O was denied, but the claim that issuance requires a running test overstates the check. Document it as a synthetic test convenience or move issuance into a pytest fixture. Keep the real-data denial regardless. |
+
+### Verification
+
+- Independently compared all 1,901 legacy P6 option payloads against the active new cache. All matched, and the 292 source duplicates agreed. The migration manifest records 25 of 25 recomputations. Those solver checks were not rerun in this review.
+- P6 Game 2 and Game 3 reproduced with zero differences, covering 800 B/D and 800 R moments in total plus 10 direct legacy B/D recomputations per match. Ran the regression with one worker.
+- The provider-status gate refused all seven local IDSSE inputs. Calling the status provisioning function for each returned `cached` without contacting the mocked provider.
+
+Ran the suites sequentially with `python -B -X utf8 -m pytest` and without fail-fast. The core lock test used an isolated Windows lock directory.
+
+| Suite | Result |
+| --- | --- |
+| Core | 118 passed |
+| Migrated P6 module | 12 passed |
+| Template | 6 passed |
+| Legacy P6 | 59 passed |
+| `tests` | 107 passed, including both timing checks |
+| `v2/tests` | 157 passed, 2 known failures, 6 skipped |
+
+The v2 failures were the same output-path checks, `test_idsse_oracle_detects_corruptions_and_cli_exits` and `test_cli_integrity_failure_nonzero`.
+
+For `tests`, I temporarily linked the existing Metrica fixtures and used the committed LF bytes for the vendored viewer and license. The fixture link and checkout bytes were restored afterwards.
