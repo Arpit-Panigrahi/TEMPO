@@ -1,18 +1,13 @@
 """Core additions requested by P8: post-outcome option stage, join_at, census sampling, min_events,
 and the test-only registered access. Each keeps the existing guards intact."""
-import copy
 import json
-import os
-import pickle
-import subprocess
-import sys
 
 import numpy as np
 import pytest
 
 from experiments.core import evaluation as E
 from experiments.core import moments as Mo
-from experiments.core.config import DEV_MATCH, EVAL_MATCHES, REPO_ROOT
+from experiments.core.config import DEV_MATCH, EVAL_MATCHES
 from experiments.core.guards import devmode as guard
 from experiments.core.guards.devmode import OutcomeAccessError
 from experiments.core.outcomes import labels as L
@@ -44,7 +39,7 @@ def test_post_outcome_option_stage_is_planned_computed_and_reported(setup):  # n
     r = run(tmp_path, qpath, env, TOY_POST_OUTCOME='2')
     assert r.returncode == 0, r.stdout + r.stderr
     rep = json.loads((tmp_path / 'report.json').read_text(encoding='utf-8'))
-    assert all(v['post_options'] == 2 for v in rep.values())
+    assert rep['exploratory'] == {mid: 2 for mid in rep if mid != 'exploratory'}   # only via explore()
     c = calls(tmp_path)
     assert max(c.values()) == 1                                   # each set computed exactly once
     assert 'computed 6' in (tmp_path / 'batch_status.md').read_text(encoding='utf-8')
@@ -126,8 +121,10 @@ def test_min_events_verdict():
         E.min_events([1, 0], 0)
 
 
-# 5. test-only registered access ------------------------------------------------------------------
-def test_registered_access_for_tests_requires_opt_in(monkeypatch):
+# 5. test-only registered access: pytest opt-in, synthetic data only (see test_round3 for the exploit)
+def test_registered_access_for_tests_requires_opt_in_and_stays_unforgeable(monkeypatch):
+    import copy
+    import pickle
     monkeypatch.delenv(guard.TEST_ACCESS_ENV, raising=False)
     with pytest.raises(OutcomeAccessError):
         guard.registered_access_for_tests('p8', [EVAL_MATCHES[0]])
@@ -136,7 +133,6 @@ def test_registered_access_for_tests_requires_opt_in(monkeypatch):
         guard.registered_access_for_tests('p8', ['not_a_match'])
     acc = guard.registered_access_for_tests('p8', [EVAL_MATCHES[0]])
     guard.require(acc, EVAL_MATCHES[0])
-    guard.require(acc, DEV_MATCH)
     with pytest.raises(OutcomeAccessError):
         guard.require(acc, EVAL_MATCHES[1])
     for f in (copy.copy, copy.deepcopy, pickle.dumps):
@@ -145,12 +141,3 @@ def test_registered_access_for_tests_requires_opt_in(monkeypatch):
     guard.revoke(acc)
     with pytest.raises(OutcomeAccessError):
         guard.require(acc, EVAL_MATCHES[0])
-
-
-def test_registered_access_for_tests_refused_outside_pytest():
-    code = ('import os; os.environ["TEMPO_TEST_REGISTERED_ACCESS"]="1"; os.environ["PYTEST_CURRENT_TEST"]="x";'
-            'from experiments.core.guards import devmode as g\n'
-            'try:\n g.registered_access_for_tests("p8", [%r])\nexcept g.OutcomeAccessError: print("refused")' % EVAL_MATCHES[0])
-    r = subprocess.run([sys.executable, '-B', '-c', code], cwd=str(REPO_ROOT), capture_output=True, text=True, timeout=120,
-                       env=dict(os.environ, PYTHONPATH=str(REPO_ROOT)))
-    assert r.stdout.strip() == 'refused', r.stdout + r.stderr

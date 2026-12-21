@@ -69,12 +69,20 @@ def work(task) -> List[Dict[str, object]]:
     """
     backend, match_id, items, settings, expected, snapshot = task
     fn = resolve(backend)
-    if snapshot is not None:
+    prev = _TRACKING_OVERRIDE.get(match_id)
+    if snapshot is not None:            # pinned only for this task; retention is bounded by _pinned's LRU (2)
         _TRACKING_OVERRIDE[match_id] = _pinned(match_id, snapshot, expected)
     out = []
-    for frame, holder in items:
-        t0 = time.perf_counter()
-        opts = fn(match_id, int(frame), holder, settings)
-        out.append({'frame': int(frame), 'holder_id': holder, 'options': opts, 'data_sha': expected,
-                    'seconds': time.perf_counter() - t0})
+    try:
+        for frame, holder in items:
+            t0 = time.perf_counter()
+            opts = fn(match_id, int(frame), holder, settings)
+            out.append({'frame': int(frame), 'holder_id': holder, 'options': opts, 'data_sha': expected,
+                        'seconds': time.perf_counter() - t0})
+    finally:
+        if snapshot is not None:
+            if prev is None:
+                _TRACKING_OVERRIDE.pop(match_id, None)
+            else:
+                _TRACKING_OVERRIDE[match_id] = prev
     return out

@@ -37,11 +37,23 @@ class ResearchModule:
     # known after the outcome join, e.g. the turnover row). ``post_outcome_estimate`` is the planned
     # number of such sets, counted in the demand plan, the ETA and batch_status.md before they exist.
     post_outcome_estimate: int = 0
+    # registered runs refuse IDSSE matches without a provider-derived BallStatus (fail closed); only a
+    # module that never reads BallStatus (e.g. synthetic test modules) may set this False
+    requires_ball_status: bool = True
 
     def post_outcome_option_demand(self, match_id: str, prep: Mapping[str, object],
                                    labels: Mapping[str, Mapping[str, object]]) -> List[OptionKey]:
-        """Option keys needed after the outcome join (exploratory only; never feeds features)."""
+        """Option keys needed after the outcome join (exploratory only; never feeds features).
+
+        They are computed into a separate cache namespace that no feature stage can read, after every
+        module's feature stage has finished, and are passed only to ``explore``."""
         return []
+
+    def explore(self, data: Mapping[str, Mapping[str, object]], access) -> Optional[Dict[str, object]]:
+        """Exploratory analysis of post-outcome option sets: ``data[mid] = {prep, rows, labels, info,
+        post_options}`` with ``post_options = {(frame, holder): options or None}``.
+        Kept out of ``evaluate`` (which never sees post-outcome sets); stored under ``payload['exploratory']``."""
+        return None
 
     def input_checksums(self, match_id: str):
         """Fingerprint the outcome-free inputs (tracking-only caches). Never opens a pass or event file:

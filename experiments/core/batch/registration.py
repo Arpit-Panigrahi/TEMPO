@@ -3,15 +3,16 @@
 A registered module package carries ``registration.json`` next to its code::
 
     {"freeze": ["results/<plan>.md", "results/<frozen config>.json", "<module dir>/plan.md", ...],
-     "approved_params": {}}
+     "approved_params": {}, "matches": ["metrica_game_2", ...]}
 
-``preflight(entry, params)`` locates the package without executing it (``importlib.util.find_spec``
-loads only the parent packages), then requires, in order:
+``preflight(entry, params, matches)`` locates the package by path on ``sys.path`` without executing
+it or any parent package, then requires, in order:
 
 1. ``registration.json`` exists and lists a valid manifest (``devmode.validate_manifest``), which
    must include the module's own ``plan.md``;
 2. the queue's params equal ``approved_params`` exactly (a sample override or any other unapproved
-   parameter is refused here, not discovered at report time);
+   parameter is refused here, not discovered at report time), and the queue's matches are exactly
+   the registered ``matches`` cohort;
 3. the content-hash freeze check (``guards.freeze``) on the manifest, ``registration.json``, the
    module directory and the module's **resolved import closure** (every repository source file the
    module's code can import, at module level or inside functions, plus the parent package
@@ -19,15 +20,16 @@ loads only the parent packages), then requires, in order:
 
 Only then does the runner import the module. After import it checks the module object declares the
 same manifest and code directory (``verify_loaded``). ``recheck()`` repeats the freeze check when
-the runner enters the outcome stage.
+the runner enters the outcome stage. Only a ``Registration`` returned by ``preflight`` in this process
+is accepted for outcome access (``issued``).
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
-import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
 from typing import Dict, Mapping, Optional, Set, Tuple
 
 from ..config import REPO_ROOT
@@ -50,11 +52,18 @@ def _repo_of(path: Path) -> Path:
 
 
 def locate(entry: str) -> Path:
-    """Package directory of ``entry`` without executing the package itself."""
-    spec = importlib.util.find_spec(entry)
-    if spec is None or not spec.submodule_search_locations:
-        raise RegistrationError(f'{entry}: a registered module must be a package directory')
-    return Path(list(spec.submodule_search_locations)[0]).resolve()
+    """Package directory of ``entry`` found by path on ``sys.path``; nothing (not even a parent
+    package initialiser) is executed. ``verify_loaded`` later checks the imported module is this one."""
+    parts = str(entry).split('.')
+    if not all(p.isidentifier() for p in parts):
+        raise RegistrationError(f'{entry}: not a module path')
+    for base in sys.path:
+        d = (Path(base) if base else Path.cwd()).joinpath(*parts)
+        if (d / '__init__.py').is_file():
+            return d.resolve()
+        if d.with_suffix('.py').is_file():
+            break
+    raise RegistrationError(f'{entry}: a registered module must be a package directory on sys.path')
 
 
 def import_closure(pkg_dir: Path, repo: Path) -> Tuple[Path, ...]:
@@ -91,6 +100,7 @@ class Registration:
     params: Tuple[Tuple[str, str], ...]
     closure: Tuple[Path, ...]
     frozen: Tuple[Tuple[str, str], ...]
+    matches: Tuple[str, ...] = ()
 
     def recheck(self) -> Dict[str, str]:
         now = _freeze(self.repo, self.freeze_paths, self.code_dir, self.closure)
@@ -117,7 +127,15 @@ def _canon(params: Optional[Mapping[str, object]]) -> Tuple[Tuple[str, str], ...
     return tuple(sorted((str(k), json.dumps(v, sort_keys=True)) for k, v in dict(params or {}).items()))
 
 
-def preflight(entry: str, params: Optional[Mapping[str, object]] = None) -> Registration:
+_PREFLIGHTED: Dict[int, 'Registration'] = {}
+
+
+def issued(registration) -> bool:
+    """True only for a Registration that ``preflight`` returned in this process."""
+    return type(registration) is Registration and _PREFLIGHTED.get(id(registration)) is registration
+
+
+def preflight(entry: str, params: Optional[Mapping[str, object]] = None, matches=None) -> Registration:
     pkg = locate(entry)
     repo = _repo_of(pkg)
     reg_path = pkg / REGISTRATION
@@ -135,9 +153,16 @@ def preflight(entry: str, params: Optional[Mapping[str, object]] = None) -> Regi
     approved = reg.get('approved_params', {})
     if _canon(params) != _canon(approved):
         raise RegistrationError(f'{entry}: queue params {dict(params or {})} are not the approved params {approved}')
+    cohort = reg.get('matches')
+    if not isinstance(cohort, list) or not cohort:
+        raise RegistrationError(f'{entry}: {REGISTRATION} needs the approved "matches" cohort')
+    if matches is None or sorted(map(str, matches)) != sorted(map(str, cohort)) or len(set(matches)) != len(matches):
+        raise RegistrationError(f'{entry}: queue matches {list(matches or [])} are not the approved cohort {cohort}')
     paths = tuple(paths) + (reg_path.resolve(),)
     closure = import_closure(pkg, repo)
     frozen = _freeze(repo, paths, pkg, closure)
-    return Registration(name=str(reg.get('name') or pkg.name), entry=entry, repo=repo, code_dir=pkg,
-                        freeze_paths=paths, params=_canon(params), closure=closure,
-                        frozen=tuple(sorted(frozen.items())))
+    out = Registration(name=str(reg.get('name') or pkg.name), entry=entry, repo=repo, code_dir=pkg,
+                       freeze_paths=paths, params=_canon(params), closure=closure,
+                       frozen=tuple(sorted(frozen.items())), matches=tuple(sorted(map(str, cohort))))
+    _PREFLIGHTED[id(out)] = out
+    return out

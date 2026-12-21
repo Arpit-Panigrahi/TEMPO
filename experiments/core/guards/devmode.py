@@ -146,36 +146,19 @@ def _registered_access(module, matches: Sequence[str], registration=None) -> Out
     the module**; the freeze check is run again here so the bytes are still the approved ones.
     """
     from .freeze import NotFrozen
-    if registration is None:
-        raise NotFrozen('registered run refused: no registration (preflight) for this module')
+    from ..batch.registration import issued
+    if registration is None or not issued(registration):
+        raise NotFrozen('registered run refused: no registration from this process\'s preflight for this module')
     if registration.name != module.name:
         raise NotFrozen(f'registered run refused: registration is for {registration.name!r}, not {module.name!r}')
     paths = validate_manifest(registration.freeze_paths, registration.repo)
     ms = validate_matches(matches)
+    if tuple(sorted(ms)) != registration.matches:
+        raise NotFrozen(f'registered run refused: matches {list(ms)} are not the registered cohort')
     frozen = registration.recheck()
     if not paths or not frozen:
         raise NotFrozen('registered run refused: empty freeze record')
     return _issue('registered', module.name, frozen, ms)
-
-
-TEST_ACCESS_ENV = 'TEMPO_TEST_REGISTERED_ACCESS'
-
-
-def registered_access_for_tests(module: str, matches: Sequence[str]) -> OutcomeAccess:
-    """A registered-mode access **for tests only** (module outcome tests on synthetic tracking).
-
-    Refused unless this process is running a pytest test (``PYTEST_CURRENT_TEST`` is set, pytest
-    is imported) **and** the test opted in with ``TEMPO_TEST_REGISTERED_ACCESS=1``. The access has mode
-    ``registered_test``: ``require`` honours it like a registered access, but the batch runner never
-    issues or accepts it, and it is unforgeable like every other access.
-    """
-    import os
-    import sys
-    if not (os.environ.get('PYTEST_CURRENT_TEST') and 'pytest' in sys.modules
-            and os.environ.get(TEST_ACCESS_ENV) == '1'):
-        raise OutcomeAccessError('registered_access_for_tests is available only inside a pytest test that sets '
-                                 f'{TEST_ACCESS_ENV}=1')
-    return _issue('registered_test', str(module), {'<test>': 'not frozen'}, validate_matches(matches) + (DEV_MATCH,))
 
 
 def require(access: Optional[OutcomeAccess], match_id: str) -> None:
@@ -191,3 +174,36 @@ def require(access: Optional[OutcomeAccess], match_id: str) -> None:
         raise OutcomeAccessError(f'outcomes for {match_id} refused: dev mode allows only the development '
                                  f'match {DEV_MATCH}; evaluation matches need a registered run')
     raise OutcomeAccessError(f'outcomes for {match_id} refused: not in the registered match set of this run')
+
+
+TEST_ACCESS_ENV = 'TEMPO_TEST_REGISTERED_ACCESS'
+TEST_MODE = 'registered_test'
+
+
+def registered_access_for_tests(module: str, matches: Sequence[str]) -> OutcomeAccess:
+    """A registered-mode access for module outcome tests on **synthetic or fixture tracking only**.
+
+    It can never reach real data: every real loader (``outcomes.events``) refuses mode
+    ``registered_test`` (``require_real_data``) and the outcome join refuses it on any tracking whose
+    provider is not ``synthetic``. It is issued only inside a running pytest test that opted in with
+    ``TEMPO_TEST_REGISTERED_ACCESS=1``; the batch runner never issues or accepts it.
+    """
+    import os
+    import sys
+    if not (os.environ.get('PYTEST_CURRENT_TEST') and '_pytest.runner' in sys.modules
+            and os.environ.get(TEST_ACCESS_ENV) == '1'):
+        raise OutcomeAccessError('registered_access_for_tests is available only inside a pytest test that sets '
+                                 f'{TEST_ACCESS_ENV}=1')
+    return _issue(TEST_MODE, str(module), {'<test>': 'synthetic data only'}, validate_matches(matches) + (DEV_MATCH,))
+
+
+def is_test_access(access) -> bool:
+    rec = _record(access)
+    return rec is not None and rec[1] == TEST_MODE
+
+
+def require_real_data(access: Optional[OutcomeAccess], match_id: str) -> None:
+    """``require`` for a loader of real outcome data (events, passes): test-mode access is refused."""
+    require(access, match_id)
+    if is_test_access(access):
+        raise OutcomeAccessError(f'outcomes for {match_id} refused: test-mode access never reads real outcome data')
