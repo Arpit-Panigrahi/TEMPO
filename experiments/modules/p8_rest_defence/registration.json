@@ -1,0 +1,22 @@
+{
+  "name": "p8_rest_defence",
+  "freeze": [
+    "results/p8_plan.md",
+    "results/p8_frozen_config.json",
+    "results/p3b_frozen_config.json",
+    "experiments/modules/p8_rest_defence/plan.md",
+    "experiments/modules/p8_rest_defence/config.json"
+  ],
+  "approved_params": {},
+  "matches": [
+    "metrica_game_2",
+    "metrica_game_3",
+    "DFL-MAT-J03WMX",
+    "DFL-MAT-J03WN1",
+    "DFL-MAT-J03WOH",
+    "DFL-MAT-J03WOY",
+    "DFL-MAT-J03WPY",
+    "DFL-MAT-J03WQQ",
+    "DFL-MAT-J03WR9"
+  ]
+}

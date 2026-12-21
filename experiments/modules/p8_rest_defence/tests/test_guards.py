@@ -219,3 +219,21 @@ def test_explore_reads_post_outcome_sets_and_evaluate_never_needs_them(monkeypat
     assert ex['label'].startswith('EXPLORATORY') and ex['by_bin_episodes_danger'] == {'2': [1, 0]}
     with pytest.raises(KeyError):                                             # a missing set is an error, not a 0
         mod.explore({DEV_MATCH: {**data[DEV_MATCH], 'post_options': {}}}, acc)
+
+
+def test_registration_binds_manifest_frozen_params_and_the_evaluation_cohort():
+    import json
+    import sys
+    from experiments.core.batch import registration as Rg
+    reg = json.loads((P.MODULE_DIR / 'registration.json').read_text(encoding='utf-8'))
+    assert reg['freeze'] == [p.relative_to(RESULTS_DIR.parent).as_posix() for p in P8Module.freeze_paths]
+    assert reg['approved_params'] == {}                                        # the frozen config, no overrides
+    assert sorted(reg['matches']) == sorted(EVAL_MATCHES) and DEV_MATCH not in reg['matches']
+    sys.modules.pop('experiments.modules.p8_rest_defence.evaluate', None)
+    entry = 'experiments.modules.p8_rest_defence'
+    with pytest.raises(Rg.RegistrationError, match='not the approved params'):
+        Rg.preflight(entry, {'post_matches': 1}, EVAL_MATCHES)               # the dev smoke is never registered
+    with pytest.raises(Rg.RegistrationError, match='not the approved cohort'):
+        Rg.preflight(entry, {}, [DEV_MATCH])
+    with pytest.raises(Rg.RegistrationError, match='not the approved cohort'):
+        Rg.preflight(entry, {}, EVAL_MATCHES[:-1])
