@@ -265,3 +265,35 @@ python -B -X utf8 -m experiments.modules.p8_rest_defence.calibrate        # Game
 python -B -X utf8 -m pytest experiments/modules/p8_rest_defence/tests -q -p no:cacheprovider
 python -B -X utf8 -m experiments.core.batch --queue experiments/modules/p8_rest_defence/dev_smoke.yaml --stop-after features --status <scratch>/status.md
 ```
+
+## Amendments (pre-evaluation, 2026-12-21)
+
+Written after the Codex pre-run review (`results/p7_p8_prerun_review.md`, `0017c81`) and **before any evaluation-match outcome, label or option set was computed or read**. None changes a registered definition: moments, features, K, outcomes, censoring, models, contrasts, the minimum-events rule, the decision wording and the exploratory columns are as above. Each records how a case the plan left open is handled.
+
+### A1. The minimum-events rule is applied before any model is fitted
+
+- The rule's inputs (distinct danger episodes; positive moments per match) are counted from the labelled conditional set first, from labels alone.
+- **If the rule fails:** the verdict is "underpowered", the decision is "an increment was not established", and the counts are reported (rule inputs, positives and danger episodes per match, outcome counts, by-third counts). **No model is fitted**, so no contrast, score or coefficient is produced, including the descriptive ones. This replaces "the contrast is reported as descriptive" on that path only; the decision is unchanged.
+- **If the rule passes:** everything in "Decision" and "Secondary and descriptive results" is computed as registered, with A2.
+
+### A2. A LOMO fold that cannot be fitted is "not estimable"
+
+The plan does not say what happens when a training fold has a single class.
+
+- **Definition:** for each outcome, the fold that holds out match m is **not estimable** if its training rows (the labelled rows of the other evaluation matches with rows for that outcome) contain no positive, no negative, or no row. This is checked from the labels before any fit; a not-estimable fold is never fitted.
+- **Handling:** the held-out match gets no out-of-fold prediction for that outcome under any model (the check depends only on the labels, so it is the same for all four models and the contrasts stay paired). It is listed with its reason and is excluded from every contrast and score of that outcome.
+- **Primary decision:** "the rest-defence features add value under this design" requires every evaluation match with conditional moments to be estimable. If any is not, the decision is "an increment was not established" and the primary contrast is reported **descriptively** over the estimable matches. A contrast with no estimable match is reported as not estimable.
+- **Descriptive results:** computed over the estimable matches. RD coefficients on all 9 matches are not estimable if the conditional set has a single class.
+- **Report:** every unavailable value is printed as "not estimable".
+- When the rule in A1 passes, at least 6 matches have ≥ 5 positives, so every primary training fold has positives; A2 is a safeguard, not an expected path.
+
+### A3. Missing-ball rule in RD (implemented before features were first computed; recorded now)
+
+- The ball's attacking x at a row r (used only by `rd_n_behind` and its deltas) is the ball at r if it is tracked (valid and finite); otherwise the last tracked ball at an earlier row **of the same period**; otherwise it is undefined. It never reads a row after r.
+- An undefined ball makes `rd_n_behind` undefined at that row. A delta `f(t) − f(t − k s)` with either side undefined is set to **0** (no observed change).
+- At t itself, eligibility requires a committed holder, which the core possession rule adopts only after rows with a tracked ball in the same period, so the fallback finds a ball. On the 1,980 eligible Game 1 moments no RD (or other predictive) feature is undefined. If an undefined predictive feature at t did occur on an evaluation match, the model fit raises an error; it is not imputed.
+
+### A4. Post-outcome option sets and constants (implementation migration)
+
+- The "Exploratory → Compute" paragraph describes computing the `post_opp_n_safe` option sets inside the module's outcome stage through the shared cache. Since core round 3 they are computed by the batch runner's **post-outcome stage** into a separate namespace (`options_post/`). The cache key is revision-aware (it includes the core's RTON code revision) and no longer equals the legacy `73dece0878` string; the RTON settings are still exactly `results/p3b_frozen_config.json`. The sets reach only the module's exploration hook (`explore`), never the evaluator or a feature row. The column definitions, row D, the bins and the Spearman analysis are unchanged.
+- `results/p8_frozen_config.json` supplies the moment spec, K, structure X, the minimum-events rule, the exploratory bins and the dev estimate at run time. Other registered values are constants in the module or the core: the outcome horizons (5, 10 and 15 s), the outcome and `post_` column names, the RD feature lists, the lags, the models and contrasts, the decision wording, and the bootstrap (2,000; seed 20261213). A test checks every one of these constants against the frozen JSON.

@@ -1,14 +1,38 @@
 """``results/p8_experiment.md`` from a registered nine-match payload (generated; never hand-edited)."""
 from __future__ import annotations
 
-from typing import Mapping
+from typing import List, Mapping, Optional
+
+import numpy as np
 
 from . import paths as P
 
 
-def _ci(c: Mapping[str, object]) -> str:
+NA = 'not estimable'
+
+
+def _ci(c: Optional[Mapping[str, object]]) -> str:
+    if not c or not c.get('ci'):
+        return NA
     ci = c['ci']
     return f"{ci['estimate']:+.5f} [{ci['lo']:+.5f}, {ci['hi']:+.5f}]"
+
+
+def _f(v, fmt: str) -> str:
+    return NA if v is None or not np.isfinite(v) else format(v, fmt)
+
+
+def _score_rows(r: Mapping[str, object]) -> List[str]:
+    lines = ['| outcome | model | match | log-loss | Brier | AUC | ECE |', '| --- | --- | --- | --- | --- | --- | --- |']
+    for y, sc in (r.get('scores') or {}).items():
+        if sc is None:
+            lines.append(f'| {y} | all | all | {NA} | {NA} | {NA} | {NA} |')
+            continue
+        for n, s in sc.items():
+            for where, m in [('pooled', s['pooled'])] + sorted(s['per_match'].items()):
+                lines.append(f"| {y} | {n} | {where} | {_f(m.get('log_loss'), '.5f')} | {_f(m.get('brier'), '.5f')} | "
+                             f"{_f(m.get('auc'), '.4f')} | {_f(m.get('ece'), '.4f')} |")
+    return lines
 
 
 def write(payload: Mapping[str, object]) -> str:
@@ -19,28 +43,36 @@ def write(payload: Mapping[str, object]) -> str:
              'Pre-registration: [results/p8_plan.md](p8_plan.md). Interpretation: '
              '[results/p8_review.md](p8_review.md) (written by hand).', '',
              f"**Decision: {pr['decision']}.**", '',
-             f"- Primary (B+RD) − B, `danger_after_turnover`, Δ log-loss {_ci(pr)}",
+             f"- Primary (B+RD) − B, `danger_after_turnover`, Δ log-loss {_ci(pr)}"
+             + (' (descriptive)' if pr.get('note') else ''),
              f"- Minimum-events rule: **{pw['verdict']}** ({pw['danger_episodes']} distinct danger episodes, "
              f"{pw['positive_moments']} positive moments; {pw['matches_with_min_positives']} of 9 matches with "
-             f"≥ {pw['rule']['min_positive_moments_per_match']} positives; rule {pw['rule']})", '',
-             '## Secondary and descriptive contrasts (never a decision)', '',
-             '| contrast | Δ log-loss [95% CI] |', '| --- | --- |',
-             f"| (B+RD+D) − (B+D), danger_after_turnover | {_ci(r['secondary'])} |"]
-    for k in ('turnover_then_danger:B+RD_vs_B', 'turnover_then_danger:B+RD+D_vs_B+D',
-              'turnover_5s:B+RD_vs_B', 'turnover_5s:B+RD+D_vs_B+D'):
-        lines.append(f'| {k} | {_ci(r[k])} |')
-    for k in ('idsse_only', 'metrica_only'):
-        if r.get(k):
-            lines.append(f'| primary contrast, {k} | {_ci(r[k])} |')
-    lines += ['', '## Pooled scores', '', '| outcome | model | log-loss | Brier | AUC | ECE |', '| --- | --- | --- | --- | --- | --- |']
-    for y, sc in r['scores'].items():
-        for n, s in sc.items():
-            p = s['pooled']
-            lines.append(f"| {y} | {n} | {p['log_loss']:.5f} | {p['brier']:.5f} | {p.get('auc', float('nan')):.4f} | "
-                         f"{p.get('ece', float('nan')):.4f} |")
-    lines += ['', '## Counts', '', f"- Outcomes: {r['counts']}", f"- By third (moments, turnovers, joint positives): {r['by_third']}",
-              f"- Per match: {payload['counts']}", '', '## RD coefficients (B+RD on all 9 matches, descriptive)', '',
-              f"{r['rd_coefficients']}", '']
+             f"≥ {pw['rule']['min_positive_moments_per_match']} positives; rule {pw['rule']})"]
+    if pr.get('note'):
+        lines.append(f"- Note: {pr['note']}")
+    lines += [f"- Positives per match (moments): {pw['positives_per_match']}",
+              f"- Danger episodes per match: {pw.get('danger_episodes_per_match')}", '']
+    if r.get('fitted'):
+        lines += ['## Secondary and descriptive contrasts (never a decision)', '',
+                  '| contrast | Δ log-loss [95% CI] |', '| --- | --- |',
+                  f"| (B+RD+D) − (B+D), danger_after_turnover | {_ci(r['secondary'])} |"]
+        for k in ('turnover_then_danger:B+RD_vs_B', 'turnover_then_danger:B+RD+D_vs_B+D',
+                  'turnover_5s:B+RD_vs_B', 'turnover_5s:B+RD+D_vs_B+D'):
+            lines.append(f'| {k} | {_ci(r[k])} |')
+        for k in ('idsse_only', 'metrica_only'):
+            lines.append(f'| primary contrast, {k} | {_ci(r.get(k))} |')
+        lines += ['', f"Folds not estimable (match: reason): {r.get('not_estimable')}", '',
+                  '## Scores (pooled and per held-out match)', ''] + _score_rows(r)
+        coef = r.get('rd_coefficients')
+        lines += ['', '## RD coefficients (B+RD on all 9 matches, descriptive)', '', f'{coef if coef else NA}']
+    else:
+        lines += ['No model was fitted: the minimum-events rule failed, so contrasts, scores and coefficients '
+                  f'are {NA} by design.']
+    lines += ['', '## Counts', '', f"- Outcomes: {r['counts']}",
+              '- By third of the moment at t (uncensored moments; turnover and danger moments; distinct turnover and '
+              'danger episodes). An episode reached from moments in more than one third counts in each of them, so '
+              'episode subtotals can exceed the overall total:', f"  {r['by_third']}",
+              f"- Per match: {payload['counts']}", '']
     ex = payload.get('exploratory')
     if ex:
         lines += [f"## {ex['label']}", '', f"{ex}", '']

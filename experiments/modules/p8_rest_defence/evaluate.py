@@ -4,6 +4,10 @@
   evaluation matches, paired match-level bootstrap (2,000, seed 20261213), core decision wording.
 * Primary: (B+RD) - B on ``danger_after_turnover`` (conditional set). The minimum-events rule
   (frozen) can force "an increment was not established" with the verdict "underpowered".
+* Pre-evaluation amendments A1/A2 (results/p8_plan.md, 2026-12-21): the rule is checked from labels
+  before any fit; if it fails, no model is fitted. A LOMO fold whose training labels have one class is
+  "not estimable": never fitted, its match excluded from that outcome's contrasts and scores, and the
+  primary decision is "an increment was not established" unless every match is estimable.
 * ``predictive`` refuses any ``post_`` (post-turnover, exploratory) or outcome column, so the
   exploratory count can never enter a model.
 
@@ -60,8 +64,41 @@ def table(rows: Sequence[Mapping[str, object]], y_cols=(PRIMARY, JOINT, TURNOVER
     return t
 
 
-def fit(t, y: str, matches: Sequence[str], names: Sequence[str]) -> Dict[str, np.ndarray]:
-    return {n: Ev.lomo_predict(t, predictive(MODELS[n]), y, matches) for n in names}
+def fold_support(t, y: str, matches: Sequence[str]) -> Dict[str, Optional[str]]:
+    """Per held-out match: None if its LOMO training fold has both classes, else why it is not estimable.
+
+    Checked from the labels alone, before any fit (pre-evaluation amendment, results/p8_plan.md)."""
+    out: Dict[str, Optional[str]] = {}
+    for m in matches:
+        tr = t[y][(t['match_id'] != m) & np.isin(t['match_id'], matches)]
+        k = set(np.unique(tr).tolist())
+        out[m] = (None if k == {0, 1} else 'empty training fold' if not k else
+                  'no positives in the training fold' if 1 not in k else 'no negatives in the training fold')
+    return out
+
+
+def lomo(t, features: Sequence[str], y: str, matches: Sequence[str], estimable: Sequence[str]) -> np.ndarray:
+    """Out-of-fold predictions; held-out matches whose fold is not estimable stay NaN and are never fitted.
+
+    All folds estimable: the core ``lomo_predict`` itself. Otherwise the same splits (training = the other
+    matches of ``matches``) and the same core model, fitted for the estimable folds only."""
+    if list(estimable) == list(matches):
+        return Ev.lomo_predict(t, features, y, matches)
+    X = np.column_stack([t[f] for f in features]).astype(float)
+    pred = np.full(len(t[y]), np.nan)
+    in_set = np.isin(t['match_id'], matches)
+    for m in estimable:
+        te = t['match_id'] == m
+        tr = in_set & ~te
+        pred[te] = Ev.make_model().fit(X[tr], t[y][tr]).predict_proba(X[te])[:, 1]
+    return pred
+
+
+def fit(t, y: str, matches: Sequence[str], names: Sequence[str],
+        estimable: Optional[Sequence[str]] = None) -> Dict[str, np.ndarray]:
+    """Out-of-fold predictions per model; every feature list passes ``predictive`` first."""
+    est = list(matches) if estimable is None else list(estimable)
+    return {n: lomo(t, predictive(MODELS[n]), y, matches, est) for n in names}
 
 
 def power(t, y: str, matches: Sequence[str], rule: Mapping[str, int]) -> Dict[str, object]:
@@ -69,19 +106,30 @@ def power(t, y: str, matches: Sequence[str], rule: Mapping[str, int]) -> Dict[st
     pos = t[y] == 1
     eps = len(set(t['episode'][pos].tolist()) - {''})
     per = {m: int((pos & (t['match_id'] == m)).sum()) for m in matches}
+    per_eps = {m: len(set(t['episode'][pos & (t['match_id'] == m)].tolist()) - {''}) for m in matches}
     ok_matches = sum(v >= rule['min_positive_moments_per_match'] for v in per.values())
     adequate = eps >= rule['distinct_danger_episodes'] and ok_matches >= rule['matches_with_min_positives']
     return {'danger_episodes': eps, 'positive_moments': int(pos.sum()), 'positives_per_match': per,
-            'matches_with_min_positives': ok_matches, 'rule': dict(rule),
+            'danger_episodes_per_match': per_eps, 'matches_with_min_positives': ok_matches, 'rule': dict(rule),
             'verdict': 'adequately powered' if adequate else Ev.UNDERPOWERED}
 
 
-def primary_decision(contrast: Mapping[str, object], pw: Mapping[str, object]) -> Dict[str, object]:
+UNDERPOWERED_NOTE = ('underpowered under the pre-registered minimum-events rule; no model was fitted '
+                     '(pre-evaluation amendment 2026-12-21, results/p8_plan.md)')
+
+
+def primary_decision(contrast: Mapping[str, object], pw: Mapping[str, object],
+                     not_estimable: Optional[Mapping[str, str]] = None) -> Dict[str, object]:
     out = dict(contrast)
     if pw['verdict'] == Ev.UNDERPOWERED:
         out['decision'] = NOT_ESTABLISHED
         out['note'] = ('underpowered under the pre-registered minimum-events rule; the contrast is reported '
                        'descriptively and cannot support the decision')
+    elif not_estimable or 'unavailable' in out:
+        out['decision'] = NOT_ESTABLISHED
+        out['note'] = ('the primary contrast is not estimable on every match with conditional moments '
+                       f'({dict(not_estimable or {})}); reported descriptively over the estimable matches '
+                       '(pre-evaluation amendment 2026-12-21)')
     out['power_verdict'] = pw['verdict']
     return out
 
@@ -92,50 +140,90 @@ def _descr(c: Mapping[str, object]) -> Dict[str, object]:
 
 def outcome_block(t_all, y: str, matches: Sequence[str]) -> Dict[str, object]:
     t, present = Ev.labelled(t_all, y, matches)
-    preds = fit(t, y, present, MODELS)
-    return {'t': t, 'matches': present, 'preds': preds, 'n': int(len(t[y])), 'positives': int(t[y].sum()),
-            'scores': {n: Ev.scores(t[y], p, t['match_id'], present) for n, p in preds.items()},
-            'reliability': {n: Ev.reliability(t[y], p) for n, p in preds.items()}}
+    sup = fold_support(t, y, present)
+    est = [m for m in present if sup[m] is None]
+    blk = {'t': t, 'present': present, 'matches': est, 'not_estimable': {m: r for m, r in sup.items() if r},
+           'n': int(len(t[y])), 'positives': int(t[y].sum()), 'preds': None, 'scores': None, 'reliability': None}
+    if not est:
+        return blk
+    keep = np.isin(t['match_id'], est)
+    preds = fit(t, y, present, MODELS, est)
+    blk.update(preds=preds,
+               scores={n: Ev.scores(t[y][keep], p[keep], t['match_id'][keep], est) for n, p in preds.items()},
+               reliability={n: Ev.reliability(t[y][keep], p[keep]) for n, p in preds.items()})
+    return blk
 
 
-def coefficients(t, y: str) -> Dict[str, float]:
+def contrast(blk: Mapping[str, object], a: str, b: str, y: str, within: Optional[Sequence[str]] = None,
+             supported: str = Ev.ADDS_VALUE) -> Dict[str, object]:
+    """Core paired contrast over the estimable matches (optionally a subset); 'unavailable' if none."""
+    ms = [m for m in blk['matches'] if within is None or m in within]
+    if not ms:
+        return {'a': a, 'b': b, 'unavailable': 'no estimable match', 'per_match': [], 'ci': None,
+                'decision': NOT_ESTABLISHED}
+    t = blk['t']
+    return Ev.contrast(t, blk['preds'], a, b, y, ms, supported, mask=np.isin(t['match_id'], ms))
+
+
+def coefficients(t, y: str) -> Optional[Dict[str, float]]:
+    if set(np.unique(t[y]).tolist()) != {0, 1}:
+        return None                                                    # one class: not estimable
     feats = MODELS['B+RD']
     clf = Ev.make_model().fit(np.column_stack([t[f] for f in feats]).astype(float), t[y])
     return {f: float(c) for f, c in zip(feats, clf.named_steps['lr'].coef_[0]) if f in RD_FEATURES}
 
 
-def evaluate(rows: Sequence[Mapping[str, object]], eval_matches: Sequence[str], idsse: Sequence[str],
-             metrica: Sequence[str], rule: Mapping[str, int]) -> Dict[str, object]:
-    t_all = table(rows)
-    out: Dict[str, object] = {}
-    blocks = {y: outcome_block(t_all, y, eval_matches) for y in (PRIMARY, JOINT, TURNOVER)}
-    b = blocks[PRIMARY]
-    pw = power(b['t'], PRIMARY, b['matches'], rule)
-    main = Ev.contrast(b['t'], b['preds'], *PRIMARY_CONTRAST, PRIMARY, b['matches'], SUPPORTED)
-    out['power'] = pw
-    out['primary'] = primary_decision(main, pw)
-    out['secondary'] = _descr(Ev.contrast(b['t'], b['preds'], *SECONDARY_CONTRAST, PRIMARY, b['matches']))
-    for y in (JOINT, TURNOVER):
-        bb = blocks[y]
-        out[f'{y}:B+RD_vs_B'] = _descr(Ev.contrast(bb['t'], bb['preds'], 'B+RD', 'B', y, bb['matches']))
-        out[f'{y}:B+RD+D_vs_B+D'] = _descr(Ev.contrast(bb['t'], bb['preds'], 'B+RD+D', 'B+D', y, bb['matches']))
-    for name, sub in (('idsse_only', idsse), ('metrica_only', metrica)):
-        ms = [m for m in b['matches'] if m in sub]
-        out[name] = _descr(Ev.contrast(b['t'], b['preds'], *PRIMARY_CONTRAST, PRIMARY, ms)) if ms else None
-    out['scores'] = {y: blocks[y]['scores'] for y in blocks}
-    out['reliability'] = {y: blocks[y]['reliability'] for y in blocks}
-    out['counts'] = {y: {'n': blocks[y]['n'], 'positives': blocks[y]['positives']} for y in blocks}
-    out['rd_coefficients'] = coefficients(b['t'], PRIMARY)
-    out['by_third'] = by_third(t_all, eval_matches)
+def counts(t_all, matches: Sequence[str]) -> Dict[str, Dict[str, int]]:
+    out = {}
+    for y in (PRIMARY, JOINT, TURNOVER):
+        t, _ = Ev.labelled(t_all, y, matches)
+        out[y] = {'n': int(len(t[y])), 'positives': int(t[y].sum())}
     return out
 
 
-def by_third(t_all, matches: Sequence[str]) -> Dict[str, List[int]]:
+def evaluate(rows: Sequence[Mapping[str, object]], eval_matches: Sequence[str], idsse: Sequence[str],
+             metrica: Sequence[str], rule: Mapping[str, int]) -> Dict[str, object]:
+    """Power first, from labels only. Underpowered: verdict, decision and counts, no fit attempted."""
+    t_all = table(rows)
+    tp, _ = Ev.labelled(t_all, PRIMARY, eval_matches)
+    pw = power(tp, PRIMARY, eval_matches, rule)
+    out: Dict[str, object] = {'power': pw, 'counts': counts(t_all, eval_matches),
+                              'by_third': by_third(t_all, eval_matches)}
+    if pw['verdict'] == Ev.UNDERPOWERED:
+        out['fitted'] = False
+        out['primary'] = {'a': PRIMARY_CONTRAST[0], 'b': PRIMARY_CONTRAST[1], 'decision': NOT_ESTABLISHED,
+                          'power_verdict': Ev.UNDERPOWERED, 'note': UNDERPOWERED_NOTE}
+        return out
+    out['fitted'] = True
+    blocks = {y: outcome_block(t_all, y, eval_matches) for y in (PRIMARY, JOINT, TURNOVER)}
+    b = blocks[PRIMARY]
+    out['not_estimable'] = {y: blocks[y]['not_estimable'] for y in blocks}
+    out['primary'] = primary_decision(contrast(b, *PRIMARY_CONTRAST, PRIMARY, supported=SUPPORTED), pw,
+                                      b['not_estimable'])
+    out['secondary'] = _descr(contrast(b, *SECONDARY_CONTRAST, PRIMARY))
+    for y in (JOINT, TURNOVER):
+        bb = blocks[y]
+        out[f'{y}:B+RD_vs_B'] = _descr(contrast(bb, 'B+RD', 'B', y))
+        out[f'{y}:B+RD+D_vs_B+D'] = _descr(contrast(bb, 'B+RD+D', 'B+D', y))
+    for name, sub in (('idsse_only', idsse), ('metrica_only', metrica)):
+        out[name] = _descr(contrast(b, *PRIMARY_CONTRAST, PRIMARY, within=sub)) if any(m in sub for m in b['matches']) else None
+    out['scores'] = {y: blocks[y]['scores'] for y in blocks}
+    out['reliability'] = {y: blocks[y]['reliability'] for y in blocks}
+    out['rd_coefficients'] = coefficients(b['t'], PRIMARY)
+    return out
+
+
+def by_third(t_all, matches: Sequence[str]) -> Dict[str, Dict[str, int]]:
+    """Uncensored moments, turnover and danger moments, and distinct turnover and danger episodes per third
+    of the moment at t. An episode (match, D) reached from moments in different thirds counts in each."""
     keep = np.isin(t_all['match_id'], matches) & np.isfinite(t_all[TURNOVER])
     out = {}
     for th in sorted(set(t_all['third'][keep].tolist())):
         s = keep & (t_all['third'] == th)
-        out[th] = [int(s.sum()), int(np.nansum(t_all[TURNOVER][s])), int(np.nansum(t_all[JOINT][s]))]
+        to, dz = s & (t_all[TURNOVER] == 1), s & (t_all[JOINT] == 1)
+        out[th] = {'moments': int(s.sum()), 'turnover_moments': int(to.sum()), 'danger_moments': int(dz.sum()),
+                   'turnover_episodes': len(set(t_all['episode'][to].tolist()) - {''}),
+                   'danger_episodes': len(set(t_all['episode'][dz].tolist()) - {''})}
     return out
 
 
