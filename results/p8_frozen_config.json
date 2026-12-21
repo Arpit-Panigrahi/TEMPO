@@ -1,0 +1,89 @@
+{
+  "module": "p8_rest_defence",
+  "plan": "results/p8_plan.md",
+  "dev_match": "metrica_game_1",
+  "dev_use": {
+    "outcome_free": ["rear-block size K calibration", "feature runtime"],
+    "dev_mode_outcomes": ["event-count estimate only (turnover, danger, episodes); no RD feature tabulated against any outcome"]
+  },
+  "possession": {
+    "control_radius_m": 1.5,
+    "tie_margin_m": 0.5,
+    "dwell_s": 0.32,
+    "source": "results/p6_frozen_config.json (P6 Game 1 calibration, unchanged)"
+  },
+  "moments": {
+    "grid_s": 1.0,
+    "grid_tol_s": 0.1,
+    "lags_s": [1.0, 2.0],
+    "exclude_ball_in_box": false,
+    "require_teammates": true,
+    "extra_checks": ["structure_unavailable", "rest_defence_unavailable"],
+    "min_outfield_in_possession": 6,
+    "min_outfield_opponent": 6,
+    "strata": ["defensive", "middle", "attacking"],
+    "seed": 20261215,
+    "sample_per_match": "all",
+    "censor_span_s": 15.0
+  },
+  "rd": {
+    "rear_block_k": 4,
+    "rear_block_calibration": {
+      "rule": "median rd_n_behind over eligible Game 1 moments, clipped to [3, 5]",
+      "median": 4.0,
+      "quantiles_p10_p25_p50_p75_p90": [0.0, 1.0, 4.0, 6.0, 7.0],
+      "mean": 3.7434343434343433,
+      "median_by_third": {"defensive": 0.0, "middle": 4.0, "attacking": 6.0},
+      "dev_eligible_moments": 1980
+    },
+    "static": ["rd_n_behind", "rd_line_height_m", "rd_width_m", "rd_hull_m2", "rd_space_behind_m",
+               "rd_opp1_gap_m", "rd_2v1_margin", "rd_3v2_margin"],
+    "delta_of": ["rd_n_behind", "rd_space_behind_m", "rd_hull_m2"],
+    "n_features": 14
+  },
+  "structure": {"displaced_m": 13.0, "source": "results/p6_frozen_config.json"},
+  "outcomes": {
+    "turnover_h_s": 5.0,
+    "danger_h_s": 10.0,
+    "primary": "danger_after_turnover",
+    "unconditional": "turnover_then_danger",
+    "descriptive": ["turnover_5s"],
+    "danger": "possession-maintained box entry into the in-possession team's box by the opponent, or an opponent shot (event clock), in (tau_D, tau_D + 10 s]"
+  },
+  "models": {
+    "B": "B",
+    "B+RD": "B + RD",
+    "B+D": "B + D",
+    "B+RD+D": "B + RD + D"
+  },
+  "primary_contrast": ["B+RD", "B"],
+  "secondary_contrast": ["B+RD+D", "B+D"],
+  "supported_wording": "the rest-defence features add value under this design",
+  "bootstrap": {"n": 2000, "seed": 20261213},
+  "min_events": {"distinct_danger_episodes": 100, "matches_with_min_positives": 6, "min_positive_moments_per_match": 5},
+  "exploratory": {
+    "columns": ["post_opp_n_safe", "post_opp_n_safe_fwd"],
+    "prefix": "post_",
+    "row": "first committed opponent-holder row D after t (the turnover row)",
+    "rton": "results/p3b_frozen_config.json (shared cache key 73dece0878)",
+    "bins": [0, 1, 2, 3, 4]
+  },
+  "dev_estimate": {
+    "grid_moments": 3483,
+    "eligible": 1980,
+    "exclusions": {"loose": 1376, "unknown": 76, "contested": 50, "lag_row_missing": 1},
+    "uncensored": 1980,
+    "turnover_moments": 392,
+    "turnover_rate": 0.19797979797979798,
+    "danger_given_turnover_moments": 23,
+    "danger_rate_given_turnover": 0.058673469387755105,
+    "joint_rate": 0.011616161616161616,
+    "distinct_turnovers": 162,
+    "distinct_danger_episodes": 15,
+    "box_entry_episodes": 15,
+    "shot_episodes": 4,
+    "by_third_moments_turnovers_positives": {"defensive": [552, 68, 12], "middle": [967, 131, 8], "attacking": [461, 193, 3]},
+    "sample400_turnovers_positives": [77, 4],
+    "expected_eval_episodes_if_like_game1": 135
+  }
+}
