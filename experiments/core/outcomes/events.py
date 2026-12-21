@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Mapping, Sequence, Tuple
 
-from ..guards.devmode import OutcomeAccess, require
+from ..guards.devmode import OutcomeAccess, require_real_data
 
 SHOT_KINDS_IDSSE = ('ShotAtGoal',)
 SHOT_CLOCK_CAVEAT = ('IDSSE event times carry about +-1 s of clock noise; Metrica events are frame-stamped. '
@@ -20,21 +20,21 @@ SHOT_CLOCK_CAVEAT = ('IDSSE event times carry about +-1 s of clock noise; Metric
 
 
 def load_events(match_id: str, access: OutcomeAccess) -> List[Dict[str, object]]:
-    require(access, match_id)
+    require_real_data(access, match_id)
     from experiments.p3b_moments import outcomes as Out3
     Out3.extract_all([match_id], workers=1)
     return Out3.load_events(match_id)
 
 
 def load_passes(match_id: str, access: OutcomeAccess) -> List[Dict[str, object]]:
-    require(access, match_id)
+    require_real_data(access, match_id)
     from experiments.p3_pass_robustness.extract import load_passes as _lp
     return _lp(match_id)
 
 
 def _input_hashes(match_id: str, access: OutcomeAccess) -> Dict[str, str]:
     """SHA-256 of the event / pass caches this join read (outcome provenance, inside the guard)."""
-    require(access, match_id)
+    require_real_data(access, match_id)
     import hashlib
     from ..config import legacy_cache_dir
     out = {}
