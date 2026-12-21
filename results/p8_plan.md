@@ -297,3 +297,18 @@ The plan does not say what happens when a training fold has a single class.
 
 - The "Exploratory → Compute" paragraph describes computing the `post_opp_n_safe` option sets inside the module's outcome stage through the shared cache. Since core round 3 they are computed by the batch runner's **post-outcome stage** into a separate namespace (`options_post/`). The cache key is revision-aware (it includes the core's RTON code revision) and no longer equals the legacy `73dece0878` string; the RTON settings are still exactly `results/p3b_frozen_config.json`. The sets reach only the module's exploration hook (`explore`), never the evaluator or a feature row. The column definitions, row D, the bins and the Spearman analysis are unchanged.
 - `results/p8_frozen_config.json` supplies the moment spec, K, structure X, the minimum-events rule, the exploratory bins and the dev estimate at run time. Other registered values are constants in the module or the core: the outcome horizons (5, 10 and 15 s), the outcome and `post_` column names, the RD feature lists, the lags, the models and contrasts, the decision wording, and the bootstrap (2,000; seed 20261213). A test checks every one of these constants against the frozen JSON.
+
+### A5. Revision of A1: registered descriptive results stay wherever they are estimable (2026-12-21)
+
+Written after the Codex re-check (`a7a729b`), still before any evaluation-match outcome, label or option set was computed or read. **It replaces A1's "no model is fitted" and keeps everything else in A1.**
+
+- **Primary, rule fails:** unchanged from A1. The verdict is "underpowered", the decision is "an increment was not established", and the primary models of the conditional outcome (B and B+RD) are **not fitted**. So the primary contrast, its IDSSE-only and Metrica-only versions and the RD coefficients are reported as not estimable, with the reason.
+- **Registered descriptive results, whatever the rule says:** each one is fitted and reported **if it is estimable on its own**. That means its outcome has labelled moments and at least one LOMO fold whose training labels have both classes (A2; no extra event threshold is introduced). This covers:
+  - the secondary contrast (B+RD+D) − (B+D) on `danger_after_turnover`, which fits only B+D and B+RD+D;
+  - (B+RD) − B and (B+RD+D) − (B+D) on `turnover_then_danger`;
+  - the same two contrasts on `turnover_5s`;
+  - the scores of every model that was fitted.
+
+  Each is computed over its own estimable matches, as in A2.
+- **Each in its own guard:** the primary result is computed first. Every descriptive output is then computed separately. If one cannot be fitted, it is reported as "not estimable (reason)", the reason is recorded, and the other outputs and the primary decision are unaffected.
+- No definition changes: the populations, models, contrasts, rule, wording and bootstrap are as registered.

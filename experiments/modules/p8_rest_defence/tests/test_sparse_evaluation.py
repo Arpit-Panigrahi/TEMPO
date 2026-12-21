@@ -31,19 +31,49 @@ def _rows(turnover, danger, n=60, seed=1):
 
 
 @pytest.fixture
-def no_fit(monkeypatch):
-    def refuse(*a, **k):
-        raise AssertionError('a model was fitted on the underpowered path')
-    monkeypatch.setattr(Ev, 'make_model', refuse)
-    monkeypatch.setattr(Ev, 'lomo_predict', refuse)
-    monkeypatch.setattr(Ev, 'contrast', refuse)
+def fits(monkeypatch):
+    """Records (outcome, models) of every fit the evaluator makes."""
+    seen = []
+    real = V.fit
+    def spy(t, y, matches, names, estimable=None):
+        seen.append((y, tuple(names)))
+        return real(t, y, matches, names, estimable)
+    monkeypatch.setattr(V, 'fit', spy)
+    return seen
 
 
-def _underpowered(res):
-    assert res['fitted'] is False and res['power']['verdict'] == Ev.UNDERPOWERED
+def _primary_models_fitted(seen):
+    return any(y == V.PRIMARY and set(n) & {'B', 'B+RD'} for y, n in seen)
+
+
+def _underpowered(res, seen):
+    assert res['primary_fitted'] is False and res['power']['verdict'] == Ev.UNDERPOWERED
     assert res['primary']['decision'] == V.NOT_ESTABLISHED == 'an increment was not established'
-    assert res['primary']['power_verdict'] == 'underpowered' and 'no model was fitted' in res['primary']['note']
-    assert not {'secondary', 'scores', 'rd_coefficients'} & set(res)
+    assert res['primary']['power_verdict'] == 'underpowered' and 'not fitted' in res['primary']['note']
+    assert res['primary']['ci'] is None and res['rd_coefficients'] is None
+    assert res['idsse_only']['ci'] is None and res['metrica_only']['ci'] is None
+    assert not _primary_models_fitted(seen)                     # B and B+RD never fitted on the conditional set
+
+
+def _reported(c, n_matches):
+    return c['ci'] is not None and c['decision'].startswith('descriptive') and len(c['per_match']) == n_matches
+
+
+def _not_estimable(c):
+    return c['ci'] is None and c['decision'].startswith('not estimable (')
+
+
+def test_underpowered_primary_with_joint_and_turnover_still_reported(fits):
+    # 9 danger episodes in all (one per match): the gate fails; every joint/turnover fold has both classes
+    rows = _rows(lambda m, i: i % 3 == 0, lambda m, i: i == 0, n=120)
+    res = V.evaluate(rows, EVAL_MATCHES, IDSSE_MATCHES, METRICA_MATCHES, RULE)
+    _underpowered(res, fits)
+    assert res['power']['danger_episodes'] == 9
+    for k in ('turnover_then_danger:B+RD_vs_B', 'turnover_then_danger:B+RD+D_vs_B+D',
+              'turnover_5s:B+RD_vs_B', 'turnover_5s:B+RD+D_vs_B+D', 'secondary'):
+        assert _reported(res[k], 9), k
+    assert set(res['scores'][V.PRIMARY]) == {'B+D', 'B+RD+D'} and set(res['scores'][V.JOINT]) == set(V.MODELS)
+    assert res['errors'] == {}
 
 
 @pytest.mark.parametrize('case,turnover,danger', [
@@ -51,16 +81,42 @@ def _underpowered(res):
     ('no danger', lambda m, i: i % 3 == 0, lambda m, i: 0),
     ('positives in one match', lambda m, i: i % 2 == 0, lambda m, i: m == EVAL_MATCHES[0]),
 ])
-def test_rule_failure_returns_the_verdict_and_counts_with_no_fit(no_fit, case, turnover, danger):
+def test_rule_failure_keeps_the_decision_and_reports_only_what_is_estimable(fits, case, turnover, danger):
     rows = _rows(turnover, danger, n=240)
     res = V.evaluate(rows, EVAL_MATCHES, IDSSE_MATCHES, METRICA_MATCHES, RULE)
-    _underpowered(res)
+    _underpowered(res, fits)
     c = res['counts']
-    assert c['turnover_then_danger']['n'] == 9 * 240
-    assert c['danger_after_turnover']['n'] == c['turnover_5s']['positives']
-    if case == 'positives in one match':                     # 120 episodes, but only 1 of 9 matches
+    assert c['turnover_then_danger']['n'] == 9 * 240 and c['danger_after_turnover']['n'] == c['turnover_5s']['positives']
+    joint, turn, sec = res['turnover_then_danger:B+RD_vs_B'], res['turnover_5s:B+RD_vs_B'], res['secondary']
+    if case == 'no turnover':                                   # nothing is estimable: nothing is fitted
+        assert fits == [] and all(_not_estimable(x) for x in (joint, turn, sec))
+        assert sec['unavailable'] == 'no labelled moments'
+    elif case == 'no danger':                                   # one descriptive outcome not estimable, the other reported
+        assert _not_estimable(joint) and 'no positives in the training fold' in joint['unavailable']
+        assert _not_estimable(sec) and _reported(turn, 9)
+    else:                                                       # 120 episodes in 1 of 9 matches
         assert res['power']['danger_episodes'] == 120 and res['power']['matches_with_min_positives'] == 1
         assert res['power']['danger_episodes_per_match'][EVAL_MATCHES[0]] == 120
+        assert res['not_estimable'][V.JOINT] == {EVAL_MATCHES[0]: 'no positives in the training fold'}
+        assert _reported(joint, 8) and _reported(sec, 8) and _reported(turn, 9)
+
+
+def test_a_failing_descriptive_fit_is_recorded_and_the_others_and_primary_survive(monkeypatch):
+    first = EVAL_MATCHES[0]
+    rows = _rows(lambda m, i: i % 2 == 0, lambda m, i: i % 4 == 0, n=120)
+    real = V.Outcome.contrast
+    def boom(self, a, b, within=None, supported=Ev.ADDS_VALUE):
+        if self.y == V.JOINT and a == 'B+RD+D':
+            raise ValueError('injected')
+        return real(self, a, b, within, supported)
+    monkeypatch.setattr(V.Outcome, 'contrast', boom)
+    res = V.evaluate(rows, EVAL_MATCHES, IDSSE_MATCHES, METRICA_MATCHES, RULE)
+    assert res['primary_fitted'] and res['primary']['ci'] is not None
+    assert res['primary']['decision'] in (V.SUPPORTED, V.NOT_ESTABLISHED)
+    assert _not_estimable(res['turnover_then_danger:B+RD+D_vs_B+D'])
+    assert res['errors'] == {'turnover_then_danger:B+RD+D_vs_B+D': 'ValueError: injected'}
+    assert _reported(res['turnover_then_danger:B+RD_vs_B'], 9) and _reported(res['secondary'], 9)
+    assert res['idsse_only']['ci'] is not None and res['rd_coefficients']
 
 
 def test_a_fold_with_one_class_is_not_estimable_and_the_primary_falls_back():
@@ -68,7 +124,7 @@ def test_a_fold_with_one_class_is_not_estimable_and_the_primary_falls_back():
     first = EVAL_MATCHES[0]
     rows = _rows(lambda m, i: i % 2 == 0, lambda m, i: m != first or i % 4 == 0)
     res = V.evaluate(rows, EVAL_MATCHES, IDSSE_MATCHES, METRICA_MATCHES, RULE)
-    assert res['fitted'] is True and res['power']['verdict'] == 'adequately powered'
+    assert res['primary_fitted'] is True and res['power']['verdict'] == 'adequately powered'
     assert res['not_estimable']['danger_after_turnover'] == {first: 'no negatives in the training fold'}
     assert res['not_estimable']['turnover_then_danger'] == {}
     pr = res['primary']
@@ -95,8 +151,10 @@ def test_report_renders_the_underpowered_and_not_estimable_paths(tmp_path, monke
     monkeypatch.setattr(P, 'REPORT_PATH', tmp_path / 'p8_experiment.md')
     weak = V.evaluate(_rows(lambda m, i: i % 3 == 0, lambda m, i: 0), EVAL_MATCHES, IDSSE_MATCHES, METRICA_MATCHES, RULE)
     text = Path(report.write({'matches': list(EVAL_MATCHES), 'result': weak, 'counts': {}})).read_text(encoding='utf-8')
-    assert 'Decision: an increment was not established' in text and 'No model was fitted' in text
-    assert 'not estimable' in text and '**underpowered**' in text
+    assert 'Decision: an increment was not established' in text and '**underpowered**' in text
+    assert 'not estimable (underpowered: primary models not fitted)' in text
+    assert 'not estimable (no estimable fold: no positives in the training fold)' in text   # joint
+    assert '| turnover_5s:B+RD_vs_B | +' in text or '| turnover_5s:B+RD_vs_B | -' in text      # reported
     first = EVAL_MATCHES[0]
     part = V.evaluate(_rows(lambda m, i: i % 2 == 0, lambda m, i: m != first or i % 4 == 0),
                       EVAL_MATCHES, IDSSE_MATCHES, METRICA_MATCHES, RULE)

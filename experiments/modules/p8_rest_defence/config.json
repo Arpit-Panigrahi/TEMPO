@@ -1,6 +1,9 @@
 {
   "module": "p8_rest_defence",
   "registered_plan": "results/p8_plan.md",
-  "frozen_configs": ["results/p8_frozen_config.json", "results/p3b_frozen_config.json"],
-  "note": "All registered values (possession, moment spec, rear-block K, RD features, horizons, censoring span, models, contrasts, wording, minimum-events rule, exploratory columns) are read from results/p8_frozen_config.json; this file adds none."
+  "frozen_configs": [
+    "results/p8_frozen_config.json",
+    "results/p3b_frozen_config.json"
+  ],
+  "note": "Run-time values (moment spec, rear-block K, structure X, minimum-events rule, exploratory bins, dev estimate) are read from results/p8_frozen_config.json. The other registered values (outcome horizons and columns, RD feature lists, lags, models, contrasts, wording, bootstrap) are constants in the module or the core that match the frozen JSON; see amendment A4 in results/p8_plan.md and tests/test_sparse_evaluation.py::test_module_and_core_constants_match_the_frozen_json. This file adds none."
 }
