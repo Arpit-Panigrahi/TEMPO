@@ -57,3 +57,41 @@ Ran `python -B -X utf8 -m pytest experiments/modules/p7_pressing/tests experimen
 | Core | 117 passed and one failed in the full session. The failed case passed on targeted retry. |
 
 The initial core failure was `test_post_outcome_option_stage_is_planned_computed_and_reported` (`experiments/core/tests/test_p8_additions.py:40`). Windows denied an `os.replace` of a temporary predictive option-cache file during a synthetic batch (`experiments/core/options/cache.py:59`). The retry passed without changes. The cause of the first failure was not established. The full session also emitted one NumPy warning from the core's synthetic unknown-direction case.
+
+## Re-check (2026-12-21)
+
+| Module | Verdict | Cleared for the registered overnight run, conditional on core approval? |
+| --- | --- | --- |
+| P7 pressing redesign | **PASS-WITH-FIXES** | **No.** Isolate the primary fit and preserve estimable registered provider comparisons before clearance. |
+| P8 rest defence | **PASS-WITH-FIXES** | **No.** Retain the registered descriptive contrasts wherever estimable when the conditional power gate fails. |
+
+Reviewed `5861662` (P7) and `a76c3b6` (P8) at merge `c502db5`, including P8 registration `88cc3b4`. Both sets of amendments and their commits are dated 2026-12-21 and record pre-evaluation timing. Git establishes the sequence of the commits and records the authors' attestation. The reviewed history shows no new evaluation exposure. Both manifests and the overnight queue are unchanged from the first review, and both modules passed registration preflight using source files only. Core approval remains a separate requirement. The latest published core review at the start of this re-check was round 4, **FAIL** (`9031817`).
+
+### P7
+
+- **Cache identity fixed for this checkout.** Amendment 4 records the active key and implementation, preserves the historical keys and leaves the numerical RTON settings unchanged. The new checkout-identity test checks the derived hash, and a source-only probe matched the backend and implementation to the amended metadata. Reverify the identity on the core-approved checkout.
+- **Sparse-data handling partly fixed.** Missing labelled matches and one-class training folds prevent a primary decision. The both-lags refit checks its own fold support, and unavailable estimates and missing availability values render safely. The primary result is written before the descriptive reporting calls. Some descriptive fits still execute before that write, as detailed below.
+- **Reporting partly fixed.** The Markdown now includes coefficients, eligibility exclusions, pitch-control failures, censoring and per-match log-loss. Amendment 6 correctly qualifies P6 sample containment and explains that BPR − BPRs adds both lag changes and availability flags.
+- **Amendments 4–6** leave the registered population, features, outcomes, primary contrast and decision rule for estimable data unchanged. Amendment 5 adds an estimability safeguard. The provider restriction below is an unregistered narrowing in the implementation.
+
+| Severity | Location | Remaining finding and fix |
+| --- | --- | --- |
+| MEDIUM | `experiments/modules/p7_pressing/evaluate.py:119`, `experiments/modules/p7_pressing/module.py:114` | The primary calls `fit_all` for all four models before it can be persisted. Injecting a failure into the descriptive-only BPRs fit on synthetic data aborted the primary. Fit BP and BPR first, persist their contrast, then fit B and BPRs under separate fail-soft guards. Add a test that fails a descriptive-only fit and verifies that the primary artifact and decision survive. |
+| MEDIUM | `experiments/modules/p7_pressing/evaluate.py:134`, `results/p7_plan.md:142` | The provider comparisons use predictions from full-cohort LOMO, but the new guard checks class support as though the model had been refit within each provider. A synthetic table with valid nine-match LOMO predictions and one all-negative Metrica match incorrectly marked the Metrica contrast unavailable. Check for the registered provider's held-out rows and finite paired predictions, then bootstrap the provider's held-out match differences. |
+| LOW | `experiments/modules/p7_pressing/report.py:60`, `experiments/modules/p7_pressing/report.py:94` | Per-match Brier, AUC, ECE and positive counts remain absent from the Markdown, which refers to an unnamed payload. Render those values or link a stable detailed artifact that includes them. |
+
+### P8
+
+- **Sparse-fit crash fixed.** The evaluator computes power from labelled rows before fitting. A2 checks fold support for each outcome, uses the original training matches for supported folds and keeps model comparisons paired. A missing conditional fold blocks a positive decision. Unsupported estimates and skipped folds are made visible. The episode and match thresholds and exact fallback sentence are unchanged.
+- **RD fallback and reporting fixed.** A3 documents the original same-period, strictly backward fallback and zero delta without prior ball history. The new boundary test verifies it cannot cross periods. The report now includes per-match metrics and distinct turnover and danger episode counts by third, with the overlap caveat.
+- **Exploratory migration documented.** A4 records the post-outcome namespace and revision-aware key, and identifies which settings come from the frozen JSON versus matching constants. The regression checks those constants. The frozen JSON has unchanged bytes. The separate `post_` exploratory hook remains descriptive.
+- **Judgment on A1.** Applying the gate before fitting is sound. Reporting the fallback immediately is also sound. A1 preserves the scientific definitions and the primary decision, but explicitly withdraws previously registered outputs even when their own training folds are supported. On synthetic nine-match data with nine distinct danger episodes, the evaluator returned `underpowered` and omitted every contrast. The same module's outcome-by-outcome calculation produced intervals across all nine held-out matches for all three outcomes. The joint event and turnover comparisons were registered to contextualize selection on eventual turnover. Counts and exploration remain available, but counts cannot show incremental predictive value across the two populations. A2 already provides a principled way to mark genuinely unsupported fits unavailable.
+
+| Severity | Location | Remaining finding and fix |
+| --- | --- | --- |
+| MEDIUM | `results/p8_plan.md:273`, `experiments/modules/p8_rest_defence/evaluate.py:192`, `experiments/modules/p8_rest_defence/report.py:69` | A1's early return suppresses all predictive-model outputs when the conditional gate fails, including independently estimable joint-event and turnover fits. Preserve the exact underpowered primary decision and publish the registered descriptive estimates where supported by A2, including the conditional contrast when estimable. Render unsupported estimates as unavailable. Add a regression with too few distinct danger episodes to pass the gate and both classes in every joint-event and turnover training fold. |
+| LOW | `experiments/modules/p8_rest_defence/config.json:5`, `results/p8_plan.md:296` | A4 corrects the settings provenance in the plan, while the module config itself still claims all values are loaded from the frozen JSON. Update its note to refer to A4 and the constant-agreement check. |
+
+### Test reruns
+
+Ran `python -B -X utf8 -m pytest experiments/modules/p7_pressing/tests experiments/modules/p8_rest_defence/tests` in one serial session without fail-fast. **P7 39 passed, P8 52 passed** (91 total in 328.33 s). Additional probes used source files or synthetic data. No evaluation matches were run during the re-check.
