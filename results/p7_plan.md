@@ -180,6 +180,10 @@ In `experiments/modules/p7_pressing/tests/`, on synthetic matches with fast RTON
    - P7's sample contains P6's registered moments only where those moments are P7-eligible and the stratum allocation reaches P6's draw. This holds on Game 1; reuse is reported as measured.
    - BPR − BPRs adds the eight lag deltas **and** the two lag-availability flags to the counts at t. It does not isolate shrinkage, and availability itself can carry information.
    - The report also renders per-match scores, the BPR coefficients, eligibility exclusions and per-outcome censoring counts.
+7. **2026-12-21, primary isolation and provider contrasts (Codex re-check, MEDIUM and LOW).** No registered definition changes; no P7 result exists on any evaluation match.
+   - Before `primary.json` is written (atomically: a temporary file, then a rename), only BP and BPR are fitted. B and BPRs, which only descriptive contrasts use, are fitted afterwards, each under its own guard. A failure in either makes only the contrasts and scores that use it "not estimable (reason)".
+   - The IDSSE-only and Metrica-only BPR − BP contrasts are paired contrasts of the **full-cohort** leave-one-match-out predictions on that provider's held-out matches. Nothing is refitted within a provider. Each contrast is not estimable only if a registered provider match has no held-out rows or the paired predictions are not finite. Class balance within the provider subset is not required. This removes the narrowing that amendment 5 introduced in the implementation, restoring the registered contrast.
+   - The report renders per-match moments, positives, log-loss, Brier, AUC and ECE for every model.
 
 ## Reproduce
 

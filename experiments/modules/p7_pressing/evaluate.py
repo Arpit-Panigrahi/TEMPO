@@ -107,16 +107,17 @@ def _descriptive_refit(t, y, matches, mask) -> Dict[str, object]:
 
 
 def primary(t_all, y: str, eval_matches: Sequence[str]) -> Dict[str, object]:
-    """The registered primary (BPR - BP on loss_5s), computed and returned before anything else.
+    """The registered primary (BPR - BP on loss_5s): fits only BP and BPR, nothing descriptive.
 
     A decision is issued only if every registered match has labelled moments and every training fold
-    has both classes; otherwise the result is 'not estimable (reason)'.
+    has both classes; otherwise the result is 'not estimable (reason)'. Callers persist it before
+    calling ``descriptive_fits``.
     """
     t, matches = Ev.labelled(t_all, y, eval_matches)
     why = fit_check(t, y, eval_matches, required=eval_matches)
     if why:
-        return {'table': t, 'matches': matches, 'preds': None, 'BPR_vs_BP': {**not_estimable(why), 'estimable': False}}
-    preds = fit_all(t, y, matches)
+        return {'table': t, 'matches': matches, 'preds': None, 'BPR_vs_BP': not_estimable(why)}
+    preds = fit_all(t, y, matches, PRIMARY)
     main = (Ev.contrast(t, preds, *PRIMARY, y, matches, SUPPORTED) if y == PRIMARY_OUTCOME
             else descriptive_contrast(t, preds, *PRIMARY, y, matches))
     ci = main['ci']
@@ -127,14 +128,62 @@ def primary(t_all, y: str, eval_matches: Sequence[str]) -> Dict[str, object]:
     return {'table': t, 'matches': matches, 'preds': preds, 'BPR_vs_BP': main}
 
 
-def secondary(t, y: str, matches: Sequence[str], preds, idsse: Sequence[str], metrica: Sequence[str]) -> Dict[str, object]:
+def descriptive_fits(t, y: str, matches: Sequence[str], preds) -> tuple:
+    """LOMO predictions of the descriptive-only models (B, BPRs), each in its own guard.
+
+    Returns (all predictions, {model: failure reason}); run only after the primary is persisted.
+    """
+    if preds is None:
+        return None, {}
+    out, failed = dict(preds), {}
+    for n in MODELS:
+        if n in out:
+            continue
+        try:
+            out[n] = fit_all(t, y, matches, (n,))[n]
+        except Exception as exc:                                     # noqa: BLE001 (recorded, not hidden)
+            failed[n] = f'{n} fit failed: {type(exc).__name__}: {exc}'
+    return out, failed
+
+
+def heldout_check(t, preds, models: Sequence[str], ms: Sequence[str]) -> Optional[str]:
+    """Reason a contrast of full-cohort LOMO predictions on matches ``ms`` cannot be computed, or None.
+
+    Only the held-out rows matter: each match needs rows and finite paired predictions. Class support
+    within the subset is irrelevant because nothing is refitted on it.
+    """
+    if not len(ms):
+        return 'no registered matches'
+    missing = [m for m in ms if not (t['match_id'] == m).any()]
+    if missing:
+        return f'no held-out rows for {missing}'
+    sel = np.isin(t['match_id'], list(ms))
+    bad = [n for n in models if n not in preds or not np.all(np.isfinite(preds[n][sel]))]
+    return f'no finite held-out predictions for {bad}' if bad else None
+
+
+def per_match_counts(t, y: str, matches: Sequence[str]) -> Dict[str, Dict[str, object]]:
+    out = {}
+    for m in matches:
+        v = t[y][t['match_id'] == m]
+        out[m] = {'n': int(len(v)), 'positives': int(np.sum(v)), 'rate': float(v.mean()) if len(v) else None}
+    return out
+
+
+def secondary(t, y: str, matches: Sequence[str], preds, idsse: Sequence[str], metrica: Sequence[str],
+              failed: Optional[Mapping[str, str]] = None) -> Dict[str, object]:
     """Descriptive results; each one fails soft and none can change the primary."""
+    failed = dict(failed or {})
     both = (t['r_avail_1s'] == 1.0) & (t['r_avail_2s'] == 1.0)
 
-    def sub(ms):
-        ms = [m for m in matches if m in ms]
-        why = fit_check(subset(t, np.isin(t['match_id'], ms)), y, ms) if len(ms) else 'no matches'
-        return not_estimable(why) if why else descriptive_contrast(t, preds, *PRIMARY, y, ms)
+    def pair(a, b, ms=matches):
+        """Paired contrast of the full-cohort held-out predictions on the matches ``ms``."""
+        why = next((failed[n] for n in (a, b) if n in failed), None) or heldout_check(t, preds, (a, b), ms)
+        if why:
+            return not_estimable(why)
+        sel = np.isin(t['match_id'], list(ms))
+        c = Ev.contrast(t, preds, a, b, y, list(ms), mask=sel)
+        return {**c, 'decision': DESCRIPTIVE_PREFIX + c['decision']}
 
     def coefs():
         clf = Ev.make_model().fit(np.column_stack([t[f] for f in MODELS['BPR']]).astype(float), t[y])
@@ -143,6 +192,7 @@ def secondary(t, y: str, matches: Sequence[str], preds, idsse: Sequence[str], me
     out: Dict[str, object] = {
         'n': int(len(t[y])), 'positives': int(np.sum(t[y])),
         'rates': {m: float(t[y][t['match_id'] == m].mean()) for m in matches},
+        'per_match_counts': soft(lambda: {'matches': per_match_counts(t, y, matches)}),
         'rate_by_n_safe_d1s': soft(lambda: {'bins': rate_by_d1(t, y)}),
     }
     if preds is None:
@@ -154,11 +204,12 @@ def secondary(t, y: str, matches: Sequence[str], preds, idsse: Sequence[str], me
         out['bpr_coefficients'] = not_estimable('the full-sample LOMO fit was not estimable')
         return out
     out.update({
-        'scores': {n: soft(lambda p=p: Ev.scores(t[y], p, t['match_id'], matches)) for n, p in preds.items()},
-        'BP_vs_B': soft(lambda: descriptive_contrast(t, preds, 'BP', 'B', y, matches)),
-        'BPR_vs_BPRs': soft(lambda: descriptive_contrast(t, preds, 'BPR', 'BPRs', y, matches)),
-        'idsse_only': soft(lambda: sub(idsse)),
-        'metrica_only': soft(lambda: sub(metrica)),
+        'scores': {**{n: soft(lambda p=p: Ev.scores(t[y], p, t['match_id'], matches)) for n, p in preds.items()},
+                   **{n: not_estimable(why) for n, why in failed.items()}},
+        'BP_vs_B': soft(lambda: pair('BP', 'B')),
+        'BPR_vs_BPRs': soft(lambda: pair('BPR', 'BPRs')),
+        'idsse_only': soft(lambda: pair(*PRIMARY, ms=list(idsse))),
+        'metrica_only': soft(lambda: pair(*PRIMARY, ms=list(metrica))),
         'both_lags_available': soft(lambda: _descriptive_refit(t, y, matches, both)),
         'bpr_coefficients': soft(coefs),
         'reliability': {n: soft(lambda p=p: {'bins': Ev.reliability(t[y], p)}) for n, p in preds.items()},
@@ -167,8 +218,18 @@ def secondary(t, y: str, matches: Sequence[str], preds, idsse: Sequence[str], me
 
 
 def evaluate(t_all, y: str, eval_matches: Sequence[str], idsse: Sequence[str], metrica: Sequence[str]) -> Dict[str, object]:
-    """Primary first, then the descriptive results (fail-soft). ``BPR_vs_BP`` carries the decision for loss_5s."""
+    """Primary pair first, then the descriptive fits and results (fail-soft). Used for loss_3s and tests;
+    the registered loss_5s path (``module.registered_results``) persists the primary in between."""
     p = primary(t_all, y, eval_matches)
     out = {'BPR_vs_BP': p['BPR_vs_BP']}
-    out.update(secondary(p['table'], y, p['matches'], p['preds'], idsse, metrica))
+    out.update(rest(p, y, idsse, metrica))
     return out
+
+
+def rest(p: Mapping[str, object], y: str, idsse: Sequence[str], metrica: Sequence[str]) -> Dict[str, object]:
+    """Everything after the primary: descriptive fits, then the descriptive results. Never raises."""
+    try:
+        preds, failed = descriptive_fits(p['table'], y, p['matches'], p['preds'])
+    except Exception as exc:                                         # noqa: BLE001
+        preds, failed = p['preds'], {n: f'{type(exc).__name__}: {exc}' for n in ('B', 'BPRs')}
+    return soft(lambda: secondary(p['table'], y, p['matches'], preds, idsse, metrica, failed))

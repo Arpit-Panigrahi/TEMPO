@@ -57,10 +57,16 @@ def _scores(r: Mapping) -> list:
         out.append(f"| {n} | " + ' | '.join(num(s['pooled'].get(k)) for k in METRICS) + ' |')
         per[n] = s['per_match']
     if per:
-        out += ['', 'Per held-out match (log-loss; Brier / AUC / ECE in the evaluation payload):', '',
-                '| match | ' + ' | '.join(per) + ' |', '| --- |' + ' ---: |' * len(per)]
-        for mid in next(iter(per.values())):
-            out.append(f'| {mid} | ' + ' | '.join(num(per[n].get(mid, {}).get('log_loss')) for n in per) + ' |')
+        counts = ((r.get('per_match_counts') or {}).get('matches')) or {}
+        out += ['', 'Per held-out match (each model scored on the match it never saw):', '',
+                '| match | moments | positives | model | log-loss | Brier | AUC | ECE |',
+                '| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |']
+        for mid in sorted({m for v in per.values() for m in v}):
+            c = counts.get(mid, {})
+            for n in per:
+                s = per[n].get(mid, {})
+                out.append(f"| {mid} | {num(c.get('n', s.get('n')), '{}')} | {num(c.get('positives'), '{}')} | {n} | "
+                           + ' | '.join(num(s.get(k)) for k in METRICS) + ' |')
     return out
 
 
