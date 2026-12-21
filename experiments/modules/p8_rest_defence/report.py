@@ -12,8 +12,10 @@ NA = 'not estimable'
 
 
 def _ci(c: Optional[Mapping[str, object]]) -> str:
-    if not c or not c.get('ci'):
+    if not c:
         return NA
+    if not c.get('ci'):
+        return f"{NA} ({c['unavailable']})" if c.get('unavailable') else NA
     ci = c['ci']
     return f"{ci['estimate']:+.5f} [{ci['lo']:+.5f}, {ci['hi']:+.5f}]"
 
@@ -52,22 +54,20 @@ def write(payload: Mapping[str, object]) -> str:
         lines.append(f"- Note: {pr['note']}")
     lines += [f"- Positives per match (moments): {pw['positives_per_match']}",
               f"- Danger episodes per match: {pw.get('danger_episodes_per_match')}", '']
-    if r.get('fitted'):
-        lines += ['## Secondary and descriptive contrasts (never a decision)', '',
-                  '| contrast | Δ log-loss [95% CI] |', '| --- | --- |',
-                  f"| (B+RD+D) − (B+D), danger_after_turnover | {_ci(r['secondary'])} |"]
-        for k in ('turnover_then_danger:B+RD_vs_B', 'turnover_then_danger:B+RD+D_vs_B+D',
-                  'turnover_5s:B+RD_vs_B', 'turnover_5s:B+RD+D_vs_B+D'):
-            lines.append(f'| {k} | {_ci(r[k])} |')
-        for k in ('idsse_only', 'metrica_only'):
-            lines.append(f'| primary contrast, {k} | {_ci(r.get(k))} |')
-        lines += ['', f"Folds not estimable (match: reason): {r.get('not_estimable')}", '',
-                  '## Scores (pooled and per held-out match)', ''] + _score_rows(r)
-        coef = r.get('rd_coefficients')
-        lines += ['', '## RD coefficients (B+RD on all 9 matches, descriptive)', '', f'{coef if coef else NA}']
-    else:
-        lines += ['No model was fitted: the minimum-events rule failed, so contrasts, scores and coefficients '
-                  f'are {NA} by design.']
+    lines += ['## Secondary and descriptive contrasts (never a decision)', '',
+              '| contrast | Δ log-loss [95% CI] |', '| --- | --- |',
+              f"| (B+RD+D) − (B+D), danger_after_turnover | {_ci(r.get('secondary'))} |"]
+    for k in ('turnover_then_danger:B+RD_vs_B', 'turnover_then_danger:B+RD+D_vs_B+D',
+              'turnover_5s:B+RD_vs_B', 'turnover_5s:B+RD+D_vs_B+D'):
+        lines.append(f'| {k} | {_ci(r.get(k))} |')
+    for k in ('idsse_only', 'metrica_only'):
+        lines.append(f'| primary contrast, {k} | {_ci(r.get(k))} |')
+    lines += ['', f"Folds not estimable (match: reason): {r.get('not_estimable')}",
+              f"Outputs that failed to fit (recorded, not propagated): {r.get('errors') or 'none'}", '',
+              '## Scores (pooled and per held-out match)', ''] + _score_rows(r)
+    coef = r.get('rd_coefficients')
+    lines += ['', '## RD coefficients (B+RD on all 9 matches, descriptive)', '',
+              f"{coef if coef else NA + (' (primary models not fitted: underpowered)' if not r.get('primary_fitted') else '')}"]
     lines += ['', '## Counts', '', f"- Outcomes: {r['counts']}",
               '- By third of the moment at t (uncensored moments; turnover and danger moments; distinct turnover and '
               'danger episodes). An episode reached from moments in more than one third counts in each of them, so '

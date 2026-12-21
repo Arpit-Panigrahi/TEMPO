@@ -114,8 +114,8 @@ def power(t, y: str, matches: Sequence[str], rule: Mapping[str, int]) -> Dict[st
             'verdict': 'adequately powered' if adequate else Ev.UNDERPOWERED}
 
 
-UNDERPOWERED_NOTE = ('underpowered under the pre-registered minimum-events rule; no model was fitted '
-                     '(pre-evaluation amendment 2026-12-21, results/p8_plan.md)')
+UNDERPOWERED_NOTE = ('underpowered under the pre-registered minimum-events rule; the primary models (B, B+RD) '
+                     'were not fitted (pre-evaluation amendments A1/A5, results/p8_plan.md)')
 
 
 def primary_decision(contrast: Mapping[str, object], pw: Mapping[str, object],
@@ -135,34 +135,62 @@ def primary_decision(contrast: Mapping[str, object], pw: Mapping[str, object],
 
 
 def _descr(c: Mapping[str, object]) -> Dict[str, object]:
+    if c.get('unavailable'):
+        return dict(c)                                             # 'not estimable (reason)'
     return {**c, 'decision': 'descriptive (not a decision): ' + str(c['decision'])}
 
 
-def outcome_block(t_all, y: str, matches: Sequence[str]) -> Dict[str, object]:
-    t, present = Ev.labelled(t_all, y, matches)
-    sup = fold_support(t, y, present)
-    est = [m for m in present if sup[m] is None]
-    blk = {'t': t, 'present': present, 'matches': est, 'not_estimable': {m: r for m, r in sup.items() if r},
-           'n': int(len(t[y])), 'positives': int(t[y].sum()), 'preds': None, 'scores': None, 'reliability': None}
-    if not est:
-        return blk
-    keep = np.isin(t['match_id'], est)
-    preds = fit(t, y, present, MODELS, est)
-    blk.update(preds=preds,
-               scores={n: Ev.scores(t[y][keep], p[keep], t['match_id'][keep], est) for n, p in preds.items()},
-               reliability={n: Ev.reliability(t[y][keep], p[keep]) for n, p in preds.items()})
-    return blk
+def unavailable(a: str, b: str, reason: str) -> Dict[str, object]:
+    return {'a': a, 'b': b, 'unavailable': reason, 'per_match': [], 'ci': None,
+            'decision': f'not estimable ({reason})'}
 
 
-def contrast(blk: Mapping[str, object], a: str, b: str, y: str, within: Optional[Sequence[str]] = None,
-             supported: str = Ev.ADDS_VALUE) -> Dict[str, object]:
-    """Core paired contrast over the estimable matches (optionally a subset); 'unavailable' if none."""
-    ms = [m for m in blk['matches'] if within is None or m in within]
-    if not ms:
-        return {'a': a, 'b': b, 'unavailable': 'no estimable match', 'per_match': [], 'ci': None,
-                'decision': NOT_ESTABLISHED}
-    t = blk['t']
-    return Ev.contrast(t, blk['preds'], a, b, y, ms, supported, mask=np.isin(t['match_id'], ms))
+class Outcome:
+    """One outcome's labelled set, fold support (labels only, A2) and lazily fitted, cached predictions."""
+
+    def __init__(self, t_all, y: str, matches: Sequence[str]):
+        self.y = y
+        self.t, self.present = Ev.labelled(t_all, y, matches)
+        sup = fold_support(self.t, y, self.present)
+        self.matches = [m for m in self.present if sup[m] is None]
+        self.not_estimable = {m: r for m, r in sup.items() if r}
+        self.preds: Dict[str, np.ndarray] = {}
+
+    @property
+    def reason(self) -> Optional[str]:
+        """Why nothing of this outcome can be fitted (None if at least one fold is estimable)."""
+        if not self.present:
+            return 'no labelled moments'
+        return None if self.matches else 'no estimable fold: ' + '; '.join(sorted(set(self.not_estimable.values())))
+
+    def fit(self, names: Sequence[str]) -> None:
+        todo = [n for n in names if n not in self.preds]
+        self.preds.update(fit(self.t, self.y, self.present, todo, self.matches))
+
+    def contrast(self, a: str, b: str, within: Optional[Sequence[str]] = None,
+                 supported: str = Ev.ADDS_VALUE) -> Dict[str, object]:
+        if self.reason:
+            return unavailable(a, b, self.reason)
+        ms = [m for m in self.matches if within is None or m in within]
+        if not ms:
+            return unavailable(a, b, 'no estimable match in this subset')
+        self.fit((a, b))
+        return Ev.contrast(self.t, self.preds, a, b, self.y, ms, supported, mask=np.isin(self.t['match_id'], ms))
+
+    def scores(self) -> Dict[str, object]:
+        keep = np.isin(self.t['match_id'], self.matches)
+        yy, mids = self.t[self.y][keep], self.t['match_id'][keep]
+        return {n: {'scores': Ev.scores(yy, p[keep], mids, self.matches), 'reliability': Ev.reliability(yy, p[keep])}
+                for n, p in self.preds.items()}
+
+
+def guarded(name: str, fn, fallback, errors: Dict[str, str]):
+    """Each descriptive output in its own guard: a failure is recorded, never propagated (A5)."""
+    try:
+        return fn()
+    except Exception as exc:                                      # noqa: BLE001 - recorded and reported
+        errors[name] = f'{type(exc).__name__}: {exc}'
+        return fallback(errors[name])
 
 
 def coefficients(t, y: str) -> Optional[Dict[str, float]]:
@@ -183,33 +211,46 @@ def counts(t_all, matches: Sequence[str]) -> Dict[str, Dict[str, int]]:
 
 def evaluate(rows: Sequence[Mapping[str, object]], eval_matches: Sequence[str], idsse: Sequence[str],
              metrica: Sequence[str], rule: Mapping[str, int]) -> Dict[str, object]:
-    """Power first, from labels only. Underpowered: verdict, decision and counts, no fit attempted."""
+    """The primary first (power from labels; no primary fit when underpowered), then every registered
+    descriptive output in its own guard, fitted wherever its own folds are estimable (A1, A2, A5)."""
     t_all = table(rows)
     tp, _ = Ev.labelled(t_all, PRIMARY, eval_matches)
     pw = power(tp, PRIMARY, eval_matches, rule)
     out: Dict[str, object] = {'power': pw, 'counts': counts(t_all, eval_matches),
                               'by_third': by_third(t_all, eval_matches)}
-    if pw['verdict'] == Ev.UNDERPOWERED:
-        out['fitted'] = False
-        out['primary'] = {'a': PRIMARY_CONTRAST[0], 'b': PRIMARY_CONTRAST[1], 'decision': NOT_ESTABLISHED,
-                          'power_verdict': Ev.UNDERPOWERED, 'note': UNDERPOWERED_NOTE}
-        return out
-    out['fitted'] = True
-    blocks = {y: outcome_block(t_all, y, eval_matches) for y in (PRIMARY, JOINT, TURNOVER)}
-    b = blocks[PRIMARY]
-    out['not_estimable'] = {y: blocks[y]['not_estimable'] for y in blocks}
-    out['primary'] = primary_decision(contrast(b, *PRIMARY_CONTRAST, PRIMARY, supported=SUPPORTED), pw,
-                                      b['not_estimable'])
-    out['secondary'] = _descr(contrast(b, *SECONDARY_CONTRAST, PRIMARY))
+    o = {y: Outcome(t_all, y, eval_matches) for y in (PRIMARY, JOINT, TURNOVER)}
+    out['not_estimable'] = {y: o[y].not_estimable for y in o}
+    errors: Dict[str, str] = {}
+    adequate = pw['verdict'] != Ev.UNDERPOWERED
+    out['primary_fitted'] = adequate
+    if adequate:
+        out['primary'] = guarded(
+            'primary', lambda: primary_decision(o[PRIMARY].contrast(*PRIMARY_CONTRAST, supported=SUPPORTED), pw,
+                                                o[PRIMARY].not_estimable),
+            lambda r: {**unavailable(*PRIMARY_CONTRAST, r), 'decision': NOT_ESTABLISHED, 'power_verdict': pw['verdict'],
+                       'note': f'primary contrast not estimable ({r})'}, errors)
+    else:
+        out['primary'] = {**unavailable(*PRIMARY_CONTRAST, 'underpowered: primary models not fitted'),
+                          'decision': NOT_ESTABLISHED, 'power_verdict': Ev.UNDERPOWERED, 'note': UNDERPOWERED_NOTE}
+    # ---- registered descriptive outputs (never a decision), each independently guarded ----
+    def descr(name, y, a, b, within=None):
+        out[name] = guarded(name, lambda: _descr(o[y].contrast(a, b, within)),
+                            lambda r: unavailable(a, b, r), errors)
+    descr('secondary', PRIMARY, *SECONDARY_CONTRAST)
     for y in (JOINT, TURNOVER):
-        bb = blocks[y]
-        out[f'{y}:B+RD_vs_B'] = _descr(contrast(bb, 'B+RD', 'B', y))
-        out[f'{y}:B+RD+D_vs_B+D'] = _descr(contrast(bb, 'B+RD+D', 'B+D', y))
+        descr(f'{y}:B+RD_vs_B', y, 'B+RD', 'B')
+        descr(f'{y}:B+RD+D_vs_B+D', y, 'B+RD+D', 'B+D')
     for name, sub in (('idsse_only', idsse), ('metrica_only', metrica)):
-        out[name] = _descr(contrast(b, *PRIMARY_CONTRAST, PRIMARY, within=sub)) if any(m in sub for m in b['matches']) else None
-    out['scores'] = {y: blocks[y]['scores'] for y in blocks}
-    out['reliability'] = {y: blocks[y]['reliability'] for y in blocks}
-    out['rd_coefficients'] = coefficients(b['t'], PRIMARY)
+        if adequate:
+            descr(name, PRIMARY, *PRIMARY_CONTRAST, within=sub)
+        else:
+            out[name] = unavailable(*PRIMARY_CONTRAST, 'underpowered: primary models not fitted')
+    out['rd_coefficients'] = (guarded('rd_coefficients', lambda: coefficients(o[PRIMARY].t, PRIMARY),
+                                      lambda r: None, errors) if adequate else None)
+    sc = {y: guarded(f'scores:{y}', o[y].scores, lambda r: {}, errors) for y in o}
+    out['scores'] = {y: {n: v['scores'] for n, v in sc[y].items()} or None for y in o}
+    out['reliability'] = {y: {n: v['reliability'] for n, v in sc[y].items()} or None for y in o}
+    out['errors'] = errors
     return out
 
 
