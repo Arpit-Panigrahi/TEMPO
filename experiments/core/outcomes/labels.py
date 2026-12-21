@@ -22,7 +22,7 @@ from typing import Dict, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from ..guards.devmode import OutcomeAccess, OutcomeAccessError, require
+from ..guards.devmode import OutcomeAccess, OutcomeAccessError, is_test_access, require
 from ..moments import in_opp_box
 from ..tracking import to_attacking
 from . import events as Ev
@@ -108,7 +108,7 @@ def _labels_for(trk, m, in_play: np.ndarray, states: np.ndarray, shots, ends, sp
     return out
 
 
-def _check_provenance(trk, moments: Sequence) -> None:
+def _check_provenance(trk, moments: Sequence, access=None) -> None:
     """Every moment must come from this tracking, and real tracking must be the cached match itself.
 
     Guards against labelling one match's moments (or a relabelled copy of its tracking) under
@@ -124,6 +124,8 @@ def _check_provenance(trk, moments: Sequence) -> None:
         if not (0 <= int(m.idx) < n) or float(trk.t[int(m.idx)]) != float(m.t) or int(trk.period[int(m.idx)]) != int(m.period):
             raise OutcomeAccessError(f'outcomes for {trk.match_id}: moment {m.key()} does not match this tracking '
                                      f'(row {m.idx}, t {m.t}, period {m.period})')
+    if trk.provider != 'synthetic' and is_test_access(access):
+        raise OutcomeAccessError(f'outcomes for {trk.match_id}: test-mode access is for synthetic tracking only')
     if trk.provider != 'synthetic':
         from .. import tracking as Tr
         if Tr.fingerprint(trk) != Tr.fingerprint(Tr.load(trk.match_id)):
@@ -136,17 +138,20 @@ def join(trk, moments: Sequence, in_play: np.ndarray, states: np.ndarray, access
          offsets: Optional[Mapping[int, float]] = None) -> Tuple[Dict[str, Dict[str, object]], Dict[str, object]]:
     """{moment key: labels} and accounting. Loads events / offsets itself unless given (tests)."""
     require(access, trk.match_id)
-    _check_provenance(trk, moments)
+    _check_provenance(trk, moments, access)
     shots, dropped, provenance = [], 0, {}
     if spec.shot_h is not None:
         from_disk = events is None or offsets is None
+        before = Ev._input_hashes(trk.match_id, access) if from_disk else {}
         if events is None:
-            events = Ev.load_events(trk.match_id, access)
+            events = Ev.load_events(trk.match_id, access)    # (creates the event cache on first use)
         if offsets is None:
             offsets = Ev._period_offsets(trk, Ev.load_passes(trk.match_id, access))
-        shots, dropped = Ev._shot_times(trk, events, offsets)
-        if from_disk:
+        if from_disk:                                     # the bytes consumed are the bytes recorded
             provenance = Ev._input_hashes(trk.match_id, access)
+            if any(h is not None and h != provenance.get(n) for n, h in before.items()):
+                raise OutcomeAccessError(f'outcomes for {trk.match_id}: event / pass inputs changed while being read')
+        shots, dropped = Ev._shot_times(trk, events, offsets)
     ends = _period_ends(trk)
     lab = {m.key(): _labels_for(trk, m, in_play, states, shots, ends, spec) for m in moments}
     info = {'shot_events': len(shots), 'shot_events_unsynced': dropped, 'outcome_inputs': provenance,
@@ -178,18 +183,27 @@ def join_at(trk, starts: Sequence[Tuple[int, str]], in_play: np.ndarray, states:
 
     Same rules and guard as ``join`` (``require`` first, provenance, strict tick windows). Each start
     gets the labels plus ``regain_row`` (first defending-team holder row in the regain window, or
-    None) and ``entry_row``. A start before its period's direction evidence gets no labels
-    (reason ``direction_unknown``). Keys are ``"<match>|<row>|<team>"``.
+    None) and ``entry_row`` (None unless a box entry), and ``excluded`` (None, or the reason). A start
+    before its period's direction evidence gets no labels, null event rows and
+    ``excluded='direction_unknown'``. Rows must be integer rows of this tracking (validated, with the
+    tracking provenance, before any work). Keys are ``"<match>|<row>|<team>"``.
     """
     from ..moments import Moment, direction_evidence, other, team_directions
     require(access, trk.match_id)
+    n = len(trk.t)
+    checked = []
+    for row, team in starts:                              # validate every start before any work
+        if isinstance(row, (bool, np.bool_)) or not isinstance(row, (int, np.integer)) or not 0 <= int(row) < n:
+            raise ValueError(f'start row must be an integer row of this tracking (0..{n - 1}), not {row!r}')
+        if team not in ('home', 'away'):
+            raise ValueError(f'team must be home or away, not {team!r}')
+        checked.append((int(row), team))
+    _check_provenance(trk, [], access)                            # tracking provenance even if every start is unknown
     ev = direction_evidence(trk)
     dirs, since = team_directions(trk, ev), {p: r for p, (r, _) in ev.items()}
     moments, unknown = [], []
-    for row, team in starts:
-        row, per = int(row), int(trk.period[int(row)])
-        if team not in ('home', 'away'):
-            raise ValueError(f'team must be home or away, not {team!r}')
+    for row, team in checked:
+        per = int(trk.period[row])
         if per not in since or row < since[per]:
             unknown.append((row, team))
             continue
@@ -209,7 +223,11 @@ def join_at(trk, starts: Sequence[Tuple[int, str]], in_play: np.ndarray, states:
                 rows = _window_rows(trk, m.idx, spec.regain_h)
                 r = _first(_defending_holder(trk, rows, states, m.defending), rows)
                 rec['regain_row'] = None if rec.get(f'regain_{spec.regain_h:g}s') is None else r
+            rec.setdefault('entry_row', None)
+            rec['excluded'] = None
             out[f'{trk.match_id}|{m.idx}|{team}'] = rec
     for row, team in unknown:
-        out[f'{trk.match_id}|{row}|{team}'] = {n: None for n in spec.names()} | {'reason': 'direction_unknown'}
+        out[f'{trk.match_id}|{row}|{team}'] = ({name: None for name in spec.names()}
+                                              | {'regain_row': None, 'entry_row': None, 'excluded': 'direction_unknown',
+                                                 'reason': 'direction_unknown'})
     return out, {'per_team': per_team, 'direction_unknown': len(unknown)}

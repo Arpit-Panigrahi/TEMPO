@@ -4,7 +4,9 @@ Order: runner lock -> keep-awake -> registered preflight (freeze, approved param
 before any module code is imported) -> import modules -> prepare every module
 on every match (outcome-blind) -> demand plan over all modules -> for each module in queue order:
 its option sets (only keys not already in the shared cache; one RTON-heavy stage at a time, under
-the machine-wide ``rton.lock``) -> features -> outcomes -> evaluate -> report.
+the machine-wide ``rton.lock``) -> features (a read-only view of exactly its planned keys) -> then,
+only after **every** module's features: for each module, outcomes -> outcome-input check ->
+post-outcome option sets (separate ``options_post`` namespace) -> evaluate (+ explore) -> report.
 
 Resumable: each completed unit (module x stage x match) is recorded in ``state.json`` and its output
 pickled; option sets are appended to the shared cache per chunk. Rerunning the same command after a
@@ -23,7 +25,7 @@ from typing import Dict, List, Optional
 from ..config import RESULTS_DIR, core_dir, eval_index
 from ..guards import devmode
 from ..lock import exclusive
-from ..options.cache import OptionCache
+from ..options.cache import OptionCache, ScopedOptions
 from ..options.demand import plan as make_plan
 from . import power, status
 from .contract import ResearchModule, load_module
@@ -54,10 +56,15 @@ SUSPENDED_S = 600.0     # a single option set never takes this long: longer timi
 
 
 def status_filename(name: str, state_dir: Path, default_state: Path) -> str:
-    """``batch_status.md`` for the default overnight run; otherwise the queue name, plus a digest of
-    the state root when it is not the default one (two state roots never share a status file)."""
+    """``batch_status.md`` (or ``batch_status.<queue>.md``) only for the canonical state root: the default
+    one under the default data root (no ``TEMPO_DATA_DIR`` / ``TEMPO_CORE_CACHE_DIR`` override). Any other
+    state root, including the default of another cache root, adds a digest of the resolved state root, so
+    two runs never share a status file."""
     import hashlib
-    if Path(state_dir).resolve() != Path(default_state).resolve():
+    canonical = (Path(state_dir).resolve() == Path(default_state).resolve()
+                 and not os.environ.get('TEMPO_DATA_DIR', '').strip()
+                 and not os.environ.get('TEMPO_CORE_CACHE_DIR', '').strip())
+    if not canonical:
         tag = hashlib.sha256(str(Path(state_dir).resolve()).encode()).hexdigest()[:8]
         return f'batch_status.{name}.{tag}.md'
     return 'batch_status.md' if name == 'overnight' else f'batch_status.{name}.md'
@@ -82,6 +89,7 @@ class Runner:
         self._last_status = 0.0
         self.modules: List[ResearchModule] = []
         self.caches: Dict[str, OptionCache] = {}
+        self.post_caches: Dict[str, OptionCache] = {}
         self.access: Dict[str, devmode.OutcomeAccess] = {}
         self.registrations: Dict[str, object] = {}
 
@@ -211,7 +219,8 @@ class Runner:
             prep = self.state.get(m.name, 'prepare', mid)
             if stage == 'features':
                 cache = self.caches.get(m.option_config.hash) if m.option_config else None
-                rows = m.features(mid, prep, cache)
+                view = ScopedOptions(cache, self.state.get(m.name, 'demand', mid)) if cache is not None else None
+                rows = m.features(mid, prep, view)
                 self.state.put(m.name, 'features', rows, mid)
                 note = f'{len(rows)} rows'
             else:
@@ -221,6 +230,40 @@ class Runner:
                 note = f'{len(labels)} labelled'
             self.state.mark(m.name, stage, mid)
             self.log(f'{stage} {mid}: {note}, {time.time() - t0:.1f} s', m.name)
+
+    def _post_cache(self, m: ResearchModule) -> OptionCache:
+        """Post-outcome option sets live in their own namespace (``options_post/``): outcome-selected
+        keys are never visible through the shared cache that feature stages read."""
+        h = m.option_config.hash
+        if h not in self.post_caches:
+            self.post_caches[h] = OptionCache(m.option_config, root=core_dir('options_post'))
+        return self.post_caches[h]
+
+    def _validate_outcomes(self, m: ResearchModule) -> None:
+        """Completed outcome artifacts (possibly from an earlier run) must have been computed from the
+        event / pass bytes that exist now; otherwise old and new labels would be mixed."""
+        from ..outcomes import events as Ev
+        for mid in self.q.matches:
+            stored = (self.state.get(m.name, 'outcomes', mid)['info'] or {}).get('outcome_inputs') or {}
+            if stored and Ev._input_hashes(mid, self.access[m.name]) != stored:
+                raise FreezeChanged(f'{m.name} {mid}: outcome inputs changed since its outcomes were computed; '
+                                    f'rerun with --restart-module {m.name}')
+
+    def _load_post(self, m: ResearchModule, keys) -> dict:
+        """{(frame, holder): options} for post-outcome keys: one verified read of each match file, then
+        dictionary lookups (not one identity check and view lookup per key)."""
+        cache = self._post_cache(m)
+        out, by = {}, {}
+        for k in keys:
+            if k.config_hash != cache.hash:
+                raise ValueError(f'{m.name}: post-outcome key {k} is not for {cache.hash}')
+            by.setdefault((k.match_id, k.data_sha), []).append(k)
+        for (mid, sha), ks in by.items():
+            recs = cache.records(mid, sha)
+            for k in ks:
+                r = recs.get((int(k.frame), k.holder_id))
+                out[(k.frame, k.holder_id)] = None if r is None else r['options']
+        return out
 
     def _post_options(self, m: ResearchModule) -> None:
         """Optional option sets requested after the outcome join (exploratory; under the RTON lock)."""
@@ -232,7 +275,7 @@ class Runner:
             for mid in self.q.matches:
                 o = self.state.get(m.name, 'outcomes', mid)
                 keys[mid] = list(m.post_outcome_option_demand(mid, self.state.get(m.name, 'prepare', mid), o['labels']))
-            cache = self.caches[m.option_config.hash]
+            cache = self._post_cache(m)
             res = cache.ensure([k for ks in keys.values() for k in ks], workers=self.workers,
                                origin=f'batch:{self.q.name}:{m.name}:post', lock_wait_s=self.lock_wait_s)
             self.state.module(m.name)['post_computed'] = res['computed']
@@ -251,11 +294,12 @@ class Runner:
                 o = self.state.get(m.name, 'outcomes', mid)
                 data[mid] = {'prep': self.state.get(m.name, 'prepare', mid), 'rows': self.state.get(m.name, 'features', mid),
                              'labels': o['labels'], 'info': o['info']}
-                post = (self.state.get(m.name, 'post_options') or {}).get(mid, [])
-                if post:
-                    cache = self.caches[m.option_config.hash]
-                    data[mid]['post_options'] = {(k.frame, k.holder_id): cache.get(k) for k in post}
             payload = m.evaluate(data, self.access[m.name])
+            post = self.state.get(m.name, 'post_options') or {}
+            if any(post.values()):                     # exploratory only: never mixed with feature rows
+                explore = {mid: {**data[mid], 'post_options': self._load_post(m, post.get(mid, []))}
+                           for mid in self.q.matches}
+                payload = {**payload, 'exploratory': m.explore(explore, self.access[m.name])}
             self.state.put(m.name, 'evaluate', payload)
             self.state.mark(m.name, 'evaluate')
             self.log('evaluate done', m.name)
@@ -281,14 +325,18 @@ class Runner:
                          f'{len(self.q.matches)} matches, {self.workers} workers, keep-awake {"on" if awake else "unavailable"}')
                 if self.q.mode == 'registered':
                     for e in self.q.modules:                     # before any module code is imported
-                        reg = preflight(e.module, e.params)
+                        reg = preflight(e.module, e.params, self.q.matches)
                         self.registrations[reg.name] = reg
+
                 self.modules = [load_module(e.module, e.params) for e in self.q.modules]
                 if self.q.mode == 'registered':
                     for m in self.modules:
                         if m.name not in self.registrations:
                             raise RegistrationError(f'{m.name}: not the registered package name')
                         self.registrations[m.name].verify_loaded(m)
+                    if any(m.requires_ball_status for m in self.modules):
+                        from ..tracking import require_provider_status
+                        require_provider_status(self.q.matches)
                 for m in self.modules:
                     self._freeze(m)
                 for m in self.modules:
@@ -298,21 +346,21 @@ class Runner:
                     self.current.update({'module': '-', 'stage': 'planned', 'match': '-'})
                     self.write_status('planned (no option set, feature or outcome computed)', force=True)
                     return 0
-                for m in self.modules:
+                for m in self.modules:                 # every feature stage ends before any outcome is joined
                     self._options(m)
-                    if stop_after == 'options':
-                        continue
-                    self._per_match(m, 'features')
-                    if stop_after == 'features':
-                        continue
-                    self.access[m.name] = self._issue_access(m)
-                    try:
-                        self._per_match(m, 'outcomes')
-                        self._post_options(m)
-                        if self.q.mode == 'registered':
-                            self._evaluate_and_report(m)
-                    finally:
-                        devmode.revoke(self.access.pop(m.name))
+                    if stop_after != 'options':
+                        self._per_match(m, 'features')
+                if stop_after not in ('options', 'features'):
+                    for m in self.modules:
+                        self.access[m.name] = self._issue_access(m)
+                        try:
+                            self._per_match(m, 'outcomes')
+                            self._validate_outcomes(m)
+                            self._post_options(m)
+                            if self.q.mode == 'registered':
+                                self._evaluate_and_report(m)
+                        finally:
+                            devmode.revoke(self.access.pop(m.name))
                 done = f'stopped after {stop_after} (no outcome joined)' if stop_after else ('finished (dev outcomes)' if self.q.mode == 'dev' else 'finished')
                 self.current.update({'module': '-', 'stage': done, 'match': '-'})
                 self.log(done)

@@ -1,5 +1,20 @@
 {
   "name": "_template",
-  "freeze": ["experiments/modules/_template/plan.md", "experiments/modules/_template/config.json"],
-  "approved_params": {}
+  "freeze": [
+    "results/p3b_frozen_config.json",
+    "experiments/modules/_template/plan.md",
+    "experiments/modules/_template/config.json"
+  ],
+  "approved_params": {},
+  "matches": [
+    "metrica_game_2",
+    "metrica_game_3",
+    "DFL-MAT-J03WMX",
+    "DFL-MAT-J03WN1",
+    "DFL-MAT-J03WOH",
+    "DFL-MAT-J03WOY",
+    "DFL-MAT-J03WPY",
+    "DFL-MAT-J03WQQ",
+    "DFL-MAT-J03WR9"
+  ]
 }

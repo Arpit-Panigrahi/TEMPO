@@ -112,12 +112,14 @@ _HOLD = ('import sys, time\nsys.path[:0] = [sys.argv[1], sys.argv[1] + "/src"]\n
 
 def test_rton_lock_is_one_per_machine_across_data_roots(tmp_path, monkeypatch):
     monkeypatch.delenv('TEMPO_RTON_LOCK', raising=False)
+    monkeypatch.setenv('LOCALAPPDATA', str(tmp_path / 'appdata'))   # isolated namespace, not the live lock
+    monkeypatch.setenv('HOME', str(tmp_path / 'home'))
     paths = set()
     for root in ('a', 'b'):
         monkeypatch.setenv('TEMPO_DATA_DIR', str(tmp_path / root))
         monkeypatch.setenv('TEMPO_CORE_CACHE_DIR', str(tmp_path / root / 'core'))
         paths.add(Lk.rton_lock_path())
-    assert len(paths) == 1
+    assert len(paths) == 1 and str(tmp_path) in str(next(iter(paths)))
     env = {k: v for k, v in os.environ.items() if k != 'TEMPO_RTON_LOCK'}
     env.update(TEMPO_DATA_DIR=str(tmp_path / 'a'), TEMPO_CORE_CACHE_DIR=str(tmp_path / 'a' / 'core'))
     p = subprocess.Popen([sys.executable, '-B', '-c', _HOLD, str(REPO_ROOT)], stdout=subprocess.PIPE, text=True, env=env)
@@ -209,10 +211,14 @@ def test_liveness_without_psutil(monkeypatch):
     assert 'psutil' in (REPO_ROOT / 'requirements.txt').read_text(encoding='utf-8')
 
 
-def test_status_files_differ_per_state_root_and_eta_skips_suspended(tmp_path):
+def test_status_files_differ_per_state_root_and_eta_skips_suspended(tmp_path, monkeypatch):
     from experiments.core.batch import runner as Rn
     default = tmp_path / 'default'
+    monkeypatch.delenv('TEMPO_DATA_DIR', raising=False)
+    monkeypatch.delenv('TEMPO_CORE_CACHE_DIR', raising=False)
     assert Rn.status_filename('overnight', default, default) == 'batch_status.md'
+    monkeypatch.setenv('TEMPO_CORE_CACHE_DIR', str(tmp_path / 'other_root'))   # default state of another root
+    assert Rn.status_filename('overnight', default, default) != 'batch_status.md'
     a = Rn.status_filename('q', tmp_path / 'a', default)
     b = Rn.status_filename('q', tmp_path / 'b', default)
     assert a != b and a.startswith('batch_status.q.')

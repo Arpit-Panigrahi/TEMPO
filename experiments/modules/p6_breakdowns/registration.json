@@ -1,6 +1,22 @@
 {
   "name": "p6_breakdowns",
-  "freeze": ["results/p6_plan.md", "results/p6_frozen_config.json", "results/p3b_frozen_config.json",
-             "experiments/modules/p6_breakdowns/plan.md", "experiments/modules/p6_breakdowns/config.json"],
-  "approved_params": {}
+  "freeze": [
+    "results/p6_plan.md",
+    "results/p6_frozen_config.json",
+    "results/p3b_frozen_config.json",
+    "experiments/modules/p6_breakdowns/plan.md",
+    "experiments/modules/p6_breakdowns/config.json"
+  ],
+  "approved_params": {},
+  "matches": [
+    "metrica_game_2",
+    "metrica_game_3",
+    "DFL-MAT-J03WMX",
+    "DFL-MAT-J03WN1",
+    "DFL-MAT-J03WOH",
+    "DFL-MAT-J03WOY",
+    "DFL-MAT-J03WPY",
+    "DFL-MAT-J03WQQ",
+    "DFL-MAT-J03WR9"
+  ]
 }
