@@ -26,7 +26,7 @@ import numpy as np
 from ..config import default_workers, legacy_cache_dir
 from . import compute as C
 from .cache import CacheConflict, OptionCache, canonical
-from .keys import OptionConfig, legacy_settings_id
+from .keys import OptionConfig, legacy_settings_id, pin, tracking_checksum
 from ..lock import rton_lock
 
 P6_FILE = re.compile(r'^p6_options_(?P<tag>[^_]+)_(?P<sid>[0-9a-f]{10})_(?P<match>.+)\.jsonl$')
@@ -84,25 +84,30 @@ def _verified_import(cache, src, n, workers):
             sample.add(keys[int(rng.integers(len(keys)))])
     keys = sorted(expected)
     sample.update(keys[i] for i in rng.choice(len(keys), min(n,len(keys)), replace=False))
-    tasks = [(cache.config.backend, k, dict(cache.config.settings)) for k in sorted(sample)]
+    # bind each match's input bytes once: verification recomputes from a pinned snapshot of exactly
+    # those bytes, and every import write is published under (and re-verified against) that digest
+    digest = {mid: cache._live_checksum(mid) for _, mid, _ in batches}
+    snaps = {mid: (str(pin(mid, d)) if cache.config.input_checksum is tracking_checksum else None)
+             for mid, d in digest.items()}
+    tasks = [(cache.config.backend, k, dict(cache.config.settings), digest[k[0]], snaps[k[0]]) for k in sorted(sample)]
     with worker_pool(max(1, workers)) as pool:
         for key, opts, _ in pool.map(_recompute, tasks):
             if canonical(opts) != canonical(expected[key]):
                 raise CacheConflict(f'legacy verification failed for {key}')
     per_file, per_match = {}, {}
     for path, mid, records in batches:
-        new = cache.put(mid, records, f'p6:{path.name}')
+        new = cache.put(mid, records, f'p6:{path.name}', data_sha=digest[mid])
         per_file[path.name] = {'lines':len(records), 'new_keys':new}
-        per_match[mid] = len(cache.records(mid))
+        per_match[mid] = len(cache.records(mid, digest[mid]))
     return {'source':str(src), 'config_hash':cache.hash, 'files':per_file, 'keys_per_match':per_match,
             'unique_keys':sum(per_match.values()), 'lines':sum(v['lines'] for v in per_file.values()),
             'verification':{'seed':VERIFY_SEED,'sampled':len(sample),'identical':len(sample)}}
 
 
 def _recompute(task):
-    backend, key, settings = task
+    backend, key, settings, sha, snap = task
     t0 = time.perf_counter()
-    opts = C.resolve(backend)(key[0], key[1], key[2], settings)
+    opts = C.work((backend, key[0], [(key[1], key[2])], settings, sha, snap))[0]['options']
     return key, opts, time.perf_counter() - t0
 
 

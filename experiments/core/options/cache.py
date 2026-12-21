@@ -39,7 +39,7 @@ class OptionCache:
         self.hash = config.hash
         self.root = (root or core_dir('options')) / self.hash
         self.root.mkdir(parents=True, exist_ok=True)
-        self._mem = {}
+        self._mem, self._gen = {}, {}
         manifest = self.root / 'manifest.json'
         with exclusive(self.root / 'manifest.lock', 'cache configuration', wait_s=60):
             if manifest.exists():
@@ -88,10 +88,21 @@ class OptionCache:
             out[k] = r
         return data, out
 
+    @staticmethod
+    def _generation(path):
+        try:
+            st = path.stat()
+        except FileNotFoundError:
+            return None
+        return (st.st_size, st.st_mtime_ns, st.st_ino)
+
     def _view(self, match_id, data_sha, refresh=False):
+        """Records of one match file. ``refresh`` re-reads only if the committed file generation changed
+        (writes replace the file atomically), so many misses against one file parse it once."""
         path = self.path(match_id, data_sha)
-        if refresh or path not in self._mem:
+        if path not in self._mem or (refresh and self._gen.get(path) != self._generation(path)):
             with exclusive(path.with_suffix('.lock'), 'cache read', wait_s=120):
+                self._gen[path] = self._generation(path)
                 _, self._mem[path] = self._read_locked(path, match_id, data_sha)
         return self._mem[path]
 
@@ -121,6 +132,7 @@ class OptionCache:
 
     def reload(self) -> None:
         self._mem.clear()
+        self._gen.clear()
 
     def _live_checksum(self, match_id: str) -> str:
         """The input checksum re-derived from the bytes now (no stat memo for the default input)."""
@@ -128,6 +140,16 @@ class OptionCache:
             from ..tracking import tracking_path
             return verified_checksum(tracking_path(match_id))
         return self.config.input_checksum(match_id)
+
+    def verify_inputs(self, keys: Iterable[OptionKey]) -> None:
+        """Every (match, data_sha) of ``keys`` must equal the input's bytes now (no stat memo).
+
+        A rewrite that keeps size and mtime makes the keys stale: ``InputChanged``, nothing is served.
+        """
+        for mid, sha in sorted({(k.match_id, k.data_sha) for k in keys}):
+            live = self._live_checksum(mid)
+            if live != sha:
+                raise InputChanged(f'{mid}: keys carry input {sha[:12]}, the bytes are now {live[:12]}')
 
     # ---------------------------------------------------------------- writing ---
     def put(self, match_id: str, recs: Sequence[Mapping[str, object]], origin: str,
@@ -163,7 +185,7 @@ class OptionCache:
                 new.append(canonical(rec) + b'\n')
             if new:
                 self._replace(path, data + b''.join(new))
-            self._mem[path] = have
+            self._mem[path], self._gen[path] = have, self._generation(path)
         return len(new)
 
     def ensure(self, keys: Iterable[OptionKey], workers: Optional[int] = None, chunk: int = 2,
@@ -177,6 +199,7 @@ class OptionCache:
         keys = set(keys)
         with rton_lock(f'option sets {origin}', lock_wait_s):
             self.reload()
+            self.verify_inputs(keys)                       # also on an all-hit request
             todo = self.missing(keys)
             stats = {'requested': len(keys), 'to_compute': len(todo)}
             if not todo:
@@ -222,6 +245,26 @@ class OptionCache:
                 for task, recs in zip(tasks, pool.map(C.work, tasks)):
                     handle(task, recs)
         return done
+
+
+class ScopedOptions:
+    """Read-only view for a module's feature stage: ``get`` serves only the keys its demand planner
+    issued (and the runner computed and verified). Any other key is refused, so a feature callback can
+    neither probe nor enumerate what other modules (or post-outcome stages) put in the shared cache."""
+    __slots__ = ('_get', '_allowed', 'config')
+
+    def __init__(self, cache: OptionCache, allowed: Iterable[OptionKey]):
+        allowed = frozenset(allowed)
+        self._get, self._allowed, self.config = cache.get, allowed, cache.config
+
+    def get(self, key: OptionKey) -> Optional[Dict[str, Dict[str, object]]]:
+        if key not in self._allowed:
+            raise PermissionError(f'option key {key.match_id} frame {key.frame} holder {key.holder_id} '
+                                  'was not in this module\'s planned demand')
+        return self._get(key)
+
+    def __reduce__(self):
+        raise TypeError('ScopedOptions cannot be pickled')
 
 
 def lookup(cache: OptionCache) -> Callable[[str, int, str], Optional[Dict[str, Dict[str, object]]]]:

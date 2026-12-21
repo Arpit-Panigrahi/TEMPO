@@ -20,6 +20,8 @@ Reads tracking only, never an event field.
 """
 from __future__ import annotations
 
+from typing import Optional
+
 import hashlib
 import os
 from pathlib import Path
@@ -161,6 +163,25 @@ def import_status(match_id: str) -> str:
         raise RuntimeError(f'{match_id}: legacy BallStatus rows {len(bip)} != tracking rows {len(trk.t)}')
     write_status(match_id, bip, timeline_sha(trk.t, trk.period), 'p6_legacy_length_checked')
     return 'bound_from_p6'
+
+
+def status_source(match_id: str) -> Optional[str]:
+    """``provider`` (written by ingest from the provider feed and its own timeline),
+    ``p6_legacy_length_checked`` (a legacy file bound by row count only), or None (no core file)."""
+    path = status_path(match_id)
+    if not path.exists():
+        return None
+    with np.load(path, allow_pickle=False) as z:
+        return str(z['source']) if 'source' in z.files else 'unbound'
+
+
+def require_provider_status(match_ids) -> None:
+    """Registered runs: every IDSSE match needs a provider-derived BallStatus (provisioned beforehand by
+    ``python -m experiments.core.ingest``); a legacy file bound by row count alone is refused."""
+    bad = [m for m in match_ids if provider_of(m) == 'idsse' and status_source(m) != 'provider']
+    if bad:
+        raise TrackingMissing(f'registered run refused: no provider-derived BallStatus for {bad}; provision it with '
+                              f'`python -B -X utf8 -m experiments.core.ingest --matches {" ".join(bad)}` first')
 
 
 def feed_status(trk) -> np.ndarray:

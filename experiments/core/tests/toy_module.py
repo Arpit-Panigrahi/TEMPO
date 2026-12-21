@@ -63,8 +63,10 @@ def fake_options(match_id: str, frame: int, holder_id: str, settings) -> Dict[st
 
 class ToyModule(ResearchModule):
     name = 'toy'
+    requires_ball_status = False                     # synthetic tracking only
 
-    def __init__(self, repo: str, freeze: List[str], report_path: str, sample: int = 4):
+    def __init__(self, repo: str, freeze: List[str], report_path: str, sample: int = 4, name: str = 'toy'):
+        self.name = name
         self.repo = Path(repo)
         self.freeze_paths = tuple(self.repo / f for f in freeze)
         self.code_dir = self.repo / 'toypkg'
@@ -95,12 +97,33 @@ class ToyModule(ResearchModule):
     def features(self, match_id: str, prep, options) -> List[Dict[str, object]]:
         if os.environ.get('TOY_KILL_FEATURES_MATCH') == match_id:
             os._exit(9)
+        probe = os.environ.get('TOY_PROBE_LOG')
+        if probe:                                     # cross-module probe: an unplanned key, enumeration
+            planned = {self.option_config.key(match_id, row, h) for _, _, row, h in prep['tasks']}
+            res = []
+            for _, _, row, h in prep['tasks'][:2]:
+                k = self.option_config.key(match_id, row + 1, h)
+                if k in planned:
+                    continue
+                try:
+                    options.get(k)
+                    res.append('served')
+                except PermissionError:
+                    res.append('refused')
+            res.append('enumerable' if any(hasattr(options, a) for a in ('records', 'has', 'missing', 'root', '_view'))
+                       else 'opaque')
+            with open(probe, 'a', encoding='utf-8') as fh:
+                fh.write(f'{self.name} features {" ".join(res)}\n')
         trk = synthetic(match_id)
         get = lambda mid, row, h: options.get(self.option_config.key(mid, row, h))  # noqa: E731
         return [{'match_id': match_id, 'key': m.key(), **Rb.rton(trk, m, Rb.records_from(trk, m, prep['states'], get))}
                 for m in prep['sampled']]
 
     def outcomes(self, match_id: str, prep, rows, access):
+        probe = os.environ.get('TOY_PROBE_LOG')
+        if probe:
+            with open(probe, 'a', encoding='utf-8') as fh:
+                fh.write(f'{self.name} outcomes\n')
         trk = synthetic(match_id)
         return join(trk, prep['sampled'], prep['in_play'], prep['states'], access, OUTCOMES)
 
@@ -109,9 +132,11 @@ class ToyModule(ResearchModule):
         for mid, d in data.items():
             ys = [d['labels'][r['key']]['regain_5s'] for r in d['rows']]
             out[mid] = {'rows': len(d['rows']), 'n_safe': [r['n_safe'] for r in d['rows']], 'regain_5s': ys}
-            if d.get('post_options'):
-                out[mid]['post_options'] = len(d['post_options'])
+            assert 'post_options' not in d                     # registered evaluation never sees them
         return out
+
+    def explore(self, data, access):
+        return {mid: len(d['post_options']) for mid, d in data.items()}
 
     def report(self, payload) -> Optional[str]:
         self.report_path.write_text(json.dumps(payload, indent=1, sort_keys=True), encoding='utf-8')
