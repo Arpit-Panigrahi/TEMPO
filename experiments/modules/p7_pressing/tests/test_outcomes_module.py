@@ -149,9 +149,8 @@ def test_freeze_check_refuses_changed_plan_config_or_code(tmp_path):
     mod = SimpleNamespace(name='p7_pressing', freeze_paths=paths, repo=tmp_path, code_dir=code_dir)
     ok = Fz.check_module(paths, code_dir, tmp_path)
     assert set(ok) == {r.as_posix() for r in files} | {f'<code> {code.as_posix()}'}
-    reg = Rg.Registration(name='p7_pressing', entry='experiments.modules.p7_pressing', repo=tmp_path.resolve(),
-                          code_dir=code_dir, freeze_paths=paths, params=(), closure=(),
-                          frozen=tuple(sorted(ok.items())))
+    from experiments.core.tests.regfix import injected
+    reg = injected('p7_pressing', tmp_path, paths, code_dir, EVAL_MATCHES, ok)   # stands in for this process's preflight
     with pytest.raises(Fz.NotFrozen):
         Dm._registered_access(mod, EVAL_MATCHES)                     # no preflight registration: refused
     acc = Dm._registered_access(mod, EVAL_MATCHES, reg)              # runner-only issuance after preflight
@@ -173,10 +172,10 @@ def test_registration_manifest_and_unapproved_params_refused_before_import():
     import sys
     reg = json.loads((Pa.MODULE_DIR / 'registration.json').read_text(encoding='utf-8'))
     assert reg['freeze'] == [p.relative_to(REPO_ROOT).as_posix() for p in P7Module.freeze_paths]
-    assert reg['approved_params'] == {}
+    assert reg['approved_params'] == {} and sorted(reg['matches']) == sorted(EVAL_MATCHES)
     sys.modules.pop('experiments.modules.p7_pressing.evaluate', None)
     with pytest.raises(Rg.RegistrationError, match='not the approved params'):
-        Rg.preflight('experiments.modules.p7_pressing', {'sample': 100})   # the smoke size is never a registered run
+        Rg.preflight('experiments.modules.p7_pressing', {'sample': 100}, EVAL_MATCHES)   # the smoke size is never a registered run
     closure = {p.relative_to(REPO_ROOT).as_posix() for p in Rg.import_closure(Pa.MODULE_DIR, REPO_ROOT)}
     assert 'experiments/core/outcomes/labels.py' in closure and 'experiments/core/features/rton.py' in closure
 
