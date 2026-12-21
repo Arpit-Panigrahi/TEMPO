@@ -102,17 +102,27 @@ UNDERPOWERED = 'underpowered'
 def min_events(y, minimum: int, outcome: str = 'outcome') -> Optional[Dict[str, object]]:
     """Standard verdict when an outcome has too few events (positives or negatives) to evaluate.
 
-    Returns None if both classes have at least ``minimum`` events; otherwise a verdict whose
-    ``decision`` is the registered ``NOT_ESTABLISHED`` wording (never a claim of value), so every
-    module reports an underpowered outcome the same way.
+    ``y`` holds binary labels; None and NaN are missing (excluded and counted in ``n_missing``); any
+    other value raises. ``minimum`` must be an integer >= 1. Returns None if both classes have at least
+    ``minimum`` events; otherwise a verdict whose ``decision`` is the registered ``NOT_ESTABLISHED``
+    wording (never a claim of value). This is a **pooled** check: it does not guarantee that every
+    cross-validation training fold contains both classes; fold support is the evaluator's check.
     """
-    if int(minimum) < 1:
-        raise ValueError('minimum must be >= 1')
-    arr = np.asarray([v for v in y if v is not None], dtype=float)
-    pos, neg = int((arr == 1).sum()), int((arr == 0).sum())
+    if isinstance(minimum, (bool, np.bool_)) or not isinstance(minimum, (int, np.integer)) or minimum < 1:
+        raise ValueError(f'minimum must be an integer >= 1, not {minimum!r}')
+    vals, missing = [], 0
+    for v in y:
+        if v is None or (isinstance(v, (float, np.floating)) and np.isnan(v)):
+            missing += 1
+        elif isinstance(v, (bool, np.bool_)) or v in (0, 1):
+            vals.append(int(v))
+        else:
+            raise ValueError(f'{outcome}: labels must be 0 / 1 (or None / NaN for missing), not {v!r}')
+    pos = sum(vals)
+    neg = len(vals) - pos
     if min(pos, neg) >= minimum:
         return None
-    return {'verdict': UNDERPOWERED, 'decision': NOT_ESTABLISHED, 'outcome': outcome, 'n': int(len(arr)),
-            'n_positive': pos, 'n_negative': neg, 'minimum': int(minimum),
+    return {'verdict': UNDERPOWERED, 'decision': NOT_ESTABLISHED, 'outcome': outcome, 'n': len(vals),
+            'n_missing': missing, 'n_positive': pos, 'n_negative': neg, 'minimum': int(minimum),
             'reason': f'{outcome}: {min(pos, neg)} events in the rarer class < minimum {int(minimum)}; '
                       f'not evaluated ({NOT_ESTABLISHED})'}
