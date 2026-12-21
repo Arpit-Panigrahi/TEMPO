@@ -1,12 +1,14 @@
-# Phase D overnight queue. Add a module only after its Phase C review approved the plan and the code.
+# Phase D overnight queue. Run only after the Phase C review approved every listed module's plan and code.
 #   python -B -X utf8 -m experiments.core.batch --queue experiments/core/queues/overnight.yaml --plan-only   # check demand first
 #   python -B -X utf8 -m experiments.core.batch --queue experiments/core/queues/overnight.yaml --detach      # start
 # Progress: results/batch_status.md. Rerun the same command to resume after a sleep, crash or kill.
+# Order matters: P7's sample contains P6's, so P6 computes the shared option sets first; P8 requests no
+# predictive option sets (only post-outcome sets in their own namespace).
 name: overnight
 mode: registered
 workers: auto            # physical cores - 2
 matches: evaluation      # the nine evaluation matches
 modules:
   - module: experiments.modules.p6_breakdowns
-  # - module: experiments.modules.pressing_v2      # after Phase C approval
-  # - module: experiments.modules.rest_defence     # after Phase C approval
+  - module: experiments.modules.p7_pressing       # registered sample, no params
+  - module: experiments.modules.p8_rest_defence   # needs feat/p8-rest-defence merged before the run
