@@ -214,3 +214,11 @@ def test_game_one_prepare_with_event_and_pass_reads_denied():
     report = Iso.runtime_report([], 'experiments.modules.p7_pressing.tests.g1_stages:run')
     assert report['error'] is None, report
     assert not report['hits'], report
+
+
+def test_option_identity_matches_this_checkout():
+    """The frozen option-cache identity is this checkout's key for the unchanged P3b settings."""
+    from experiments.core.options.keys import OptionConfig
+    rt = Pa.frozen()['inherited']['rton']
+    assert OptionConfig.frozen_p3b().hash == rt['config_hash']
+    assert rt['config_hash'] not in rt['historical_keys']
