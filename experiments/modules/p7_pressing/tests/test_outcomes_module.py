@@ -250,3 +250,44 @@ def test_describe_counts_availability_and_base_rates():
     assert d['rows'] == 4 and d['option_tasks'] == 2 and d['option_sets_unique'] == 1
     assert d['r_avail_1s'] == 0.5 and d['holder_changed_2s'] == 0.25
     assert d['loss_5s'] == {'n': 3, 'positives': 1, 'rate': 1 / 3, 'censored': 1}
+
+
+def _registered(rows):
+    from ..module import registered_results
+    t = V.table(rows, ('loss_5s', 'loss_3s'))
+    return registered_results(t, list(EVAL_MATCHES), persist=False)
+
+
+def test_sparse_both_lags_subset_fails_soft_and_keeps_the_primary():
+    """Only negatives have both lags available: the descriptive refit is not estimable, the primary stands."""
+    rows = fake_rows(seed=3)
+    for r in rows:
+        both = r['loss_5s'] == 0 and r['key'].endswith(('|1', '|2', '|3'))
+        r['r_avail_1s'] = r['r_avail_2s'] = 1.0 if both else 0.0
+    res = _registered(rows)
+    prim = res['loss_5s']['BPR_vs_BP']
+    assert prim['estimable'] is True and prim['decision'] in (V.SUPPORTED, V.NOT_ESTABLISHED)
+    sub = res['loss_5s']['both_lags_available']
+    assert sub['estimable'] is False and sub['decision'].startswith('not estimable (')
+    assert 'single outcome class' in sub['reason'] or 'match(es)' in sub['reason']
+    assert res['loss_5s']['BP_vs_B']['estimable'] is True
+    empty = [{**r, 'r_avail_1s': 0.0, 'r_avail_2s': 0.0} for r in rows]
+    assert _registered(empty)['loss_5s']['both_lags_available']['estimable'] is False
+    text = Rp.text({'matches': list(EVAL_MATCHES), 'results': res, 'descriptive': {}})
+    assert 'not estimable (' in text and f"`loss_5s`): {prim['decision']}." in text
+
+
+def test_primary_not_estimable_without_every_registered_match_or_with_a_one_class_fold():
+    rows = [r for r in fake_rows(seed=4) if r['match_id'] != EVAL_MATCHES[3]]
+    res = _registered(rows)
+    prim = res['loss_5s']['BPR_vs_BP']
+    assert prim['estimable'] is False and EVAL_MATCHES[3] in prim['reason']
+    assert prim['decision'].startswith('not estimable (') and prim['decision'] not in (V.SUPPORTED, V.NOT_ESTABLISHED)
+    assert res['loss_5s']['BP_vs_B']['estimable'] is False                 # nothing fitted, nothing aborted
+    one = fake_rows(seed=5)
+    for r in one:
+        r['loss_5s'] = 1 if r['match_id'] == EVAL_MATCHES[0] and r['key'].endswith('|0') else 0
+    assert 'single outcome class' in _registered(one)['loss_5s']['BPR_vs_BP']['reason']
+    text = Rp.text({'matches': list(EVAL_MATCHES), 'results': res,
+                    'descriptive': {EVAL_MATCHES[0]: {'counts': {}, 'r_avail_1s': None}}})
+    assert 'Registered decision (BPR − BP, `loss_5s`): not estimable (' in text and '| – |' in text

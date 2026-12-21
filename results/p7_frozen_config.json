@@ -28,9 +28,16 @@
       ]
     },
     "rton": {
-      "config_hash": "8ad13183c5b02ad17a8767e43aac1863b917f90eab34317b0b5350aee1ef89c1",
-      "config_hash_before_core_fix": "73dece0878",
-      "source": "results/p3b_frozen_config.json (OptionConfig.frozen_p3b; settings unchanged, key amended 2026-12-20, see results/p7_plan.md Amendments)"
+      "config_hash": "0c5c17b93deeaa136b44692f632ae0ed3350cd2f119643a70c20f36ba26bbd99",
+      "implementation": "experiments.core.options.compute:rton_option_set 41d001100923ed6fd80b1f3e52c53c1f13263f792d74128eda32f52f00676541",
+      "core_revision": "04f8cbd (round-3 core; option-input change in 3614163)",
+      "historical_keys": {
+        "73dece0878": "pre-review core (2026-12-15)",
+        "8ad13183c5b02ad17a8767e43aac1863b917f90eab34317b0b5350aee1ef89c1": "core review round 1 (2026-12-20)"
+      },
+      "settings": "unchanged: results/p3b_frozen_config.json (OptionConfig.frozen_p3b)",
+      "verify": "tests/test_features.py::test_option_identity_matches_this_checkout; the identity is re-verified on the approved checkout before any cache reuse is planned",
+      "source": "amended 2026-12-21 before any evaluation run, see results/p7_plan.md Amendments 4"
     }
   },
   "moments": {

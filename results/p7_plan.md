@@ -171,6 +171,16 @@ In `experiments/modules/p7_pressing/tests/`, on synthetic matches with fast RTON
 2. **2026-12-20, outcome access.** `loss_5s` / `loss_3s` use only the public guarded `join` (the core's private window and accounting helpers are no longer importable); the labels are unchanged.
 3. **2026-12-20, causal attack direction (core fix).** Re-checked on Game 1: the dev profile in `results/p7_frozen_config.json` (grid, exclusions, eligibility, allocation, lag holders, option demand) is reproduced exactly (`tests/test_dev_profile.py`).
 
+4. **2026-12-21, option-cache identity (Codex pre-run review, MEDIUM).** The round-3 core keys the frozen P3b settings as `0c5c17b93deeaa136b44692f632ae0ed3350cd2f119643a70c20f36ba26bbd99`. The implementation is `experiments.core.options.compute:rton_option_set`, revision digest `41d00110…`, from core `04f8cbd` (option-input change `3614163`). This replaces `8ad13183…` (round 1) and `73dece0878` (pre-review) in `results/p7_frozen_config.json`; those are kept there as historical keys. **No RTON setting changes, only the key format and source revision.** A test fails if this checkout's key differs from the frozen one, so the identity is re-verified on the approved checkout before cache reuse is planned.
+5. **2026-12-21, evaluation robustness (Codex pre-run review, MEDIUM).** No definition changes.
+   - The primary BPR − BP on `loss_5s` is computed and persisted first.
+   - A decision is issued only if all nine registered matches have labelled moments and every leave-one-match-out training fold contains both outcome classes. Otherwise the primary is reported as "not estimable (reason)" and no decision sentence is issued.
+   - Every secondary and descriptive estimate fails soft and is reported as "not estimable (reason)". This covers refits, provider subsets, the both-lags subset, coefficients, scores and non-finite intervals. None of them can abort or alter the primary.
+6. **2026-12-21, clarifications (Codex pre-run review, LOW).** No definition changes.
+   - P7's sample contains P6's registered moments only where those moments are P7-eligible and the stratum allocation reaches P6's draw. This holds on Game 1; reuse is reported as measured.
+   - BPR − BPRs adds the eight lag deltas **and** the two lag-availability flags to the counts at t. It does not isolate shrinkage, and availability itself can carry information.
+   - The report also renders per-match scores, the BPR coefficients, eligibility exclusions and per-outcome censoring counts.
+
 ## Reproduce
 
 ```bash

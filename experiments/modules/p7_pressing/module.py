@@ -91,7 +91,7 @@ class P7Module(ResearchModule):
         from . import evaluate as V
         t = V.table(rows, Y_COLS)
         out['mode'] = 'registered'
-        out['results'] = {y: V.evaluate(t, y, list(data), IDSSE_MATCHES, METRICA_MATCHES) for y in Y_COLS}
+        out['results'] = registered_results(t, list(data))
         out['decision'] = out['results'][V.PRIMARY_OUTCOME]['BPR_vs_BP']['decision']
         return out
 
@@ -105,6 +105,24 @@ class P7Module(ResearchModule):
         from . import report
         report.write(payload, Pa.REPORT_PATH)
         return str(Pa.REPORT_PATH)
+
+
+def registered_results(t, matches: List[str], persist: bool = True) -> Dict[str, Dict[str, object]]:
+    """The primary first (persisted to the module cache before anything else), then fail-soft extras."""
+    from . import evaluate as V
+    from .outcomes import Y_COLS
+    prim = V.primary(t, V.PRIMARY_OUTCOME, matches)
+    if persist:
+        path = core_dir('modules/p7_pressing') / 'primary.json'
+        path.write_text(json.dumps({'outcome': V.PRIMARY_OUTCOME, 'matches': matches, **prim['BPR_vs_BP']},
+                                   indent=1, default=str), encoding='utf-8')
+    res = {V.PRIMARY_OUTCOME: {'BPR_vs_BP': prim['BPR_vs_BP']}}
+    res[V.PRIMARY_OUTCOME].update(V.soft(lambda: V.secondary(prim['table'], V.PRIMARY_OUTCOME, prim['matches'],
+                                                             prim['preds'], IDSSE_MATCHES, METRICA_MATCHES)))
+    for y in Y_COLS:
+        if y != V.PRIMARY_OUTCOME:
+            res[y] = V.soft(lambda y=y: V.evaluate(t, y, matches, IDSSE_MATCHES, METRICA_MATCHES))
+    return res
 
 
 def describe(data: Mapping[str, Mapping[str, object]], rows: List[Mapping[str, object]], y_cols) -> Dict[str, object]:
