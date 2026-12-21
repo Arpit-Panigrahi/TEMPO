@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from collections import Counter
 import json
+import os
 from typing import Dict, List, Mapping, Optional
 
 import numpy as np
@@ -107,18 +108,26 @@ class P7Module(ResearchModule):
         return str(Pa.REPORT_PATH)
 
 
+def persist_primary(prim: Mapping[str, object], matches: List[str]) -> str:
+    """Write the primary result atomically (temporary file, then ``os.replace``)."""
+    from . import evaluate as V
+    path = core_dir('modules/p7_pressing') / 'primary.json'
+    tmp = path.with_name(path.name + '.tmp')
+    tmp.write_text(json.dumps({'outcome': V.PRIMARY_OUTCOME, 'matches': matches, **prim}, indent=1, default=str),
+                   encoding='utf-8')
+    os.replace(tmp, path)
+    return str(path)
+
+
 def registered_results(t, matches: List[str], persist: bool = True) -> Dict[str, Dict[str, object]]:
-    """The primary first (persisted to the module cache before anything else), then fail-soft extras."""
+    """Only BP and BPR are fitted before the primary is persisted; every other fit runs after, fail-soft."""
     from . import evaluate as V
     from .outcomes import Y_COLS
     prim = V.primary(t, V.PRIMARY_OUTCOME, matches)
     if persist:
-        path = core_dir('modules/p7_pressing') / 'primary.json'
-        path.write_text(json.dumps({'outcome': V.PRIMARY_OUTCOME, 'matches': matches, **prim['BPR_vs_BP']},
-                                   indent=1, default=str), encoding='utf-8')
+        persist_primary(prim['BPR_vs_BP'], matches)
     res = {V.PRIMARY_OUTCOME: {'BPR_vs_BP': prim['BPR_vs_BP']}}
-    res[V.PRIMARY_OUTCOME].update(V.soft(lambda: V.secondary(prim['table'], V.PRIMARY_OUTCOME, prim['matches'],
-                                                             prim['preds'], IDSSE_MATCHES, METRICA_MATCHES)))
+    res[V.PRIMARY_OUTCOME].update(V.rest(prim, V.PRIMARY_OUTCOME, IDSSE_MATCHES, METRICA_MATCHES))
     for y in Y_COLS:
         if y != V.PRIMARY_OUTCOME:
             res[y] = V.soft(lambda y=y: V.evaluate(t, y, matches, IDSSE_MATCHES, METRICA_MATCHES))

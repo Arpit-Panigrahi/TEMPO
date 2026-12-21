@@ -291,3 +291,58 @@ def test_primary_not_estimable_without_every_registered_match_or_with_a_one_clas
     text = Rp.text({'matches': list(EVAL_MATCHES), 'results': res,
                     'descriptive': {EVAL_MATCHES[0]: {'counts': {}, 'r_avail_1s': None}}})
     assert 'Registered decision (BPR − BP, `loss_5s`): not estimable (' in text and '| – |' in text
+
+
+def test_descriptive_fit_failure_cannot_block_the_persisted_primary(tmp_path, monkeypatch):
+    """B / BPRs fits raise: they run only after primary.json exists, and the primary and decision survive."""
+    import json
+    from ..module import registered_results
+    monkeypatch.setenv('TEMPO_CORE_CACHE_DIR', str(tmp_path))
+    primary_file = tmp_path / 'modules' / 'p7_pressing' / 'primary.json'
+    real, seen = Ev.lomo_predict, []
+
+    def lomo(t, features, y, matches):
+        if tuple(features) in (tuple(V.MODELS['B']), tuple(V.MODELS['BPRs'])):
+            seen.append((y, primary_file.exists()))
+            raise RuntimeError('injected descriptive failure')
+        return real(t, features, y, matches)
+
+    monkeypatch.setattr(Ev, 'lomo_predict', lomo)
+    res = registered_results(V.table(fake_rows(seed=6), ('loss_5s', 'loss_3s')), list(EVAL_MATCHES))
+    assert seen and all(existed for _, existed in seen)               # never before the primary is on disk
+    saved = json.loads(primary_file.read_text(encoding='utf-8'))
+    prim = res['loss_5s']['BPR_vs_BP']
+    assert prim['estimable'] is True and saved['decision'] == prim['decision'] in (V.SUPPORTED, V.NOT_ESTABLISHED)
+    assert not list(primary_file.parent.glob('*.tmp'))
+    for k in ('BP_vs_B', 'BPR_vs_BPRs'):
+        assert res['loss_5s'][k]['estimable'] is False and 'injected descriptive failure' in res['loss_5s'][k]['reason']
+    assert res['loss_5s']['scores']['B']['estimable'] is False and res['loss_5s']['scores']['BPR']['estimable'] is True
+    assert res['loss_5s']['idsse_only']['estimable'] is True
+    monkeypatch.setattr(V, 'secondary', lambda *a, **k: (_ for _ in ()).throw(RuntimeError('all extras fail')))
+    res = registered_results(V.table(fake_rows(seed=6), ('loss_5s', 'loss_3s')), list(EVAL_MATCHES))
+    assert res['loss_5s']['BPR_vs_BP']['decision'] == prim['decision']
+    assert json.loads(primary_file.read_text(encoding='utf-8'))['decision'] == prim['decision']
+
+
+def test_provider_contrast_uses_held_out_rows_not_subset_class_support():
+    """A Metrica match with no losses still has valid held-out predictions: the Metrica contrast stands."""
+    rows = fake_rows(seed=7)
+    for r in rows:
+        if r['match_id'] == METRICA_MATCHES[0]:
+            r['loss_5s'] = 0
+    res = _registered(rows)['loss_5s']
+    assert res['BPR_vs_BP']['estimable'] is True
+    met = res['metrica_only']
+    assert met['estimable'] is True and met['decision'].startswith(V.DESCRIPTIVE_PREFIX)
+    assert [row['match_id'] for row in met['per_match']] == list(METRICA_MATCHES)
+    assert res['idsse_only']['estimable'] is True and len(res['idsse_only']['per_match']) == len(IDSSE_MATCHES)
+    t = V.table(rows, ('loss_5s',))
+    preds = {n: np.full(len(t['loss_5s']), 0.3) for n in V.PRIMARY}
+    assert V.heldout_check(t, preds, V.PRIMARY, METRICA_MATCHES) is None
+    gone = V.subset(t, t['match_id'] != METRICA_MATCHES[1])
+    assert 'no held-out rows' in V.heldout_check(gone, {n: p[:len(gone['loss_5s'])] for n, p in preds.items()},
+                                                 V.PRIMARY, METRICA_MATCHES)
+    preds['BPR'][t['match_id'] == METRICA_MATCHES[0]] = np.nan
+    assert 'finite' in V.heldout_check(t, preds, V.PRIMARY, METRICA_MATCHES)
+    text = Rp.text({'matches': list(EVAL_MATCHES), 'results': {'loss_5s': res}, 'descriptive': {}})
+    assert '| moments | positives | model | log-loss | Brier | AUC | ECE |' in text
