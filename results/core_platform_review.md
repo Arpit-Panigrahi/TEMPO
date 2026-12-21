@@ -254,3 +254,37 @@ Ran the suites sequentially with `python -B -X utf8 -m pytest` and without fail-
 The v2 failures were the same output-path checks, `test_idsse_oracle_detects_corruptions_and_cli_exits` and `test_cli_integrity_failure_nonzero`.
 
 For `tests`, I temporarily linked the existing Metrica fixtures and used the committed LF bytes for the vendored viewer and license. The fixture link and checkout bytes were restored afterwards.
+
+## Re-review round 5 (2026-12-21)
+
+**Verdict: PASS-WITH-FIXES. The core is cleared for the registered overnight run under the stated single-run conditions.** Use the approved module and queue revisions on this laptop with the tracking, status, event and pass inputs left untouched. The remaining findings are follow-ups for broader use. This is a core clearance.
+
+Reviewed `53cba25`, `bc84e46` and `05c0aa9`, merged as `a4862ac`. No real evaluation outcomes were loaded by the review probes.
+
+### Round-4 fixes and probe reruns
+
+| Topic | Result |
+| --- | --- |
+| IDSSE BallStatus | **Verified locally.** The registered gate accepted all seven active artifacts. Each `ball_in_play` array was byte-identical to the archived legacy array. The active payload hashes matched the arrays. I independently hashed all 14 provider positions and match-information files, and those hashes matched the stored provenance and the source manifest. The entire NPZ files differ because the active artifacts include new provenance metadata. The new status-only path uses the provider positions and match information and replaces a legacy artifact. Normal cold ingest still calls the legacy extractor, outside the batch. |
+| Real-loader probe | **Refused.** Plain Python could still issue a synthetic test token when given the pytest imports and environment markers. The guarded real pass loader rejected that token before reaching a mocked reader. Core tests also exercise real event and tracking denial. |
+| Scoped reads and aliasing | **Original probes refused.** An unplanned key gave the same denial with and without the synthetic post key on disk. Mutating a nested result did not affect later reads or the backing cache. A Windows junction between namespaces was rejected. |
+| Feature callback filesystem | **Original probes refused.** In the real runner feature hook with synthetic state, opening and listing a synthetic post-cache file raised. Scratch checks also confirmed scandir and glob denial. The callback could still query whether a known filename existed. See the remaining finding below. |
+| Module order | **Verified with three synthetic modules.** P6, P7 and P8 completed options and features in queue order before the first outcomes stage. A P6 source preflight and recheck passed for all nine matches. The merged core checkout still contains only P6 in its overnight queue. I did not independently reproduce the reported integrated estimate of 6,791 option sets, 1,458 post-outcome sets and 5.9 hours. Plan-only verifies preparation and demand and does not exercise registered outcomes or evaluation. |
+| `join_at` and resume | **Fixed for the built-in guarded path.** Both teams share one event snapshot and match-level digest. The runner collects nonempty digests at match level and within teams, validates completed artifacts before filling gaps, and validates again before evaluation. The focused tests cover one snapshot and rejection of a stale nested digest. |
+
+### Deviations
+
+1. **Feature-stage entry check without pinning through the stage. Acceptable for this run.** The runner verifies tracking digests for planned option keys before handing feature code detached option values. A match with no planned keys, such as P8's predictive stage, has no extra digest check here and relies on the earlier tracking identity. Callbacks still load tracking from the live cache. A rewrite could mix generations, so this judgment depends on the stipulated single-run, no-writer setup. Pin stage tracking and option reads to the same generation before supporting concurrent ingest or mutable inputs.
+2. **Outcome digests in the artifacts instead of run identity. Acceptable for this run.** The outcome-agnostic planning path can stay free of event and pass reads. Guarded resume revalidates completed outcome artifacts before creating missing ones and before classification or reporting uses them. This also permits the first guarded join to create an event cache without invalidating the tracking-based run identity. Keep the inputs stable for the duration of outcome calculation and evaluation.
+
+### Remaining findings
+
+| Grade | Location | Finding |
+| --- | --- | --- |
+| LOW for the approved single-user run | `experiments/core/guards/fsdeny.py:19`, `experiments/core/batch/runner.py:228` | The audit hook covers the tested opens and directory enumeration, but an actual feature callback distinguished a missing from a present synthetic post-cache filename through `Path.exists()`. This is outcome-dependent metadata for a caller that already knows the path. The reviewed P6, P7 and P8 feature entry points do not use it. Document that the audit is an accidental-use guard and isolate the phase's filesystem before accepting untrusted callbacks or promising metadata denial. |
+| LOW for the verified local artifacts | `experiments/core/tracking.py:168`, `experiments/core/tracking.py:178` | Preflight checks the provider source tag. The recorded payload and provider-file digests are written by ingest but are not independently rechecked at this gate. The seven existing files were checked in this review. Verify the stored digest and manifest at preflight if the status cache can be copied or edited between provisioning and registration. |
+
+### Verification
+
+- The full core suite passed **127 tests** after the probe fix. Ran `python -B -X utf8 -m pytest experiments/core/tests -q -p no:cacheprovider --tb=short` with an isolated Windows lock directory.
+- The one-worker P6 regression reproduced Game 2 and Game 3 bitwise with zero differences across 800 B/D moments and 800 R moments. Each match also included 10 direct legacy B/D recomputations.
