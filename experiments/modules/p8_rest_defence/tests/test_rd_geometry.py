@@ -103,6 +103,18 @@ def test_untracked_ball_at_a_lag_row_uses_the_last_tracked_ball():
     assert RD.rest_defence(trk2, m, np.full(27, S.CARRIER), K)['rd_n_behind_d1s'] == 0.0
 
 
+def test_missing_ball_never_carries_across_a_period_start():
+    """Amendment A3: the fallback stays in the row's period; no ball history there -> undefined, delta 0."""
+    far = (90.0, 34.0)
+    trk = S.tracking([(S.A0, S.B0, far)] * 10 + [(S.A0, S.B0, None)] * 16 + [(S.A0, S.B0, S.BALL0)])
+    trk.period[10:] = trk.period[0] + 1                     # the tracked ball is in the previous period only
+    assert np.isnan(RD.ball_x_at(trk, 20, 'left_to_right'))
+    assert np.isnan(RD.rd_at(trk, 20, 'home', 'left_to_right', S.CARRIER, K)['rd_n_behind'])
+    m = S.moment(trk, 26, lags=((1.0, 20),))
+    got = RD.rest_defence(trk, m, np.full(27, S.CARRIER), K)
+    assert np.isfinite(got['rd_n_behind']) and got['rd_n_behind_d1s'] == 0.0
+
+
 def test_eligibility_check_needs_six_tracked_outfield_players_at_every_row():
     from experiments.core.moments import Candidate
     trk = S.tracking([(S.A0, S.B0, S.BALL0)] * 2)
