@@ -95,3 +95,57 @@ Reviewed `5861662` (P7) and `a76c3b6` (P8) at merge `c502db5`, including P8 regi
 ### Test reruns
 
 Ran `python -B -X utf8 -m pytest experiments/modules/p7_pressing/tests experiments/modules/p8_rest_defence/tests` in one serial session without fail-fast. **P7 39 passed, P8 52 passed** (91 total in 328.33 s). Additional probes used source files or synthetic data. No evaluation matches were run during the re-check.
+
+## Final re-check (2026-12-22)
+
+**GO for the registered overnight run covering the core, P6, P7 and P8 together**, under the round-5 single-run conditions and with the reviewed revisions and verified inputs on this laptop.
+
+| Component | Verdict | Cleared for this registered run? |
+| --- | --- | --- |
+| Shared core | PASS-WITH-FIXES, per round 5 (`ae40e4d`) | Yes, under the round-5 conditions. |
+| P6 breakdowns | PASS for batch readiness | Yes, based on the prior regression and combined registered preflight. |
+| P7 pressing redesign | PASS | Yes, with the cleared core and approved queue. |
+| P8 rest defence | PASS | Yes, with the cleared core and approved queue. |
+
+The review branch merges P7 `0f48d27` and P8 `7f29719` at `f352c3a`. The two final amendments were committed on 2026-12-21, record pre-evaluation timing, and follow the previous review. The reviewed history contains no evidence of intervening evaluation exposure. The module checks used source files, synthetic fixtures and Game 1 data. The combined planner used the registered cohort's tracking to enumerate demanded keys without running outcomes or evaluation.
+
+- **P7.** The primary fits BP and BPR and is written atomically before B or BPRs can be fitted. The descriptive-only models fail independently, and provider contrasts use the full-cohort held-out predictions, checking that the paired predictions exist for the provider's registered matches. The report renders per-match moments, positives, log-loss, Brier, AUC and ECE. Amendment 7 restores the original provider comparison and documents execution and reporting details. It preserves the registered primary and descriptive definitions. See `experiments/modules/p7_pressing/evaluate.py:109`, `experiments/modules/p7_pressing/module.py:111`, `experiments/modules/p7_pressing/report.py:60` and `results/p7_plan.md:183`.
+- **P8.** A5 retains the exact underpowered verdict and decision. The conditional secondary, unconditional joint-event and turnover comparisons now run independently wherever their respective folds support estimation. Unsupported estimates have an explicit reason, and failures in a descriptive comparison do not block other comparisons. The config note now accurately describes settings provenance. A5 is an acceptable, explicit pre-evaluation reporting amendment. It restores the estimable selection diagnostics and leaves the populations, outcomes, model definitions, thresholds and decision unchanged. On the underpowered path it still withholds the conditional primary pair, its provider splits and the RD coefficients even if those could be fitted. The conditional secondary and unconditional comparisons preserve the registered context for interpreting selection. See `experiments/modules/p8_rest_defence/evaluate.py:212`, `experiments/modules/p8_rest_defence/config.json:8` and `results/p8_plan.md:301`.
+- **Core and P6.** The round-5 report at `ae40e4d` clears the core for the single-run setup on this laptop. It records 127 passing core tests and zero differences in the two-match P6 regression. P6's module tree is unchanged from the cleared core branch. Keep tracking, BallStatus, event and pass inputs stable and use the exact approved code, queue and cohort.
+
+### Verification and combined demand
+
+The December 21 test session ran `python -B -X utf8 -m pytest experiments/modules/p7_pressing/tests experiments/modules/p8_rest_defence/tests` serially without fail-fast. **P7 41 passed and P8 54 passed** (95 total in 342.05 s). The temporary merged checkout also matched P7's frozen RTON identity.
+
+On December 22 the registered `--plan-only` run exited successfully at temporary merge `630ff8d` (core `05c0aa9`, then P7 `0f48d27`, then P8 `7f29719`). It used the actual `experiments/core/queues/overnight.yaml`, nine evaluation matches, and 14 workers. All three registrations passed and all nine matches finished preparation for each module. The rerun used fresh temporary state and status paths with the existing tracking and option caches.
+
+| Module | New distinct predictive sets | Already cached | Sets to compute | Estimated post-outcome sets |
+| --- | ---: | ---: | ---: | ---: |
+| P6 | 6,189 | 1,738 | 4,451 | 0 |
+| P7 | 2,349 | 9 | 2,340 | 0 |
+| P8 | 0 | 0 | 0 | 1,458 |
+| **Total** | **8,538** | **1,747** | **6,791** | **1,458** |
+
+P7 shared all 6,189 P6 keys. The P8 post-outcome count is an estimate for the exploratory stage. The planner computed zero option sets and reached neither the feature stage nor the outcome or evaluation stages. The temporary checkout and its planning state were removed. The overnight run was not launched.
+
+### Launch and resume
+
+On this laptop, use one registered runner and leave the tracking, BallStatus, event and pass inputs untouched. Start from a clean checkout. Use `origin/feat/core-research-platform` at `05c0aa9` as the base, merge `origin/feat/p7-pressing-redesign` at `0f48d27`, then merge `origin/feat/p8-rest-defence` at `7f29719`. The pinned commits reproduce the reviewed merge order. Run the detached command only after the registered plan reports success.
+
+```powershell
+git fetch origin
+git switch -c run/tempo-overnight-2026-12-22 05c0aa9
+git merge --no-ff 0f48d27
+git merge --no-ff 7f29719
+python -B -X utf8 -m experiments.core.batch --queue experiments/core/queues/overnight.yaml --status results/batch_status.md --plan-only
+python -B -X utf8 -m experiments.core.batch --queue experiments/core/queues/overnight.yaml --status results/batch_status.md --detach
+```
+
+Read `results/batch_status.md` for the current module, stage, match and ETA. Use `--show-status` to check the heartbeat and runner PID, particularly after an interruption.
+
+```powershell
+Get-Content -Encoding utf8 results/batch_status.md
+python -B -X utf8 -m experiments.core.batch --queue experiments/core/queues/overnight.yaml --status results/batch_status.md --show-status
+```
+
+If the runner has exited before finishing, repeat the same `--detach` command from the same checkout with the same cache and inputs. The runner resumes from completed stages in the existing state. A live runner should be allowed to continue.
